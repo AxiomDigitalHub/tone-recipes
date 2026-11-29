@@ -415,3 +415,18 @@ Source: a GSC Page indexing export ("All known pages", data through 11-15) and G
 - **⚠️ PARTIAL ALERT:** 3 of 5 worship posts are still absent from Google **150 days** after the 2026-06-26 submission.
 - **Bing AI citation log: ⚠️ BLOCKED.** Chrome redirected the dashboard to the signed-out `/webmasters/about` page, so no Microsoft session. Week of 11-23 skipped; see docs/BING_AI_CITATIONS.md.
 - **Verdict:** the site is healthy: sitemap 1,090 (+19), all `200`. Google worship coverage hasn't moved off 2/5, and the 11-20 interactive pass already named the next step. In GSC, check whether lincoln-brewster, bethel-music and phil-wickham are in the 66 "Crawled – currently not indexed" pages, then request indexing and get inbound links to them. Coverage is limited by **authority (0 backlinks)**, not page count.
+
+## 2026-11-29
+
+- **Sitemap:** reachable (`200`), **1,105** `<loc>` URLs, **+15** vs 1,090 on 11-23. No drop. Nine consecutive reads have grown or held.
+- **HTTP:** homepage `200`, and all five worship posts `200` (lincoln-brewster, hillsong, elevation, bethel-music, phil-wickham), with a browser UA and with plain curl. No non-200s.
+- **`site:` spot-checks** ran in `extended` mode with the domain filter on. The bare `site:faderandknob.com` query was skipped again (unreliable for weeks).
+  - `lincoln brewster tone helix`: worship-guitar guide, the Helix guide, `/blog` index, worship-guitar-tone-helix, hillsong, what-a-beautiful-name, how-to-dial-in-modeler-tone, browse pages. The Brewster post's title appears only as a line on the `/blog` index and the worship guide. **No lincoln-brewster URL.**
+  - `hillsong guitar tone helix`: ✅ `/blog/hillsong-guitar-tone-helix` was #1 (17th confirmation).
+  - `bethel music guitar tone helix`: worship guide, `/artist/david-hislop`, `/blog` index, what-a-beautiful-name, worship-pedalboard-guide, hillsong, elevation, way-maker, helix-worship-snapshots. **No bethel-music-guitar-tone-helix URL** (10th identical read).
+  - `elevation worship phil wickham guitar tone helix`: ✅ `/blog/elevation-worship-guitar-tone-helix` was #1 (10th confirmation). The Phil Wickham title appears only on the `/blog` index and the worship guide. **No phil-wickham URL.**
+- **5 worship posts indexed? 2 of 5, unchanged** for a 9th straight valid read. Indexed: hillsong, elevation. Not indexed: lincoln-brewster, bethel-music, phil-wickham.
+- **Cross-check from Bing (changed this week):** Bing AI now cites **all five** artist posts. `phil-wickham-guitar-tone-helix` appears for the first time (16 citations); hillsong 48, lincoln-brewster 17, bethel-music 8, elevation 7. So phil-wickham is crawlable and usable as a source, and the gap on all three missing posts is specific to Google.
+- **⚠️ PARTIAL ALERT:** 3 of 5 worship posts are still absent from Google **156 days** after the 2026-06-26 submission.
+- **Bing AI citation log: ✅ captured** (the dashboard had a Microsoft session this week). See docs/BING_AI_CITATIONS.md.
+- **Verdict:** the site is healthy: sitemap 1,105 (+15), all `200`. Google worship coverage is still 2/5 and the open action from 11-20 hasn't changed: in GSC, check whether lincoln-brewster, bethel-music and phil-wickham sit in "Crawled – currently not indexed", request indexing, and get inbound links to them. Coverage is limited by **authority (0 backlinks)**, not page count.
