@@ -35,6 +35,8 @@ export async function generateMetadata({
   if (!post) {
     return { title: "Preview — Fader & Knob", robots: { index: false, follow: false } };
   }
+  const art = newsArt(post);
+  const photo = art.kind === "photo" ? art.src : undefined;
   return {
     title: fitTitle([post.seo_title, post.title, firstClause(post.title)]),
     description: metaDescription(post.excerpt),
@@ -44,8 +46,14 @@ export async function generateMetadata({
       description: metaDescription(post.excerpt),
       type: "article",
       publishedTime: post.date,
+      ...(photo ? { images: [{ url: photo }] } : {}),
     },
-    twitter: { card: "summary", title: post.headline, description: metaDescription(post.excerpt) },
+    twitter: {
+      card: photo ? "summary_large_image" : "summary",
+      title: post.headline,
+      description: metaDescription(post.excerpt),
+      ...(photo ? { images: [photo] } : {}),
+    },
   };
 }
 
@@ -81,6 +89,7 @@ export default async function PreviewNewsArticle({
     headline: post.headline,
     description: post.excerpt,
     datePublished: post.date,
+    ...(art.kind === "photo" ? { image: [art.src] } : {}),
     publisher: { "@type": "Organization", name: "Fader & Knob", url: SITE_URL },
     mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/news/${slug}` },
   };
@@ -124,7 +133,7 @@ export default async function PreviewNewsArticle({
               {sourceHost && <> · via {sourceHost}</>}
             </p>
           </div>
-          <NewsPicture art={art} size="article" />
+          <NewsPicture art={art} size="article" alt={firstClause(post.headline) ?? post.headline} />
         </section>
 
         <section className="fk-wrap fk-newsarticle-body">

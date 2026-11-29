@@ -2270,6 +2270,19 @@
   color: var(--fk-ink);
   text-wrap: balance;
 }
+/* Two stories under the lead, as picture cards. */
+.fk-preview .fk-news-pair {
+  list-style: none;
+  margin: 0;
+  padding: 32px 0 8px;
+  border-top: 1px solid var(--fk-line-2);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 32px 32px;
+}
+.fk-preview .fk-news-card { display: flex; flex-direction: column; gap: 14px; color: var(--fk-ink); }
+.fk-preview .fk-news-card .fk-t3 { margin: 0; text-wrap: balance; }
+.fk-preview .fk-news-card:hover .fk-t3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 .fk-preview .fk-news-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .fk-preview .fk-news-row {
   display: flex;
@@ -2283,11 +2296,35 @@
 .fk-preview .fk-news-row:hover .fk-t3,
 .fk-preview .fk-news-lead:hover .fk-news-leadtitle { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 .fk-preview .fk-newspic { margin: 0; min-width: 0; }
-.fk-preview .fk-newspic.is-row { width: 112px; flex-shrink: 0; }
-.fk-preview .fk-newspic img { display: block; width: 100%; object-fit: cover; }
-.fk-preview .fk-newspic figcaption { padding-top: 6px; }
-.fk-preview .fk-newspic.is-row figcaption { font-size: 11px; line-height: 14px; }
-.fk-preview .fk-newspic .fk-newspic-guitar { width: 86%; height: auto; object-fit: contain; }
+.fk-preview .fk-newspic.is-row { width: 148px; flex-shrink: 0; }
+.fk-preview .fk-newspic figcaption { padding-top: 8px; color: var(--fk-ink-3); }
+.fk-preview .fk-newspic.is-article figcaption { text-align: right; }
+/* Maker press photos. Cut-outs sit whole on a stage the colour of their own
+   background (white stays white in dark mode too); full-frame photos fill. */
+.fk-preview .fk-newspic-stage { position: relative; overflow: hidden; aspect-ratio: 16 / 9; }
+.fk-preview .fk-newspic.is-lead .fk-newspic-stage,
+.fk-preview .fk-newspic.is-card .fk-newspic-stage { aspect-ratio: 16 / 10; }
+.fk-preview .fk-newspic.is-row .fk-newspic-stage { aspect-ratio: 4 / 3; }
+.fk-preview .fk-newspic-stage.is-light { background: #ffffff; box-shadow: inset 0 0 0 1px var(--fk-line-2); }
+.fk-preview .fk-newspic-stage.is-dark { background: #0c0d0e; }
+.fk-preview .fk-newspic-stage.is-cover { background: var(--fk-wash); }
+.fk-preview .fk-newspic-stage img { display: block; width: 100%; height: 100%; }
+.fk-preview .fk-newspic-stage.is-light img,
+.fk-preview .fk-newspic-stage.is-dark img { object-fit: contain; padding: 6%; box-sizing: border-box; }
+.fk-preview .fk-newspic.is-row .fk-newspic-stage.is-light img,
+.fk-preview .fk-newspic.is-row .fk-newspic-stage.is-dark img { padding: 8%; }
+.fk-preview .fk-newspic-stage.is-cover img { object-fit: cover; }
+.fk-preview .fk-news-lead:hover .fk-newspic-stage img,
+.fk-preview .fk-news-card:hover .fk-newspic-stage img,
+.fk-preview .fk-news-row:hover .fk-newspic-stage img { transform: scale(1.03); }
+.fk-preview .fk-newspic-stage img { transition: transform 240ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  .fk-preview .fk-newspic-stage img { transition: none; }
+  .fk-preview .fk-news-lead:hover .fk-newspic-stage img,
+  .fk-preview .fk-news-card:hover .fk-newspic-stage img,
+  .fk-preview .fk-news-row:hover .fk-newspic-stage img { transform: none; }
+}
+.fk-preview .fk-newspic .fk-newspic-guitar { display: block; width: 86%; height: auto; object-fit: contain; }
 .fk-preview .fk-news-older { display: flex; flex-direction: column; }
 .fk-preview .fk-news-older > summary { align-self: center; list-style: none; margin: 0 auto; width: max-content; }
 .fk-preview .fk-news-older > summary::-webkit-details-marker { display: none; }
@@ -2331,10 +2368,11 @@
 @media (max-width: 640px) {
   .fk-preview .fk-news-top { padding-top: 28px; }
   .fk-preview .fk-news-leadtitle { font-size: 28px; line-height: 34px; }
-  .fk-preview .fk-newspic.is-row { width: 84px; }
+  .fk-preview .fk-newspic.is-row { width: 104px; }
   .fk-preview .fk-newspic.is-row .fk-thumb-gear svg { height: 62px; width: auto; }
   .fk-preview .fk-news-row { gap: 14px; }
   .fk-preview .fk-newspic.is-lead .fk-thumb-gear svg,
+  .fk-preview .fk-newspic.is-card .fk-thumb-gear svg,
   .fk-preview .fk-newspic.is-article .fk-thumb-gear svg { height: 150px; width: auto; }
 }
 
