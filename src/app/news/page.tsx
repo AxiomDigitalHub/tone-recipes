@@ -91,7 +91,8 @@ export default async function NewsPage({
   );
 
   const [lead, ...rest] = posts;
-  const fresh = rest.slice(0, FRESH - 1);
+  const pair = rest.slice(0, 2);
+  const fresh = rest.slice(2, FRESH - 1);
   const older = rest.slice(FRESH - 1);
   const firmware = allPosts.filter((p) => p.category === "firmware-update").slice(0, 3);
 
@@ -146,6 +147,20 @@ export default async function NewsPage({
                   <p className="fk-body fk-muted">{clampText(lead.excerpt, 320)}</p>
                 </div>
               </Link>
+              {pair.length > 0 && (
+                <ul className="fk-news-pair">
+                  {pair.map((post) => (
+                    <li key={post.slug}>
+                      <Link href={`/news/${post.slug}`} className="fk-news-card">
+                        <NewsPicture art={newsArt(post)} size="card" />
+                        {meta(post)}
+                        <h3 className="fk-t3">{post.headline}</h3>
+                        <p className="fk-body-sm">{clampText(post.excerpt, 160)}</p>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
               {fresh.length > 0 && <ul className="fk-news-rows">{fresh.map(row)}</ul>}
               {older.length > 0 && (
                 /* Every story stays in the HTML; the fold only tidies the page. */

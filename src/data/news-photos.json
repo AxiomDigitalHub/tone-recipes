@@ -1,0 +1,656 @@
+{
+  "axe-fx-iii-32-04-power-amp-modeling": {
+    "src": "https://shop.fractalaudio.com/cdn/shop/files/Axe-Fx-III-1920x1280.png?v=1759261944&width=1600",
+    "credit": "Fractal Audio",
+    "page": "https://shop.fractalaudio.com/axe-fx-iii-mkii-preamp-fx-processor/",
+    "fit": "light"
+  },
+  "axe-fx-iii-32-05-pvh-6160-block-clean": {
+    "src": "https://shop.fractalaudio.com/cdn/shop/files/Axe-Fx-III-1920x1280.png?v=1759261944&width=1600",
+    "credit": "Fractal Audio",
+    "page": "https://shop.fractalaudio.com/axe-fx-iii-mkii-preamp-fx-processor/",
+    "fit": "light"
+  },
+  "axe-fx-iii-32-06-brit-jvm-crunch": {
+    "src": "https://shop.fractalaudio.com/cdn/shop/files/Axe-Fx-III-1920x1280.png?v=1759261944&width=1600",
+    "credit": "Fractal Audio",
+    "page": "https://shop.fractalaudio.com/axe-fx-iii-mkii-preamp-fx-processor/",
+    "fit": "light"
+  },
+  "blackstar-beam-solo-native-nam-a2": {
+    "src": "https://cdn.shopify.com/s/files/1/0910/4536/4099/files/blackstar-beam-solo-headphone-amplifier.png?v=1748292957",
+    "credit": "Blackstar",
+    "page": "https://shop.blackstaramps.com/en-us/products/beam-solo",
+    "fit": "light"
+  },
+  "blackstar-da5-ruby-doug-aldrich-signature-combo": {
+    "src": "https://eadn-wc01-3990025.nxedge.io/wp-content/uploads/2026/07/DA5-RUBY-FRONT.jpg",
+    "credit": "Blackstar",
+    "page": "https://blackstaramps.com/product/da5-ruby/",
+    "fit": "light"
+  },
+  "blackstar-idx-floor-nam-a2-lite-tone3000-pre-fx-disabled": {
+    "src": "https://eadn-wc01-3990025.nxedge.io/wp-content/uploads/2025/12/IDX-FLOOR-ONE-Whiteshot-Top-e1765813931162.jpg",
+    "credit": "Blackstar",
+    "page": "https://blackstaramps.com/product/idx-floor-one/",
+    "fit": "light"
+  },
+  "bluguitar-ampx-guitar-summit-launch-fifty-units-analog": {
+    "src": "https://bluguitar.com/app/uploads/2023/12/BLUG-AmpX-1.png",
+    "credit": "BluGuitar",
+    "page": "https://bluguitar.com/products/amp-x",
+    "fit": "light"
+  },
+  "boss-effects-plugin-hm2-hm3-mz2-swedish-chainsaw": {
+    "src": "https://static.roland.com/assets/images/products/main/rc_boss_effects_pedals_main.jpg",
+    "credit": "Boss",
+    "page": "https://www.roland.com/nz/products/rc_boss_effects_pedals/",
+    "fit": "cover"
+  },
+  "boss-ex-4-effects-expander-four-blocks-299": {
+    "src": "https://static.roland.com/assets/images/products/main/ex-4_top_main.jpg",
+    "credit": "Boss",
+    "page": "https://www.boss.info/global/products/ex-4/",
+    "fit": "light"
+  },
+  "boss-katana-25-practice-amp-8-inch-open-back-half-watt-199": {
+    "src": "https://static.roland.com/assets/images/products/main/katana-25_front_main.jpg",
+    "credit": "Boss",
+    "page": "https://www.boss.info/us/products/katana-25/",
+    "fit": "light"
+  },
+  "catalinbread-cold-one-dod-punkifier-glitch-fuzz-199": {
+    "src": "https://catalinbread.com/cdn/shop/files/cold-one-shop_1200x1200.png?v=1791960726",
+    "credit": "Catalinbread",
+    "page": "https://www.catalinbread.com/products/cold-one",
+    "fit": "light"
+  },
+  "chase-bliss-big-time-stereo-delay": {
+    "src": "https://static1.squarespace.com/static/622176a9b8d15d57ffbf5700/t/69f25233f691fe20c135a83a/1784211517801/Big+Time_Automatone_Pedal_Hero_Chase+Bliss.jpg?format=1500w",
+    "credit": "Chase Bliss",
+    "page": "https://www.chasebliss.com/big-time",
+    "fit": "light"
+  },
+  "crazy-tube-circuits-rapture-triptychon-overdrive-189-more-mod-headroom": {
+    "src": "https://images.squarespace-cdn.com/content/v1/55ae0893e4b0f896046f0f37/867622f7-7175-4a2d-81ec-244a9ec72b99/rapture-SQ.jpg?format=1500w",
+    "credit": "Crazy Tube Circuits",
+    "page": "https://www.crazytubecircuits.com/rapture",
+    "fit": "light"
+  },
+  "darkglass-anagram-guitar-essentials-edition": {
+    "src": "https://www.darkglass.com/cdn/shop/files/anagramBK_1.png?v=1781720176&width=1600",
+    "credit": "Darkglass",
+    "page": "https://www.darkglass.com/pages/anagram-guitar-essentials",
+    "fit": "dark"
+  },
+  "death-by-audio-rainger-fx-amp-crash-real-3-watt-amp-speaker-mic": {
+    "src": "https://deathbyaudio.com/cdn/shop/files/Death-By-Audio-Ranger-FX-Amp-Crash-Front-View_87b1b737-c9d6-4c96-90c2-95a06ae7077d_2048x.png?v=1784753029",
+    "credit": "Death By Audio",
+    "page": "https://deathbyaudio.com/products/amp-crash",
+    "fit": "light"
+  },
+  "dumble-is-back-overdrive-special-25000-which-dumble-does-your-modeler-have": {
+    "src": "https://dumble.com/cdn/shop/files/IMG_3284.jpg?v=1790065791&width=1600",
+    "credit": "Dumble",
+    "page": "https://dumble.com/products/asset-pack-102633373698-example-product-3",
+    "fit": "light"
+  },
+  "ehx-adrian-belew-echoflanger-filter-matrix-depth-zero": {
+    "src": "https://www.ehx.com/wp-content/uploads/2026/08/AB_Echoflanger_09-1.jpg",
+    "credit": "EHX",
+    "page": "https://www.ehx.com/products/adrian-belew-echoflanger/",
+    "fit": "light"
+  },
+  "ehx-pico-shimmer-cosmic-reverb": {
+    "src": "https://www.ehx.com/wp-content/uploads/2026/06/pico-shimmer-home.jpg",
+    "credit": "Electro-Harmonix",
+    "page": "https://www.ehx.com/products/pico-shimmer/",
+    "fit": "light"
+  },
+  "engl-savage-30-el34-no-modeler-has-this-engl": {
+    "src": "https://www.engl-amps.com/wp-content/uploads/2026/09/E611_F.webp",
+    "credit": "ENGL",
+    "page": "https://www.engl-amps.com/shop/heads/engl-e611-savage-30/",
+    "fit": "light"
+  },
+  "epiphone-billie-joe-armstrong-les-paul-junior-radiant-red": {
+    "src": "https://cdn.shopify.com/s/files/1/0659/3966/9171/files/EIBJLPJRRNH_3_Front.png?v=1768583906&width=1600",
+    "credit": "Epiphone",
+    "page": "https://www.gibson.com/products/epiphone-billie-joe-armstrong-les-paul-junior-limited-radiant-red",
+    "fit": "light"
+  },
+  "epiphone-joe-bonamassa-skinnerburst-59-les-paul-standard-849": {
+    "src": "https://cdn.shopify.com/s/files/1/0659/3966/9171/files/EIJB59DLNH_1_Body.png?v=1781038947&width=1600",
+    "credit": "Epiphone",
+    "page": "https://www.gibson.com/products/epiphone-joe-bonamassa-skinnerburst-59-les-paul-standard-dirty-lemon-limited",
+    "fit": "light"
+  },
+  "epiphone-lzzy-hale-explorer-custom-probucker-ignite": {
+    "src": "https://cdn.shopify.com/s/files/1/0659/3966/9171/files/EILHEXDSNH_25081526170_3_Front.png?v=1762891523&width=1600",
+    "credit": "Epiphone",
+    "page": "https://www.gibson.com/products/epiphone-lzzy-hale-explorer-custom-black-diamond-holographic-sparkle",
+    "fit": "light"
+  },
+  "epiphone-marcus-king-el-dorado-piezo-under-saddle": {
+    "src": "https://cdn.shopify.com/s/files/1/0659/3966/9171/files/EMEDMKANNH1_24121500012_3_Front.png?v=1770745332&width=1600",
+    "credit": "Epiphone",
+    "page": "https://www.gibson.com/products/epiphone-marcus-king-el-dorado-antique-natural",
+    "fit": "light"
+  },
+  "eqd-stereo-easy-listening-two-identical-preamps-dual-mono": {
+    "src": "https://images.squarespace-cdn.com/content/v1/57cebe2c03596e075fca5f24/99a12ecd-6788-4a71-a7be-faab6b9ae451/Stereo-Easy-Listening-Amp-Simulator.jpg?format=1500w",
+    "credit": "EarthQuaker Devices",
+    "page": "https://www.earthquakerdevices.com/stereo-easy-listening",
+    "fit": "light"
+  },
+  "eventide-h9-harmonizer-gen-2-full-h90-library": {
+    "src": "https://store.eventideaudio.com/cdn/shop/files/H9-Gen2-thumb-store.jpg?v=1778094626&width=1600",
+    "credit": "Eventide",
+    "page": "https://store.eventideaudio.com/products/h9-gen-2-harmonizer",
+    "fit": "light"
+  },
+  "fender-american-professional-2026-v-mod-iii-radial-saddles-hotter-pickups-modeler-input": {
+    "src": "https://www.fender.com/cdn/shop/files/0111122706_fen_ins_frt_1_rr.png?v=1788979164&width=1600",
+    "credit": "Fender",
+    "page": "https://www.fender.com/products/american-professional-stratocaster-hss",
+    "fit": "light"
+  },
+  "fender-bonamassa-tone-master-59-twin-jb-5f8a-quad-cortex-helix": {
+    "src": "https://cdn.shopify.com/s/files/1/0894/4055/1199/files/2274604000_fen_amp_frt_1_nr.png?v=1781018637&width=1600",
+    "credit": "Fender",
+    "page": "https://fr.fender.com/products/tone-master-59-twin-jb-edition",
+    "fit": "light"
+  },
+  "fender-tone-master-pro-firmware-1-8-45-evh-5150": {
+    "src": "https://cdn.shopify.com/s/files/1/0712/3510/9086/files/2274900000_fen_acc_frt_1_nr.png?v=1739997271&width=1600",
+    "credit": "Fender",
+    "page": "https://www.fender.com/collections/tone-master-pro",
+    "fit": "light"
+  },
+  "fm9-12-00-final-fm3-13-beta-32-06-amps": {
+    "src": "https://shop.fractalaudio.com/cdn/shop/files/fm9-1920x1280.png?v=1759262164&width=1600",
+    "credit": "Fractal Audio",
+    "page": "https://shop.fractalaudio.com/fm9-mark-ii-turbo-amp-modeler-multi-fx-floor-unit/",
+    "fit": "light"
+  },
+  "fm9-firmware-12-00-public-beta": {
+    "src": "https://shop.fractalaudio.com/cdn/shop/files/fm9-1920x1280.png?v=1759262164&width=1600",
+    "credit": "Fractal Audio",
+    "page": "https://shop.fractalaudio.com/fm9-mark-ii-turbo-amp-modeler-multi-fx-floor-unit/",
+    "fit": "light"
+  },
+  "fractal-am4-v2-firmware-now-shipping": {
+    "src": "https://shop.fractalaudio.com/cdn/shop/files/am4.png?v=1763651488&width=1600",
+    "credit": "Fractal Audio",
+    "page": "https://shop.fractalaudio.com/products/am4-amp-modeler",
+    "fit": "light"
+  },
+  "fractal-axe-fx-iii-firmware-33-nam-a2-player-tone3000-axe-edit": {
+    "src": "https://shop.fractalaudio.com/cdn/shop/files/Axe-Fx-III-1920x1280.png?v=1759261944&width=1920",
+    "credit": "Fractal Audio",
+    "page": "https://shop.fractalaudio.com/products/axe-fx-iii-mkii-turbo-preamp-fx-processor",
+    "fit": "light"
+  },
+  "fractal-icons-class-a-plugin-27-amps-ac30-149-holiday-sale": {
+    "src": "https://www.fractalaudio.com/wp-content/uploads/2026/11/ICONS_Class-A_featured-solid-1024x576.jpg",
+    "credit": "Fractal Audio",
+    "page": "https://www.fractalaudio.com/icons-class-a",
+    "fit": "cover"
+  },
+  "fulltone-ocd-lux-dual-drive-raw-voicing-hp-lp-stack-299": {
+    "src": "https://www.fulltoneusa.com/cdn/shop/files/Sparkling_Black_Guitar_Pedal_Panel.png?v=1792034995&width=1600",
+    "credit": "Fulltone",
+    "page": "https://www.fulltoneusa.com/products/ocdlux",
+    "fit": "cover"
+  },
+  "gibson-baggs-hifi-dna-dual-sensor-class-a-acoustic-299": {
+    "src": "https://cdn.shopify.com/s/files/1/0815/8924/0027/files/baggs-hifi-dna-pickup-system.jpg?v=1788901572&width=1600",
+    "credit": "Baggs",
+    "page": "https://baggs.co/products/hifi-dna",
+    "fit": "light"
+  },
+  "gibson-billy-gibbons-pearly-gates-les-paul-murphy-lab-standard-3199": {
+    "src": "https://cdn.shopify.com/s/files/1/0659/3966/9171/files/LPSBGPG00VIFNH1_Reshoot2_1_Body.png?v=1789488339&width=1600",
+    "credit": "Gibson",
+    "page": "https://www.gibson.com/products/gibson-billy-gibbons-pearly-gates-les-paul-standard-slow-iced-tea-fade",
+    "fit": "light"
+  },
+  "gibson-custom-gustavo-cerati-1965-es-335-60-made-miami": {
+    "src": "https://cdn.shopify.com/s/files/1/0659/3966/9171/files/65ES335GCSCCH1_3_Front.png?v=1775585814&width=1600",
+    "credit": "Gibson",
+    "page": "https://www.gibson.com/products/gibson-custom-gustavo-cerati-1965-es-335-sixties-cherry-limited-exclusive",
+    "fit": "light"
+  },
+  "gibson-elev8-pickups-sold-separately-alnico-8-139": {
+    "src": "https://cdn.shopify.com/s/files/1/0659/3966/9171/files/PUE8TDBNC4_1_Front.png?v=1773412413&width=1600",
+    "credit": "Gibson",
+    "page": "https://www.gibson.com/products/gibson-elev8-pickup-treble-nickel",
+    "fit": "light"
+  },
+  "gibson-tom-petty-heartbreakers-50th-flying-v-70s-tribute-hot-humbuckers": {
+    "src": "https://cdn.shopify.com/s/files/1/0659/3966/9171/files/DSVSTP26C9GH1_1_Body_be64bc76-f328-4959-ba79-d2a2c738d5a1.png?v=1785518204&width=1600",
+    "credit": "Gibson",
+    "page": "https://www.gibson.com/products/gibson-tom-petty-flying-v-50th-anniversary-heartbreaker-red-exclusive",
+    "fit": "light"
+  },
+  "gibson-victory-baritone-28-inch-elev8-alnico-8": {
+    "src": "https://cdn.shopify.com/s/files/1/0659/3966/9171/files/VICB00GRCH1_3_Front.png?v=1782322001&width=1600",
+    "credit": "Gibson",
+    "page": "https://www.gibson.com/products/gibson-victory-baritone-graphite-metallic",
+    "fit": "light"
+  },
+  "harley-benton-aged-series-relic-nitro-238": {
+    "src": "https://cdn.harleybenton.com/app/uploads/2026/07/bs_launch_agedmodels_thumb-1024x683.png",
+    "credit": "Harley Benton",
+    "page": "https://harleybenton.com/aged-models/",
+    "fit": "light"
+  },
+  "harley-benton-fly-stomp-battery-multi-effects-guitar-bass": {
+    "src": "https://cdn.harleybenton.com/app/uploads/products/thumbnail_21792355_800.jpg",
+    "credit": "Harley Benton",
+    "page": "https://harleybenton.com/product/harley-benton-fly-stomp-guitar/",
+    "fit": "light"
+  },
+  "harley-benton-fusion-t-ii-alter-switch-coil-split": {
+    "src": "https://cdn.harleybenton.com/app/uploads/2026/07/hb_fusion-t_II_group_v3.png",
+    "credit": "Harley Benton",
+    "page": "https://harleybenton.com/fusion-t-ii/",
+    "fit": "light"
+  },
+  "harley-benton-space-wah-volume-treadle-pedals": {
+    "src": "https://cdn.harleybenton.com/app/uploads/2026/08/bs_spacewahs.png",
+    "credit": "Harley Benton",
+    "page": "https://harleybenton.com/backstage/launches/space-wah-and-volume-pedals/",
+    "fit": "light"
+  },
+  "harley-benton-v30uk-limited-cabs-237-uk-celestion": {
+    "src": "https://cdn.harleybenton.com/app/uploads/2026/10/bs_limitedcabs-1.png",
+    "credit": "Harley Benton",
+    "page": "https://harleybenton.com/backstage/launches/limited-run-three-v30uk-cabs/",
+    "fit": "light"
+  },
+  "headrush-frfr-cab-8-12-baxandall-eq-high-cut": {
+    "src": "https://www.headrushfx.com/assets/images/pdp/frfr12-frfr8/frfr12-carousel-image-01.png",
+    "credit": "HeadRush",
+    "page": "https://www.headrushfx.com/products/frfrcab12/index.html",
+    "fit": "light"
+  },
+  "helix-stadium-1-4-eras-update-brit-sl100-four-plexis-stems-matrix-midi": {
+    "src": "https://line6.com/data/6/0a000417010569140dd9dd8bf/image/png",
+    "credit": "Line 6",
+    "page": "https://line6.com/helix-stadium/",
+    "fit": "light"
+  },
+  "helix-stadium-firmware-1-10-new-amps": {
+    "src": "https://line6.com/data/6/0a00041a01ca691b79de1fd1e/image/png",
+    "credit": "Line 6",
+    "page": "https://line6.com/helix-stadium/",
+    "fit": "light"
+  },
+  "heritage-audio-i73-pro-nam-a2-loader-dsp-free-firmware": {
+    "src": "https://heritageaudio.com/wp-content/uploads/2024/01/i73%C2%AE-PRO-ONE_FRONT.png",
+    "credit": "Heritage Audio",
+    "page": "https://heritageaudio.com/i73-pro-one/",
+    "fit": "light"
+  },
+  "hotone-pulze-jr-ai-presets-nam-battery-modeling-amp": {
+    "src": "https://cdn.shopify.com/s/files/1/0589/5041/8615/files/Pulze_Jr_BK__Front_Bright_Hi_V01_260703.png?v=1787539170&width=1600",
+    "credit": "Hotone",
+    "page": "https://shop.hotoneaudio.com/products/pulze-jr",
+    "fit": "light"
+  },
+  "ibanez-icms721-multiscale-iceman-fishman-fluence-preset-changes": {
+    "src": "https://www.ibanez.com/common/product_artist_file/file/p_region_ICMS721_IPT_1P_01.png",
+    "credit": "Ibanez",
+    "page": "https://www.ibanez.com/usa/products/detail/icms721_1p_01.html",
+    "fit": "light"
+  },
+  "ik-multimedia-tonex-1-11-tonenet-preset-sharing": {
+    "src": "https://ikmultimedia.com/cdn/shop/files/tonex_macpc_Main_Window_Amp_01_2d9bd446-e106-4c57-a91e-3671886f320a.jpg?v=1790938420&width=1800",
+    "credit": "IK Multimedia",
+    "page": "https://www.ikmultimedia.com/products/tonex/index.php",
+    "fit": "cover"
+  },
+  "ik-multimedia-tonex-board-four-footswitches-computer-capture": {
+    "src": "https://ikmultimedia.com/cdn/shop/files/01_Tonex_Board_MG_9714_2_r.jpg?v=1790261217&width=1600",
+    "credit": "IK Multimedia",
+    "page": "https://ikmultimedia.com/products/tonexboard",
+    "fit": "light"
+  },
+  "ik-multimedia-tonex-one-plus-wireless-midi": {
+    "src": "https://ikmultimedia.com/cdn/shop/files/04_TONEX_ONE_Plus_MG_9161_r.jpg?v=1783594027&width=1100",
+    "credit": "IK Multimedia",
+    "page": "https://ikmultimedia.com/products/tonexoneplus",
+    "fit": "light"
+  },
+  "ik-multimedia-tonex-royal-45-legends": {
+    "src": "https://ikmultimedia.com/cdn/shop/files/tonex_royal_45_legends_prodmenu_2x_ea4996af-e6ee-4358-9971-028938dbbe43.jpg?v=1783697777&width=1180",
+    "credit": "IK Multimedia",
+    "page": "https://www.ikmultimedia.com/products/tonex-royal45/",
+    "fit": "light"
+  },
+  "jackson-charvel-sleep-token-iv-monarkh-iii-san-dimas-bass": {
+    "src": "https://www.jacksonguitars.com/cdn/shop/files/2916921585_jac_ins_frt_1_rr.png?v=1784167083&width=1600",
+    "credit": "Jackson",
+    "page": "https://www.jacksonguitars.com/products/pro-plus-series-signature-sleep-token-iv-monarkh-sc",
+    "fit": "light"
+  },
+  "jackson-legend-series-rhoads-cd1-friedman-ke1-scott-ian-not-ellefson": {
+    "src": "https://cdn.shopify.com/s/files/1/0898/1967/6986/files/2910249876_jac_ins_frt_1_rr_167ab6fb-125f-41f9-b865-e2a4c828f0c5.png?v=1791323898&width=1600",
+    "credit": "Jackson",
+    "page": "https://www.jacksonguitars.com/products/legend-series-limited-edition-signature-randy-rhoads-cd1",
+    "fit": "light"
+  },
+  "jackson-pro-series-phil-collen-pc1-e-sustainer-x2n-2199": {
+    "src": "https://www.jacksonguitars.com/cdn/shop/files/2913062503_jac_ins_frt_1_rr.png?v=1786060700&width=1600",
+    "credit": "Jackson",
+    "page": "https://www.jacksonguitars.com/products/pro-series-signature-phil-collen-pc1-e",
+    "fit": "light"
+  },
+  "jam-pedals-tiny-amp-destroyer-stu-mackenzie": {
+    "src": "https://www.jampedals.com/cdn/shop/files/Tiny_Amp_Destroyer-2.jpg?v=1788341129&width=1600",
+    "credit": "JAM Pedals",
+    "page": "https://jampedals.com/shop/tiny-amp-destroyer/",
+    "fit": "light"
+  },
+  "jhs-at-mini-andy-timmons-100-watt-mode-only": {
+    "src": "https://jhspedals.info/cdn/shop/files/jhs-pedals-at-mini-front_1100x.png?v=1787607129",
+    "credit": "JHS",
+    "page": "https://jhspedals.info/products/at-mini",
+    "fit": "light"
+  },
+  "jhs-pherb-phaser-reverb-break-bitcrusher-99": {
+    "src": "https://jhspedals.info/cdn/shop/files/JHS-Pedals-3-Series-Pherb-Front_42229721-60d1-449e-863d-da31c93e902d.png?v=1792178878&width=1600",
+    "credit": "JHS",
+    "page": "https://jhspedals.info/products/3-series-pherb",
+    "fit": "light"
+  },
+  "jhs-wanderer-notaklon-morning-glory-order-switch-299": {
+    "src": "https://jhspedals.info/cdn/shop/files/jhs-pedals-wanderer-front.png?v=1791897070&width=1600",
+    "credit": "JHS",
+    "page": "https://jhspedals.info/products/wanderer",
+    "fit": "light"
+  },
+  "john-page-noah-levine-signature-dl-baritone": {
+    "src": "https://www.johnpageguitars.com/cdn/shop/files/black_on_black_shadownobg.png?v=1783124964&width=1600",
+    "credit": "John Page Guitars",
+    "page": "https://www.johnpageguitars.com/pages/noah-levine-signature-dl-baritone",
+    "fit": "light"
+  },
+  "keeley-rk2000-funk-siren-delay": {
+    "src": "https://robertkeeley.com/wp-content/uploads/2026/02/Keeley-Electronics-RK2000-Funk-Siren-Delay-000-Face-on-Transparent-Background-scaled.png",
+    "credit": "Keeley",
+    "page": "https://robertkeeley.com/product/rk2000-funk-siren-delay/",
+    "fit": "light"
+  },
+  "keeley-tube-drive-twin-triode-real-tube-into-modeler": {
+    "src": "https://robertkeeley.com/wp-content/uploads/2026/06/Keeley-Electronics-Tube-Drive-Twin-Triode-Dual-Overdrive-001-Front-scaled.png",
+    "credit": "Keeley",
+    "page": "https://robertkeeley.com/product/tube-drive-twin-triode-dual-overdrive/",
+    "fit": "light"
+  },
+  "kemper-os-14-stable-profiling-2-live": {
+    "src": "https://www.kemper-amps.com/store/media/catalog/product/2/4/24000000_theme.jpg",
+    "credit": "Kemper",
+    "page": "https://www.kemper-amps.com/store/de/profiler-player.html",
+    "fit": "light"
+  },
+  "kemper-profiler-native-plugin-249-euro-au-vst3-clap-no-aax": {
+    "src": "https://www.kemper-amps.com/meta/61/74/5F0F859A8BFD.jpg",
+    "credit": "Kemper",
+    "page": "https://www.kemper-amps.com/news/99/KEMPER-PROFILER-Native",
+    "fit": "cover"
+  },
+  "kemper-profiling-2-os-14-public-beta": {
+    "src": "https://www.kemper-amps.com/images/products/profiler-b/4x3/profiler-stage_front-side_800w.jpg",
+    "credit": "Kemper",
+    "page": "https://www.kemper-amps.com/store/en/profiler-stage-b.html",
+    "fit": "light"
+  },
+  "kramer-malina-moye-pacer-deluxe-dimarzio-hss": {
+    "src": "https://cdn.shopify.com/s/files/1/0659/3966/9171/files/KPDMMSBGH1_23091524052_3_Front.png?v=1761764686&width=1600",
+    "credit": "Kramer",
+    "page": "https://www.gibson.com/products/malina-moye-pacer-deluxe",
+    "fit": "light"
+  },
+  "line6-helix-stadium-native-intro-free-plugin": {
+    "src": "https://line6.com/data/6/0a0000e900b66a5e593ceeaac/image/jpeg/file.jpeg",
+    "credit": "Line 6",
+    "page": "https://line6.com/helix-stadium-native-intro/",
+    "fit": "cover"
+  },
+  "manson-graham-coxon-gc-t-style-sustainiac-kill-switch": {
+    "src": "https://mansonguitarworks.com/cdn/shop/files/GC-1_GrahamCoxon_CillaBlack_1H.jpg?v=1795106151&width=1600",
+    "credit": "Manson",
+    "page": "https://mansonguitarworks.com/products/gc-1-graham-coxon-cilla-black",
+    "fit": "light"
+  },
+  "marshall-1959bja-billie-joe-armstrong-dookie-plexi": {
+    "src": "https://images.ctfassets.net/javen7msabdh/7JdEhkpgwkoHwFs5L7Nrxd/08ed4ec6f1f097247a4e7272fd544579/PLP_tile_1-1_BJA_AMP.jpg?w=1600",
+    "credit": "Marshall",
+    "page": "https://www.marshall.com/us/en/product/1959-bja-artist-signature?pid=1009425",
+    "fit": "light"
+  },
+  "marshall-jmh-studio-hendrix-60th-plexi-20-watt": {
+    "src": "https://images.ctfassets.net/javen7msabdh/5eVzZtPhH7BVYWhsK17QP0/6785b76073fdba1b243b051b4ec3ffc8/JMH_Studio_01.jpg",
+    "credit": "Marshall",
+    "page": "https://www.marshall.com/at/en/product/studio-jmh-hendrix-edition",
+    "fit": "dark"
+  },
+  "martin-00-18-00-10e-retro-joe-bonamassa-signature": {
+    "src": "https://www.martinguitar.com/on/demandware.static/-/Sites-martin-master-catalog/default/dw178159c0/images/00-18-Joe-Bonamassa/00-18%20JOE%20BONAMASSA_f.jpg",
+    "credit": "Martin",
+    "page": "https://www.martinguitar.com/100018JOEBONAMASSA.html",
+    "fit": "light"
+  },
+  "martin-om-13e-omc-13e-john-mayer-road-series-1999": {
+    "src": "https://www.martinguitar.com/on/demandware.static/-/Sites-martin-master-catalog/default/dw81f93c82/images/OM-13E-John-Mayer/OM-13E%20John%20Mayer_f.jpg",
+    "credit": "Martin",
+    "page": "https://www.martinguitar.com/OM-13E-John-Mayer.html",
+    "fit": "light"
+  },
+  "mooer-ge100-pro-ai-modeler-under-100": {
+    "src": "https://omo-oss-image1.thefastimg.com/portal-saas/new2022113010221252588/cms/image/68d7d414-e8c3-43e8-9a68-8a7d23630a43.jpg?vf=B7gH3s",
+    "credit": "Mooer",
+    "page": "https://www.mooeraudio.com/products/244.html",
+    "fit": "light"
+  },
+  "mooer-meta-fx-swappable-firmware-stereo-effects": {
+    "src": "https://omo-oss-image1.thefastimg.com/portal-saas/new2022113010221252588/cms/image/43df6ab2-fc69-4b6f-91cc-8e20a6a6ea0b.jpg?vf=B7gH3s",
+    "credit": "Mooer",
+    "page": "https://www.mooeraudio.com/products/245.html",
+    "fit": "light"
+  },
+  "mxr-evh-modern-high-gain-5150iii-third-channel-pedal": {
+    "src": "https://cdn11.bigcommerce.com/s-n26aknlnlm/images/stencil/original/products/2369/12058/EVHMHG.MAIN__65502.1769105535.jpg",
+    "credit": "MXR",
+    "page": "https://www.jimdunlop.com/mxr-evh-modern-high-gain-pedal/",
+    "fit": "light"
+  },
+  "mxr-flanger-doubler-pedal-dimebag-m126": {
+    "src": "https://cdn11.bigcommerce.com/s-n26aknlnlm/products/2425/images/12394/M226.MAIN__53733.1783364378.386.513.jpg?c=2",
+    "credit": "MXR",
+    "page": "https://www.jimdunlop.com/mxr-flanger-doubler/",
+    "fit": "light"
+  },
+  "mxr-slash-signature-talk-box-heil-circuit-499": {
+    "src": "https://cdn11.bigcommerce.com/s-n26aknlnlm/products/2447/images/12485/STB100.MAIN__42099.1789500938.1280.1280.jpg?c=2",
+    "credit": "MXR",
+    "page": "https://www.jimdunlop.com/mxr-slash-signature-talk-box/",
+    "fit": "light"
+  },
+  "mxr-textures-granular-synth-engine": {
+    "src": "https://cdn11.bigcommerce.com/s-n26aknlnlm/products/2424/images/12540/M310.MAIN__17253.1792441748.386.513.jpg?c=2",
+    "credit": "MXR",
+    "page": "https://www.jimdunlop.com/mxr-textures-granular-synth-engine/",
+    "fit": "light"
+  },
+  "mxr-turbo-tuner-sonic-research-strobe-three-buffer-modes-149": {
+    "src": "https://cdn11.bigcommerce.com/s-n26aknlnlm/images/stencil/1280x1280/products/2428/12536/M400.PT01__32194.1792441207.jpg",
+    "credit": "MXR",
+    "page": "https://www.jimdunlop.com/mxr-turbo-tuner/",
+    "fit": "light"
+  },
+  "neural-dsp-archetype-x-1-1-0-phase-fix-preset-explorer": {
+    "src": "https://images.ctfassets.net/8puu65w27ud0/44r7FirSEHvroDX4IxRvHk/f9321dea451bb150adf7b54bf1bdaa6d/atimx-plugin-ui.png?w=1600",
+    "credit": "Neural DSP",
+    "page": "https://neuraldsp.com/plugins/archetype-tim-henson",
+    "fit": "cover"
+  },
+  "neural-dsp-coros-4-1-0-ships-device-presets-virtual-devices": {
+    "src": "https://neuraldsp.com/_next/static/media/quad_cortex_promo.1fa79dd0.webp",
+    "credit": "Neural DSP",
+    "page": "https://neuraldsp.com/quad-cortex",
+    "fit": "light"
+  },
+  "neural-dsp-coros-4-1-pcom-darkglass-ultimate": {
+    "src": "https://images.ctfassets.net/8puu65w27ud0/69PhWntPs5GVeeruRPGpl0/b73f4550d03cf7e5f1f7a9c0e59b3820/og-img-quad-cortex.png",
+    "credit": "Neural DSP",
+    "page": "https://neuraldsp.com/quad-cortex",
+    "fit": "light"
+  },
+  "neural-dsp-john-mayer-x-1-1-0-room-size-cabs": {
+    "src": "https://images.ctfassets.net/8puu65w27ud0/2VOp14ikNhAuKWEB2VI6sx/b82b160987282b283efd409835eb7970/jmx-overview-all-clean.png?w=1728&fm=png",
+    "credit": "Neural DSP",
+    "page": "https://neuraldsp.com/plugins/archetype-john-mayer",
+    "fit": "cover"
+  },
+  "neural-dsp-quad-cortex-mini-shipping": {
+    "src": "https://images.ctfassets.net/8puu65w27ud0/4r5hbDRfqiDNQSLkPINy3M/61088e2be76adfab9c9f579702db6975/QC-Mini-Clean-Angle-web.png",
+    "credit": "Neural DSP",
+    "page": "https://neuraldsp.com/quad-cortex-mini",
+    "fit": "light"
+  },
+  "nux-mg-50li-ships-april-20": {
+    "src": "https://nuxaudio.cherubtechnology.com/wp-content/uploads/2026/04/MG-50_W_01_2.jpg",
+    "credit": "NUX",
+    "page": "https://nuxaudio.com/product/mg50li/",
+    "fit": "light"
+  },
+  "orange-baby-terror-20-watt-jfet-lunchbox-head": {
+    "src": "https://orangeamps.com/cdn/shop/files/BabyTerror-ProductPhoto-1.png?v=1783492824&width=1600",
+    "credit": "Orange",
+    "page": "https://orangeamps.com/en-us/products/baby-terror",
+    "fit": "light"
+  },
+  "orange-tiny-terror-20th-anniversary-british-racing-green-699": {
+    "src": "https://orangeamps.com/cdn/shop/files/TinyTerror20th-1.png?v=1794841841&width=1600",
+    "credit": "Orange",
+    "page": "https://orangeamps.com/products/tiny-terror-20th-anniversary",
+    "fit": "light"
+  },
+  "overloud-thu-premium-2-2-nam-player-tweak-air-free-update": {
+    "src": "https://www.overloud.com/sites/almateq/files/2025-02/THUV2-HEADER.jpg",
+    "credit": "Overloud",
+    "page": "https://www.overloud.com/products/thu",
+    "fit": "cover"
+  },
+  "peterson-strobostomp-evh-13-van-halen-i-sweeteners-eb-sharp-179": {
+    "src": "https://www.petersontuners.com/imageServ/bank/StroboStomp_EVH_800x800.jpg",
+    "credit": "Peterson",
+    "page": "https://www.petersontuners.com/products/StroboStompEVH/",
+    "fit": "light"
+  },
+  "positive-grid-reactor-amp-intelligence-tone-from-prompt": {
+    "src": "https://cdn.shopify.com/s/files/1/1094/6716/files/1_6fda8a79-ed28-44df-83d9-37a4c768e3b2.jpg?v=1778101233&width=1600",
+    "credit": "Positive Grid",
+    "page": "https://www.positivegrid.com/products/reactor",
+    "fit": "light"
+  },
+  "positive-grid-spark-pedal-199-33-amps-six-presets": {
+    "src": "https://cdn.shopify.com/s/files/1/1094/6716/files/2_c0198608-1034-454e-b459-844291892c5f.jpg?v=1788231264&width=1600",
+    "credit": "Positive Grid",
+    "page": "https://www.positivegrid.com/products/spark-pedal",
+    "fit": "light"
+  },
+  "seymour-duncan-bonamassa-pawn-shop-special-1961-p90-set": {
+    "src": "https://cdn2.bigcommerce.com/server4400/9wqpckx/products/232/images/783/Seymour-Duncan-P90-Joe-Bonamassa-Pawn-Shop-Special-Set-11828-628__13015.1788463437.1280.1280.jpg?c=2",
+    "credit": "Seymour Duncan",
+    "page": "https://customshop.seymourduncan.com/joe-bonamassa-pawn-shop-special-1961-p90-set/",
+    "fit": "cover"
+  },
+  "seymour-duncan-frankenstein-evh-stripe-finishes-classic-vs-plus": {
+    "src": "https://cdn2.bigcommerce.com/server4400/9wqpckx/products/187/images/812/Seymour-Duncan-Humbucker-Frankenstein-Custom-Family-1-1920-1__92357.1794271922.1280.1280.jpg?c=2",
+    "credit": "Seymour Duncan",
+    "page": "https://customshop.seymourduncan.com/frankenstein-custom/",
+    "fit": "light"
+  },
+  "solidgoldfx-fuzzbox-vintage-modern-switch-modeler-buffer": {
+    "src": "https://solidgoldfx.com/cdn/shop/files/FUZZBOX_TOP_1200x1200.png?v=1784732744",
+    "credit": "SolidGoldFX",
+    "page": "https://solidgoldfx.com/collections/the-collection/products/fuzzbox-bender-fuzz",
+    "fit": "light"
+  },
+  "squier-paranormal-troy-van-leeuwen-telecaster-xii-12-string": {
+    "src": "https://www.fender.com/cdn/shop/files/0371030594_sqr_ins_frt_1_rr.png?width=1600",
+    "credit": "Squier",
+    "page": "https://www.fender.com/products/paranormal-troy-van-leeuwen-telecaster-xii",
+    "fit": "light"
+  },
+  "strymon-la-brea-analog-tape-drive-199-dry-blend-phase": {
+    "src": "https://www.strymon.net/wp-content/uploads/2026/09/LaBrea_Site_StoreImage.jpg",
+    "credit": "Strymon",
+    "page": "https://www.strymon.net/product/la-brea/",
+    "fit": "light"
+  },
+  "strymon-timeline-mx-dual-engine-delay": {
+    "src": "https://www.strymon.net/wp-content/uploads/2026/05/TimeLineMX_Site_StoreImage.jpg",
+    "credit": "Strymon",
+    "page": "https://www.strymon.net/product/timeline-mx/",
+    "fit": "light"
+  },
+  "sundragon-dragonette-jimmy-page-6-watt-led-zeppelin-i-combo": {
+    "src": "https://images.squarespace-cdn.com/content/v1/5c75eb4febfc7fbacef9e0d6/d4d1dfaf-52f7-4475-9e65-211c45c76afb/dragonette_limited_shop_front.jpg?format=1500w",
+    "credit": "Sundragon",
+    "page": "https://www.sundragonamps.com/shop/limited-edition-sundragon-amp-7a8s7-j24eh",
+    "fit": "light"
+  },
+  "tone3000-daisy-diy-pedal-kit-78-nam-a2-lite-150-solder-joints": {
+    "src": "https://cdn.sanity.io/images/cwdo0dfy/production/254fd2f1a34ae80b5385ec9df896f9816f229ae0-1200x900.jpg",
+    "credit": "TONE3000",
+    "page": "https://www.tone3000.com/blog/tone3000-daisy-diy-pedal-kit",
+    "fit": "light"
+  },
+  "tone3000-nam-architecture-2-a2-open-source-modeling": {
+    "src": "https://cdn.sanity.io/images/cwdo0dfy/production/6c9cc8ebe86890652a02ab47cd05d8c62c98c67a-1280x720.png",
+    "credit": "TONE3000",
+    "page": "https://www.tone3000.com/blog/introducing-neural-amp-modeler-nam-architecture-2-a2",
+    "fit": "cover"
+  },
+  "two-notes-genome-2-paradex-parametric-capture": {
+    "src": "https://media.two-notes.com/wp-content/uploads/2026/05/GENOME_standard_flat_desktop.jpg",
+    "credit": "Two notes",
+    "page": "https://www.two-notes.com/en/discover-genome-2/",
+    "fit": "cover"
+  },
+  "valeton-gp-150-gp-180-nam-support": {
+    "src": "https://res.valeton.net/Uploads/wp/2026/03/GP-150-img-2000x1000-1.png",
+    "credit": "Valeton",
+    "page": "https://www.valeton.net/gp-150gp-180/",
+    "fit": "light"
+  },
+  "walrus-audio-canvas-expression-pedal-selectable-resistance": {
+    "src": "https://www.walrusaudio.com/cdn/shop/files/Walrus-Audio-Canvas-Expression-quarter-view-right-open.jpg?v=1783374992&width=1600",
+    "credit": "Walrus Audio",
+    "page": "https://www.walrusaudio.com/products/canvas-expression-pedal",
+    "fit": "light"
+  },
+  "walrus-lore-fable-mkii-stereo-midi-127-presets-349": {
+    "src": "https://www.walrusaudio.com/cdn/shop/files/Lore-MKII-front.jpg?v=1789757326&width=1600",
+    "credit": "Walrus Audio",
+    "page": "https://www.walrusaudio.com/products/lore-mkii",
+    "fit": "light"
+  },
+  "way-huge-smalls-green-rhino-1995-overdrive-ii-139": {
+    "src": "https://cdn11.bigcommerce.com/s-n26aknlnlm/products/2449/images/12496/WM24.MAIN__75058.1790095797.1280.1280.jpg?c=2",
+    "credit": "Way Huge",
+    "page": "https://www.jimdunlop.com/way-huge-smalls-green-rhino-overdrive/",
+    "fit": "light"
+  },
+  "zoom-neurig-nam-a2-lite-dna-engine-300-modeler": {
+    "src": "https://zoomcorp.com/media/original_images/NEURIG-ListImage.png.1200x630_q80_crop-smart_size_canvas_upscale.png",
+    "credit": "Zoom",
+    "page": "https://zoomcorp.com/en/us/multi-effects/guitar-effects/neurig/",
+    "fit": "light"
+  }
+}
