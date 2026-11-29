@@ -8,13 +8,14 @@
  * an "Image credit: Brand" line, the way the big gear sites credit press
  * shots. Front matter `image_url` + `image_credit` on a story still wins.
  *
- * The images load from the maker's own servers. If one stops loading, the
- * picture hides itself and the story reads as text.
+ * Most images load from the maker's own servers. A few press-kit shots that
+ * can't be linked to directly are saved under public/images/news/press.
+ * If one stops loading, the picture hides itself and the story reads as text.
  */
 import data from "@/data/news-photos.json";
 
 export interface NewsPhoto {
-  /** Direct image URL on the maker's site or the maker's own store CDN. */
+  /** Direct image URL on the maker's site or store CDN, or a local press-kit copy. */
   src: string;
   /** Brand name for the credit line, e.g. "Fender". */
   credit: string;
