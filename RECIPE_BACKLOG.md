@@ -360,13 +360,13 @@ backlog id and is referenced by the Done table; it is an identity, not a rank.
 | 423 | 480 | Tuesday's Gone (slide/lead) | Lynyrd Skynyrd | Gary Rossington | Pronounced (1973) | SHIPPED 2026-11-18 as rossington-tuesdays-gone-lead. CORRECTION: no slide on the studio track; Rossington's lead uses slide-like bends (Guitar Player album lesson). Ed King plays guitar fills, Kooper bass. '59 LP 'Bernice' (Premier Guitar/Vintage Guitar; Equipboard says '69 Goldtop, flagged) → Marshall 100W (era-documented, not track-specific). | done |
 | 473 | 480 | What I Got (rhythm) | Sublime | Bradley Nowell | Sublime (1996) | SKIPPED 2026-11-18. Premise wrong: the album part is ACOUSTIC, and MusicBrainz credits acoustic guitar to Miguel Happoldt (Kahne-produced Total Access sessions); no Nowell guitar credit on the track, no guitar model or mic documented. Strat → Twin sketch has no support. The Leary-produced 'What I Got (Reprise)' credits Nowell on acoustic but gear is also undocumented. | needs-research |
 | 507 | 480 | 505 (build) | Arctic Monkeys | Jamie Cook / Alex Turner | Favourite Worst Nightmare (2007) | SKIPPED 2026-11-18. Premise wrong: Alex Turner plays Hammond organ on 505; guitars are Jamie Cook + Miles Kane (lead line). No credible source for the studio guitar rig (Strat/AC30/outro fuzz all unsupported; only crowd-sourced Equipboard video sightings). Needs a 2007 Cook/Kane/Ford/Crossey interview. | needs-research |
-| 559 | 480 | Black Magic Woman / Gypsy Queen (lead) | Santana | Carlos Santana | Abraxas (1970) | 1968 Gibson Les Paul → Fender Twin Reverb, singing sustain, vibrato-laden lead | queued |
-| 810 | 480 | Black Magic Woman | Fleetwood Mac | Peter Green | single (1968) | "Greeny" '59 Les Paul (out-of-phase) → Orange Matamp / Fender, reverb, fingers | queued |
-| 812 | 480 | Good Times Bad Times | Led Zeppelin | Jimmy Page | Led Zeppelin (1969) | '59 "Dragon" Telecaster → Supro Coronado 1690T, Leslie-style stutter solo, no fuzz | queued |
-| 930 | 480 | Welcome to the Black Parade (lead) | My Chemical Romance | Ray Toro | The Black Parade (2006) | Les Paul Standard w/ Duncan Phat Cat P90s → Marshall JCM800 + Ibanez TS9 boost | queued |
-| 932 | 480 | Helena (lead) | My Chemical Romance | Ray Toro | Three Cheers for Sweet Revenge (2004) | Les Paul → Marshall, melodic lead bite | queued |
-| 976 | 480 | Just Like Heaven (intro) | The Cure | Robert Smith | Kiss Me Kiss Me Kiss Me (1987) | Jazzmaster → Roland JC-120 chorus, Boss CH-1, cascading layered jangle | queued |
-| 300 | 390 | Hysteria (riff) | Muse | Matt Bellamy | Absolution (2003) | Bellamy's Manson → Marshall, fuzz + Big Muff-style riff over bass-driven groove | queued |
+| 559 | 480 | Black Magic Woman / Gypsy Queen (lead) | Santana | Carlos Santana | Abraxas (1970) | 1968 Gibson Les Paul → Fender Twin Reverb, singing sustain, vibrato-laden lead | done |
+| 810 | 480 | Black Magic Woman | Fleetwood Mac | Peter Green | single (1968) | "Greeny" '59 Les Paul (documented) → amp NOT documented. 2026-11-29: Orange Matamp is wrong for a Feb 1968 session (first OR100s Nov 1968); engineer Mike Ross says the band was mainly DI'd into the desk; "fingers" unverified | needs-research |
+| 812 | 480 | Good Times Bad Times | Led Zeppelin | Jimmy Page | Led Zeppelin (1969) | '59 "Dragon" Telecaster → Supro Coronado 1690T, Leslie-style stutter solo, no fuzz | done |
+| 930 | 480 | Welcome to the Black Parade (lead) | My Chemical Romance | Ray Toro | The Black Parade (2006) | Les Paul Standard w/ Duncan Phat Cat P90s → Marshall JCM800 + Ibanez TS9 boost | done |
+| 932 | 480 | Helena (lead) | My Chemical Romance | Ray Toro | Three Cheers for Sweet Revenge (2004) | Studio rig NOT documented. 2026-11-29: only era-level sightings (Epiphone Elitist Les Paul, TSL100 by fan video ID); no Benson/Plotnikoff/Toro account of the sessions; a JVM410H claim online is impossible (JVM launched 2007) | needs-research |
+| 976 | 480 | Just Like Heaven (intro) | The Cure | Robert Smith | Kiss Me Kiss Me Kiss Me (1987) | Studio rig NOT documented. 2026-11-29: nothing ties a Jazzmaster or JC-120 to this track; Boss CH-1 did not exist until 1989; who played the descending lead (Smith or Thompson) is itself undocumented | needs-research |
+| 300 | 390 | Hysteria (riff) | Muse | Matt Bellamy | Absolution (2003) | Bellamy's Manson → Marshall, fuzz + Big Muff-style riff over bass-driven groove | done |
 | 323 | 390 | Spoonman (riff) | Soundgarden | Kim Thayil | Superunknown (1994) | Guild S-100 → Mesa/Boogie Dual Rectifier, drop-D, CAE boost, behind-the-bridge harmonics | queued |
 | 325 | 390 | Outshined (riff) | Soundgarden | Kim Thayil | Badmotorfinger (1991) | Guild S-100 → Peavey VTM-120 + Music Man HD-130, Drop-D heavy groove | queued |
 | 337 | 390 | Mayonaise (layered rhythm) | Smashing Pumpkins | Corgan/Iha | Siamese Dream (1993) | Strat + Les Paul Custom → twin Marshall JCM800s, Big Muff wash, shimmering clean layers | queued |
@@ -1277,6 +1277,10 @@ successful run.)
 | 2026-11-18 | lifeson-limelight-solo | 227 |
 | 2026-11-18 | klett-far-behind-riff | 352 |
 | 2026-11-18 | rossington-tuesdays-gone-lead | 423 |
+| 2026-11-29 | santana-black-magic-woman-lead | 559 |
+| 2026-11-29 | page-good-times-bad-times-riff | 812 |
+| 2026-11-29 | toro-welcome-to-the-black-parade-lead | 930 |
+| 2026-11-29 | bellamy-hysteria-guitar | 300 |
 
 
 ### Corrections applied this run (2026-08-12)
@@ -1514,6 +1518,30 @@ existing Walsh / Keuning / Thayil / Corgan band-member recipes).
 
 ### needs-research
 
+- **2026-11-29 run: #810, #932, #976 skipped; four gear sketches corrected.**
+  - **#810 Black Magic Woman (Peter Green, 1968 single)** — the guitar is
+    documented (the '59 Les Paul; Guitar World and Guitar Player both say it
+    was used to write and record the song) but the **amp is not**. Orange
+    Matamp is out: Guitar World dates the first OR100s to November 1968, nine
+    months after the 14 Feb 1968 CBS session. Engineer Mike Ross says the early
+    sessions were mainly DI'd into the desk, which contradicts every "Fender +
+    reverb" guess online. Re-queue only if a Vernon/Ross/Green statement on the
+    amp for this session surfaces.
+  - **#932 Helena (Ray Toro, 2004)** — no artist, producer or engineer account
+    of the Three Cheers guitar sessions could be opened. What exists is
+    era-level (Epiphone Elitist Les Paul from an Epiphone ad; a TSL100
+    identified by fans from documentary footage).
+  - **#976 Just Like Heaven (The Cure, 1987)** — nothing ties any guitar, amp
+    or pedal to this track, and sources do not agree on whether Smith or
+    Thompson played the lead line. The sketch's Boss CH-1 was released in 1989.
+  - **Built with corrected sketches:** #559 (Santana: Les Paul Custom per
+    Guitar Player, Fender Twins per Santana; NOT a Mesa, which he dates to
+    1972); #812 (Page: "no fuzz" is unsupported, Page lists a Tone Bender for
+    the album, so it ships default-off; Supro model is the Sundragon builders'
+    ID, not Page's); #930 (Toro: no TS9 in his account; amp is "JCM 800 series
+    100 watt", borrowed from Rob Cavallo); #300 (Bellamy: the fuzz riff is the
+    BASS; guitar is a Diezel head + Soldano cab per Bellamy, not a Marshall +
+    Big Muff).
 - **#47 The Devil Went Down to Georgia (Tom Crain, Million Mile Reflections
   1979)** — skipped 2026-06-09. The famous lead is the **fiddle** (Charlie
   Daniels); the track's guitar break is **Tom Crain**, but his per-track rig is

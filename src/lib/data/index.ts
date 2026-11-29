@@ -876,6 +876,14 @@ export const artists: Artist[] = [
   genres: ["southern-rock", "classic-rock", "rock"],
   image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/57/00/f3/5700f331-2d06-7f5d-cb98-43970fd52874/14UMGIM00860.rgb.jpg/600x600bb.jpg",
 },
+
+{
+  name: "Ray Toro",
+  slug: "ray-toro",
+  bio: "Lead guitarist of My Chemical Romance, and the player behind the band's solos and stacked harmony leads. On The Black Parade he used a Gibson Les Paul Standard with Seymour Duncan Phat Cat pickups through a 100-watt Marshall JCM800-series head lent by producer Rob Cavallo. He cites Brian May's way of arranging guitar parts like an orchestra as the model for the album's layered lines.",
+  genres: ["emo", "alternative-rock", "pop-punk"],
+  image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7e/ac/69/7eac6998-7fa4-f1ab-9601-e8b791c736fa/mzi.fbpszunc.jpg/600x600bb.jpg",
+},
 ];
 
 export const songs: Song[] = [
@@ -4492,6 +4500,58 @@ export const songs: Song[] = [
   genres: ["southern-rock", "classic-rock"],
   difficulty: "intermediate",
   external_video_url: "https://www.youtube.com/results?search_query=tuesdays+gone+lynyrd+skynyrd+guitar+solo+lesson",
+},
+
+{
+  artist_slug: "carlos-santana",
+  title: "Black Magic Woman / Gypsy Queen",
+  slug: "black-magic-woman-santana",
+  album: "Abraxas",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/30/03/7f/30037fd6-3292-1806-c806-5341391c9aac/886444593038.jpg/600x600bb.jpg",
+  year: 1970,
+  genres: ["latin-rock", "blues-rock", "classic-rock"],
+  difficulty: "intermediate",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=santana+black+magic+woman",
+  external_video_url: "https://www.youtube.com/results?search_query=santana+black+magic+woman+guitar+lesson",
+},
+
+{
+  artist_slug: "jimmy-page",
+  title: "Good Times Bad Times",
+  slug: "good-times-bad-times-led-zeppelin",
+  album: "Led Zeppelin",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/4c/7b/80/4c7b80b4-ed35-4e06-ec80-2f7aaaabb5c5/dj.pjjmtwdc.jpg/600x600bb.jpg",
+  year: 1969,
+  genres: ["hard-rock", "blues-rock", "classic-rock"],
+  difficulty: "intermediate",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=led+zeppelin+good+times+bad+times",
+  external_video_url: "https://www.youtube.com/results?search_query=good+times+bad+times+led+zeppelin+guitar+lesson",
+},
+
+{
+  artist_slug: "ray-toro",
+  title: "Welcome to the Black Parade",
+  slug: "welcome-to-the-black-parade-my-chemical-romance",
+  album: "The Black Parade",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7e/ac/69/7eac6998-7fa4-f1ab-9601-e8b791c736fa/mzi.fbpszunc.jpg/600x600bb.jpg",
+  year: 2006,
+  genres: ["emo", "alternative-rock", "pop-punk"],
+  difficulty: "intermediate",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=my+chemical+romance+welcome+to+the+black+parade",
+  external_video_url: "https://www.youtube.com/results?search_query=welcome+to+the+black+parade+guitar+lesson",
+},
+
+{
+  artist_slug: "matt-bellamy",
+  title: "Hysteria",
+  slug: "hysteria-muse",
+  album: "Absolution",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/4a/73/ab/4a73abdf-1d55-b3fe-484d-e023a507428e/5054197904233.jpg/600x600bb.jpg",
+  year: 2003,
+  genres: ["alternative-rock", "hard-rock", "progressive-rock"],
+  difficulty: "advanced",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=muse+hysteria",
+  external_video_url: "https://www.youtube.com/results?search_query=muse+hysteria+guitar+lesson",
 },
 ];
 
@@ -82453,6 +82513,921 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 1, block_name: "Search ToneNET for 'Marshall Super Tremolo' or 'Super Lead crunch' or 'Plexi 100W'", block_category: "Tone Model", original_gear: "Marshall 100W head (1959T Super Tremolo per gear histories) + 4x12", settings: {}, notes: "Super Tremolo captures are rare. Super Lead and 1959 Plexi captures share its circuit. Choose a full-rig capture (amp plus Greenback 4x12) tagged crunch or edge of breakup, not high gain: the Tuesday's Gone lead is vocal, not saturated. Add the TONEX Pedal's compressor lightly and a short plate reverb." },
       ],
       notes: "TONEX is capture-driven. Search ToneNET for a cranked non-master 100W Marshall at medium gain, then add light comp and a short plate onboard. Avoid bright captures; the record's lead is warm and round.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+
+{
+  id: "seed-santana-black-magic-woman",
+  song_slug: "black-magic-woman-santana",
+  title: "Santana's Black Magic Woman Lead Tone",
+  slug: "santana-black-magic-woman-lead",
+  created_at: "2026-11-29",
+  description:
+    "This is Santana before the Boogie. He says Mesa amps did not exist until 1972, so the Abraxas lead is a Gibson Les Paul into Fender Twin Reverbs turned up loud, with no pedals. Guitar Player credits his 1968 Les Paul Custom with the leads on this track. He also says each instrument had three mics on it, one of them far from the speakers, and that distance is where the record's roomy sustain comes from.",
+  tone_context: "lead",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "Gibson Les Paul Custom (1968, per Guitar Player)",
+    pickup_config: "HH",
+    pickup_position: "neck",
+    string_count: 6,
+    scale_length: "24.75",
+    tuning: "standard",
+    string_gauge: "not documented",
+    notable_mods:
+      "Three reputable sources name three Gibsons for this album. Guitar Player's piece on the guitar says a refinished, maple-top 1968 Les Paul Custom played the leads on Black Magic Woman. Santana's own account in the same magazine is that he had moved on from the red SG Special he played at Woodstock to a mahogany Les Paul Special and then a Les Paul Custom, without saying which is on this track. Vintage Guitar credits a black, modified SG Special with P-90s for the album. The recipe follows the one source that ties a guitar to this song. Pickups, string gauge and pickup position are not documented; neck pickup is our call from the round, vocal attack on the record.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Fender Twin Reverb (two or three run together)",
+      icon_type: "fender_combo",
+      icon_color: "#1f2937",
+      is_in_effects_loop: false,
+      settings: { Volume: 8, Treble: 6, Middle: 7, Bass: 4, Reverb: 2 },
+      notes:
+        "Santana says he was using two to three Twins in this period, and Vintage Guitar describes them as modified and run flat out. No source gives knob positions, so these are starting points. Volume is high because an 85-watt Twin only sustains like this when its power section is working hard. Bass stays low because a neck humbucker into a loud Twin gets woolly fast, and the organ and congas already fill that range.",
+    },
+    {
+      position: 2,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Twin Reverb 2x12 open-back combo cabinet (speakers not documented)",
+      icon_type: "cab_2x12",
+      icon_color: "#1f2937",
+      is_in_effects_loop: false,
+      settings: { Speakers: "not documented" },
+      notes:
+        "The Twin is a combo, so the cabinet is the amp's own open-back 2x12. Which speakers were in his Twins in 1970 is not documented. The open back matters more than the speaker brand here, because it throws sound into the room behind the amp, and the room mics on this session picked that up.",
+    },
+    {
+      position: 3,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Three mics per instrument (models not documented)",
+      icon_type: "mic",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Placement: "one close, one far in front of the speakers, one high in a corner" },
+      notes:
+        "Santana's description of the Abraxas sessions is three microphones on every instrument so the room was recorded too, with one well out in front of the speakers and one up in a corner. Mic models are not named anywhere we could open. The far mics are why the guitar sounds like it is in a space with the band, so a close-mic-only setup will sound too dry and too hard.",
+    },
+    {
+      position: 4,
+      category: "wet_effect",
+      subcategory: "reverb",
+      gear_slug: null,
+      gear_name: "Tracking room ambience (Wally Heider Studios / Pacific Recording)",
+      icon_type: "large_format",
+      icon_color: "#3b82f6",
+      is_in_effects_loop: false,
+      settings: { Decay: "short", Mix: "moderate" },
+      notes:
+        "The ambience on the lead is the room captured by the distant mics. No plate, chamber or echo unit is documented for this track. Treat it as a short, natural room at a clearly audible level, not a long tail, because the notes need space between phrases and a long reverb would fill it in.",
+    },
+  ],
+  original_gear: {
+    guitar: "Gibson Les Paul Custom, 1968 (Guitar Player); Santana also names a Les Paul Special in this period, and Vintage Guitar credits a P-90 SG Special for the album",
+    effects: ["None. Santana says he used no pedals apart from a wah, and the wah is tied to Samba Pa Ti, not this track"],
+    amp: "Fender Twin Reverbs, two or three at a time, run loud (Santana's account for the era, not a track-specific session note)",
+    cabinet: "The Twins' own 2x12 open-back combo cabinets; speakers not documented",
+    microphone: "Three mics per instrument, one close, one distant, one high in a corner (Santana); models not documented",
+    other_notes:
+      "Abraxas was recorded between April and May 1970 at Wally Heider Studios in San Francisco and Pacific Recording in San Mateo, produced by Fred Catero and Carlos Santana, and released that September. The song is Peter Green's, first cut by Fleetwood Mac in 1968, joined here to Gabor Szabo's Gypsy Queen. Santana rules out the amp most people assume: he says Boogies were not built until 1972. Claims that a Gallien-Krueger amp was used turn up on forums, but he did not confirm that when Guitar Player raised it. He describes the sound he wanted as a mix of Wes Montgomery, Otis Rush and Gabor Szabo.",
+  },
+  tags: ["latin-rock", "blues-rock", "classic-rock", "santana", "lead", "les-paul", "fender-twin", "sustain"],
+  sources: [
+    "https://www.guitarplayer.com/players/how-santana-took-their-blues-rock-jazz-fusion-to-exotic-new-realms-with-abraxas",
+    "https://www.guitarplayer.com/gear/inside-the-magical-tone-of-carlos-santanas-1968-gibson-les-paul-custom",
+    "https://www.vintageguitar.com/89046/fretprints-santanas-abraxas/",
+    "https://en.wikipedia.org/wiki/Abraxas_(album)",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        {
+          position: 1,
+          block_name: "Deluxe Comp",
+          block_category: "Compressor",
+          original_gear: "Power-amp compression of a loud Twin",
+          settings: { Threshold: -30, Ratio: 2.5, Knee: 6, Attack: 30, Release: 250, Mix: 65, Level: 0 },
+          notes:
+            "No compressor is in the original rig. This stands in for what a Twin's power section does at stage volume, which a modeler at bedroom level does not do on its own. Attack at 30 ms so the pick still pops, and a slow release so held notes stay up long enough to turn into the sustain the lead depends on.",
+        },
+        {
+          position: 2,
+          block_name: "Kinky Boost",
+          block_category: "Booster",
+          original_gear: "Not in the original rig (Santana used no pedals here)",
+          enabled: false,
+          settings: { Drive: 2, Tone: 5, Boost: 4, Level: 0 },
+          notes:
+            "DEFAULT-OFF. Santana says he used no pedals on this record. The block is for players with low-output pickups who cannot get the amp block to sustain. If your humbuckers already push the amp, leave it off, because a boost thins out the round attack.",
+        },
+        {
+          position: 3,
+          block_name: "US Double Nrm",
+          block_category: "Amp",
+          original_gear: "Fender Twin Reverb",
+          settings: { Drive: 7.5, Bass: 3.5, Mid: 7, Treble: 6, Presence: 4.5, ChVol: 7, Master: 10, Bias: 6, BiasX: 5, Sag: 6.5, Hum: 4, Ripple: 4 },
+          notes:
+            "The Twin model, driven well past where most people set it, because the amps on the session were loud and working. Mid at 7 and Bass at 3.5 put the weight of the note in the midrange, which is what makes the lead sound like a voice. Sag at 6.5 softens the front of each note so bends swell a little after the pick.",
+        },
+        {
+          position: 4,
+          block_name: "2x12 Double C12N",
+          block_category: "Cab",
+          original_gear: "Twin Reverb 2x12 combo cabinet",
+          settings: { Mic: 0, Distance: 3, Position: 0.45, Angle: 0, LowCut: 90, HighCut: 6500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
+          notes:
+            "The Twin's own 2x12. Mic pulled back to 3 inches and moved off the cone centre, because the record has no close-mic edge on the guitar. HighCut at 6500 takes off the glassy top a Twin adds, so the lead stays warm on the high strings.",
+        },
+        {
+          position: 5,
+          block_name: "Tilt",
+          block_category: "EQ",
+          original_gear: "Distant-mic balance",
+          settings: { Tilt: 0.45, CenterFreq: 1000, Level: 0 },
+          notes:
+            "A small tilt toward the dark side. Sound picked up several feet from a speaker has less treble than a close mic gives you, so this pulls the modeled close mic toward what the far mics on the session heard.",
+        },
+        {
+          position: 6,
+          block_name: "Room",
+          block_category: "Reverb",
+          original_gear: "Room mics (far and corner positions)",
+          settings: { Mix: 24, Decay: 0.9, Predelay: 15, LowCut: 150, HighCut: 6000, Level: 0 },
+          notes:
+            "This replaces the two room mics. Short decay and a fairly high mix, because the ambience on the record is a real room at close range, not a long tail. LowCut at 150 keeps the room from adding mud under a neck pickup.",
+        },
+      ],
+      notes:
+        "Comp -> optional boost (off) -> Twin pushed hard -> its own 2x12 -> slight dark tilt -> short room. There are no pedals in this one. The sustain comes from the amp working and the comp holding the note up, and the size comes from the room block doing the job of the distant mics.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Power-amp compression of a loud Twin", settings: { Threshold: -30, Ratio: 2.5, Attack: 30, Release: 250, Mix: 65, Level: 0 }, notes: "Stands in for a Twin's power section at volume. Slow release so held notes stay up long enough to sustain, and a 30 ms attack so the pick still comes through." },
+        { position: 2, block_name: "Twin Reverb", block_category: "Amp", original_gear: "Fender Twin Reverb", settings: { Gain: 7.5, Bass: 3.5, Mid: 7.0, Treble: 6.0, Presence: 4.5, Master: 8.0, Sag: 6.5 }, notes: "Gain is high for a Twin because the session amps were run loud. Mids up and bass down so the note sits where a voice would, clear of the organ's low end." },
+        { position: 3, block_name: "2x12 Twin", block_category: "Cab", original_gear: "Twin Reverb 2x12 combo cabinet", settings: { Mic: "57 Dynamic", Distance: 3.0, Position: 0.45, LowCut: 90, HighCut: 6500, Level: 0 }, notes: "Mic backed off and off-centre, because the record has no close-mic bite. HighCut at 6500 removes the glassy top." },
+        { position: 4, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Distant-mic balance", settings: { Tilt: 0.45, CenterFreq: 1000, Level: 0 }, notes: "Slightly dark, since a mic several feet from the speaker hears less treble than the modeled close mic." },
+        { position: 5, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Room mics (far and corner positions)", settings: { Decay: 0.9, Predelay: 15, Mix: 24, Level: 0 }, notes: "Short and clearly audible. It does the job of the two room mics, so keep the decay under a second or it stops sounding like a room." },
+      ],
+      notes:
+        "Comp, a hard-driven Twin, its 2x12, a slight dark tilt and a short room. No drive pedals, as on the record. If the lead will not sustain, raise the amp Gain before reaching for a boost.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Booster", block_category: "Booster", original_gear: "Not in the original rig", enabled: false, settings: { Drive: 20, Bottom: 40, Tone: 50, Level: 60 }, notes: "DEFAULT-OFF. Santana used no pedals on this record. Switch it on only if your pickups cannot push the amp into sustain, and keep Bottom under half so it does not add low end." },
+        { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Fender Twin Reverb run loud", settings: { Gain: 55, Volume: 65, Bass: 35, Middle: 70, Treble: 55, Presence: 40, Master: 60 }, notes: "CRUNCH, not Clean, because the Katana's Clean type stays clean at any gain setting and this tone needs a Fender-style amp that has started to break up. Gain at 55 gives sustain without fuzz. Middle at 70 carries the vocal quality." },
+        { position: 3, block_name: "Room", block_category: "Reverb", original_gear: "Room mics (far and corner positions)", settings: { Time: 3, PreDelay: 15, Tone: 4, EffectLevel: 30 }, notes: "Short room, slightly dark (Tone 4), at a level you can plainly hear. It replaces the distant mics on the session." },
+      ],
+      notes:
+        "Crunch amp type with the mids up, a short room, and the booster off. Use the neck pickup and turn the guitar's tone control down a little if the high strings sound sharp.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Power-amp compression of a loud Twin", settings: { Intensity: 3.5, Attack: 30, Volume: 0.0 }, notes: "Stomp A, moderate. It holds sustained notes up the way a loud Twin's power section would, so the profile does not have to be a high-gain one." },
+        { position: 2, block_name: "Search Rig Exchange for 'Twin Reverb cranked' or 'Twin Reverb breakup'", block_category: "Profile", original_gear: "Fender Twin Reverb", settings: { Gain: 5.5, Bass: 3.5, Middle: 6.5, Treble: 5.5, Presence: 4.5 }, notes: "Look for a Twin profiled loud, at the point where it starts to break up, not a clean Twin with gain added afterwards, because adding gain to a clean profile sounds fizzy instead of thick. Avoid Mesa Mark profiles for this song, since that amp came two years later." },
+        { position: 3, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Room mics (far and corner positions)", settings: { Decay: 0.9, Predelay: 15, Mix: 24 }, notes: "REV slot. Short and audible, standing in for the room mics." },
+      ],
+      notes:
+        "Comp in front, a loud-Twin profile, and a short room. No cab block, because the profile carries the cab. No drive stomp, because there was none on the record.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Power-amp compression of a loud Twin", settings: { Threshold: -30, Ratio: 2.5, Attack: 30, Release: 250, Mix: 0.65, Level: 0 }, notes: "Holds long notes up so they sustain. Slow release, because a fast one pumps audibly on held bends." },
+        { position: 2, block_name: "Double Verb", block_category: "Amp", original_gear: "Fender Twin Reverb", settings: { Drive: 7.5, Bass: 3.5, Mid: 7.0, Treble: 6.0, Presence: 4.5, MV: 8.0, Cut: 5.0 }, notes: "Fractal's Twin Reverb model, with the master volume up so the power amp contributes, which is where a Twin's sustain comes from. Mids forward and bass back so the lead reads as a voice over the band." },
+        { position: 3, block_name: "2x12 Double Verb", block_category: "Cab", original_gear: "Twin Reverb 2x12 combo cabinet", settings: { Mic: "57 Dynamic", Distance: 3.0, LowCut: 90, HighCut: 6500, Level: 0 }, notes: "Mic backed off a few inches because the record has no close-mic edge. HighCut at 6500 for a warm top." },
+        { position: 4, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Distant-mic balance", settings: { Tilt: 4.5, CenterFreq: 1000, Level: 0 }, notes: "Slightly dark, to move the close-mic sound toward what a distant mic hears." },
+        { position: 5, block_name: "Room", block_category: "Reverb", original_gear: "Room mics (far and corner positions)", settings: { Mix: 0.24, Decay: 0.9, Predelay: 15 }, notes: "A short room at a clear level, replacing the two room mics from the session." },
+      ],
+      notes:
+        "Comp, Double Verb with the master up, its 2x12, a slight dark tilt and a short room. If you have a spare cab slot, a second mic at a longer distance blended low gets closer to the three-mic method than reverb alone.",
+    },
+    tonex: {
+      chain_blocks: [
+        {
+          position: 1,
+          block_name: "Search ToneNET for 'Twin Reverb cranked' or 'Twin Reverb breakup Les Paul'",
+          block_category: "Tone Model",
+          original_gear: "Fender Twin Reverb run loud, Les Paul in front",
+          settings: {},
+          notes:
+            "Pick a capture of a Twin turned up to breakup, since a clean Twin capture will not sustain however hard you hit it. Skip Mesa Mark captures for this song, because Santana says those amps did not exist until 1972. A capture that includes the cab is fine.",
+        },
+      ],
+      notes:
+        "TONEX supplies the loud Twin. Add a short room reverb after it, at a level you can clearly hear, to replace the distant mics. Use the neck pickup and no drive pedal.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+
+{
+  id: "seed-page-good-times-bad-times",
+  song_slug: "good-times-bad-times-led-zeppelin",
+  title: "Led Zeppelin's Good Times Bad Times Riff and Leslie Solo Tone",
+  slug: "page-good-times-bad-times-riff",
+  created_at: "2026-11-29",
+  description:
+    "The first sound on the first Led Zeppelin album is a Telecaster and a small Supro combo. Page says the whole record was made on that amp and that the Telecaster Jeff Beck gave him is on all but one track. For the solo he ran the guitar through a Leslie rotating speaker, by his own 1977 account. He also set mics well back from the amp, which is why a one-speaker combo sounds so big here.",
+  tone_context: "riff",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "Fender Telecaster, 1959 ('Dragon' Telecaster, a gift from Jeff Beck)",
+    pickup_config: "SS",
+    pickup_position: "bridge",
+    string_count: 6,
+    scale_length: "25.5",
+    tuning: "standard",
+    string_gauge: ".009-.042 (Guitar World's figure for the period, not tied to this session)",
+    notable_mods:
+      "The guitar is usually dated 1959, though MusicRadar notes a February 1958 neck date. Page stripped it and painted the dragon design himself in 1967 and fitted a clear acrylic pickguard with reflective film behind it. Bridge pickup and Ernie Ball Super Slinky strings come from a Guitar World piece on Communication Breakdown from the same sessions, so treat both as era-level, not documented for this track. Light strings matter to the part: the fast bends in the solo are much harder on anything heavier.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "effect",
+      subcategory: "fuzz",
+      gear_slug: null,
+      gear_name: "Sola Sound Tone Bender (album-level; not confirmed on this track)",
+      icon_type: "fuzz",
+      icon_color: "#9ca3af",
+      is_in_effects_loop: false,
+      settings: { Level: 7, Attack: 4 },
+      notes:
+        "Page lists a Tone Bender among the gear on the first album, alongside the Supro and a wah. Wikipedia's entry for the song, citing two books, places it on this track, but no Page quote we could open does. Treat it as optional. If you use it, keep Attack low, because the riff's chords are clearly separated on the record and a fuzz turned up would run them together.",
+    },
+    {
+      position: 2,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Supro combo with a 12-inch speaker (identified as a 1959 Coronado by the Sundragon builders)",
+      icon_type: "amp_combo",
+      icon_color: "#1e3a8a",
+      is_in_effects_loop: false,
+      settings: { Volume: 8, Tone: 7 },
+      notes:
+        "Page's own words only go as far as a small Supro with a 12-inch speaker, and that all of the first album was done on it. The model comes from Mitch Colby, who studied the amp for the Sundragon reissue: a 1959 Coronado, built as a 2x10 and changed to a single 12 in a British repair during the 1960s. Guitar World calls it a 1690T. A small amp turned up this far distorts in its power section, so the breakup is thick in the mids and gives way under the pick, which is the texture of the riff.",
+    },
+    {
+      position: 3,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "The Supro's own open-back 1x12 (Oxford speaker, per Guitar World)",
+      icon_type: "cab_1x12",
+      icon_color: "#1e3a8a",
+      is_in_effects_loop: false,
+      settings: { Speaker: "12-inch, Oxford per Guitar World" },
+      notes:
+        "One 12-inch speaker in an open-back combo. Guitar World names an Oxford with a Pulsonic cone, which is a detail from their research, not from Page. A single small speaker pushed hard compresses and rolls off its own highs, and that keeps a Telecaster bridge pickup from sounding thin.",
+    },
+    {
+      position: 4,
+      category: "effect",
+      subcategory: "modulation",
+      gear_slug: null,
+      gear_name: "Leslie rotating speaker cabinet (solo only)",
+      icon_type: "large_format",
+      icon_color: "#92400e",
+      is_in_effects_loop: false,
+      settings: { Speed: "fast" },
+      notes:
+        "Page told Guitar Player in 1977 that he used a Leslie on this solo. In 1993 he told Guitar World he could not remember what he used on the track, so the claim rests on the earlier interview. The fast warble on the solo matches a Leslie on its fast speed. Switch it on for the solo and off for the riff, where the guitar is dry.",
+    },
+    {
+      position: 5,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Close mic plus a distant mic (models not documented)",
+      icon_type: "mic",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Placement: "one close, one well back in the room, balanced against each other" },
+      notes:
+        "Page's rule, in his words, was that distance makes depth: a second mic set back from the amp and balanced against the close one. Wikipedia, citing Dave Lewis, puts the far mic as much as 20 feet away. Mic models at Olympic are not documented. The far mic adds the sound of the room and the delay of the distance, and that is why the amp sounds larger than it is.",
+    },
+  ],
+  original_gear: {
+    guitar: "1959 Fender Telecaster, the 'Dragon' Tele given to Page by Jeff Beck; Page says it was used on all but one track of the album",
+    effects: [
+      "Leslie rotating speaker on the solo (Page, Guitar Player 1977; he could not recall it in 1993)",
+      "Sola Sound Tone Bender, listed by Page for the album; on this track per secondary sources only",
+    ],
+    amp: "Small Supro combo with a 12-inch speaker (Page); identified as a 1959 Supro Coronado converted from 2x10 to 1x12 by Mitch Colby of Sundragon",
+    cabinet: "The combo's own open-back 1x12; Oxford speaker per Guitar World",
+    microphone: "Close mic and a distant room mic balanced together (Page); models not documented",
+    other_notes:
+      "Recorded at Olympic Studios, London, in September and October 1968 with Glyn Johns engineering and Page producing; Wikipedia's entry for the song dates this track to 3 October. Page says the riff is double-tracked. Our backlog note for this song said 'no fuzz'. Nothing we could open supports that, and Page lists a Tone Bender for the album, so the fuzz is included here as an option that is off by default. The Supro Thunderbolt often named online for this record is not supported by Page or by the Sundragon research.",
+  },
+  tags: ["hard-rock", "blues-rock", "classic-rock", "led-zeppelin", "riff", "telecaster", "supro", "leslie"],
+  sources: [
+    "https://www.guitarplayer.com/gear/the-complete-story-of-jimmy-pages-sundragon-amp",
+    "https://www.musicradar.com/news/jimmy-page-the-whole-idea-of-the-dragon-tele-was-to-bring-a-new-life-into-it-to-mix-my-identity-into-the-actual-guitar",
+    "https://www.guitarworld.com/features/jimmy-page-communication-breakdown-tone",
+    "https://www.guitarworld.com/magazine/led-vault-jimmy-page-talks-first-three-led-zeppelin-albums-gibson-and-harmony-guitars-and-more",
+    "https://en.wikipedia.org/wiki/Good_Times_Bad_Times",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        {
+          position: 1,
+          block_name: "Deluxe Comp",
+          block_category: "Compressor",
+          original_gear: "Small-amp power-section compression",
+          settings: { Threshold: -24, Ratio: 2, Knee: 6, Attack: 35, Release: 150, Mix: 50, Level: 0 },
+          notes:
+            "Light. A small combo at full volume compresses on its own, and the amp model does most of that already. This only evens out the two-chord stabs of the riff. Attack at 35 ms so the front of each chord still hits hard, since the riff answers the kick drum.",
+        },
+        {
+          position: 2,
+          block_name: "Arbitrator Fuzz",
+          block_category: "Distortion",
+          original_gear: "Sola Sound Tone Bender (album-level)",
+          enabled: false,
+          settings: { Drive: 4, Tone: 5, Level: 6 },
+          notes:
+            "DEFAULT-OFF. Helix has no Tone Bender model, so this germanium Fuzz Face model is the nearest stand-in, not a match. Page lists a Tone Bender for the album, but nothing he has said puts it on this track. Try it on the solo if you want more sustain, with Drive low so the notes stay distinct.",
+        },
+        {
+          position: 3,
+          block_name: "Soup Pro",
+          block_category: "Amp",
+          original_gear: "Supro combo (1959 Coronado per Sundragon)",
+          settings: { Drive: 6.5, Bass: 4.5, Mid: 6.5, Treble: 6.5, Presence: 5, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 7, Hum: 4, Ripple: 4 },
+          notes:
+            "Helix's Supro model is based on a Thunderbolt, a different Supro from Page's, so this is the right family and not the exact circuit. Drive at 6.5 gives the broken-up chord sound without turning it to fuzz. Sag at 7 because a small amp flat out gives noticeably under each chord, and that give is part of the riff's feel.",
+        },
+        {
+          position: 4,
+          block_name: "1x12 US Deluxe",
+          block_category: "Cab",
+          original_gear: "Supro open-back 1x12 (Oxford speaker per Guitar World)",
+          settings: { Mic: 0, Distance: 4, Position: 0.4, Angle: 0, LowCut: 100, HighCut: 6500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
+          notes:
+            "Chosen because it is an open-back 1x12 with an Oxford speaker, the same type Guitar World names for Page's amp. Mic at 4 inches, further out than usual, to begin moving toward the distant sound of the record. HighCut at 6500 keeps the Telecaster bridge pickup from getting harsh.",
+        },
+        {
+          position: 5,
+          block_name: "145 Rotary",
+          block_category: "Modulation",
+          original_gear: "Leslie rotating speaker (solo only)",
+          enabled: false,
+          settings: { Rate: 0.7, Depth: 0.8, Mix: 85, Level: 0 },
+          notes:
+            "DEFAULT-OFF, and it belongs on a footswitch for the solo. Fast speed and a high mix, because on the record the solo guitar is almost entirely the rotating speaker. It sits after the cab because the real Leslie was itself the speaker being miked.",
+        },
+        {
+          position: 6,
+          block_name: "Room",
+          block_category: "Reverb",
+          original_gear: "Distant room mic at Olympic",
+          settings: { Mix: 26, Decay: 1.1, Predelay: 20, LowCut: 140, HighCut: 5500, Level: 0 },
+          notes:
+            "Replaces the far mic. Predelay at 20 ms roughly matches the time sound takes to travel 20 feet, so the room arrives just behind the dry guitar as it would at a distant mic. Mix is high for a rock rhythm tone because the ambient mic is a large part of this record's guitar sound.",
+        },
+      ],
+      notes:
+        "Comp -> fuzz (off) -> Supro -> open-back 1x12 -> rotary (off, switch on for the solo) -> room. For the riff, only the comp, amp, cab and room are on. Double-track the riff if you are recording, since Page says he did.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Small-amp power-section compression", settings: { Threshold: -24, Ratio: 2, Attack: 35, Release: 150, Mix: 50, Level: 0 }, notes: "Light, to even out the chord stabs. Attack is slow enough that each chord still lands hard with the kick drum." },
+        { position: 2, block_name: "Fuzz Face", block_category: "Drive", original_gear: "Sola Sound Tone Bender (album-level)", enabled: false, settings: { Drive: 4.0, Tone: 5.0, Level: 6.0 }, notes: "DEFAULT-OFF. A stand-in for the Tone Bender Page lists for the album, which is not confirmed on this track. Keep Drive low if you use it so the notes stay separate." },
+        { position: 3, block_name: "Search Cortex Cloud for 'Supro' capture", block_category: "Amp", original_gear: "Supro combo (1959 Coronado per Sundragon)", settings: { Gain: 6.5, Bass: 4.5, Mid: 6.5, Treble: 6.5, Presence: 5.0, Master: 7.0, Sag: 7.0 }, notes: "A capture of a small Supro turned up is closer than any stock model for this amp. Look for one made at breakup, since the sound on the record is the power section distorting." },
+        { position: 4, block_name: "1x12 Deluxe", block_category: "Cab", original_gear: "Supro open-back 1x12", settings: { Mic: "57 Dynamic", Distance: 4.0, Position: 0.4, LowCut: 100, HighCut: 6500, Level: 0 }, notes: "Use this only if the capture has no cab in it. Open-back 1x12, mic set back a few inches because the record is not close-miked." },
+        { position: 5, block_name: "Rotary Speaker", block_category: "Modulation", original_gear: "Leslie rotating speaker (solo only)", enabled: false, settings: { Rate: 0.7, Depth: 0.8, Mix: 0.85 }, notes: "DEFAULT-OFF. Switch it on for the solo, fast speed, high mix, since the solo guitar on the record is nearly all rotating speaker." },
+        { position: 6, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Distant room mic at Olympic", settings: { Decay: 1.1, Predelay: 20, Mix: 26, Level: 0 }, notes: "Does the job of the far mic. The 20 ms predelay copies the delay of a mic set well back from the amp." },
+      ],
+      notes:
+        "Comp, optional fuzz (off), a Supro capture, an open-back 1x12, rotary (off until the solo) and a room. Assign the rotary to a footswitch so the riff stays dry and the solo warbles.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Booster", block_category: "Booster", original_gear: "Sola Sound Tone Bender (album-level)", enabled: false, settings: { Drive: 35, Bottom: 45, Tone: 50, Level: 55 }, notes: "DEFAULT-OFF. Set the booster type to a fuzz if you want to try the Tone Bender option. It is not confirmed on this track, so the riff should work without it." },
+        { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Supro combo run flat out", settings: { Gain: 55, Volume: 65, Bass: 45, Middle: 65, Treble: 62, Presence: 50, Master: 60 }, notes: "CRUNCH because the original is a small amp breaking up, not a high-gain amp. Gain at 55 keeps the two chords of the riff distinct. Lead or Brown would add more gain than the record has." },
+        { position: 3, block_name: "Rotary", block_category: "Mod", original_gear: "Leslie rotating speaker (solo only)", enabled: false, settings: { Rate: 70, Depth: 80, Level: 85 }, notes: "DEFAULT-OFF. MOD slot, fast, for the solo only. Turn it off again for the riff, which is dry on the record." },
+        { position: 4, block_name: "Room", block_category: "Reverb", original_gear: "Distant room mic at Olympic", settings: { Time: 3, PreDelay: 20, Tone: 4, EffectLevel: 32 }, notes: "Short and fairly loud, standing in for the mic Page set back from the amp. Slightly dark, as a distant mic would be." },
+      ],
+      notes:
+        "Crunch amp type, a short loud room, and the rotary held back for the solo. Use the bridge pickup. If the Katana sounds thin at low volume, raise Middle before adding gain.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Small-amp power-section compression", settings: { Intensity: 2.5, Attack: 35, Volume: 0.0 }, notes: "Stomp A, light, to even out the chord stabs without softening their attack." },
+        { position: 2, block_name: "Fuzz DS", block_category: "Stomp", original_gear: "Sola Sound Tone Bender (album-level)", enabled: false, settings: { Drive: 4.0, Tone: 5.0, Volume: 0.0 }, notes: "DEFAULT-OFF. Stomp B. A stand-in for the Tone Bender Page lists for the album. It is not confirmed on this track." },
+        { position: 3, block_name: "Search Rig Exchange for 'Supro'", block_category: "Profile", original_gear: "Supro combo (1959 Coronado per Sundragon)", settings: { Gain: 5.5, Bass: 4.5, Middle: 6.5, Treble: 6.5, Presence: 5.0 }, notes: "Choose a small Supro profiled loud. A Coronado or Sundragon profile is the closest if one is available, since that is the amp the builders identified. Avoid profiles with a 4x12, because the size of this tone comes from the room, not from the cabinet." },
+        { position: 4, block_name: "Rotary Speaker", block_category: "Stomp", original_gear: "Leslie rotating speaker (solo only)", enabled: false, settings: { Rate: 0.7, Depth: 8.0, Mix: 85 }, notes: "DEFAULT-OFF. Place it in the MOD slot after the profile and switch it on for the solo, fast speed." },
+        { position: 5, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Distant room mic at Olympic", settings: { Decay: 1.1, Predelay: 20, Mix: 26 }, notes: "REV slot. Stands in for the far mic, with predelay to copy its distance from the amp." },
+      ],
+      notes:
+        "Light comp, optional fuzz (off), a loud small-Supro profile, rotary for the solo, and a room. No cab block, because the profile carries the cab.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Small-amp power-section compression", settings: { Threshold: -24, Ratio: 2, Attack: 35, Release: 150, Mix: 0.5, Level: 0 }, notes: "Light, so the chord stabs are even but still hit hard." },
+        { position: 2, block_name: "Fuzz Face", block_category: "Drive", original_gear: "Sola Sound Tone Bender (album-level)", enabled: false, settings: { Drive: 4.0, Tone: 5.0, Level: 6.0 }, notes: "DEFAULT-OFF. A stand-in for the album's Tone Bender, which is not confirmed on this track." },
+        { position: 3, block_name: "Supremo Trem", block_category: "Amp", original_gear: "Supro combo (1959 Coronado per Sundragon)", settings: { Drive: 6.5, Bass: 4.5, Mid: 6.5, Treble: 6.5, Presence: 5.0, MV: 8.0, Cut: 5.0 }, notes: "Fractal's Supro model is based on a 1964 Supro combo, a close relative of Page's amp and not the same one. Master volume is high because the breakup on the record comes from the power section of a small amp." },
+        { position: 4, block_name: "1x12 Supremo", block_category: "Cab", original_gear: "Supro open-back 1x12", settings: { Mic: "57 Dynamic", Distance: 4.0, LowCut: 100, HighCut: 6500, Level: 0 }, notes: "A small open-back cab with the mic set back a few inches. If your firmware lacks this cab, any open-back 1x12 with an Oxford or Jensen works, because the single speaker matters more than the brand." },
+        { position: 5, block_name: "Rotary", block_category: "Modulation", original_gear: "Leslie rotating speaker (solo only)", enabled: false, settings: { Rate: 6.5, Depth: 0.8, Mix: 0.85 }, notes: "DEFAULT-OFF. Fast speed for the solo, placed after the cab since the real Leslie was the miked speaker." },
+        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Distant room mic at Olympic", settings: { Mix: 0.26, Decay: 1.1, Predelay: 20 }, notes: "Replaces the far mic. The predelay copies the delay of a mic placed well back in the room." },
+      ],
+      notes:
+        "Comp, optional fuzz (off), Supremo, a small open-back cab, rotary for the solo, and a room. Put the rotary on a scene or footswitch so the riff stays dry.",
+    },
+    tonex: {
+      chain_blocks: [
+        {
+          position: 1,
+          block_name: "Search ToneNET for 'Supro Coronado' or 'Sundragon' or 'Supro cranked'",
+          block_category: "Tone Model",
+          original_gear: "Supro combo with a 12-inch speaker, Telecaster bridge pickup in front",
+          settings: {},
+          notes:
+            "Pick a capture of a small Supro turned up, with its own speaker included. A Sundragon capture is the closest, since that amp was built as a copy of Page's. Avoid captures labelled high gain, because the riff needs the chords to stay distinct.",
+        },
+      ],
+      notes:
+        "TONEX supplies the amp and speaker. Add a room reverb with about 20 ms of predelay for the distant mic. For the solo you need a rotary effect after TONEX, since TONEX itself has none that matches a Leslie.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+
+{
+  id: "seed-toro-welcome-to-the-black-parade",
+  song_slug: "welcome-to-the-black-parade-my-chemical-romance",
+  title: "My Chemical Romance's Welcome to the Black Parade Lead Tone",
+  slug: "toro-welcome-to-the-black-parade-lead",
+  created_at: "2026-11-29",
+  description:
+    "Ray Toro's amp died in preproduction for The Black Parade, so producer Rob Cavallo lent him a 100-watt Marshall JCM800-series head, and that amp is on the record. His main guitar was a Les Paul Standard fitted with Seymour Duncan Phat Cat pickups, which are P-90s in humbucker-sized covers. The harmonised leads are stacked overdubs, and Toro says those parts are usually his. One guitar part on its own is a mid-gain Marshall sound with a clear top end.",
+  tone_context: "lead",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "Gibson Les Paul Standard (early 1990s; Toro: '91 or '93')",
+    pickup_config: "P90",
+    pickup_position: "bridge",
+    string_count: 6,
+    scale_length: "24.75",
+    tuning: "standard",
+    string_gauge: "not documented",
+    notable_mods:
+      "Seymour Duncan Phat Cat (SPH90-1) pickups, which are P-90 single coils built to drop into humbucker routes. Toro told Seymour Duncan this was the main guitar on the album. The same interview also mentions a JB humbucker in the bridge, so the exact pickup set on the day of tracking is not certain. A P-90 has more top end and a rougher midrange than a humbucker, and that helps several stacked lead parts stay distinct. Tuning for the record is not stated in any source we could open; standard matches published tabs, and the band's half-step-down tuning is documented only for recent live shows. Bridge pickup is our call from the recording.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "effect",
+      subcategory: "fuzz",
+      gear_slug: null,
+      gear_name: "Electro-Harmonix Big Muff (occasional, per Toro)",
+      icon_type: "ehx",
+      icon_color: "#9ca3af",
+      is_in_effects_loop: false,
+      settings: { Sustain: 5, Tone: 5, Volume: 6 },
+      notes:
+        "Toro says a Big Muff 'or another distortion pedal' was used now and then on the album for texture. He does not tie it to this song, so it is optional. The main lead sound is the amp alone. No Tube Screamer appears in his account of these sessions, even though one is often listed for him online.",
+    },
+    {
+      position: 2,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Marshall JCM800-series 100-watt head (Rob Cavallo's)",
+      icon_type: "marshall_head",
+      icon_color: "#a1a1aa",
+      is_in_effects_loop: false,
+      settings: { Preamp: 7, Bass: 5, Middle: 7, Treble: 6, Presence: 6, Master: 6 },
+      notes:
+        "Toro's words are 'a 100 watt Marshall JCM 800 series head', borrowed from Cavallo after his own Marshall DSL100 failed. He does not give a model number, so the 2203 some gear sites list is a guess at the most common 100-watt version. Settings are not documented. Preamp at 7 gives singing lead sustain while the notes of a harmony stay separate. Middle is high because the lead has to be heard over piano, snare rolls and a wall of rhythm guitars.",
+    },
+    {
+      position: 3,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Marshall 4x12 cabinet (model not documented)",
+      icon_type: "cab_4x12",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { Speakers: "not documented" },
+      notes:
+        "Toro says the cabinet was a Marshall and that he was not sure which model. The translations use a 4x12 with 25-watt Greenback-type speakers, because their softer top end suits a bright P-90 guitar. That choice is ours, not documented.",
+    },
+    {
+      position: 4,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: "shure-sm57",
+      gear_name: "Not documented (El Dorado Recording Studios, 2006)",
+      icon_type: "sm57",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Placement: "not documented" },
+      notes:
+        "No account from Cavallo or engineer Doug McKean of how the guitars were miked turned up in our research. A close dynamic mic is assumed in the translations because it is the standard choice on a loud 4x12, but treat it as an assumption.",
+    },
+  ],
+  original_gear: {
+    guitar: "Gibson Les Paul Standard, early 1990s, with Seymour Duncan Phat Cat P-90-style pickups (Toro's main guitar on the album)",
+    effects: [
+      "Electro-Harmonix Big Muff or another distortion pedal, occasionally, for texture (Toro; not tied to this song)",
+      "Stacked harmony overdubs for the lead lines, played by Toro",
+    ],
+    amp: "Marshall JCM800-series 100-watt head belonging to Rob Cavallo; a Hiwatt head was also used on the album for other textures",
+    cabinet: "Marshall cabinet, model not documented (Toro was unsure)",
+    microphone: "Not documented",
+    other_notes:
+      "The Black Parade was recorded from April to August 2006 at El Dorado Recording Studios in Burbank and Capitol Studios in Hollywood, produced by Rob Cavallo with the band, engineered by Doug McKean and mixed by Chris Lord-Alge. All the gear detail here comes from one source, Toro's January 2007 interview with Seymour Duncan, and it describes the album, not this song on its own. He calls the song the band's own Bohemian Rhapsody and credits Brian May's way of arranging guitars like an orchestra. Our backlog note listed an Ibanez TS9 boost; Toro does not mention one, so it is left out. Frank Iero's studio rig is not documented.",
+  },
+  tags: ["emo", "alternative-rock", "pop-punk", "my-chemical-romance", "lead", "les-paul", "p90", "jcm800", "harmony"],
+  sources: [
+    "https://www.seymourduncan.com/blog/artist/ray-toro-of-my-chemical-romance",
+    "https://www.musicradar.com/artists/it-took-five-years-to-really-finish-the-song-and-define-what-it-truly-was-about-how-my-chemical-romance-created-their-classic-rock-anthem-welcome-to-the-black-parade",
+    "https://en.wikipedia.org/wiki/The_Black_Parade",
+    "https://en.wikipedia.org/wiki/Welcome_to_the_Black_Parade",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        {
+          position: 1,
+          block_name: "Noise Gate",
+          block_category: "Dynamics",
+          original_gear: "Gain-structure housekeeping",
+          settings: { Threshold: -52, Decay: 0.3, Level: 0 },
+          notes:
+            "P-90-style pickups are single coils and hum more than humbuckers, and a driven Marshall makes that hum loud. The gate is set light so it closes between phrases but does not cut off held notes.",
+        },
+        {
+          position: 2,
+          block_name: "Deluxe Comp",
+          block_category: "Compressor",
+          original_gear: "Console and mix compression",
+          settings: { Threshold: -24, Ratio: 2.5, Knee: 6, Attack: 25, Release: 200, Mix: 50, Level: 0 },
+          notes:
+            "Nothing in Toro's rig is a compressor. This copies the evenness the lead has on a heavily mixed record, so each note of a melody line comes out at a similar level. That matters more than usual here, because uneven notes are obvious once a harmony is added on top.",
+        },
+        {
+          position: 3,
+          block_name: "Triangle Fuzz",
+          block_category: "Distortion",
+          original_gear: "Electro-Harmonix Big Muff (occasional)",
+          enabled: false,
+          settings: { Drive: 5, Tone: 5, Level: 6 },
+          notes:
+            "DEFAULT-OFF. Toro says a Big Muff was used occasionally on the album, without naming this song. It is here as an extra texture for the heavier sections. Leave it off for the melody lines, where it blurs the harmony.",
+        },
+        {
+          position: 4,
+          block_name: "Brit 2203",
+          block_category: "Amp",
+          original_gear: "Marshall JCM800-series 100-watt head",
+          settings: { Drive: 7, Bass: 5, Mid: 7, Treble: 6, Presence: 6, ChVol: 6.5, Master: 5, Bias: 5.5, BiasX: 5, Sag: 4.5, Hum: 4, Ripple: 4 },
+          notes:
+            "The 100-watt JCM800 model, matching the wattage Toro gives. Drive at 7 is enough for a sustained lead while the two notes of a harmony stay clear. Sag is below centre because a 100-watt head stays firm, and a firm attack keeps fast picked lines in time with the snare.",
+        },
+        {
+          position: 5,
+          block_name: "4x12 Greenback 25",
+          block_category: "Cab",
+          original_gear: "Marshall 4x12 (model not documented)",
+          settings: { Mic: 0, Distance: 1.5, Position: 0.35, Angle: 0, LowCut: 100, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
+          notes:
+            "The actual cab model is unknown, so this is our pick. Greenbacks round off the top of a bright P-90 guitar. Mic close and a little off-centre for a forward midrange. LowCut at 100 leaves the low end to the bass and rhythm guitars.",
+        },
+        {
+          position: 6,
+          block_name: "Dual Pitch",
+          block_category: "Pitch/Synth",
+          original_gear: "Overdubbed harmony guitars",
+          enabled: false,
+          settings: { Interval: "+4 semitones (adjust per phrase)", Mix: 40, Level: 0 },
+          notes:
+            "DEFAULT-OFF. On the record the harmonies are separate takes, not an effect. This block lets one guitar suggest them live. A fixed interval is only correct on some notes of the scale, so set it per phrase or use it only on the big held lines.",
+        },
+        {
+          position: 7,
+          block_name: "Plate",
+          block_category: "Reverb",
+          original_gear: "Mix reverb",
+          settings: { Mix: 16, Decay: 1.6, Predelay: 30, LowCut: 180, HighCut: 6500, Level: 0 },
+          notes:
+            "A modest plate, standing in for mix reverb we cannot document in detail. Predelay at 30 ms keeps the start of each note dry, so fast lines stay clear. Mix is low because the arrangement is already dense.",
+        },
+      ],
+      notes:
+        "Gate -> comp -> Big Muff (off) -> JCM800 -> Greenback 4x12 -> pitch harmony (off) -> plate. The lead is the amp on its own. Use the pitch block only when you need to cover a harmony with one guitar.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console and mix compression", settings: { Threshold: -24, Ratio: 2.5, Attack: 25, Release: 200, Mix: 50, Level: 0 }, notes: "Evens out the melody notes so a harmony laid over them lines up in level as well as pitch." },
+        { position: 2, block_name: "Big Muff", block_category: "Drive", original_gear: "Electro-Harmonix Big Muff (occasional)", enabled: false, settings: { Drive: 5.0, Tone: 5.0, Level: 6.0 }, notes: "DEFAULT-OFF. An occasional album texture per Toro, not tied to this song. It blurs harmony lines, so keep it for heavier sections." },
+        { position: 3, block_name: "JCM800", block_category: "Amp", original_gear: "Marshall JCM800-series 100-watt head", settings: { Gain: 7.0, Bass: 5.0, Mid: 7.0, Treble: 6.0, Presence: 6.0, Master: 5.0, Sag: 4.5 }, notes: "Gain at 7 for lead sustain with the notes of a harmony still distinct. Mids high so the line is heard over piano and rhythm guitars." },
+        { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12 (model not documented)", settings: { Mic: "57 Dynamic", Distance: 1.5, Position: 0.35, LowCut: 100, HighCut: 7500, Level: 0 }, notes: "Our choice of cab, since the real one is unknown. Greenbacks soften the top of a P-90 guitar." },
+        { position: 5, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mix reverb", settings: { Decay: 1.6, Predelay: 30, Mix: 16, Level: 0 }, notes: "Modest, with predelay so note attacks stay dry and fast lines stay readable." },
+      ],
+      notes:
+        "Comp, optional Big Muff (off), JCM800, Greenback 4x12 and a light plate. For the harmonies, record a second pass or add a pitch block set to a third above, switched on only for the held lines.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Booster", block_category: "Booster", original_gear: "Electro-Harmonix Big Muff (occasional)", enabled: false, settings: { Drive: 50, Bottom: 50, Tone: 50, Level: 55 }, notes: "DEFAULT-OFF. Set the type to a Muff-style fuzz if you want the occasional album texture. The lead itself is the amp alone." },
+        { position: 2, block_name: "Lead", block_category: "Amp Type", original_gear: "Marshall JCM800-series 100-watt head", settings: { Gain: 55, Volume: 65, Bass: 50, Middle: 70, Treble: 60, Presence: 55, Master: 60 }, notes: "LEAD because the part needs sustain on long melody notes, and Crunch runs short. Gain at 55 stays inside JCM800 range. Brown would add more saturation than this amp has." },
+        { position: 3, block_name: "Plate", block_category: "Reverb", original_gear: "Mix reverb", settings: { Time: 4, PreDelay: 30, Tone: 5, EffectLevel: 20 }, notes: "A light plate. Keep the level low, since the song's arrangement is already full." },
+      ],
+      notes:
+        "Lead amp type with the mids up and a light plate. If you have the Pedal FX slot free, a harmonist set a third above covers the harmony lines; switch it on only for the held notes.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Console and mix compression", settings: { Intensity: 3.0, Attack: 25, Volume: 0.0 }, notes: "Stomp A. Evens out the melody notes so harmonies sit level with the lead." },
+        { position: 2, block_name: "Muffin", block_category: "Stomp", original_gear: "Electro-Harmonix Big Muff (occasional)", enabled: false, settings: { Drive: 5.0, Tone: 5.0, Volume: 0.0 }, notes: "DEFAULT-OFF. Stomp B. Occasional album texture per Toro, not tied to this song." },
+        { position: 3, block_name: "Search Rig Exchange for 'Marshall JCM800'", block_category: "Profile", original_gear: "Marshall JCM800-series 100-watt head", settings: { Gain: 6.5, Bass: 5.0, Middle: 6.5, Treble: 6.0, Presence: 6.0 }, notes: "Choose a 100-watt JCM800 profile without a boost pedal in front, since Toro's account has the amp on its own. A profile with Greenbacks suits P-90s better than one with brighter speakers." },
+        { position: 4, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mix reverb", settings: { Decay: 1.6, Predelay: 30, Mix: 16 }, notes: "REV slot. Light, with predelay so attacks stay dry." },
+      ],
+      notes:
+        "Comp, optional Muff (off), an unboosted JCM800 profile and a light plate. No cab block, because the profile carries the cab. The Kemper's Harmonic Pitch stomp can cover the harmony lines if you set the key.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console and mix compression", settings: { Threshold: -24, Ratio: 2.5, Attack: 25, Release: 200, Mix: 0.5, Level: 0 }, notes: "Keeps melody notes even so a harmony matches them in level." },
+        { position: 2, block_name: "PI Fuzz", block_category: "Drive", original_gear: "Electro-Harmonix Big Muff (occasional)", enabled: false, settings: { Drive: 5.0, Tone: 5.0, Level: 6.0 }, notes: "DEFAULT-OFF. Fractal's Big Muff model, for the occasional texture Toro mentions. Not tied to this song." },
+        { position: 3, block_name: "Brit 800", block_category: "Amp", original_gear: "Marshall JCM800-series 100-watt head", settings: { Drive: 7.0, Bass: 5.0, Mid: 7.0, Treble: 6.0, Presence: 6.0, MV: 5.0, Cut: 5.0 }, notes: "Fractal's JCM800 model. Drive at 7 for sustain with harmony notes still separate, and mids up so the lead is heard over a dense arrangement." },
+        { position: 4, block_name: "4x12 Green 25W", block_category: "Cab", original_gear: "Marshall 4x12 (model not documented)", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 100, HighCut: 7500, Level: 0 }, notes: "Our pick of cab, because the real one is unknown. Greenbacks take the edge off a P-90 guitar." },
+        { position: 5, block_name: "Plate", block_category: "Reverb", original_gear: "Mix reverb", settings: { Mix: 0.16, Decay: 1.6, Predelay: 30 }, notes: "Light plate with predelay, so fast lines stay clear." },
+      ],
+      notes:
+        "Comp, optional PI Fuzz (off), Brit 800, Greenback cab and a light plate. Add a Pitch block in Custom Shifter mode, set to the song's key, if you need the harmony lines from one guitar.",
+    },
+    tonex: {
+      chain_blocks: [
+        {
+          position: 1,
+          block_name: "Search ToneNET for 'JCM800 2203' or 'Marshall JCM800 lead'",
+          block_category: "Tone Model",
+          original_gear: "Marshall JCM800-series 100-watt head, Les Paul with P-90-style pickups in front",
+          settings: {},
+          notes:
+            "Choose a 100-watt JCM800 capture made without a boost pedal, at medium-high gain. Captures labelled with a Tube Screamer are tighter and thinner than this tone, and Toro's account does not include one.",
+        },
+      ],
+      notes:
+        "TONEX supplies the Marshall. Add a light plate after it. The harmonies on the record are overdubs, so record them as separate passes or use a pitch pedal set to a third above.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+
+{
+  id: "seed-bellamy-hysteria",
+  song_slug: "hysteria-muse",
+  title: "Muse's Hysteria Guitar Tone",
+  slug: "bellamy-hysteria-guitar",
+  created_at: "2026-11-29",
+  description:
+    "The famous riff in Hysteria is the bass. This recipe is for Matt Bellamy's guitar: the chorus chords and the solo. He says the guitar sound on Absolution was a Diezel head into a Soldano cabinet, used on everything, with the guitar plugged straight into the amp and a Line 6 Echo Pro delay running in parallel in the effects loop. Producer Rich Costey adds that Bellamy's custom Marshall was also used.",
+  tone_context: "full_song",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "Manson custom (Mixdown credits a 1962 Gibson SG for this track, unsourced)",
+    pickup_config: "H",
+    pickup_position: "bridge",
+    string_count: 6,
+    scale_length: "25.5",
+    tuning: "standard",
+    string_gauge: "not documented",
+    notable_mods:
+      "Which guitar is on Hysteria is not settled. Rich Costey told Sound on Sound the Manson guitars were mostly recorded through the Diezel and Bellamy's Marshall. Mixdown says a 1962 Gibson SG fitted with a Roland GK-2 pickup was the one non-Manson guitar on the album and was used on this song, but gives no source. The specs here assume a Manson with a bridge humbucker; an SG would have a 24.75-inch scale. Bellamy says most of the album is in standard tuning and lists the exceptions, and Hysteria is not among them, so standard is an inference. Nothing we could open says his built-in fuzz circuit was used on this song.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Diezel head (model not named by Bellamy or Costey; VH4 per secondary sources)",
+      icon_type: "amp_head",
+      icon_color: "#1f2937",
+      is_in_effects_loop: false,
+      settings: { Gain: 6.5, Bass: 5, Middle: 6, Treble: 6, Presence: 5.5, Master: 5 },
+      notes:
+        "Bellamy told Total Guitar he ended up using a Diezel head and used it on everything, and Costey says he brought one in. Neither names the model. Mixdown and Premier Guitar call it a VH4. Settings are not documented. Gain is moderate for a Diezel because the chorus is big sustained chords under a vocal, and too much gain would turn those chords to mush against an already distorted bass.",
+    },
+    {
+      position: 2,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Bellamy's custom Marshall (per Rich Costey)",
+      icon_type: "marshall_head",
+      icon_color: "#a1a1aa",
+      is_in_effects_loop: false,
+      settings: { Gain: 6, Bass: 5, Middle: 6, Treble: 6 },
+      notes:
+        "Costey says Bellamy's own custom Marshall was used as well as the Diezel, and that the Mansons were mostly recorded through those two. Bellamy's own account mentions only the Diezel. Which amp is on which part of Hysteria is not documented, so the translations build on the Diezel, which both men name. Settings are estimates.",
+    },
+    {
+      position: 3,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Soldano 4x12 cabinet",
+      icon_type: "cab_4x12",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { Speakers: "not documented" },
+      notes:
+        "Bellamy names a Soldano cabinet with the Diezel head. The speakers in it are not documented. A closed-back 4x12 gives the chords a firm low end, which the guitar needs to stand next to a bass sound made of three Marshalls.",
+    },
+    {
+      position: 4,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Many mics on one cabinet (Bellamy: about 20)",
+      icon_type: "mic",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Placement: "multiple mics blended; models not documented here" },
+      notes:
+        "Bellamy says the cabinet had about 20 microphones in front of it. You cannot copy that with one modeled mic, so the translations use a single close dynamic and shape the result with the cab's filters. The point to take from it is that the sound is full-range and blended, not one bright close mic.",
+    },
+    {
+      position: 5,
+      category: "wet_effect",
+      subcategory: "delay",
+      gear_slug: null,
+      gear_name: "Line 6 Echo Pro (in the effects loop, in parallel)",
+      icon_type: "rack_fx",
+      icon_color: "#22c55e",
+      is_in_effects_loop: true,
+      settings: { Mix: "low, parallel", Time: "not documented" },
+      notes:
+        "Bellamy describes the signal path as guitar straight into the amp, with the Echo Pro in parallel in the loop. Parallel means the dry guitar is never passed through the delay unit, so the direct sound stays intact and the echo is added beside it. Settings for Hysteria are not documented. Keep it low for the chords and raise it for the solo.",
+    },
+  ],
+  original_gear: {
+    guitar: "Manson custom guitar, per Rich Costey's account of the album; Mixdown credits a 1962 Gibson SG with a Roland GK-2 for this song, without a source",
+    effects: ["Line 6 Echo Pro delay, in parallel in the amp's effects loop (Bellamy)", "No pedals in front of the amp (Bellamy: guitar straight in)"],
+    amp: "Diezel head (Bellamy and Costey; VH4 per secondary sources), plus Bellamy's custom Marshall per Costey",
+    cabinet: "Soldano cabinet (Bellamy); speakers not documented",
+    microphone: "About 20 mics on the cabinet, blended (Bellamy); models not listed in what we could open",
+    other_notes:
+      "Absolution was produced by Rich Costey with Muse and released in 2003. Costey's Sound on Sound interview lists Hysteria among the songs overdubbed at AIR Studios in London. The gear here is documented for the album as a whole; neither Bellamy nor Costey describes the Hysteria guitar parts one by one. Chris Wolstenholme's bass riff, the part most people think of, was three Marshalls, one clean and two distorted, and is not covered by this recipe. Our backlog note described this song as a Manson into a Marshall with a Big Muff-style fuzz riff. The fuzz riff is the bass, and Bellamy's own account puts the Diezel first.",
+  },
+  tags: ["alternative-rock", "hard-rock", "progressive-rock", "muse", "high-gain", "diezel", "solo", "manson"],
+  sources: [
+    "https://www.musewiki.org/Total_Guitar_2003-12_-_Matt_Bellamy:_The_ONLY_guitar_intertview!",
+    "https://musewiki.org/Rich_Costey:_Recording_Muse's_Absolution_(200312_Sound_on_Sound_article)",
+    "https://mixdownmag.com.au/features/columns/gear-rundown-muses-absolution/",
+    "https://en.wikipedia.org/wiki/Hysteria_(Muse_song)",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        {
+          position: 1,
+          block_name: "Noise Gate",
+          block_category: "Dynamics",
+          original_gear: "Gain-structure housekeeping",
+          settings: { Threshold: -50, Decay: 0.3, Level: 0 },
+          notes:
+            "A Diezel at this gain hisses when you stop playing, and the chorus chords have rests around them. The gate is light so it closes in the gaps without cutting off the ends of the held chords.",
+        },
+        {
+          position: 2,
+          block_name: "Deluxe Comp",
+          block_category: "Compressor",
+          original_gear: "Mix compression",
+          settings: { Threshold: -20, Ratio: 2, Knee: 6, Attack: 30, Release: 150, Mix: 35, Level: 0 },
+          notes:
+            "Bellamy went straight into the amp, so this is not part of his rig. It is mixed in at 35 percent to give the evenness of a finished mix. Keep it low, because a high-gain amp already compresses and more will raise the noise floor.",
+        },
+        {
+          position: 3,
+          block_name: "Das Benzin Mega",
+          block_category: "Amp",
+          original_gear: "Diezel head (VH4 per secondary sources)",
+          settings: { Drive: 6, Bass: 5, Mid: 6, Treble: 6, Presence: 5.5, ChVol: 6.5, Master: 5, Bias: 5, BiasX: 5, Sag: 4, Hum: 4, Ripple: 4 },
+          notes:
+            "Helix's model of the Diezel VH4's third channel. Drive at 6 is enough on this amp for thick chords and a sustaining solo. The bass guitar in this song is heavily distorted, so the guitar needs to be clearer than the bass, not dirtier. Sag at 4 keeps the low end firm under the big chorus chords.",
+        },
+        {
+          position: 4,
+          block_name: "4x12 SoloLead EM",
+          block_category: "Cab",
+          original_gear: "Soldano cabinet",
+          settings: { Mic: 0, Distance: 2, Position: 0.4, Angle: 0, LowCut: 90, HighCut: 8000, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
+          notes:
+            "Helix's Soldano 4x12, matching the cabinet Bellamy names. The record blends many mics, so the single mic here is placed off-centre for a fuller, less pointed sound. HighCut at 8000 keeps some air, because the blended sound on the record is wide-range.",
+        },
+        {
+          position: 5,
+          block_name: "Simple Delay",
+          block_category: "Delay",
+          original_gear: "Line 6 Echo Pro (parallel, in the loop)",
+          settings: { Time: 380, Feedback: 22, Mix: 12, LowCut: 150, HighCut: 5000, Level: 0 },
+          notes:
+            "Placed after the amp and cab, where the effects loop puts it. Mix is low for the chords so they stay solid. Raise Mix to about 25 for the solo. The time is our setting, since his is not documented, so adjust it by ear against the track.",
+        },
+        {
+          position: 6,
+          block_name: "Room",
+          block_category: "Reverb",
+          original_gear: "Room mics in the multi-mic blend",
+          settings: { Mix: 12, Decay: 0.8, Predelay: 10, LowCut: 160, HighCut: 6500, Level: 0 },
+          notes:
+            "With about 20 mics on the cab, some of the blend is room sound. A short, quiet room block adds that without making the guitar sound distant. Keep it low, because the chorus is already full.",
+        },
+      ],
+      notes:
+        "Gate -> light comp -> Diezel -> Soldano 4x12 -> delay -> short room. No drive pedal, as in Bellamy's own description. For the solo, raise the delay mix and add a little amp Drive from a snapshot.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Mix compression", settings: { Threshold: -20, Ratio: 2, Attack: 30, Release: 150, Mix: 35, Level: 0 }, notes: "Mixed in low for the evenness of a finished mix. More than this raises hiss on a high-gain amp." },
+        { position: 2, block_name: "VH4", block_category: "Amp", original_gear: "Diezel head (VH4 per secondary sources)", settings: { Gain: 6.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.5, Master: 5.0, Sag: 4.0 }, notes: "Gain is moderate for this amp so the chords stay clearer than the distorted bass they sit beside. Use the third channel voicing if your firmware offers a choice." },
+        { position: 3, block_name: "4x12 V30", block_category: "Cab", original_gear: "Soldano cabinet", settings: { Mic: "57 Dynamic", Distance: 2.0, Position: 0.4, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "A closed-back 4x12 stands in for the Soldano cab, whose speakers are not documented. Mic off-centre for a fuller sound, since the record blends many mics." },
+        { position: 4, block_name: "Digital Delay", block_category: "Delay", original_gear: "Line 6 Echo Pro (parallel, in the loop)", settings: { Time: 380, Feedback: 22, Mix: 12, Level: 0 }, notes: "After the amp and cab, as a loop effect would be. Low for chords; raise the mix for the solo." },
+        { position: 5, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Room mics in the multi-mic blend", settings: { Decay: 0.8, Predelay: 10, Mix: 12, Level: 0 }, notes: "Short and quiet, to add the room part of a multi-mic blend." },
+      ],
+      notes:
+        "Comp, VH4, a closed-back 4x12, delay and a short room. To copy the parallel delay exactly, put the delay on a second row at 100 percent wet and blend it in, so the dry guitar never passes through it.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Booster", block_category: "Booster", original_gear: "Not in the original rig (guitar straight into the amp)", enabled: false, settings: { Drive: 20, Bottom: 40, Tone: 55, Level: 60 }, notes: "DEFAULT-OFF. Bellamy used no pedal in front of the amp. Switch this on only if the Katana needs help sustaining the solo." },
+        { position: 2, block_name: "Brown", block_category: "Amp Type", original_gear: "Diezel head", settings: { Gain: 60, Volume: 65, Bass: 50, Middle: 60, Treble: 60, Presence: 55, Master: 60 }, notes: "BROWN is the Katana's tightest high-gain type and the nearest to a modern German head. Gain at 60, not higher, so the chorus chords stay clear next to the distorted bass." },
+        { position: 3, block_name: "Digital", block_category: "Delay", original_gear: "Line 6 Echo Pro (parallel, in the loop)", settings: { Time: 380, Feedback: 22, EffectLevel: 15 }, notes: "Low for the chords. Turn the level up for the solo." },
+        { position: 4, block_name: "Room", block_category: "Reverb", original_gear: "Room mics in the multi-mic blend", settings: { Time: 2, PreDelay: 10, Tone: 5, EffectLevel: 15 }, notes: "Short and quiet, for a little room around the amp." },
+      ],
+      notes:
+        "Brown amp type at moderate gain, a quiet delay and a short room. Use the bridge humbucker. Keep the gain lower than feels natural, because this song's weight comes from the bass.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Mix compression", settings: { Intensity: 2.0, Attack: 30, Volume: 0.0 }, notes: "Stomp A, light. Just enough to even out the chords without raising hiss." },
+        { position: 2, block_name: "Search Rig Exchange for 'Diezel VH4'", block_category: "Profile", original_gear: "Diezel head and Soldano cabinet", settings: { Gain: 6.0, Bass: 5.0, Middle: 6.0, Treble: 6.0, Presence: 5.5 }, notes: "Choose a channel 3 profile made without a boost pedal, since Bellamy plugged straight in. A profile made with several mics blended is closer to the record than a single close mic." },
+        { position: 3, block_name: "Single Delay", block_category: "Delay", original_gear: "Line 6 Echo Pro (parallel, in the loop)", settings: { Time: 380, Feedback: 22, Mix: 12 }, notes: "DLY slot. Low for chords, higher for the solo." },
+        { position: 4, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Room mics in the multi-mic blend", settings: { Decay: 0.8, Predelay: 10, Mix: 12 }, notes: "REV slot. Short and quiet." },
+      ],
+      notes:
+        "Light comp, an unboosted Diezel profile, a quiet delay and a short room. No cab block, because the profile carries the cab.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Mix compression", settings: { Threshold: -20, Ratio: 2, Attack: 30, Release: 150, Mix: 0.35, Level: 0 }, notes: "Mixed in low. A high-gain amp already compresses, so this only evens out the chords." },
+        { position: 2, block_name: "Dizzy V4 Silver 3", block_category: "Amp", original_gear: "Diezel head (VH4 per secondary sources)", settings: { Drive: 6.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.5, MV: 5.0, Cut: 5.0 }, notes: "Fractal's model of the VH4's third channel. Moderate Drive, so the guitar stays clearer than the distorted bass in this song." },
+        { position: 3, block_name: "4x12 Solo 100", block_category: "Cab", original_gear: "Soldano cabinet", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "A Soldano 4x12, matching the cab Bellamy names. If you have the slots, blend a second and third mic, since the record used many." },
+        { position: 4, block_name: "Digital Mono", block_category: "Delay", original_gear: "Line 6 Echo Pro (parallel, in the loop)", settings: { Time: 380, Feedback: 0.22, Mix: 0.12 }, notes: "After the cab. Low for chords; raise the mix for the solo. For true parallel routing, put it on its own row at full wet." },
+        { position: 5, block_name: "Room", block_category: "Reverb", original_gear: "Room mics in the multi-mic blend", settings: { Mix: 0.12, Decay: 0.8, Predelay: 10 }, notes: "Short and quiet, for the room part of the mic blend." },
+      ],
+      notes:
+        "Comp, Dizzy V4 channel 3, Soldano cab, delay and a short room. Fractal's grid lets you run the delay on a parallel row, which is how Bellamy describes the Echo Pro.",
+    },
+    tonex: {
+      chain_blocks: [
+        {
+          position: 1,
+          block_name: "Search ToneNET for 'Diezel VH4' or 'Diezel VH4 Channel 3'",
+          block_category: "Tone Model",
+          original_gear: "Diezel head into a Soldano cabinet, guitar straight in",
+          settings: {},
+          notes:
+            "Choose a channel 3 capture without a boost pedal, at medium-high gain. Very high-gain captures will blur the chorus chords. A capture with the cab included is fine.",
+        },
+      ],
+      notes:
+        "TONEX supplies the amp and cab. Add a quiet delay after it, about 380 ms, and raise it for the solo. A short room reverb at low level finishes it.",
     },
   },
   is_editorial: true,

@@ -1,8 +1,8 @@
 # Recipe Audit Report
 
-**Date:** 2026-11-25
-**Recipes:** 271
-**Clean (no errors, no warns):** 271
+**Date:** 2026-11-29
+**Recipes:** 275
+**Clean (no errors, no warns):** 275
 **Warn-only:** 0
 **With errors:** 0
 
@@ -16,8 +16,8 @@
 
 | Rule | Severity | Recipes failing | Description |
 | --- | --- | --- | --- |
-| `settings-outside-unverified-range` | info | 271 / 271 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
-| `katana-kemper-multidrive-default-off` | info | 31 / 271 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
+| `settings-outside-unverified-range` | info | 275 / 275 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
+| `katana-kemper-multidrive-default-off` | info | 31 / 275 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
 
 ---
 
@@ -98,6 +98,12 @@ Passes every rule.
 ### `bb-king-thrill-is-gone` — ✓ clean
 
 *B.B. King's Thrill Is Gone Blues Tone*
+
+Passes every rule.
+
+### `bellamy-hysteria-guitar` — ✓ clean
+
+*Muse's Hysteria Guitar Tone*
 
 Passes every rule.
 
@@ -1259,6 +1265,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `page-good-times-bad-times-riff` — ✓ clean
+
+*Led Zeppelin's Good Times Bad Times Riff and Leslie Solo Tone*
+
+Passes every rule.
+
 ### `page-heartbreaker-solo` — ✓ clean
 
 *Jimmy Page's Heartbreaker Solo Tone*
@@ -1382,6 +1394,12 @@ Passes every rule.
 ### `rossington-tuesdays-gone-lead` — ✓ clean
 
 *Rossington's Tuesday's Gone Lead Tone*
+
+Passes every rule.
+
+### `santana-black-magic-woman-lead` — ✓ clean
+
+*Santana's Black Magic Woman Lead Tone*
 
 Passes every rule.
 
@@ -1574,6 +1592,12 @@ Passes every rule.
 ### `tipton-painkiller-speed-metal` — ✓ clean
 
 *Judas Priest's Painkiller Speed-Metal Tone*
+
+Passes every rule.
+
+### `toro-welcome-to-the-black-parade-lead` — ✓ clean
+
+*My Chemical Romance's Welcome to the Black Parade Lead Tone*
 
 Passes every rule.
 
