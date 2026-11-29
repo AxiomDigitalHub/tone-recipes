@@ -51,6 +51,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // How we work was retired Nov 2026; the experiment page covers it.
+      { source: "/how-we-work", destination: "/experiment", permanent: true },
       {
         source: "/blog/marshall-jcm800-settings-guide",
         destination: "/blog/jcm800-settings-guide",
@@ -61,6 +63,10 @@ const nextConfig: NextConfig = {
         destination: "/platforms/quad_cortex",
         permanent: true,
       },
+      // Five pillars (src/lib/pillars.ts): the three retired pillar pages.
+      { source: "/guides/pedal-settings-guides", destination: "/guides/amp-settings-and-tone", permanent: true },
+      { source: "/guides/bedroom-and-home-recording", destination: "/guides/tone-troubleshooting", permanent: true },
+      { source: "/guides/artist-tone-recipes", destination: "/browse", permanent: true },
       {
         source: "/recipes",
         destination: "/browse",

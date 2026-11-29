@@ -43,7 +43,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/gear`, lastModified: launchDate, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/compare`, lastModified: contentRewriteDate, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/how-it-works`, lastModified: launchDate, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${baseUrl}/how-we-work`, lastModified: launchDate, changeFrequency: "monthly", priority: 0.5 },
     // The open-experiment running log — updated as stats regenerate.
     { url: `${baseUrl}/experiment`, lastModified: latestBlogDate, changeFrequency: "weekly", priority: 0.7 },
     { url: `${baseUrl}/request`, lastModified: launchDate, changeFrequency: "daily", priority: 0.7 },
@@ -59,13 +58,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Pillar hubs — topical authority anchors. Indexed at high priority since
     // they're the internal-linking backbone for every leaf tone-recipe post.
     { url: `${baseUrl}/guides`, lastModified: latestBlogDate, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/guides/artist-tone-recipes`, lastModified: latestBlogDate, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/guides/pedal-settings-guides`, lastModified: latestBlogDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/guides/amp-settings-and-tone`, lastModified: latestBlogDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/guides/modeler-mastery`, lastModified: latestBlogDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/guides/signal-chain-fundamentals`, lastModified: latestBlogDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/guides/worship-guitar`, lastModified: latestBlogDate, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/guides/bedroom-and-home-recording`, lastModified: latestBlogDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/guides/tone-troubleshooting`, lastModified: latestBlogDate, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/privacy`, lastModified: launchDate, changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/affiliate-disclosure`, lastModified: contentRewriteDate, changeFrequency: "yearly", priority: 0.3 },

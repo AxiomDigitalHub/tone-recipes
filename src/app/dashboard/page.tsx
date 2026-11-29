@@ -12,6 +12,7 @@ import type { ToneRecipe, Platform } from "@/types/recipe";
 import { TIERS } from "@/lib/permissions";
 import { classifyTonePersonality, getTimeGreeting } from "@/lib/tone-personality";
 import { track } from "@/lib/analytics";
+import { Check } from "lucide-react";
 import { LpArt, monogramFor } from "@/components/v3/LpArt";
 
 const PLATFORM_LABELS: Record<string, string> = {
@@ -175,9 +176,10 @@ export default function DashboardOverview() {
   const heroSong = heroRecipe ? getSongBySlug(heroRecipe.song_slug) : undefined;
   const heroArtist = heroSong ? getArtistBySlug(heroSong.artist_slug) : undefined;
 
-  const displayName =
-    user?.displayName ?? user?.email?.split("@")[0] ?? "there";
-  const greeting = `${hydrated ? getTimeGreeting() : "Welcome back"}, ${displayName}`;
+  const displayName = user?.displayName ?? user?.email?.split("@")[0];
+  const greetingLead = hydrated ? getTimeGreeting() : "Welcome back";
+  // Signed out there is no name; "Good night, there" read oddly.
+  const greeting = displayName ? `${greetingLead}, ${displayName}` : greetingLead;
   const tierLabel = user ? TIERS[user.role]?.label ?? "Free" : "Free";
   const isPaid =
     user?.role === "premium" ||
@@ -229,7 +231,7 @@ export default function DashboardOverview() {
           <p className="dashboard-greeting-dek">
             You&apos;re a{" "}
             <span className="dashboard-personality">{personality.label}</span>
-            {" — "}
+            {". "}
             {personality.description}
           </p>
         ) : (
@@ -270,7 +272,7 @@ export default function DashboardOverview() {
                 <em>{heroArtist.name}</em>
                 {heroSong?.album && (
                   <>
-                    {" — "}
+                    {", "}
                     <span>{heroSong.album}</span>
                   </>
                 )}
@@ -318,7 +320,7 @@ export default function DashboardOverview() {
                   className={`dashboard-activation-step ${step.done ? "is-done" : ""}`}
                 >
                   <span className="dashboard-activation-mark" aria-hidden>
-                    {step.done ? "●" : "○"}
+                    {step.done && <Check className="h-3 w-3" strokeWidth={2.5} />}
                   </span>
                   <span className="dashboard-activation-label">{step.label}</span>
                   {!step.done && (

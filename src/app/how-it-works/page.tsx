@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/how-it-works" },
-  title: "How Fader & Knob works — tone recipes, every modeler",
+  title: "How Fader & Knob works: tone recipes, every modeler",
   description:
     "We chase the original gear, map the signal chain, and translate it to every major modeler. Helix, Quad Cortex, TONEX, Fractal, Kemper, pedalboard. The numbers are the product.",
   openGraph: {
     title: "How Fader & Knob works",
-    description: "Tone recipes — chase, map, translate. Every modeler.",
+    description: "Tone recipes: chase, map, translate. Every modeler.",
     type: "website",
   },
 };
@@ -123,19 +123,12 @@ export default function HowItWorksPage() {
           <p style={{ marginTop: 24, fontSize: 14, color: "var(--ink-muted)" }}>
             Curious who&apos;s behind this? Mostly an AI, and we say so.{" "}
             <Link
-              href="/how-we-work"
-              style={{ color: "var(--amber-2)", textDecoration: "underline" }}
-            >
-              How we work
-            </Link>{" "}
-            explains the machine, and{" "}
-            <Link
               href="/experiment"
               style={{ color: "var(--amber-2)", textDecoration: "underline" }}
             >
-              the experiment
+              The experiment
             </Link>{" "}
-            shows the running record.
+            explains the machine and keeps the running record.
           </p>
         </section>
       </section>

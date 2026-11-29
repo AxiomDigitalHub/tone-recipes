@@ -1,34 +1,26 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getAllPlatforms } from "@/lib/data/platforms";
+import { getAllPlatforms, platformModelName } from "@/lib/data/platforms";
 import { collectionPageJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = {
-  title: "Platforms — Fader & Knob",
+  title: "Modeler platforms: Helix, Quad Cortex, TONEX and more",
   description:
     "Every recipe ports to Helix, Quad Cortex, TONEX, Fractal Axe-Fx, Kemper, Boss Katana, and pedalboard. Pick your modeler.",
   alternates: { canonical: "/platforms" },
   openGraph: {
-    title: "Platforms — Fader & Knob",
+    title: "Platforms | Fader & Knob",
     description: "Recipes for every major modeler. Helix, Quad Cortex, TONEX, Fractal, Kemper, Katana.",
     type: "website",
   },
 };
 
-const HUE_BY_PLATFORM: Record<string, number> = {
-  helix: 1,
-  quad_cortex: 4,
-  tonex: 6,
-  fractal: 3,
-  kemper: 5,
-  katana: 2,
-};
 
 export default function PreviewPlatformsIndex() {
   const platforms = getAllPlatforms();
 
   const collectionLd = collectionPageJsonLd({
-    name: "Platforms — Fader & Knob",
+    name: "Platforms | Fader & Knob",
     description:
       "Every recipe ports to Helix, Quad Cortex, TONEX, Fractal, Kemper, Boss Katana, and pedalboard. Pick your modeler.",
     url: "https://faderandknob.com/platforms",
@@ -54,9 +46,6 @@ export default function PreviewPlatformsIndex() {
         </div>
 
         <header className="archive-masthead archive-masthead-tight">
-          <div className="recipe-issue">
-            <span className="pill">Platforms</span>
-          </div>
           <h1 className="recipe-title display">
             Built for the rig <em>you already own</em>
           </h1>
@@ -66,24 +55,20 @@ export default function PreviewPlatformsIndex() {
           </p>
         </header>
 
-        <div className="platforms-grid">
-          {platforms.map((p, i) => {
-            const hue = HUE_BY_PLATFORM[p.id] ?? ((i % 6) + 1);
+        {/* Brand and model only, like the "Learn your platform" tiles on
+            the blog. The whole tile is the link. */}
+        <div className="fk-learn-logos fkp-platform-tiles">
+          {platforms.map((p) => {
+            const model = platformModelName(p);
             return (
               <Link
                 key={p.id}
                 href={`/platforms/${p.id}`}
-                className={`platform-card lp-hue-${hue}`}
+                className="fk-learn-logo r-lg fkp-platform-tile"
+                aria-label={`${p.manufacturer} ${model}`}
               >
-                <span className="platform-card-stripe" aria-hidden="true" />
-                <div className="platform-card-meta">
-                  <span className="platform-card-mfr">{p.manufacturer}</span>
-                </div>
-                <h3 className="platform-card-name">{p.label}</h3>
-                <p className="platform-card-tagline">{p.tagline}</p>
-                <span className="platform-card-cta">
-                  Open the manual <span aria-hidden="true">→</span>
-                </span>
+                <span className="fkp-platform-brand" aria-hidden="true">{p.manufacturer}</span>
+                <span className="fk-learn-wordmark" aria-hidden="true">{model}</span>
               </Link>
             );
           })}

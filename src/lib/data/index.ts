@@ -7522,7 +7522,7 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "frusciante-under-the-bridge-clean",
     created_at: "2026-03-19",
     description:
-      "One of the most beautiful clean guitar tones in rock. The intro to Under the Bridge is Frusciante alone, playing delicate chord voicings on the neck pickup of a 1962 Stratocaster through a clean Marshall with a touch of chorus. The tone is warm, round, and shimmering, with the CE-1 chorus adding subtle movement that keeps the sound alive and breathing. The neck pickup is essential: it provides the full, rounded character that makes this tone so inviting. The Marshall is run clean at low volume, a departure from the typical cranked Marshall approach.",
+      "One of the most beautiful clean guitar tones in rock. The intro to Under the Bridge is Frusciante alone, playing delicate chord voicings with a light touch. Engineer Brendan O'Brien says it was recorded after the rest of the song, through a small Music Man or Fender combo, a Neumann U 87, a Neve preamp and an LA-2A that was still set up for acoustic guitar, which is why it sounds so compressed. The tone is warm, round and close.",
     tone_context: "intro",
     guitar_specs: {
       body_type: "solid",
@@ -7534,93 +7534,94 @@ export const toneRecipes: ToneRecipe[] = [
       tuning: "standard",
       string_gauge: ".010-.046",
       notable_mods:
-        "1962 Stratocaster with stock single-coils. The neck pickup is key for the warm, round clean tone of the intro. Vintage-spec single-coils have a lower output and a sweeter, more articulate character than modern replacements.",
+        "Frusciante said in 1991 that a Stratocaster, which he called a '58, was his main guitar on the album, with his Fender Jaguar used for solos and overdubs. The intro was a later overdub and is often credited to the Jaguar; that is not confirmed. This recipe uses a Strat neck pickup, which gives the warm, round clean tone of the intro.",
     },
     signal_chain: [
       {
         position: 1,
         category: "effect",
-        subcategory: "chorus",
+        subcategory: "compressor",
         gear_slug: null,
-        gear_name: "Boss CE-1 Chorus Ensemble",
+        gear_name: "Teletronix LA-2A (studio compressor)",
         icon_type: "large_format",
         icon_color: "#7c3aed",
         is_in_effects_loop: false,
-        settings: { Rate: 3, Depth: 6 },
+        settings: { "Peak Reduction": 50, Gain: 40 },
         notes:
-          "The CE-1 is the original Boss chorus pedal, a large floor unit with both chorus and vibrato modes. It adds a subtle, warm shimmer that gives the clean tone its signature movement. Rate is slow to avoid obvious warbling; depth is moderate for noticeable but not overwhelming modulation. The CE-1 also adds a slight coloration and warmth from its preamp stage.",
+          "The squash on the intro is studio compression, not a pedal. O'Brien says the LA-2A was left as it had been set for acoustic guitar, so the part came out over-compressed. On the session it sat after the mic and preamp; in a modeler, a compressor block in front of the amp is the nearest thing. The settings are ours. No chorus pedal is documented on the intro.",
       },
       {
         position: 2,
         category: "preamp",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Marshall Major 200W",
-        icon_type: "marshall_head",
+        gear_name: "Small Music Man or Fender combo",
+        icon_type: "fender_combo",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: {
           Volume: 3,
-          Treble: 7,
-          Mid: 5,
+          Treble: 6,
           Bass: 4,
-          Presence: 6,
         },
         notes:
-          "Running the Marshall clean at low volume is the key here. The 200-watt Marshall Major has enormous headroom, meaning it stays clean even at moderate volumes. Volume at 3 keeps the amp well below breakup. Treble is pushed higher than usual to maintain clarity and sparkle on the clean tone. Bass is kept moderate to avoid muddiness with the neck pickup.",
+          "O'Brien remembers a little Music Man amp or a little Fender for the intro and is not sure which. The Marshalls Frusciante used for the album's basic tracks, a guitar head and a bass head, are not what you hear here. A small Fender-style combo kept clean is our starting point; the settings are not documented.",
       },
       {
         position: 3,
         category: "cabinet",
         subcategory: null,
-        gear_slug: "marshall-4x12-greenback",
-        gear_name: "Marshall 4x12 Cabinet (Greenback)",
-        icon_type: "cab_4x12",
+        gear_slug: null,
+        gear_name: "Built-in combo speaker",
+        icon_type: "cab_1x12",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The Greenback 4x12 adds warmth and body even at clean settings. The speaker's natural midrange character complements the Stratocaster's neck pickup, filling out the lower-mid frequencies.",
+          "A small combo's own speaker. The size and make are not documented. A single 12 keeps the low end modest and the chords clear.",
       },
       {
         position: 4,
         category: "wet_effect",
         subcategory: "reverb",
         gear_slug: null,
-        gear_name: "Room Reverb (The Mansion natural ambience)",
+        gear_name: "Room reverb",
         icon_type: "large_format",
         icon_color: "#7c3aed",
         is_in_effects_loop: true,
         settings: { Decay: 1.5, Mix: 20 },
         notes:
-          "Blood Sugar Sex Magik was recorded at The Mansion in Los Angeles. The large rooms provided a natural reverb that is integral to the spacious, breathing quality of the clean guitar tone. A subtle room reverb recreates this ambient character.",
+          "The album was recorded at The Mansion in Los Angeles, but the intro was a later overdub and we have no source for the room. A short, quiet room reverb keeps the part from sounding dry.",
       },
       {
         position: 5,
         category: "microphone",
         subcategory: null,
-        gear_slug: "shure-sm57",
-        gear_name: "Shure SM57",
-        icon_type: "sm57",
+        gear_slug: "neumann-u87",
+        gear_name: "Neumann U 87",
+        icon_type: "condenser",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
-        settings: { Position: "slightly off-axis" },
+        settings: { Position: "a short distance back from the speaker" },
         notes:
-          "Slightly off-axis to soften the high end and capture a warmer, more rounded clean tone. Blood Sugar Sex Magik was recorded in a mansion (The Mansion), and the room ambience contributes to the spacious feel of the recording.",
+          "O'Brien names a Neumann U 87 into a Neve preamp and the LA-2A. The mic position is not documented. A condenser a little back from the speaker gives the full, open sound of the intro.",
       },
     ],
     original_gear: {
       guitar:
-        "1962 Fender Stratocaster, neck pickup, stock single-coils, standard tuning",
-      effects: ["Boss CE-1 Chorus Ensemble (chorus mode, subtle)"],
-      amp: "Marshall Major 200W (clean, low volume)",
-      cabinet: "Marshall 4x12 with Celestion Greenbacks",
-      microphone: "Shure SM57 (slightly off-axis)",
+        "Fender Stratocaster, neck pickup, standard tuning (the intro is often credited to his Fender Jaguar, not confirmed)",
+      effects: ["None documented on the intro (the compression is a studio LA-2A)"],
+      amp: "Small Music Man or Fender combo (the engineer is unsure which)",
+      cabinet: "Built-in combo speaker",
+      microphone: "Neumann U 87 into a Neve preamp and an LA-2A",
       other_notes:
-        "Blood Sugar Sex Magik was produced by Rick Rubin and recorded at The Mansion in Los Angeles. The natural room reverb of the mansion contributes to the spacious, ambient quality of the guitar tone. Frusciante's light touch and fingerpicking technique are as important as the gear for this intro.",
+        "Blood Sugar Sex Magik was produced by Rick Rubin and recorded at The Mansion in Los Angeles. For the album's basic tracks Frusciante says he used two Marshalls, a guitar head and a bass head, with a DOD stereo chorus as a splitter; he names no models. The intro was recorded separately. His light touch and fingerpicking matter as much as the gear.",
     },
-    tags: ["alternative", "clean", "chorus", "funk-rock", "frusciante", "rock"],
+    tags: ["alternative", "clean", "fingerstyle", "funk-rock", "frusciante", "rock"],
     sources: [
+      "https://www.musicradar.com/news/brendan-obrien-red-hot-chili-peppers-john-frusciante",
+      "https://invisible-movement.net/press/1991-10-guitarplayer",
+      "https://invisible-movement.net/press/1991-11-guitarworld",
       "https://equipboard.com/pros/john-frusciante",
     ],
     platform_translations: {
@@ -7638,17 +7639,18 @@ export const toneRecipes: ToneRecipe[] = [
           {
             position: 3,
             block_name: "Chorus CE-1",
+            enabled: false,
             block_category: "Modulation",
-            original_gear: "Boss CE-1 Chorus Ensemble",
+            original_gear: "Chorus (not documented on the intro)",
             settings: { Speed: 3.0, Depth: 6.0, Mix: 50 },
             notes:
-              "The 70s Chorus captures the warm analog character of vintage chorus pedals. Keep the speed low and depth moderate for a subtle shimmer rather than obvious modulation.",
+              "Off by default. No chorus is documented on the intro. Switch it on if you want movement for the later sections of the song; keep the speed low and the depth moderate.",
           },
           {
             position: 4,
-            block_name: "Brit Plexi Brt",
+            block_name: "US Deluxe Nrm",
             block_category: "Amp",
-            original_gear: "Marshall Major 200W",
+            original_gear: "Small Music Man or Fender combo",
             settings: {
               Drive: 3.0,
               Bass: 4.0,
@@ -7664,29 +7666,29 @@ export const toneRecipes: ToneRecipe[] = [
               "Ch Vol": 5.0,
             },
             notes:
-              "Helix doesn't have a Marshall Major model. The Brit Plexi Brt set to very low gain approximates the clean Marshall tone. Keep Drive low for pristine cleans. The treble push is important for maintaining sparkle.",
+              "US Deluxe Nrm is Helix's Fender Deluxe Reverb, standing in for the small Fender or Music Man combo the engineer remembers. Keep Drive low for a clean tone and let the compressor do the squashing.",
           },
           {
             position: 5,
-            block_name: "4x12 Greenback 25",
+            block_name: "1x12 US Deluxe",
             block_category: "Cab",
-            original_gear: "Marshall 4x12 Greenback",
+            original_gear: "Built-in combo speaker",
             settings: { Mic: 5, Distance: 1, Position: 0.49, Angle: 0, LowCut: 19.9, HighCut: 16000, Level: 0, Pan: 0.5, Delay: 0 },
             notes:
-              "Pull the mic distance back slightly for a warmer, more ambient capture that suits the clean tone. The Greenback cab adds warmth and body.",
+              "A single 12-inch combo speaker. Pull the mic back slightly for a warmer, more open capture.",
           },
           {
             position: 6,
             block_name: "Glitz",
             block_category: "Reverb",
-            original_gear: "Room reverb (The Mansion)",
+            original_gear: "Room reverb",
             settings: { Mix: 20, Decay: 1.5, LowCut: 125, HighCut: 6500, "Pre Delay": 20 },
             notes:
-              "A room reverb recreates the natural ambience of The Mansion where BSSM was recorded. Keep the mix subtle for a breathing, spacious quality.",
+              "A short room reverb so the part does not sound dry. Keep the mix low.",
           },
         ],
         notes:
-          "This is a simple, elegant patch. The focus is on the clean amp tone, subtle chorus, and room reverb recreating The Mansion's natural ambience. Use the neck pickup and play with a light touch.",
+          "A simple patch: compressor working hard, clean small Fender combo, a little room. The chorus is there but off, since none is documented on the intro. Use the neck pickup and play with a light touch.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -7696,22 +7698,23 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor (light)",
             settings: { Threshold: -36, Ratio: 2, Attack: 60, Release: 900, Mix: 70, Level: 0 },
-            notes: "Light parallel comp evens out the fingerpicked dynamics — Frusciante's light touch needs gentle help.",
+            notes: "Light parallel comp evens out the fingerpicked dynamics. Frusciante's light touch needs gentle help.",
           },
           {
             position: 2,
             block_name: "CE-1",
+            enabled: false,
             block_category: "Modulation",
-            original_gear: "Boss CE-1 Chorus Ensemble",
+            original_gear: "Chorus (not documented on the intro)",
             settings: { Rate: 3.0, Depth: 6.0 },
             notes:
-              "The QC's CE-1 model if available, or use a generic analog chorus. Subtle settings for warm shimmer.",
+              "Off by default. No chorus is documented on the intro. Use any analog chorus at subtle settings if you want movement later in the song.",
           },
           {
             position: 3,
-            block_name: "Search Cortex Cloud for 'Marshall Major' capture",
+            block_name: "US DLX 64",
             block_category: "Amp",
-            original_gear: "Marshall Major 200W",
+            original_gear: "Small Music Man or Fender combo",
             settings: {
               Gain: 2.5,
               Bass: 4.0,
@@ -7721,13 +7724,13 @@ export const toneRecipes: ToneRecipe[] = [
               Master: 5.0,
             },
             notes:
-              "If a Marshall Major model is not available, use a Plexi model set very clean. The key is low gain with pushed treble for sparkle. Search Cortex Cloud for clean Marshall captures.",
+              "A Deluxe Reverb model stands in for the small Fender or Music Man combo. Low gain, clean. A Cortex Cloud capture of a small Music Man combo is worth trying too.",
           },
           {
             position: 4,
-            block_name: "4x12 Green",
+            block_name: "1x12 US Deluxe",
             block_category: "Cab",
-            original_gear: "Marshall 4x12 Greenback",
+            original_gear: "Built-in combo speaker",
             settings: { Mic: "SM57", Distance: "3 inches" },
             notes:
               "Slightly pulled back mic for a warmer clean capture.",
@@ -7736,20 +7739,20 @@ export const toneRecipes: ToneRecipe[] = [
             position: 5,
             block_name: "Room",
             block_category: "Reverb",
-            original_gear: "Room reverb (The Mansion)",
+            original_gear: "Room reverb",
             settings: { Decay: 1.5, Mix: 20 },
             notes:
-              "Subtle room reverb emulates The Mansion's natural ambience where BSSM was recorded.",
+              "Subtle room reverb so the part does not sound dry.",
           },
         ],
         notes:
-          "Comp → CE-1 → Marshall capture → Greenback → room reverb. Frusciante's light fingerpicking technique on the Strat neck pickup is the key.",
+          "Comp → chorus (off) → small Fender combo → 1x12 → room reverb. Frusciante's light fingerpicking technique on the Strat neck pickup is the key.",
       },
       tonex: {
         chain_blocks: [
-          { position: 1, block_name: "Search ToneNET for 'Marshall Major' or 'Marshall clean'", block_category: "Tone Model", original_gear: "Marshall Major 200W", settings: {}, notes: "Search ToneNET for a clean Marshall Tone Model capture. The Marshall Major 200W at low volume produces a pristine clean tone. Alternatively, search for 'Frusciante' or 'RHCP' captures." },
+          { position: 1, block_name: "Search ToneNET for 'Fender Deluxe Reverb clean' or 'Music Man clean'", block_category: "Tone Model", original_gear: "Small Music Man or Fender combo", settings: {}, notes: "Search ToneNET for a clean small Fender combo, such as a Deluxe Reverb or Princeton, or a clean Music Man combo. The engineer remembers one or the other on the intro." },
         ],
-        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a clean Marshall capture. The Boss CE-1 chorus is not available in TONEX — use TONEX Pedal's built-in Modulation (chorus) at subtle settings, or an external chorus pedal. TONEX Pedal users: add the built-in Reverb for room ambience. Frusciante's light touch and fingerpicking technique on the Strat neck pickup are as important as the gear.",
+        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a clean small Fender or Music Man combo. Use the built-in Compressor firmly; the squash on the intro came from a studio LA-2A. No chorus is documented on the intro. TONEX Pedal users: add a little built-in Reverb. Frusciante's light touch and fingerpicking on the neck pickup do the rest.",
       },
       katana: {
         chain_blocks: [
@@ -7757,7 +7760,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 1,
             block_name: "Clean",
             block_category: "Amp Type",
-            original_gear: "Marshall Major 200W",
+            original_gear: "Small Music Man or Fender combo",
             settings: {
               Gain: 3,
               Volume: 5,
@@ -7767,29 +7770,30 @@ export const toneRecipes: ToneRecipe[] = [
               Presence: 6,
             },
             notes:
-              "The Katana's Clean channel excels at this. It has plenty of headroom for pristine cleans. Push the treble for sparkle on the neck pickup.",
+              "The Clean channel stands in for the small Fender or Music Man combo. Keep the gain low and the treble moderate on the neck pickup.",
           },
           {
             position: 2,
             block_name: "Chorus",
+            enabled: false,
             block_category: "Mod",
-            original_gear: "Boss CE-1 Chorus Ensemble",
+            original_gear: "Chorus (not documented on the intro)",
             settings: { Rate: 3, Depth: 6 },
             notes:
-              "The built-in Boss chorus effects (CE-1 available via Tone Studio) are some of the best digital recreations. Keep the rate slow and depth moderate for warm shimmer.",
+              "Off by default. No chorus is documented on the intro. If you want movement later in the song, keep the rate slow and the depth moderate.",
           },
           {
             position: 3,
             block_name: "Spring",
             block_category: "Reverb",
-            original_gear: "Room reverb (The Mansion)",
+            original_gear: "Room reverb",
             settings: { Level: 20 },
             notes:
-              "Add spring or room reverb via Boss Tone Studio for the ambient quality of The Mansion recording space.",
+              "Add a little room reverb via Boss Tone Studio so the part does not sound dry.",
           },
         ],
         notes:
-          "The Katana's Clean channel excels at this. Add chorus and reverb for the spacious Mansion ambience. Push the treble for sparkle on the neck pickup.",
+          "Clean channel, a firm compressor if you have one in front, and a little room reverb. The chorus is off by default. Use the neck pickup and a light touch.",
       },
       kemper: {
         chain_blocks: [
@@ -7804,44 +7808,45 @@ export const toneRecipes: ToneRecipe[] = [
           {
             position: 2,
             block_name: "Vintage Chorus",
+            enabled: false,
             block_category: "Stomp",
-            original_gear: "Boss CE-1 Chorus Ensemble",
+            original_gear: "Chorus (not documented on the intro)",
             settings: { Rate: 3.0, Depth: 6.0 },
             notes:
-              "Slot B. Kemper's Vintage Chorus emulates the bucket-brigade chorus of the 1970s CE-1 era.",
+              "Slot B. Off by default. No chorus is documented on the intro.",
           },
           {
             position: 3,
-            block_name: "Search Rig Exchange for 'Marshall Clean'",
+            block_name: "Search Rig Exchange for 'Deluxe Reverb clean' or 'Music Man clean'",
             block_category: "Profile",
-            original_gear: "Marshall Major 200W",
+            original_gear: "Small Music Man or Fender combo",
             settings: { Gain: 2.5, Bass: 4.0, Middle: 5.0, Treble: 7.0, Presence: 6.0 },
             notes:
-              "Search Rig Exchange for clean Marshall profiles. With Liquid Profiling, select a Marshall tone stack.",
+              "Search Rig Exchange for a clean small Fender combo or a clean Music Man combo. With Liquid Profiling, select a Fender tone stack.",
           },
           {
             position: 4,
             block_name: "Natural Reverb",
             block_category: "Reverb",
-            original_gear: "Room reverb (The Mansion)",
+            original_gear: "Room reverb",
             settings: { Decay: 1.5, Predelay: 20, Mix: 20 },
             notes:
-              "REV slot. Natural Reverb subtle to recreate The Mansion's natural ambience.",
+              "REV slot. Natural Reverb, subtle, so the part does not sound dry.",
           },
         ],
         notes:
-          "Kemper profiles include the cab. Comp → chorus → clean Marshall profile → natural reverb.",
+          "Kemper profiles include the cab. Comp → chorus (off) → clean small-combo profile → natural reverb.",
       },
       fractal: {
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compressor (light)", settings: { Threshold: -36, Ratio: 2, Attack: 60, Release: 900, Mix: 0.7, Level: 0 }, notes: "Light parallel comp for fingerpicked dynamics." },
-          { position: 2, block_name: "Japan CE-2", block_category: "Modulation", original_gear: "Boss CE-1 Chorus Ensemble", settings: { Speed: 3.0, Depth: 6.0, Mix: 0.5 }, notes: "Japan CE-2 captures the warm analog character of vintage chorus pedals." },
-          { position: 3, block_name: "Plexi 100W High", block_category: "Amp", original_gear: "Marshall Major 200W", settings: { Drive: 2.5, Bass: 4.0, Mid: 5.0, Treble: 7.0, Presence: 6.0, MV: 5.0 }, notes: "Plexi 100W High at low gain approximates clean Marshall Major. Treble push for sparkle." },
-          { position: 4, block_name: "4x12 Green 25W", block_category: "Cab", original_gear: "Marshall 4x12 Greenback", settings: { Mic: "57 Dynamic", Distance: 3.0, LowCut: 80, HighCut: 9500, Level: 0 }, notes: "Greenback cab pulled back for warm clean capture." },
-          { position: 5, block_name: "London Plate", block_category: "Reverb", original_gear: "Room reverb (The Mansion)", settings: { Mix: 0.20, Decay: 1.5, Predelay: 20 }, notes: "Room/plate hybrid for The Mansion's natural ambience." },
+          { position: 2, block_name: "Japan CE-2", block_category: "Modulation", enabled: false, original_gear: "Chorus (not documented on the intro)", settings: { Speed: 3.0, Depth: 6.0, Mix: 0.5 }, notes: "Off by default. No chorus is documented on the intro." },
+          { position: 3, block_name: "Deluxe Verb Normal", block_category: "Amp", original_gear: "Small Music Man or Fender combo", settings: { Drive: 2.5, Bass: 4.0, Mid: 5.0, Treble: 6.0, MV: 5.0 }, notes: "Deluxe Verb Normal stands in for the small Fender or Music Man combo. Low gain, clean." },
+          { position: 4, block_name: "1x12 Deluxe", block_category: "Cab", original_gear: "Built-in combo speaker", settings: { Mic: "57 Dynamic", Distance: 3.0, LowCut: 80, HighCut: 9500, Level: 0 }, notes: "Single 12-inch combo speaker, mic pulled back for a warm clean capture." },
+          { position: 5, block_name: "London Plate", block_category: "Reverb", original_gear: "Room reverb", settings: { Mix: 0.20, Decay: 1.5, Predelay: 20 }, notes: "Short plate, low mix, so the part does not sound dry." },
           { position: 6, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Global brightness adjustment at chain end." },
         ],
-        notes: "Comp → CE-2 → Plexi → Greenback → London Plate → tilt EQ. Strat neck pickup, fingerpicked.",
+        notes: "Comp → chorus (off) → Deluxe Verb → 1x12 → London Plate → tilt EQ. Strat neck pickup, fingerpicked.",
       },
     },
     is_editorial: true,
@@ -9644,13 +9649,13 @@ export const toneRecipes: ToneRecipe[] = [
       body_type: "solid",
       model_name: "Fender Stratocaster (1961)",
       pickup_config: "SSS",
-      pickup_position: "neck",
+      pickup_position: "bridge+middle",
       string_count: 6,
       scale_length: "25.5",
       tuning: "standard",
       string_gauge: ".010-.046",
       notable_mods:
-        "A 1961 Fender Stratocaster with stock single-coil pickups. Knopfler primarily uses the neck pickup for the warm, round lead tone, switching to the bridge pickup for brighter rhythm parts. No modifications — the guitar is stock.",
+        "A 1961 Fender Stratocaster, which Knopfler says was basically the only guitar he played on the first album. He describes wedging its three-way selector into an in-between position for this sound. The guitar was bought stripped to bare wood and refinished red in late 1978, after the album sessions, and a DiMarzio FS-1 had replaced one of the original pickups.",
     },
     signal_chain: [
       {
@@ -9708,7 +9713,7 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     original_gear: {
       guitar:
-        "1961 Fender Stratocaster, neck pickup for leads, stock single-coils, .010-.046 strings, played with bare fingers (no pick)",
+        "1961 Fender Stratocaster, selector wedged between positions, .010-.046 strings, played with bare fingers (no pick)",
       effects: ["MXR Dyna Comp (light studio compression)"],
       amp: "Fender Vibrolux Reverb (clean)",
       cabinet: "Built-in 2x10 speakers",
@@ -9718,6 +9723,8 @@ export const toneRecipes: ToneRecipe[] = [
     },
     tags: ["rock", "classic-rock", "clean", "fingerpicking", "knopfler", "strat"],
     sources: [
+      "https://guitarworld.com/artists/mark-knopfler-discusses-his-61-strat-and-sultans-swing",
+      "https://guitar.com/guides/essential-guide/guitar-legends-mark-knopfler-the-guitarist-with-inimitable-touch/",
       "https://equipboard.com/pros/mark-knopfler",
       "https://www.guitar.com/news/gear-news/mark-knopfler-rig-rundown-dire-straits",
     ],
@@ -9815,11 +9822,11 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "EQ",
             original_gear: "Tilt EQ (global brightness)",
             settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 },
-            notes: "Global brightness adjustment. Vibrolux + Strat neck pickup is mellow; bump Tilt > 0.5 if your FRFR rig is too dark.",
+            notes: "Global brightness adjustment. Vibrolux + Strat is mellow; bump Tilt > 0.5 if your FRFR rig is too dark.",
           },
         ],
         notes:
-          "Knopfler's clean fingerstyle tone — a Dyna Comp default-on into a clean Vibrolux Reverb. NO drive pedals on the original recording (drives scaffolded but off). Bare fingers (no pick), neck pickup, dynamic right-hand control. The compression is the secret weapon.",
+          "Knopfler's clean fingerstyle tone — a Dyna Comp default-on into a clean Vibrolux Reverb. NO drive pedals on the original recording (drives scaffolded but off). Bare fingers (no pick), in-between pickup position, dynamic right-hand control. The compression is the secret weapon.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -9871,13 +9878,13 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Light comp into clean Vibrolux into a 2x10 + spring reverb. The QC's clean amp models shine here. The technique is everything — fingers not a pick, neck pickup, dynamic right hand.",
+          "Light comp into clean Vibrolux into a 2x10 + spring reverb. The QC's clean amp models shine here. The technique is everything — fingers not a pick, in-between pickup position, dynamic right hand.",
       },
       tonex: {
         chain_blocks: [
           { position: 1, block_name: "Search ToneNET for 'Fender Vibrolux' or 'Fender clean'", block_category: "Tone Model", original_gear: "Fender Vibrolux Reverb", settings: {}, notes: "Search ToneNET for a clean Fender Vibrolux Reverb Tone Model capture. The clean amp is the entire signal chain — Knopfler's fingerpicking technique is what creates the tone." },
         ],
-        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a clean Fender Vibrolux capture. Use TONEX Pedal's built-in Compressor for light compression if desired. The single most important element is Knopfler's fingerpicking technique — playing without a pick produces a warmer, softer attack. No amount of gear can replicate this without the technique. Strat neck pickup.",
+        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a clean Fender Vibrolux capture. Use TONEX Pedal's built-in Compressor for light compression if desired. The single most important element is Knopfler's fingerpicking technique — playing without a pick produces a warmer, softer attack. No amount of gear can replicate this without the technique. Strat in an in-between pickup position.",
       },
       katana: {
         chain_blocks: [
@@ -9950,7 +9957,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Kemper profiles include the cab, so no separate cab block is needed. Compressor → clean Vibrolux profile → spring reverb. Fingers not a pick, neck pickup.",
+          "Kemper profiles include the cab, so no separate cab block is needed. Compressor → clean Vibrolux profile → spring reverb. Fingers not a pick, in-between pickup position.",
       },
       fractal: {
         chain_blocks: [
@@ -9960,7 +9967,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 4, block_name: "Spring Reverb", block_category: "Reverb", original_gear: "Vibrolux spring tank", settings: { Mix: 0.18, Decay: 2.0, Predelay: 20 }, notes: "Subtle spring reverb to match the Vibrolux's onboard tank." },
           { position: 5, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Global brightness adjustment at chain end." },
         ],
-        notes: "Studio comp → clean Vibrato Lux → 1x12 Deluxe → spring reverb → tilt EQ. Strat neck pickup. Fingerpicking technique is essential.",
+        notes: "Studio comp → clean Vibrato Lux → 1x12 Deluxe → spring reverb → tilt EQ. Strat in an in-between pickup position. Fingerpicking technique is essential.",
       },
     },
     is_editorial: true,
@@ -9976,11 +9983,11 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "bb-king-thrill-is-gone",
     created_at: "2026-03-22",
     description:
-      "The most iconic blues guitar tone of all time. B.B. King's sound on The Thrill Is Gone is warm, vocal, and dripping with emotion: his ES-355 'Lucille' through a Fender Bassman, with no effects whatsoever. The semi-hollow body of the ES-355 provides natural resonance and sustain, while the Bassman's warm, fat overdrive (when pushed) or clean tone (at moderate volume) creates the perfect canvas for King's expressive vibrato and precise bending. Every note sings like a human voice.",
+      "The most iconic blues guitar tone of all time. B.B. King's sound on The Thrill Is Gone is warm, vocal, and dripping with emotion: his ES-355 'Lucille' through a Fender Twin Reverb, with no effects pedals. Mix's account of the 1969 session has the Twin miked with a Shure 57. The semi-hollow body of the ES-355 provides natural resonance and sustain, and the Twin's loud, clean headroom leaves room for King's vibrato and precise bending. Every note sings like a human voice.",
     tone_context: "full_song",
     guitar_specs: {
       body_type: "semi_hollow",
-      model_name: "Gibson ES-355 'Lucille'",
+      model_name: "Gibson ES-355 ('Lucille')",
       pickup_config: "HH",
       pickup_position: "neck",
       string_count: 6,
@@ -9988,7 +9995,7 @@ export const toneRecipes: ToneRecipe[] = [
       tuning: "standard",
       string_gauge: ".010-.044",
       notable_mods:
-        "B.B. King's 'Lucille' is an ES-355 with the f-holes filled to reduce feedback at high volume. Lighter strings (.010 gauge) for easy bending. The neck pickup provides the warm, round tone that is King's signature.",
+        "King called every guitar Lucille. In 1969 that was a standard ES-355 with f-holes; the sealed-body Lucille signature model did not arrive until 1980. MusicRadar reports the Varitone was engaged on this track. Lighter strings (.010 gauge) for easy bending. The neck pickup provides the warm, round tone that is King's signature.",
     },
     signal_chain: [
       {
@@ -10002,46 +10009,46 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { "Peak Reduction": 25, Gain: 6 },
         notes:
-          "B.B. King's studio recordings used light compression to smooth out his single-note lines and give each note a polished, consistent sustain. The LA-2A optical compressor is slow and transparent, adding warmth and evenness without squashing the dynamics. This contributes to the singing, vocal quality of each note.",
+          "No compressor is documented on this session; this block is our addition. Light optical compression evens out single-note lines and gives each note a consistent sustain without squashing the dynamics.",
       },
       {
         position: 2,
         category: "preamp",
         subcategory: null,
-        gear_slug: "fender-bassman",
-        gear_name: "Fender Bassman",
+        gear_slug: "fender-twin-reverb",
+        gear_name: "Fender Twin Reverb",
         icon_type: "fender_combo",
         icon_color: "#d4a574",
         is_in_effects_loop: false,
-        settings: { Volume: 6, Treble: 5, Bass: 6, Presence: 4 },
+        settings: { Volume: 5, Treble: 5, Middle: 6, Bass: 5 },
         notes:
-          "The Bassman is set for a warm, slightly driven tone. Not heavily overdriven — B.B. King's tone is cleaner than most blues players. The volume is moderate, letting the guitar's natural dynamics come through. The bass is slightly elevated for warmth, and the presence is backed off to keep the highs smooth and sweet.",
+          "Mix and MusicRadar both put this session on a Fender Twin Reverb. The settings King used are not documented; these are our starting point. The Twin stays clean at this volume, so the sustain comes from the guitar and the hands. Treble is held at 5 to keep the highs smooth and sweet.",
       },
       {
         position: 3,
         category: "wet_effect",
         subcategory: "reverb",
         gear_slug: null,
-        gear_name: "Spring Reverb (amp built-in)",
+        gear_name: "EMT plate reverb (studio)",
         icon_type: "large_format",
         icon_color: "#d4a574",
         is_in_effects_loop: false,
         settings: { Decay: 1.5, Mix: 20 },
         notes:
-          "A warm spring reverb adds depth and richness to B.B. King's single-note lines. The Thrill Is Gone recording has a lush studio ambience with orchestral backing. The reverb provides a warm, supportive bed that makes each note sing.",
+          "Mix reports that the only effects on the session were two EMT plate reverbs, one set to under a second of decay as a small-room sound. Nothing says the Twin's own spring was in use. A warm plate at a low mix gets the record's depth.",
       },
       {
         position: 4,
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Fender Bassman 4x10 Cabinet",
-        icon_type: "cab_1x12",
+        gear_name: "Twin Reverb 2x12 (built-in)",
+        icon_type: "cab_2x12",
         icon_color: "#d4a574",
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The Bassman's 4x10 speaker configuration provides a balanced, full-range tone. The multiple 10-inch speakers give more low-end coverage than a single 12 while maintaining clarity and definition.",
+          "The Twin Reverb is a 2x12 combo. Two 12-inch speakers give a wide, full clean tone with a firm low end. Which speakers were in the session amp is not documented.",
       },
       {
         position: 5,
@@ -10054,21 +10061,25 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "slightly off-axis" },
         notes:
-          "Standard studio miking. The Thrill Is Gone was recorded with orchestral backing, so the guitar sits in a larger mix. The tone is warm and present without being harsh.",
+          "Mix reports a Shure 57 on the Twin. The position is our starting point. The strings were overdubbed later, so the guitar sits in a larger mix. The tone is warm and present without being harsh.",
       },
     ],
     original_gear: {
       guitar:
-        "Gibson ES-355 'Lucille' (f-holes filled), neck pickup, .010-.044 strings",
-      effects: ["Studio compressor (LA-2A style, light)"],
-      amp: "Fender Bassman (moderate volume)",
-      cabinet: "Fender Bassman 4x10",
+        "Gibson ES-355 'Lucille', neck pickup, .010-.044 strings",
+      effects: ["None (studio EMT plate reverb only)"],
+      amp: "Fender Twin Reverb",
+      cabinet: "Twin Reverb 2x12 (built-in)",
       microphone: "Shure SM57",
       other_notes:
-        "B.B. King used no effects pedals. His entire sound comes from his fingers, his vibrato, and his bending technique. The 'butterfly vibrato' — a rapid, wide vibrato achieved by shaking the entire hand — is the most recognizable element of his tone. He also never played chords; every note was a single-line melody.",
+        "B.B. King used no effects pedals. His entire sound comes from his fingers, his vibrato, and his bending technique. The 'butterfly vibrato', a rapid, wide vibrato achieved by shaking the entire hand, is the most recognizable element of his tone. He also never played chords; every note was a single-line melody.",
     },
     tags: ["blues", "electric-blues", "clean", "warm", "bb-king", "vibrato"],
     sources: [
+      "https://www.mixonline.com/recording/classic-tracks-bb-kings-thrill-gone-365491",
+      "https://www.musicradar.com/news/5-songs-guitarists-need-to-hear-by-bb-king",
+      "https://tapeop.com/interviews/103/bill-szymczyk",
+      "https://www.guitarworld.com/gear/electric-guitars/what-kind-of-guitar-was-bb-king-lucille",
       "https://equipboard.com/pros/bb-king",
     ],
     platform_translations: {
@@ -10085,9 +10096,9 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             position: 3,
-            block_name: "Tweed Blues Nrm",
+            block_name: "US Double Nrm",
             block_category: "Amp",
-            original_gear: "Fender Bassman",
+            original_gear: "Fender Twin Reverb",
             settings: {
               Drive: 5.0,
               Bass: 6.0,
@@ -10103,24 +10114,24 @@ export const toneRecipes: ToneRecipe[] = [
               "Ch Vol": 6.0,
             },
             notes:
-              "The US Deluxe Normal is Helix's blackface Fender model. Set for warm, slightly driven tones. The Bassman is a similar Fender circuit. Keep the tone warm and avoid harsh highs.",
+              "US Double Nrm is Helix's Fender Twin Reverb, normal channel. Keep Drive low enough that the amp stays clean; the sustain comes from the guitar and the hands. Keep the tone warm and avoid harsh highs.",
           },
           {
             position: 4,
-            block_name: "4x10 Tweed P10R",
+            block_name: "2x12 Double C12N",
             block_category: "Cab",
-            original_gear: "Fender Bassman 4x10",
+            original_gear: "Twin Reverb 2x12",
             settings: { Mic: 5, Distance: 1, Position: 0.49, Angle: 0, LowCut: 19.9, HighCut: 16000, Level: 0, Pan: 0.5, Delay: 0 },
             notes:
-              "The 4x10 Tweed cab matches the Bassman's speaker configuration. Slightly pulled back mic for a warmer, smoother capture.",
+              "The Twin's own 2x12. Slightly pulled back mic for a warmer, smoother capture.",
           },
           {
             position: 5,
-            block_name: "Spring",
+            block_name: "Plate",
             block_category: "Reverb",
-            original_gear: "Spring reverb",
+            original_gear: "EMT plate (studio)",
             settings: { Mix: 20, Decay: 1.5, LowCut: 125, HighCut: 6500 },
-            notes: "Warm spring reverb adds depth and richness to the single-note blues lines.",
+            notes: "A warm plate at a low mix, after the EMT plates used on the session.",
           },
           {
             position: 6,
@@ -10132,7 +10143,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Light compression before the amp evens out dynamics for consistent, singing blues lines. Spring reverb adds depth, a gentle tilt EQ sets the global voicing. Focus on vibrato and bending.",
+          "Light compression before the amp evens out dynamics for consistent, singing blues lines. Plate reverb adds depth, a gentle tilt EQ sets the global voicing. Focus on vibrato and bending.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -10147,9 +10158,9 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             position: 3,
-            block_name: "US Bassman",
+            block_name: "US Twin Nrm",
             block_category: "Amp",
-            original_gear: "Fender Bassman",
+            original_gear: "Fender Twin Reverb",
             settings: {
               Gain: 5.0,
               Bass: 6.0,
@@ -10158,23 +10169,23 @@ export const toneRecipes: ToneRecipe[] = [
               Presence: 4.0,
               Master: 6.0,
             },
-            notes: "Warm, clean Fender tone. The QC's Bassman model is excellent.",
+            notes: "Warm, clean Fender tone. Pick the QC's Twin Reverb model and keep Gain low enough to stay clean.",
           },
           {
             position: 4,
-            block_name: "4x10 US",
+            block_name: "2x12 Twin",
             block_category: "Cab",
-            original_gear: "Fender Bassman 4x10",
+            original_gear: "Twin Reverb 2x12",
             settings: { Mic: "SM57", Distance: "2.5 inches" },
-            notes: "4x10 configuration for full, balanced bass tone.",
+            notes: "The Twin's 2x12 for a full, balanced clean tone.",
           },
           {
             position: 5,
-            block_name: "Spring",
+            block_name: "Plate",
             block_category: "Reverb",
-            original_gear: "Spring reverb",
+            original_gear: "EMT plate (studio)",
             settings: { Decay: 1.5, Mix: 20 },
-            notes: "Warm spring reverb for depth and richness.",
+            notes: "A warm plate at a low mix, after the EMT plates used on the session.",
           },
           {
             position: 6,
@@ -10186,13 +10197,13 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Light compressor before the Bassman for consistent dynamics, spring reverb for depth. The playing technique is everything.",
+          "Light compressor before the Twin for consistent dynamics, plate reverb for depth. The playing technique is everything.",
       },
       tonex: {
         chain_blocks: [
-          { position: 1, block_name: "Search ToneNET for 'Fender Bassman' or 'Bassman'", block_category: "Tone Model", original_gear: "Fender Bassman", settings: {}, notes: "Search ToneNET for a Fender Bassman Tone Model capture at moderate volume. B.B. King's warm, clean tone comes from the Bassman's natural warmth with the ES-355 neck humbucker." },
+          { position: 1, block_name: "Search ToneNET for 'Fender Twin Reverb' or 'Twin clean'", block_category: "Tone Model", original_gear: "Fender Twin Reverb", settings: {}, notes: "Search ToneNET for a clean Fender Twin Reverb Tone Model capture. B.B. King's warm, clean tone is the Twin's headroom with the ES-355 neck humbucker." },
         ],
-        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a Fender Bassman capture. Use TONEX Pedal's built-in Compressor for light compression and the built-in Reverb for depth. B.B. King used no effects pedals — his entire sound comes from his fingers, his butterfly vibrato, and his bending technique. The playing technique is everything.",
+        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a clean Fender Twin Reverb capture. Use TONEX Pedal's built-in Compressor for light compression and the built-in Reverb for depth. B.B. King used no effects pedals. His entire sound comes from his fingers, his butterfly vibrato, and his bending technique. The playing technique is everything.",
       },
       katana: {
         chain_blocks: [
@@ -10200,7 +10211,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 1,
             block_name: "Clean",
             block_category: "Amp Type",
-            original_gear: "Fender Bassman",
+            original_gear: "Fender Twin Reverb",
             settings: {
               Gain: 4,
               Volume: 6,
@@ -10210,7 +10221,7 @@ export const toneRecipes: ToneRecipe[] = [
               Presence: 4,
             },
             notes:
-              "The Katana's Clean channel with warm EQ settings approximates the Bassman's clean tone. Keep the gain low and the bass slightly elevated for warmth.",
+              "The Katana's Clean channel with warm EQ settings approximates the Twin Reverb's clean tone. Keep the gain low so the amp stays clean.",
           },
           {
             position: 2,
@@ -10222,15 +10233,15 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             position: 3,
-            block_name: "Spring",
+            block_name: "Plate",
             block_category: "Reverb",
-            original_gear: "Spring reverb",
+            original_gear: "EMT plate (studio)",
             settings: { Level: 20 },
-            notes: "Spring reverb adds warmth and depth to the blues tone.",
+            notes: "Plate reverb at a low level, after the EMT plates used on the session.",
           },
         ],
         notes:
-          "Clean channel with light compression and spring reverb. Use a humbucker guitar on the neck pickup. The playing technique is everything.",
+          "Clean channel with light compression and plate reverb. Use a humbucker guitar on the neck pickup. The playing technique is everything.",
       },
       kemper: {
         chain_blocks: [
@@ -10245,35 +10256,35 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             position: 2,
-            block_name: "Search Rig Exchange for 'Bassman'",
+            block_name: "Search Rig Exchange for 'Twin Reverb'",
             block_category: "Profile",
-            original_gear: "Fender Bassman",
+            original_gear: "Fender Twin Reverb",
             settings: { Gain: 5.0, Bass: 6.0, Middle: 5.0, Treble: 5.0 },
             notes:
-              "Search Rig Exchange for Fender Bassman profiles. Set for warm, slightly driven tones. With Liquid Profiling, select the Fender Bassman tone stack. Keep the tone warm and avoid harsh highs.",
+              "Search Rig Exchange for clean Fender Twin Reverb profiles. With Liquid Profiling, select the Fender Twin tone stack. Keep the tone warm and avoid harsh highs.",
           },
           {
             position: 3,
-            block_name: "Spring Reverb",
+            block_name: "Plate Reverb",
             block_category: "Reverb",
-            original_gear: "Spring reverb",
+            original_gear: "EMT plate (studio)",
             settings: { Decay: 1.5, Mix: 20 },
             notes:
-              "REV slot. Warm spring reverb adds depth and richness to single-note blues lines. The Kemper's Spring Reverb with Dripstone parameter provides authentic vintage character.",
+              "REV slot. A warm plate at a low mix, after the EMT plates used on the session.",
           },
         ],
         notes:
-          "Kemper profiles include the cab, so no separate cab block is needed. B.B. King used no effects pedals. His entire sound comes from his fingers, vibrato, and bending technique. The Kemper's warm Bassman profiles with subtle compression and spring reverb provide the perfect canvas for expressive blues playing.",
+          "Kemper profiles include the cab, so no separate cab block is needed. B.B. King used no effects pedals. His entire sound comes from his fingers, vibrato, and bending technique. A clean Twin Reverb profile with subtle compression and plate reverb provide the perfect canvas for expressive blues playing.",
       },
       fractal: {
         chain_blocks: [
           { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Studio LA-2A compressor", settings: { Level: 6.0, "Peak Reduction": 25 }, notes: "Light, transparent compression for smooth, consistent single-note lines. The LA-2A style comp adds warmth and sustain without squashing dynamics." },
-          { position: 2, block_name: "59 Bassguy", block_category: "Amp", original_gear: "Fender Bassman", settings: { Drive: 5.0, Bass: 6.0, Mid: 5.0, Treble: 5.0, Presence: 4.0, "MV": 6.0, }, notes: "Fractal's 59 Bassguy is the Fender Bassman model. Set for warm, slightly driven tones. Keep the tone warm and avoid harsh highs." },
-          { position: 3, block_name: "4x10 Tweed", block_category: "Cab", original_gear: "Fender Bassman 4x10", settings: { Mic: "57 Dynamic", Distance: 2.5 }, notes: "The 4x10 Tweed cab matches the Bassman's speaker configuration. Slightly pulled back mic for a warmer, smoother capture." },
-          { position: 4, block_name: "Tube Spring", block_category: "Reverb", original_gear: "Spring reverb", settings: { Mix: 20, Decay: 1.5 }, notes: "Warm spring reverb adds depth and richness to the single-note blues lines." },
+          { position: 2, block_name: "Double Verb", block_category: "Amp", original_gear: "Fender Twin Reverb", settings: { Drive: 5.0, Bass: 6.0, Mid: 5.0, Treble: 5.0, Presence: 4.0, "MV": 6.0, }, notes: "Double Verb is Fractal's Fender Twin Reverb model. Keep Drive low enough to stay clean. Keep the tone warm and avoid harsh highs." },
+          { position: 3, block_name: "2x12 Double C12N", block_category: "Cab", original_gear: "Twin Reverb 2x12", settings: { Mic: "57 Dynamic", Distance: 2.5 }, notes: "The Twin's own 2x12. Slightly pulled back mic for a warmer, smoother capture." },
+          { position: 4, block_name: "London Plate", block_category: "Reverb", original_gear: "EMT plate (studio)", settings: { Mix: 20, Decay: 1.5 }, notes: "A warm plate at a low mix, after the EMT plates used on the session." },
           { position: 5, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Tilt EQ (global voicing)", settings: { Tilt: 0.5, CenterFreq: 900, Level: 0 }, notes: "Global voicing for the warm ES-355 tone. Nudge above center to help single notes cut; below to tame harsh highs." },
         ],
-        notes: "Compressor into 59 Bassguy with Tube Spring reverb and a gentle tilt EQ for global voicing. Light, transparent compression for smooth, consistent single-note blues lines.",
+        notes: "Compressor into Double Verb with London Plate reverb and a gentle tilt EQ for global voicing. Light, transparent compression for smooth, consistent single-note blues lines.",
       },
     },
     is_editorial: true,
@@ -10587,20 +10598,20 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "morello-killing-in-the-name",
     created_at: "2026-03-22",
     description:
-      "Tom Morello's approach to guitar is unlike anyone else: he uses a simple rig — Les Paul, Marshall JCM800, Whammy pedal, and wah — but manipulates them in unconventional ways to create sounds that resemble turntables, synthesizers, and samples. On Killing in the Name, the core rhythm tone is a Les Paul through a cranked JCM800 for aggressive, tight palm-muted riffs. The Whammy and wah are used for the song's iconic solos and DJ-like scratching effects.",
+      "Tom Morello's approach to guitar is unlike anyone else: he uses a simple rig (a Telecaster, a Marshall JCM800, a Whammy pedal and a wah) but manipulates them in unconventional ways to create sounds that resemble turntables, synthesizers, and samples. On Killing in the Name, the core rhythm tone is his drop-D Telecaster through a cranked JCM800, doubled by a Les Paul overdub, for aggressive, tight palm-muted riffs. The Whammy and wah are used for the song's iconic solos and DJ-like scratching effects.",
     tone_context: "full_song",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Gibson Les Paul Standard ('Arm the Homeless')",
-      pickup_config: "HH",
+      model_name: "Fender Telecaster ('Sendero Luminoso')",
+      pickup_config: "SS",
       pickup_position: "bridge",
       string_count: 6,
-      scale_length: "24.75",
+      scale_length: "25.5",
       tuning: "drop_d",
       tuning_custom: "D-A-D-G-B-E",
       string_gauge: ".010-.046",
       notable_mods:
-        "Morello's 'Arm the Homeless' Les Paul has a killswitch installed — a toggle that cuts the signal instantly for rhythmic stuttering effects. The guitar also has an EMG active humbucker in the bridge position for a tight, hot output.",
+        "Morello says his Telecaster, the guitar he keeps in drop D, carried the riffs on the debut album, and that a Gibson Les Paul Standard was his overdub guitar and doubles the Tele on this song. The Telecaster is reported as a stock early-1980s model with its two original single-coils. Which pickup he used is not documented; bridge is our starting point.",
     },
     signal_chain: [
       {
@@ -10657,7 +10668,7 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     original_gear: {
       guitar:
-        "Gibson Les Paul ('Arm the Homeless'), bridge EMG humbucker, killswitch, Drop D tuning, .010-.046 strings",
+        "Fender Telecaster ('Sendero Luminoso'), stock single-coils, Drop D tuning, .010-.046 strings; a Gibson Les Paul Standard doubles it as an overdub",
       effects: [
         "Dunlop Cry Baby Wah",
         "DigiTech Whammy (various pitch settings)",
@@ -10670,6 +10681,8 @@ export const toneRecipes: ToneRecipe[] = [
     },
     tags: ["alternative-metal", "rap-rock", "aggressive", "whammy", "morello", "drop-d"],
     sources: [
+      "https://www.guitarworld.com/news/turns-out-tom-morello-used-a-les-paul-on-rage-against-the-machines-debut-album",
+      "https://en.wikipedia.org/wiki/Killing_in_the_Name",
       "https://equipboard.com/pros/tom-morello",
     ],
     platform_translations: {
@@ -10800,7 +10813,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
       tonex: {
         chain_blocks: [
-          { position: 1, block_name: "Search ToneNET for 'JCM800' or 'Marshall 2205'", block_category: "Tone Model", original_gear: "Marshall JCM800 2205", settings: {}, notes: "Search ToneNET for a cranked JCM800 Tone Model capture. The core rhythm tone is a Les Paul through a cranked Marshall — the aggressive, tight palm-muted riffs come from the amp's natural distortion." },
+          { position: 1, block_name: "Search ToneNET for 'JCM800' or 'Marshall 2205'", block_category: "Tone Model", original_gear: "Marshall JCM800 2205", settings: {}, notes: "Search ToneNET for a cranked JCM800 Tone Model capture. The core rhythm tone is a Telecaster through a cranked Marshall, doubled by a Les Paul — the aggressive, tight palm-muted riffs come from the amp's natural distortion." },
         ],
         notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a JCM800 capture. The Cry Baby wah and DigiTech Whammy are NOT available in TONEX — these are essential to Morello's innovative sounds and must come from external pedals. The killswitch stuttering effect also requires an external killswitch or guitar modification. TONEX provides the amp tone foundation only.",
       },
@@ -11820,46 +11833,46 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "townshend-wont-get-fooled-again",
     created_at: "2026-03-25",
     description:
-      "Pete Townshend's windmill-strumming attack through a cranked Hiwatt is one of the most powerful rhythm guitar sounds in rock. On Won't Get Fooled Again, the SG's humbuckers hit the Hiwatt DR103 at full volume, producing a massive, ringing power chord tone with incredible clarity and sustain. The Hiwatt's enormous clean headroom means it stays articulate even when pushed hard, preventing the mush that a Marshall might produce at similar volumes.",
+      "The power chords on Won't Get Fooled Again were not cut on Townshend's stage rig. The studio take is a 1959 Gretsch 6120 through an Edwards volume pedal into a 1959 Fender Bandmaster, a tweed 3x10 combo, all given to him by Joe Walsh. A small tweed amp turned up gives a thick, ringing crunch that sounds enormous on record. On stage he played the song on Gibson SG Specials through Hiwatt stacks, which is a different sound from this one.",
     tone_context: "full_song",
     guitar_specs: {
-      body_type: "solid",
-      model_name: "Gibson SG Special",
+      body_type: "hollow",
+      model_name: "Gretsch 6120 Chet Atkins (1959)",
       pickup_config: "HH",
       pickup_position: "bridge",
       string_count: 6,
-      scale_length: "24.75",
+      scale_length: "24.6",
       tuning: "standard",
       string_gauge: ".010-.046",
       notable_mods:
-        "Townshend used various SG models during the Who's Next era. Stock humbuckers provide the thick, aggressive attack needed for his windmill strumming technique.",
+        "A 1959 Gretsch 6120 in Gretsch orange with two Filter'Tron pickups, given to Townshend by Joe Walsh in 1970. Townshend said he used it on every track of Who's Next. Guitar World puts the track on the bridge Filter'Tron. The 24.6-inch scale is the standard 6120 figure, not something the sources state.",
     },
     signal_chain: [
       {
         position: 1,
         category: "preamp",
         subcategory: null,
-        gear_slug: "hiwatt-dr103",
-        gear_name: "Hiwatt DR103 Custom 100",
-        icon_type: "marshall_head",
-        icon_color: "#8b5cf6",
+        gear_slug: null,
+        gear_name: "Fender Bandmaster (1959 tweed, 3x10)",
+        icon_type: "fender_combo",
+        icon_color: "#d4a574",
         is_in_effects_loop: false,
-        settings: { "Normal Vol": 8, "Brilliant Vol": 0, Bass: 5, Treble: 7, Presence: 7, Master: 8 },
+        settings: { Volume: 8, Treble: 7, Bass: 5, Presence: 6 },
         notes:
-          "The Hiwatt is cranked for maximum power and clarity. Unlike a Marshall, the Hiwatt stays relatively clean even at high volume, providing a powerful, ringing tone with natural compression rather than fuzzy distortion. The Brilliant channel is off; Normal channel only.",
+          "Guitar World and Townshend's own account put the track on a 1959 Fender Bandmaster, with an Edwards volume pedal between guitar and amp. His guitar tech Alan Rogan remembered a Twin and a Bassman instead, so the amp is not beyond dispute. The settings are not documented; a tweed amp turned well up, with the volume pedal backing it off for the quieter passages, is our starting point.",
       },
       {
         position: 2,
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "WEM 4x12 Cabinet (Fane speakers)",
-        icon_type: "cab_4x12",
-        icon_color: "#8b5cf6",
+        gear_name: "Built-in 3x10 speakers",
+        icon_type: "cab_1x12",
+        icon_color: "#d4a574",
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Townshend used WEM cabinets loaded with Fane speakers. These provide a more open, hi-fi character than Celestion-loaded Marshalls, complementing the Hiwatt's clarity.",
+          "The tweed Bandmaster is a combo with three 10-inch speakers. Small speakers working hard give the midrange bark and the slightly ragged edge of the chords.",
       },
       {
         position: 3,
@@ -11871,27 +11884,30 @@ export const toneRecipes: ToneRecipe[] = [
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "on-axis" },
-        notes: "Standard close-miking. Glyn Johns' production captured the raw power of the live band.",
+        notes: "The mic on the amp is not documented. A close SM57 is our choice.",
       },
     ],
     original_gear: {
-      guitar: "Gibson SG Special, bridge humbucker, standard tuning",
-      effects: [],
-      amp: "Hiwatt DR103 Custom 100 (cranked)",
-      cabinet: "WEM 4x12 with Fane Crescendo speakers",
-      microphone: "Shure SM57",
+      guitar: "Gretsch 6120 Chet Atkins (1959), bridge Filter'Tron, standard tuning",
+      effects: ["Edwards volume pedal"],
+      amp: "Fender Bandmaster (1959 tweed 3x10 combo)",
+      cabinet: "Built-in 3x10",
+      microphone: "Not documented (Shure SM57 is our choice)",
       other_notes:
-        "Townshend's aggressive windmill strumming technique is as important as the gear. He attacks the strings with full-arm swings, producing a percussive, explosive attack that defines the Who's sound.",
+        "Townshend's attack matters as much as the gear: hard, full-arm strums that make the chords explode. For the live sound of the song, swap in a P-90 guitar and a Hiwatt model; on stage he used Gibson SG Specials and Hiwatt stacks.",
     },
-    tags: ["rock", "classic-rock", "power-chords", "rhythm", "the-who"],
+    tags: ["rock", "classic-rock", "power-chords", "rhythm", "the-who", "gretsch", "tweed"],
     sources: [
+      "https://guitarworld.com/gear/the-secrets-behind-pete-townshends-tone-on-the-whos-wont-get-fooled-again",
+      "https://www.thewho.net/whotabs/gear/guitar/gretsch.html",
+      "https://www.thewho.net/whotabs/gear/guitar/sg.html",
       "https://equipboard.com/pros/pete-townshend",
       "https://www.premierguitar.com/artists/pete-townshend-rig-rundown",
     ],
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { "Pedal Position": 1.0 }, notes: "Expression pedal for real-time volume control." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Edwards volume pedal", settings: { "Pedal Position": 1.0 }, notes: "Townshend ran an Edwards volume pedal into the Bandmaster. Back it off to clean up the quieter passages." },
           {
             position: 2,
             block_name: "Deluxe Comp",
@@ -11902,15 +11918,15 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             position: 3,
-            block_name: "WhoWatt 100",
+            block_name: "Tweed Blues Nrm",
             block_category: "Amp",
-            original_gear: "Hiwatt DR103",
+            original_gear: "Fender Bandmaster (1959 tweed)",
             settings: {
               Drive: 7.0,
               Bass: 5.0,
               Mid: 5.0,
               Treble: 7.0,
-              Presence: 7.0,
+              Presence: 6.0,
               Master: 1,
               Bias: 0.5,
               BiasX: 0.5,
@@ -11920,24 +11936,24 @@ export const toneRecipes: ToneRecipe[] = [
               "Ch Vol": 7.5,
             },
             notes:
-              "WhoWatt 100 is Helix's Hiwatt model. Push it hard for the powerful, clear overdrive Townshend is known for.",
+              "Helix has no Bandmaster. Tweed Blues Nrm, its tweed Bassman, is the nearest tweed Fender. Push it hard for a thick, ringing crunch.",
           },
           {
             position: 4,
-            block_name: "4x12 Greenback 25",
+            block_name: "4x10 Tweed P10R",
             block_category: "Cab",
-            original_gear: "WEM 4x12 with Fane Crescendo speakers",
+            original_gear: "Bandmaster 3x10",
             settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 },
             cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 },
-            notes: "Dual-mic Greenback (closest stock match to a Fane-loaded WEM). SM57 + ribbon at Position 0.30 for the open, hi-fi WEM character.",
+            notes: "Tweed 10-inch speakers, the closest stock match to the Bandmaster's 3x10. SM57 plus ribbon at Position 0.30.",
           },
           {
             position: 5,
             block_name: "Dynamic Plate",
             block_category: "Reverb",
-            original_gear: "Studio plate (Olympic / Glyn Johns)",
+            original_gear: "Studio plate",
             settings: { Mix: 18, Decay: 1.5, LowCut: 130, HighCut: 8000, Level: 0, PreDelay: 30, BassFreq: 100, BassBoost: 0, VarDelayAmpl: 0.55, Damping: 4500, MatrFreq: 0.33 },
-            notes: "Subtle plate matching the Olympic Studios live-band capture — adds room dimension without softening the windmill attack.",
+            notes: "Subtle plate for room dimension without softening the attack. The reverb on the record is not documented.",
           },
           {
             position: 6,
@@ -11949,7 +11965,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Volume → comp → WhoWatt 100 → dual-mic Greenback → plate → tilt EQ. Bridge humbucker, full-arm windmill strumming.",
+          "Volume → comp → tweed amp → 4x10 tweed cab → plate → tilt EQ. Bridge pickup, hard full-arm strums.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -11959,13 +11975,13 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -34, Ratio: 2, Attack: 38, Release: 200, Mix: 50, Level: 2 },
-            notes: "Light parallel comp — windmill strumming has huge dynamic peaks; comp evens them out without crushing the attack.",
+            notes: "Light parallel comp. Hard strumming has huge dynamic peaks; comp evens them out without crushing the attack.",
           },
           {
             position: 2,
-            block_name: "Search Cortex Cloud for 'Hiwatt DR103' capture",
+            block_name: "US Bassman",
             block_category: "Amp",
-            original_gear: "Hiwatt DR103 (cranked)",
+            original_gear: "Fender Bandmaster (1959 tweed)",
             settings: {
               Gain: 7.0,
               Bass: 5.0,
@@ -11974,15 +11990,15 @@ export const toneRecipes: ToneRecipe[] = [
               Presence: 7.0,
               Master: 7.5,
             },
-            notes: "The QC's Hiwatt model captures the clean power and clarity well.",
+            notes: "QC has no Bandmaster model. A tweed Bassman model is the nearest tweed Fender; push the gain for a thick crunch. A Cortex Cloud capture of a tweed Bandmaster is worth a search.",
           },
           {
             position: 3,
-            block_name: "4x12 Green 25",
+            block_name: "4x10 US",
             block_category: "Cab",
-            original_gear: "WEM 4x12 with Fane Crescendo",
+            original_gear: "Bandmaster 3x10",
             settings: { Mic: "SM57", Distance: "2 inches", Position: 0.30, LowCut: 80, HighCut: 9000, Level: 0 },
-            notes: "Load a WEM/Fane IR for better accuracy if available; Greenback close-miked is the closest stock option.",
+            notes: "Tweed 4x10, close-miked, for the Bandmaster's 10-inch speakers.",
           },
           {
             position: 4,
@@ -11990,7 +12006,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Reverb",
             original_gear: "Studio plate",
             settings: { Decay: 1.5, Predelay: 30, Mix: 18, Level: 0 },
-            notes: "Subtle plate to match the Olympic Studios live-band capture.",
+            notes: "Subtle plate for room dimension. The reverb on the record is not documented.",
           },
           {
             position: 5,
@@ -12002,13 +12018,13 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Comp → Hiwatt capture → WEM/Greenback → plate → tilt EQ. Bridge humbucker, windmill strumming.",
+          "Comp → tweed amp → 4x10 → plate → tilt EQ. Bridge pickup, hard strumming.",
       },
       tonex: {
         chain_blocks: [
-          { position: 1, block_name: "Search ToneNET for 'Hiwatt DR103' or 'Hiwatt cranked'", block_category: "Tone Model", original_gear: "Hiwatt DR103", settings: {}, notes: "Search ToneNET for a cranked Hiwatt DR103 Tone Model capture. Townshend's aggressive windmill strumming requires a loud, clean amp that stays tight under heavy attack." },
+          { position: 1, block_name: "Search ToneNET for 'tweed Bandmaster' or 'tweed Bassman cranked'", block_category: "Tone Model", original_gear: "Fender Bandmaster (1959 tweed)", settings: {}, notes: "Search ToneNET for a cranked tweed Bandmaster Tone Model, or a tweed Bassman if none turns up. You want a tweed Fender turned up until the chords crunch." },
         ],
-        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a cranked Hiwatt capture. No effects needed — SG bridge humbucker straight into the amp. Townshend's aggressive windmill strumming technique and explosive power chord attack are the defining elements, not the gear.",
+        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a cranked tweed Fender capture. No effects needed: a Filter'Tron or other bridge humbucker straight into the amp, with your guitar's volume knob doing the job of Townshend's volume pedal. His hard strumming is as much the sound as the gear.",
       },
       katana: {
         chain_blocks: [
@@ -12018,13 +12034,13 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Booster",
             original_gear: "Studio compressor",
             settings: { Drive: 0, Bottom: 5, Tone: 5, Level: 5 },
-            notes: "Booster slot used as a comp stand-in. Tames the windmill peaks without crushing the attack.",
+            notes: "Booster slot used as a comp stand-in. Tames the strumming peaks without crushing the attack.",
           },
           {
             position: 2,
-            block_name: "Brown",
+            block_name: "Crunch",
             block_category: "Amp Type",
-            original_gear: "Hiwatt DR103",
+            original_gear: "Fender Bandmaster (1959 tweed)",
             settings: {
               Gain: 6,
               Volume: 8,
@@ -12034,7 +12050,7 @@ export const toneRecipes: ToneRecipe[] = [
               Presence: 7,
             },
             notes:
-              "Brown channel at moderate gain for a powerful, clear crunch. The Hiwatt's clean power is approximated by keeping the gain lower than you might expect while pushing the volume.",
+              "Crunch channel for a pushed tweed amp: moderate gain, volume up. Keep the gain lower than you expect so the chords stay clear.",
           },
           {
             position: 3,
@@ -12042,10 +12058,10 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Reverb",
             original_gear: "Studio plate",
             settings: { Time: 4, PreDelay: 30, Tone: 5, EffectLevel: 18 },
-            notes: "Subtle plate to match the Olympic Studios capture.",
+            notes: "Subtle plate for room dimension.",
           },
         ],
-        notes: "Comp booster + Brown amp + plate. Bridge humbucker; strum hard with full-arm windmills.",
+        notes: "Comp booster + Crunch amp + plate. Bridge pickup; strum hard.",
       },
       kemper: {
         chain_blocks: [
@@ -12055,16 +12071,16 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Intensity: 3.0, Attack: 40, Volume: 2.0 },
-            notes: "Slot A. Light comp tames the windmill dynamic peaks.",
+            notes: "Slot A. Light comp tames the strumming peaks.",
           },
           {
             position: 2,
-            block_name: "Search Rig Exchange for 'Hiwatt'",
+            block_name: "Search Rig Exchange for 'tweed Bandmaster' or 'tweed Bassman'",
             block_category: "Profile",
-            original_gear: "Hiwatt DR103 (cranked)",
+            original_gear: "Fender Bandmaster (1959 tweed)",
             settings: { Gain: 7.0, Bass: 5.0, Middle: 5.0, Treble: 7.0, Presence: 7.0 },
             notes:
-              "Search Rig Exchange for cranked Hiwatt DR103 profiles. With Liquid Profiling, select the Hiwatt tone stack.",
+              "Search Rig Exchange for a cranked tweed Bandmaster profile, or a tweed Bassman if none turns up. With Liquid Profiling, select a tweed Fender tone stack.",
           },
           {
             position: 3,
@@ -12072,21 +12088,21 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Reverb",
             original_gear: "Studio plate",
             settings: { Decay: 1.5, Predelay: 30, Mix: 18 },
-            notes: "REV slot. Subtle plate matching the Olympic Studios live-band capture.",
+            notes: "REV slot. Subtle plate for room dimension.",
           },
         ],
         notes:
-          "Kemper profiles include the cab. Comp → cranked Hiwatt profile → plate. Bridge humbucker, windmill attack.",
+          "Kemper profiles include the cab. Comp → cranked tweed profile → plate. Bridge pickup, hard attack.",
       },
       fractal: {
         chain_blocks: [
-          { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Attack: 38, Release: 200, Mix: 0.5, Level: 2 }, notes: "Light parallel comp tames the windmill peaks." },
-          { position: 2, block_name: "Hipower", block_category: "Amp", original_gear: "Hiwatt DR103 (cranked)", settings: { Drive: 7.0, Bass: 5.0, Mid: 5.0, Treble: 7.0, Presence: 7.0, MV: 7.5 }, notes: "Hipower model pushed hard for Townshend's powerful, clear overdrive." },
-          { position: 3, block_name: "4x12 Green 25W", block_category: "Cab", original_gear: "WEM 4x12 with Fane Crescendo", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 80, HighCut: 9000, Level: 0 }, notes: "No WEM cab available — Greenback 4x12 is the closest option." },
-          { position: 4, block_name: "Plate", block_category: "Reverb", original_gear: "Studio plate", settings: { Mix: 0.18, Decay: 1.5, Predelay: 30 }, notes: "Subtle plate to match the Olympic Studios capture." },
+          { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Attack: 38, Release: 200, Mix: 0.5, Level: 2 }, notes: "Light parallel comp tames the strumming peaks." },
+          { position: 2, block_name: "59 Bassguy", block_category: "Amp", original_gear: "Fender Bandmaster (1959 tweed)", settings: { Drive: 7.0, Bass: 5.0, Mid: 5.0, Treble: 7.0, Presence: 7.0, MV: 7.5 }, notes: "59 Bassguy, Fractal's tweed Bassman, is the nearest tweed Fender to the Bandmaster. Push it for a thick, ringing crunch." },
+          { position: 3, block_name: "4x10 Tweed", block_category: "Cab", original_gear: "Bandmaster 3x10", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 80, HighCut: 9000, Level: 0 }, notes: "Tweed 4x10 for the Bandmaster's 10-inch speakers." },
+          { position: 4, block_name: "Plate", block_category: "Reverb", original_gear: "Studio plate", settings: { Mix: 0.18, Decay: 1.5, Predelay: 30 }, notes: "Subtle plate for room dimension." },
           { position: 5, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Global brightness adjustment at chain end." },
         ],
-        notes: "Comp → cranked Hipower → WEM/Greenback → plate → tilt EQ. SG Special, bridge humbucker, windmill strumming.",
+        notes: "Comp → 59 Bassguy → 4x10 tweed → plate → tilt EQ. Bridge humbucker, hard strumming.",
       },
     },
     is_editorial: true,
@@ -12101,11 +12117,11 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "garcia-truckin-clean-sparkle",
     created_at: "2026-03-25",
     description:
-      "Jerry Garcia's tone on Truckin' is a sparkling, clean Guild Starfire sound through a Fender Twin Reverb. This is about clarity and articulation, not distortion. Every note rings out with bell-like precision, and the Twin's massive clean headroom ensures the tone stays pristine even at volume. The touch of spring reverb adds depth without washing out the details. Garcia's tone is the opposite of most rock guitarists: clean, bright, and dynamically responsive to his fingerpicking and flatpicking technique.",
+      "Jerry Garcia's tone on Truckin' is a sparkling clean sound through a Fender Twin Reverb. This is about clarity and articulation, not distortion. Every note rings out with bell-like precision, and the Twin's massive clean headroom ensures the tone stays pristine even at volume. The touch of spring reverb adds depth without washing out the details. Garcia's tone is the opposite of most rock guitarists: clean, bright, and dynamically responsive to his fingerpicking and flatpicking technique.",
     tone_context: "full_song",
     guitar_specs: {
-      body_type: "semi_hollow",
-      model_name: "Guild Starfire",
+      body_type: "solid",
+      model_name: "Gibson SG (studio guitar not documented)",
       pickup_config: "HH",
       pickup_position: "middle",
       string_count: 6,
@@ -12113,7 +12129,7 @@ export const toneRecipes: ToneRecipe[] = [
       tuning: "standard",
       string_gauge: ".010-.046",
       notable_mods:
-        "Garcia used a Guild Starfire during the American Beauty era. The semi-hollow body adds natural resonance and warmth to the clean tone heard on Truckin'.",
+        "The studio guitar on Truckin' is not documented. Garcia's Guild Starfire dates from the mid-1960s; by 1970 his stage guitar was a Gibson SG (Guitar Player), so that is what this recipe assumes.",
     },
     signal_chain: [
       {
@@ -12156,7 +12172,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
     ],
     original_gear: {
-      guitar: "Guild Starfire, middle position, standard tuning",
+      guitar: "Gibson SG (his 1970 stage guitar; studio guitar not documented), middle position, standard tuning",
       effects: [],
       amp: "Fender Twin Reverb (clean with spring reverb)",
       cabinet: "Built-in 2x12 Jensen speakers",
@@ -12166,6 +12182,7 @@ export const toneRecipes: ToneRecipe[] = [
     },
     tags: ["clean", "sparkle", "jam-band", "psychedelic", "grateful-dead"],
     sources: [
+      "https://www.guitarplayer.com/players/how-jerry-garcia-revolutionized-the-custom-guitar-industry-in-his-pursuit-of-excellence",
       "https://equipboard.com/pros/jerry-garcia",
       "https://www.premierguitar.com/artists/jerry-garcia-rig-rundown",
     ],
@@ -12296,7 +12313,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Search ToneNET for 'Fender Twin Reverb' or 'Twin Reverb clean'", block_category: "Tone Model", original_gear: "Fender Twin Reverb", settings: {}, notes: "Search ToneNET for a clean Fender Twin Reverb Tone Model capture with spring reverb character. Garcia's tone is all about a pristine, dynamic clean amp that responds to every nuance of touch." },
         ],
-        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a Twin Reverb capture. No effects needed — Garcia's clean tone is about touch, dynamics, and fingerpicking technique. TONEX Pedal users: use the built-in Reverb for spring reverb ambience. The Guild Starfire's middle position through a clean Twin is the entire signal chain.",
+        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a Twin Reverb capture. No effects needed — Garcia's clean tone is about touch, dynamics, and fingerpicking technique. TONEX Pedal users: use the built-in Reverb for spring reverb ambience. Both pickups on through a clean Twin is the entire signal chain.",
       },
       katana: {
         chain_blocks: [
@@ -14090,59 +14107,59 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "satriani-surfing-with-the-alien-lead",
     created_at: "2026-03-25",
     description:
-      "Joe Satriani's tone on Surfing with the Alien is a fluid, singing lead sound designed for legato playing and whammy bar acrobatics. The Ibanez JS guitar's high-output DiMarzio pickups drive a cranked Marshall into smooth saturation, while a wah pedal adds expression and a delay provides spacious depth. The tone has enough gain for effortless legato runs but enough clarity for each note to speak distinctly during rapid passages. This is the quintessential instrumental rock guitar tone.",
+      "Joe Satriani's tone on Surfing with the Alien is a fluid, singing lead sound designed for legato playing and whammy bar acrobatics. By his own account the signal went wah, then a Chandler Tube Driver, then a 100-watt Marshall head and 4x12, with an Eventide H949 Harmonizer adding a slight detune. The tone has enough gain for effortless legato runs but enough clarity for each note to speak distinctly during rapid passages.",
     tone_context: "full_song",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Ibanez JS Series",
-      pickup_config: "HSH",
+      model_name: "Kramer Pacer",
+      pickup_config: "HH",
       pickup_position: "bridge",
       string_count: 6,
       scale_length: "25.5",
       tuning: "standard",
       string_gauge: ".009-.042",
       notable_mods:
-        "DiMarzio PAF Pro (neck) and Fred (bridge) humbuckers with a single-coil in the middle position. Edge tremolo system for whammy bar dive bombs and squeals. Fast neck profile with jumbo frets for effortless legato playing.",
+        "Satriani says he made the album with two Kramer Pacers and a hardtail Strat-style parts guitar; his Ibanez JS model came later. The white Pacer had two humbuckers and an early Floyd Rose with no fine tuners, which he says drifted out of tune. The whammy bar work on this track points to the Pacer.",
     },
     signal_chain: [
       {
         position: 1,
         category: "effect",
         subcategory: "wah",
-        gear_slug: "dunlop-cry-baby-wah",
-        gear_name: "Dunlop Cry Baby Wah",
+        gear_slug: null,
+        gear_name: "Wah pedal (Vox, by Satriani's account)",
         icon_type: "wah",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: { Position: "swept expressively" },
         notes:
-          "Satriani uses the wah expressively during solos for vocal-like filter sweeps. Not always on, but a key part of the lead tone on many sections of the album.",
+          "Satriani says the wah went in front of the Tube Driver on this track. He calls it a Vox wah in Guitar Player; Guitar World's gear list says Cry Baby. Sweep it by ear for the vocal filter sound.",
       },
       {
         position: 2,
         category: "effect",
         subcategory: "distortion",
-        gear_slug: "boss-ds1",
-        gear_name: "Boss DS-1 Distortion",
-        icon_type: "boss_compact",
+        gear_slug: null,
+        gear_name: "Chandler Tube Driver",
+        icon_type: "pedal",
         icon_color: "#f97316",
         is_in_effects_loop: false,
-        settings: { Dist: 6, Tone: 6, Level: 7 },
+        settings: { Drive: 6, Hi: 8, Lo: 4, "Out Level": 7 },
         notes:
-          "The DS-1 adds sustain and harmonic richness. Distortion at moderate levels for smooth lead tone without fizzy harshness.",
+          "The Tube Driver is the distortion on the title track; Satriani names it in both MusicRadar and Guitar Player. The Boss DS-1 he also owned is on other songs from the album (Satch Boogie, Ice 9). These settings are Guitar World's suggestion, not Satriani's.",
       },
       {
         position: 3,
         category: "preamp",
         subcategory: null,
-        gear_slug: "marshall-jcm800-2203",
-        gear_name: "Marshall JCM800 2203",
+        gear_slug: "marshall-super-lead-1959",
+        gear_name: "Marshall 100-watt head (Super Lead)",
         icon_type: "marshall_head",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
-        settings: { Presence: 6, Bass: 5, Middle: 7, Treble: 6, Preamp: 7, Master: 5 },
+        settings: { Presence: 6, Bass: 5, Middle: 7, Treble: 6, Volume: 6 },
         notes:
-          "The JCM800 provides the foundation of gain and sustain. Moderate drive so the DS-1 handles the primary gain staging. Pushed mids for cut and lead presence.",
+          "Satriani describes an early-1970s Marshall 100-watt head into a 4x12; Guitar World calls it a Model 1959 Super Lead. In Guitar Player he remembers it as a 1968 half-stack with a master volume added, so the year is not settled. The amp is set fairly clean and the Tube Driver supplies the gain. Pushed mids for cut.",
       },
       {
         position: 4,
@@ -14155,7 +14172,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: true,
         settings: { Time: "400ms", Feedback: 30, Level: 30 },
         notes:
-          "Delay in the loop adds space and depth to the lead tone. Moderate settings for musical repeats that fill gaps between phrases without cluttering fast passages.",
+          "A delay is not documented on this track; this one is our addition for space between phrases. What is documented is an Eventide H949 Harmonizer set to a slight detune, which thickens the lead. A touch of pitch detune or chorus gets the same effect.",
       },
       {
         position: 5,
@@ -14180,20 +14197,23 @@ export const toneRecipes: ToneRecipe[] = [
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: {},
-        notes: "Standard Marshall 4x12 for the rock lead foundation.",
+        notes: "A Marshall 4x12. Guitar World's gear list gives Celestion G12T-75 speakers; Satriani only says a 4x12.",
       },
     ],
     original_gear: {
-      guitar: "Ibanez JS Series with DiMarzio pickups, bridge humbucker, standard tuning",
-      effects: ["Dunlop Cry Baby Wah", "Boss DS-1 Distortion", "Boss DD-2 Digital Delay (loop)"],
-      amp: "Marshall JCM800 2203",
+      guitar: "Kramer Pacer, bridge humbucker, Floyd Rose, standard tuning",
+      effects: ["Wah (Vox, by Satriani's account)", "Chandler Tube Driver", "Eventide H949 Harmonizer (slight detune, studio)"],
+      amp: "Marshall 100-watt head (early 1970s Super Lead)",
       cabinet: "Marshall 4x12",
-      microphone: "Shure SM57",
+      microphone: "Not documented for this track (Shure SM57 is our choice)",
       other_notes:
         "Satriani's legato technique and whammy bar work are essential to the Surfing with the Alien sound. The tone supports his fluid playing style with smooth sustain and clear note articulation.",
     },
     tags: ["instrumental-rock", "lead", "wah", "delay", "satriani", "hard-rock"],
     sources: [
+      "https://www.musicradar.com/news/joe-satriani-talks-surfing-with-the-alien-track-by-track",
+      "https://www.guitarplayer.com/players/joe-satriani-reflects-on-20-years-of-surfing-with-the-alien",
+      "https://guitarworld.com/artists/the-secrets-behind-joe-satrianis-tone-on-surfing-with-the-alien",
       "https://equipboard.com/pros/joe-satriani",
       "https://www.premierguitar.com/artists/joe-satriani-rig-rundown",
     ],
@@ -14213,23 +14233,23 @@ export const toneRecipes: ToneRecipe[] = [
             position: 3,
             block_name: "Teardrop 310",
             block_category: "Wah",
-            original_gear: "Cry Baby Wah",
+            original_gear: "Wah pedal",
             settings: { Position: "Expression Pedal" },
             notes: "Assign to expression pedal for expressive filter sweeps.",
           },
           {
             position: 4,
-            block_name: "Deez One Vintage",
+            block_name: "Valve Driver",
             block_category: "Distortion",
-            original_gear: "Boss DS-1",
+            original_gear: "Chandler Tube Driver",
             settings: { Dist: 6.0, Tone: 6.0, Level: 7.0 },
-            notes: "Moderate distortion for smooth lead sustain.",
+            notes: "The Tube Driver model supplies the gain, as on the record. Moderate drive for smooth lead sustain.",
           },
           {
             position: 5,
-            block_name: "Brit 2203",
+            block_name: "Brit Plexi Brt",
             block_category: "Amp",
-            original_gear: "Marshall JCM800 2203",
+            original_gear: "Marshall 100-watt Super Lead",
             settings: {
               Drive: 6.0,
               Bass: 5.0,
@@ -14244,7 +14264,7 @@ export const toneRecipes: ToneRecipe[] = [
               Ripple: 0.5,
               "Ch Vol": 7.0,
             },
-            notes: "Brit 2204 is Helix's JCM800 model. Moderate drive. The DS-1 handles primary gain staging.",
+            notes: "Brit Plexi Brt is Helix's 100-watt Super Lead. Moderate drive; the Valve Driver in front handles the main gain.",
           },
           {
             position: 6,
@@ -14272,7 +14292,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Wah, DS-1, and JCM800 with delay and plate reverb for the complete Satriani lead tone. Use a guitar with a locking tremolo.",
+          "Wah, Valve Driver (Tube Driver) and a 100-watt Marshall, with delay and plate reverb. The delay is our addition; the record has a slight Harmonizer detune instead. Use a guitar with a locking tremolo.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -14281,23 +14301,23 @@ export const toneRecipes: ToneRecipe[] = [
             position: 2,
             block_name: "Crying Wah",
             block_category: "Wah",
-            original_gear: "Cry Baby Wah",
+            original_gear: "Wah pedal",
             settings: { Position: "Expression Pedal" },
             notes: "Expression pedal for expressive wah sweeps.",
           },
           {
             position: 3,
-            block_name: "Chief DS1",
+            block_name: "Tube Driver",
             block_category: "Drive",
-            original_gear: "Boss DS-1",
+            original_gear: "Chandler Tube Driver",
             settings: { Dist: 6.0, Tone: 6.0, Level: 7.0 },
-            notes: "Moderate distortion for smooth lead tone.",
+            notes: "Tube Driver for the gain, as on the record. Moderate drive for a smooth lead tone.",
           },
           {
             position: 4,
-            block_name: "Brit 2203",
+            block_name: "Brit Plexi 100 Bright",
             block_category: "Amp",
-            original_gear: "Marshall JCM800 2203",
+            original_gear: "Marshall 100-watt Super Lead",
             settings: {
               Gain: 6.0,
               Bass: 5.0,
@@ -14338,9 +14358,9 @@ export const toneRecipes: ToneRecipe[] = [
       },
       tonex: {
         chain_blocks: [
-          { position: 1, block_name: "Search ToneNET for 'JCM800' or 'Marshall 2203'", block_category: "Tone Model", original_gear: "Marshall JCM800 2203", settings: {}, notes: "Search ToneNET for a JCM800 Tone Model capture at moderate gain with pushed mids for lead cut. Satriani's smooth, fluid lead tone requires a responsive amp that sustains well." },
+          { position: 1, block_name: "Search ToneNET for 'Marshall Super Lead' or 'Plexi 100'", block_category: "Tone Model", original_gear: "Marshall 100-watt Super Lead", settings: {}, notes: "Search ToneNET for a 100-watt Marshall Super Lead (Plexi) Tone Model at moderate gain with pushed mids. A capture made with a Tube Driver in front is closer still." },
         ],
-        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a JCM800 capture. The DS-1 distortion and Cry Baby wah are not available in TONEX — use external pedals or DAW plugins. TONEX Pedal users: use the built-in Delay and Reverb for the spacious production, and place external wah and distortion pedals before the Pedal.",
+        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a 100-watt Marshall Super Lead capture. TONEX has no Tube Driver or wah, so put a tube overdrive and a wah in front of the pedal. TONEX Pedal users: the built-in Delay and Reverb cover the space; the delay is our addition, not part of the documented rig.",
       },
       katana: {
         chain_blocks: [
@@ -14348,7 +14368,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 1,
             block_name: "Brown",
             block_category: "Amp Type",
-            original_gear: "Marshall JCM800 2203",
+            original_gear: "Marshall 100-watt Super Lead",
             settings: {
               Gain: 6,
               Volume: 7,
@@ -14357,15 +14377,15 @@ export const toneRecipes: ToneRecipe[] = [
               Treble: 6,
               Presence: 6,
             },
-            notes: "Brown channel at moderate gain for the JCM800 foundation.",
+            notes: "Brown channel at moderate gain stands in for the 100-watt Marshall.",
           },
           {
             position: 2,
             block_name: "Distortion",
             block_category: "Booster",
-            original_gear: "Boss DS-1",
-            settings: { Dist: 6, Tone: 6, Level: 7 },
-            notes: "The Katana's Distortion booster (based on DS-1) adds smooth sustain for lead playing.",
+            original_gear: "Chandler Tube Driver",
+            settings: { Drive: 6, Tone: 6, Level: 7 },
+            notes: "Katana has no Tube Driver. The Distortion booster stands in for it and adds smooth sustain for lead playing.",
           },
           {
             position: 3,
@@ -14401,15 +14421,15 @@ export const toneRecipes: ToneRecipe[] = [
             position: 2,
             block_name: "Kemper Drive",
             block_category: "Stomp",
-            original_gear: "Boss DS-1 / Chandler Tube Driver",
+            original_gear: "Chandler Tube Driver",
             settings: { Drive: 6.0, Tone: 6.0, Volume: 7.0 },
-            notes: "Slot A. Kemper Drive adds smooth sustain for fluid lead playing.",
+            notes: "Slot A. Kemper Drive stands in for the Tube Driver and adds smooth sustain for fluid lead playing.",
           },
           {
             position: 3,
-            block_name: "Search Rig Exchange for 'JCM800'",
+            block_name: "Search Rig Exchange for 'Marshall Super Lead' or 'Plexi 100'",
             block_category: "Profile",
-            original_gear: "Marshall JCM800 2203",
+            original_gear: "Marshall 100-watt Super Lead",
             settings: {
               Gain: 6.0,
               Bass: 5.0,
@@ -14418,7 +14438,7 @@ export const toneRecipes: ToneRecipe[] = [
               Presence: 6.0,
             },
             notes:
-              "Search Rig Exchange for JCM800 profiles at moderate gain. With Liquid Profiling, select the Marshall JCM800 tone stack.",
+              "Search Rig Exchange for 100-watt Marshall Super Lead (Plexi) profiles at moderate gain. With Liquid Profiling, select the Marshall Plexi tone stack.",
           },
           {
             position: 4,
@@ -14439,19 +14459,19 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Kemper profiles include the cab. The Kemper Drive into a JCM800 profile with delay and plate reverb captures the fluid Satriani lead tone.",
+          "Kemper profiles include the cab. Kemper Drive into a Super Lead profile with delay and plate reverb gets the fluid Satriani lead tone.",
       },
       fractal: {
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Attack: 38, Release: 200, Mix: 0.5, Level: 0 }, notes: "Light parallel comp evens out picking dynamics. Mix at 0.5 keeps the natural attack present." },
-          { position: 2, block_name: "Cry Baby", block_category: "Wah", original_gear: "Cry Baby Wah", settings: { Position: "Expression Pedal" }, notes: "Assign to expression pedal for expressive filter sweeps." },
-          { position: 3, block_name: "DS1 Distortion", block_category: "Drive", original_gear: "Boss DS-1", settings: { Dist: 6.0, Tone: 6.0, Level: 7.0 }, notes: "Moderate distortion for smooth lead sustain." },
-          { position: 4, block_name: "Brit 800", block_category: "Amp", original_gear: "Marshall JCM800 2203", settings: { Drive: 6.0, Bass: 5.0, Mid: 7.0, Treble: 6.0, Presence: 6.0, MV: 7.0 }, notes: "Brit 800 (JCM800) at moderate drive. The DS-1 handles primary gain staging." },
+          { position: 2, block_name: "Cry Baby", block_category: "Wah", original_gear: "Wah pedal", settings: { Position: "Expression Pedal" }, notes: "Assign to expression pedal for expressive filter sweeps." },
+          { position: 3, block_name: "Tube Drv", block_category: "Drive", original_gear: "Chandler Tube Driver", settings: { Drive: 6.0, Tone: 6.0, Level: 7.0 }, notes: "The Tube Driver model supplies the gain, as on the record. Moderate drive for smooth lead sustain." },
+          { position: 4, block_name: "Plexi 100W High", block_category: "Amp", original_gear: "Marshall 100-watt Super Lead", settings: { Drive: 6.0, Bass: 5.0, Mid: 7.0, Treble: 6.0, Presence: 6.0, MV: 7.0 }, notes: "Plexi 100W High at moderate drive. The Tube Drv block handles the main gain." },
           { position: 5, block_name: "Digital Mono", block_category: "Delay", original_gear: "Boss DD-2", settings: { Time: "400ms", Feedback: 30, Mix: 30 }, notes: "Spacious digital delay after amp+cab." },
           { position: 6, block_name: "London Plate", block_category: "Reverb", original_gear: "Studio plate reverb", settings: { Mix: 20, Decay: 2.0 }, notes: "London Plate for spacious instrumental rock production." },
           { position: 7, block_name: "4x12 Green 25W", block_category: "Cab", original_gear: "Marshall 4x12", settings: { Mic: "57 Dynamic", Distance: 1.5 }, notes: "Greenback cab for rock lead tone." },
         ],
-        notes: "Cry Baby wah + DS1 Distortion into Brit 800 for Satriani's vocal lead tone. London Plate reverb for studio ambience.",
+        notes: "Wah and Tube Drv into Plexi 100W High for Satriani's vocal lead tone. London Plate reverb for studio ambience.",
       },
     },
     is_editorial: true,
@@ -14466,7 +14486,7 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "gallagher-wonderwall-jangly-rhythm",
     created_at: "2026-03-25",
     description:
-      "Wonderwall's guitar tone is a wall of jangly, layered acoustic and electric guitar. The electric guitar parts use an Epiphone Riviera semi-hollow through a Marshall, producing a bright, chiming rhythm tone. The semi-hollow body adds natural resonance and airiness, while the Marshall provides just enough crunch to give the chords bite without overwhelming the song's delicate melodic quality. Multiple guitar layers and a capo create the signature Britpop wall of sound.",
+      "Wonderwall's studio guitar sound is layered acoustic: Noel Gallagher tracked it on a Takamine, and producer Owen Morris describes three overdubbed acoustic parts with no strummed electric. This recipe is an electric take on the part for players without an acoustic to hand: an Epiphone Riviera semi-hollow through a Marshall, bright and chiming, with just enough crunch to give the chords bite. Capo on the 2nd fret.",
     tone_context: "full_song",
     guitar_specs: {
       body_type: "semi_hollow",
@@ -14478,7 +14498,7 @@ export const toneRecipes: ToneRecipe[] = [
       tuning: "standard",
       string_gauge: ".010-.046",
       notable_mods:
-        "Stock Epiphone Riviera with mini-humbuckers. Capo on the 2nd fret for the song's chord voicings. Both pickups on for full, jangly tone.",
+        "The recording is acoustic (a Takamine, per MusicRadar); no electric model is documented on the track. We use a semi-hollow Riviera with mini-humbuckers as the electric stand-in. Capo on the 2nd fret for the song's chord voicings. Both pickups on for full, jangly tone.",
     },
     signal_chain: [
       {
@@ -14521,16 +14541,18 @@ export const toneRecipes: ToneRecipe[] = [
       },
     ],
     original_gear: {
-      guitar: "Epiphone Riviera with capo on 2nd fret, both pickups",
+      guitar: "Takamine acoustic on the recording, capo on 2nd fret; this recipe substitutes an Epiphone Riviera, both pickups",
       effects: [],
       amp: "Marshall JCM900 (moderate crunch)",
       cabinet: "Marshall 4x12 with Greenbacks",
       microphone: "Shure SM57",
       other_notes:
-        "Wonderwall's massive sound comes from layering multiple guitar tracks: acoustic guitars, electric rhythm parts, and overdubbed lead fills. The individual electric tone is relatively simple.",
+        "Wonderwall's sound comes from layering: Owen Morris describes three overdubbed acoustic guitar parts on the track. Any electric version is an adaptation, so keep it simple and bright.",
     },
     tags: ["britpop", "alternative", "jangly", "rhythm", "oasis"],
     sources: [
+      "https://www.musicradar.com/news/oasis-whats-the-story-morning-glory-guitars-noel-gallagher-wonderwall",
+      "https://www.soundonsound.com/techniques/classic-tracks-oasis-wonderwall",
       "https://equipboard.com/pros/noel-gallagher",
       "https://www.premierguitar.com/artists/noel-gallagher-rig-rundown",
     ],
@@ -18259,14 +18281,14 @@ export const toneRecipes: ToneRecipe[] = [
     tone_context: "full_song",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Fender Stratocaster (with hot-rodded pickups)",
-      pickup_config: "HSS",
+      model_name: "Fender Stratocaster (1957, ex-Paul Kossoff)",
+      pickup_config: "HSH",
       pickup_position: "bridge",
       string_count: 6,
       scale_length: "25.5",
       tuning: "standard",
       string_gauge: ".009-.042",
-      notable_mods: "Seymour Duncan Hot Rails humbucker in bridge position for hotter output while retaining the Strat body resonance.",
+      notable_mods: "Murray's main guitar of the era was the 1957 Strat once owned by Paul Kossoff, retrofitted with DiMarzio Super Distortion humbuckers in the neck and bridge positions (Premier Guitar, MusicRadar). The humbuckers give hotter output while keeping the Strat's body resonance.",
     },
     signal_chain: [
       {
@@ -18307,7 +18329,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
     ],
     original_gear: {
-      guitar: "Fender Stratocaster with Seymour Duncan Hot Rails (bridge)",
+      guitar: "Fender Stratocaster (1957, ex-Kossoff) with DiMarzio Super Distortion humbuckers, bridge pickup",
       effects: [],
       amp: "Marshall JCM800 2203",
       cabinet: "Marshall 4x12 with Celestion speakers",
@@ -18316,6 +18338,8 @@ export const toneRecipes: ToneRecipe[] = [
     },
     tags: ["metal", "nwobhm", "galloping", "iron-maiden", "harmonies", "jcm800"],
     sources: [
+      "https://www.musicradar.com/reviews/guitars/fender-dave-murray-stratocaster-209615",
+      "https://www.premierguitar.com/gear/gallery-iron-maidens-2010-touring-gear?rebelltitem=33",
       "https://equipboard.com/pros/dave-murray",
       "https://www.premierguitar.com/artists/iron-maiden-rig-rundown",
     ],
@@ -18347,7 +18371,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Search ToneNET for 'JCM800' or 'Marshall 2203'", block_category: "Tone Model", original_gear: "Marshall JCM800 2203", settings: {}, notes: "Search ToneNET for a JCM800 Tone Model capture at moderate gain. Iron Maiden's tone requires clarity and note definition — avoid overly saturated captures. The galloping triplet patterns must remain articulate." },
         ],
-        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a moderate-gain JCM800 capture. No effects needed — Strat bridge pickup with Hot Rails humbucker straight into the Marshall. Keep gain moderate for the fast galloping passages to remain clear and defined.",
+        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a moderate-gain JCM800 capture. No effects needed — Strat with a bridge humbucker straight into the Marshall. Keep gain moderate for the fast galloping passages to remain clear and defined.",
       },
       katana: {
         chain_blocks: [
@@ -18397,7 +18421,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 5, block_name: "Plate", block_category: "Reverb", original_gear: "Studio plate", settings: { Mix: 0.18, Decay: 1.4, Predelay: 30 }, notes: "Tight plate for studio dimension." },
           { position: 6, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Global brightness adjustment at chain end." },
         ],
-        notes: "Comp → TS (off) → JCM800 → Greenback → plate → tilt EQ. Strat with Hot Rails, bridge pickup. Galloping clarity.",
+        notes: "Comp → TS (off) → JCM800 → Greenback → plate → tilt EQ. Strat with a bridge humbucker. Galloping clarity.",
       },
     },
     is_editorial: true,
@@ -18571,14 +18595,14 @@ export const toneRecipes: ToneRecipe[] = [
     tone_context: "riff",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Manson MB-1 (custom)",
+      model_name: "Manson custom (studio guitar not confirmed)",
       pickup_config: "HH",
       pickup_position: "bridge",
       string_count: 6,
       scale_length: "25.5",
       tuning: "standard",
       string_gauge: ".011-.049",
-      notable_mods: "Built-in Fernandes Sustainer, MIDI controller, Kaoss pad. Bridge humbucker for the heavy riff tone.",
+      notable_mods: "The Manson MB-1 signature model was not announced until 2009, so it is not the guitar on this 2001 recording. Bellamy's first custom Manson, the aluminium-clad 'DeLorean' with a Z.Vex Fuzz Factory built in, is the guitar he wrote the riff on (Guitar World), but no source we could open confirms it for the studio take. Bridge humbucker for the heavy riff tone.",
     },
     signal_chain: [
       {
@@ -18631,7 +18655,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
     ],
     original_gear: {
-      guitar: "Manson MB-1 with Fernandes Sustainer and custom pickups",
+      guitar: "Hugh Manson custom, bridge humbucker (studio guitar not confirmed)",
       effects: ["DigiTech Whammy (octave up)", "Fuzz Factory / Big Muff"],
       amp: "Marshall (various)",
       cabinet: "Marshall 4x12",
@@ -18640,6 +18664,8 @@ export const toneRecipes: ToneRecipe[] = [
     },
     tags: ["alternative", "fuzz", "whammy", "muse", "octave", "progressive", "riff"],
     sources: [
+      "https://www.musicradar.com/reviews/guitars/manson-guitars-mb-1-standard-matt-bellamy-signature-guitar-241595",
+      "https://www.guitarworld.com/news/manson-matt-bellamy-dl-or-dl-or-relic",
       "https://equipboard.com/pros/matt-bellamy",
       "https://www.premierguitar.com/artists/matt-bellamy-rig-rundown",
     ],
@@ -18763,7 +18789,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "The signature Muse riff formula: Whammy (octave up) → fuzz → cranked Marshall. Whammy off by default — assign to EXP 2 for real-time toe-down/heel-up. Triangle Fuzz default-on for the thick Plug In Baby riff distortion. Manson Sustainiac guitar (or any humbucker) recommended for sustain.",
+          "The signature Muse riff formula: Whammy (octave up) → fuzz → cranked Marshall. Whammy off by default — assign to EXP 2 for real-time toe-down/heel-up. Triangle Fuzz default-on for the thick Plug In Baby riff distortion. Any bridge humbucker works; a sustainer pickup helps the long notes.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -18868,43 +18894,43 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "auerbach-lonely-boy-raw-garage",
     created_at: "2026-03-27",
     description:
-      "Lonely Boy's riff is a raw, fat, garage-rock tone built on simplicity: a Les Paul Junior with a single P-90 pickup into a cranked small amp. The tone is warm, slightly fuzzy, and dripping with character from the amp's natural breakup. No fancy effects -- just a guitar, a cable, and a loud amp doing what they do best.",
+      "Lonely Boy's riff is a raw, fat garage-rock tone: a 1950s Stratocaster into small combo amps turned up loud. Auerbach says El Camino was cut on a Magnatone and an Ampeg with a JBL D-130 speaker, which he blew; you can hear it rattle at the start of this song. He uses fuzz and boost pedals, never overdrive, and the riff's dip came from a pitch-shift pedal. This recipe covers the core guitar and amp sound.",
     tone_context: "riff",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Gibson Les Paul Junior",
-      pickup_config: "P90",
+      model_name: "Fender Stratocaster (1954)",
+      pickup_config: "SSS",
       pickup_position: "bridge",
       string_count: 6,
-      scale_length: "24.75",
+      scale_length: "25.5",
       tuning: "standard",
       string_gauge: ".011-.050",
-      notable_mods: "Stock Les Paul Junior with a single bridge P-90 pickup. The rawness of the P-90 is essential to the tone.",
+      notable_mods: "Auerbach says he played his '54 Strat on Lonely Boy (Guitar World, 2022). Vintage Guitar's 2012 piece lists a '58 Strat for the album, so the year is not settled. Which pickup he used is not documented; bridge is our starting point.",
     },
     signal_chain: [
       {
         position: 1,
         category: "preamp",
         subcategory: null,
-        gear_slug: "fender-champ",
-        gear_name: "Small tube amp (Fender Champ / similar)",
+        gear_slug: null,
+        gear_name: "Small combo amp (Magnatone or Ampeg)",
         icon_type: "fender_combo",
         icon_color: "#ef4444",
         is_in_effects_loop: false,
         settings: { Volume: 10 },
-        notes: "A small tube amp cranked to maximum. The natural breakup of a pushed small amp is the entire tone. No pedals, no effects — just raw amp distortion.",
+        notes: "Auerbach names a Magnatone and an Ampeg for the album. He calls the Ampeg a V-92 in Guitar World and a Gemini II in MusicRadar, and names the Magnatone as an M10 once. Which amp is on this riff is not documented. No modeler has either amp, so a small tweed model turned all the way up is our stand-in. The distortion is all amp.",
       },
       {
         position: 2,
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Built-in 1x8 Speaker",
+        gear_name: "Built-in combo speaker",
         icon_type: "cab_1x12",
         icon_color: "#ef4444",
         is_in_effects_loop: false,
         settings: {},
-        notes: "The small speaker contributes to the compressed, lo-fi character. The speaker is working hard and adding its own distortion.",
+        notes: "Auerbach's favourite studio Magnatone has a 10-inch speaker; the Ampeg had a 15-inch JBL D-130, blown during the sessions. A speaker working this hard adds its own distortion, and on this song an audible rattle.",
       },
       {
         position: 3,
@@ -18916,19 +18942,23 @@ export const toneRecipes: ToneRecipe[] = [
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, slightly off-axis" },
-        notes: "Standard SM57 placement on the small speaker — close to the cone, slightly off-axis to tame the high end. Captures the cranked-Champ growl without going harsh.",
+        notes: "The mics on El Camino are not documented; Auerbach only says the small amps bled into the drum mics. A close SM57, slightly off-axis to tame the high end, is our starting point.",
       },
     ],
     original_gear: {
-      guitar: "Gibson Les Paul Junior, bridge P-90",
-      effects: [],
-      amp: "Small tube amp (various, cranked to maximum)",
-      cabinet: "Built-in small speaker",
-      microphone: "Shure SM57",
-      other_notes: "Auerbach's tone philosophy is minimal and raw. Guitar straight into a cranked amp. The imperfections ARE the tone.",
+      guitar: "Fender Stratocaster (1950s), bridge single-coil",
+      effects: ["Pitch-shift pedal for the riff's dip (Auerbach does not name it; Guitar World's editors suggest a Boss PS-5)"],
+      amp: "Magnatone and Ampeg small combos (the Ampeg model is given two ways)",
+      cabinet: "Built-in speakers: a 10-inch in the Magnatone, a JBL D-130 in the Ampeg",
+      microphone: "Not documented (Shure SM57 is our choice)",
+      other_notes: "Auerbach cut rhythm guitars live in the room on small amps so they bled into the drum mics. He says he uses fuzz and boost pedals but never overdrive or distortion; no fuzz is tied to this song. The imperfections, a blown speaker included, are part of the tone.",
     },
-    tags: ["blues-rock", "garage-rock", "raw", "lo-fi", "black-keys", "p90", "cranked-amp"],
+    tags: ["blues-rock", "garage-rock", "raw", "lo-fi", "black-keys", "strat", "cranked-amp"],
     sources: [
+      "https://www.guitarworld.com/features/dan-auerbach-5-black-keys-tracks",
+      "https://www.guitarworld.com/gw-archive/interview-guitarist-dan-auerbach-discusses-gear-influences-and-latest-black-keys-album-el-camino",
+      "https://www.musicradar.com/tuition/guitars/how-to-record-guitars-like-dan-auerbach-from-the-black-keys-555711",
+      "https://vintageguitar.com/12131/dan-auerbach",
       "https://equipboard.com/pros/dan-auerbach",
     ],
     platform_translations: {
@@ -18936,44 +18966,44 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { "Pedal Position": 1.0 }, notes: "Expression pedal for real-time volume control." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 }, notes: "Transparent compression for even dynamics. Adjust Threshold to taste." },
-          { position: 3, block_name: "US Small Tweed", block_category: "Amp", original_gear: "Fender Champ", settings: { Drive: 8.0, Bass: 5.0, Mid: 6.0, Treble: 5.0, Master: 1, Bias: 0.5, BiasX: 0.5, Sag: 0.5, Hum: 0.5, Ripple: 0.5, "Ch Vol": 8.0 }, notes: "Tiny Tweed amp model cranked for natural breakup. All the dirt comes from the amp." },
-          { position: 4, block_name: "1x8 Small Tweed", block_category: "Cab", original_gear: "Champ 1x8", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Dual-mic small speaker cab for compressed, lo-fi character." },
+          { position: 3, block_name: "US Small Tweed", block_category: "Amp", original_gear: "Small Magnatone or Ampeg combo (tweed stand-in)", settings: { Drive: 8.0, Bass: 5.0, Mid: 6.0, Treble: 5.0, Master: 1, Bias: 0.5, BiasX: 0.5, Sag: 0.5, Hum: 0.5, Ripple: 0.5, "Ch Vol": 8.0 }, notes: "Helix has no Magnatone or Ampeg guitar combo, so a small tweed model turned up is the stand-in. All the dirt comes from the amp." },
+          { position: 4, block_name: "1x8 Small Tweed", block_category: "Cab", original_gear: "Built-in combo speaker", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Dual-mic small speaker cab for compressed, lo-fi character." },
           { position: 5, block_name: "Spring", block_category: "Reverb", original_gear: "Tracking room ambience", settings: { Mix: 18, Decay: 0.3, Predelay: 15, LowCut: 200, HighCut: 6000 }, notes: "Subtle spring matching the lo-fi tracking-room ambience." },
-          { position: 6, block_name: "Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.45, CenterFreq: 1000, Level: 0 }, notes: "Slight darken — small-amp captures can ice-pick on FRFR." },
+          { position: 6, block_name: "Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.45, CenterFreq: 1000, Level: 0 }, notes: "Slight darken. Small-amp captures can ice-pick on FRFR." },
         ],
         notes: "Volume → comp → cranked Tweed → 1x8 → spring → tilt EQ. Guitar straight into a cranked tiny amp.",
       },
       quad_cortex: {
         chain_blocks: [
-          { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compressor (light)", settings: { Threshold: -36, Ratio: 2, Attack: 60, Release: 910, Mix: 0.74, Level: 0 }, notes: "Light parallel compression — Mix 0.74 keeps the dry attack of the P-90's bite. Optional. Bypass for the absolute rawest take." },
-          { position: 2, block_name: "Search Cortex Cloud for 'Fender Champ' capture", block_category: "Amp", original_gear: "Fender Champ", settings: { Gain: 10.0, Bass: 5.0, Mid: 6.0, Treble: 5.0, Master: 8.0 }, notes: "Cranked small amp capture. Capture-driven authenticity beats the QC's stock small-amp model for this lo-fi character. Look for captures of Champs, Silvertones, or Valcos at their loudest." },
-          { position: 3, block_name: "1x8 Tweed", block_category: "Cab", original_gear: "Champ 1x8", settings: { Mic: "SM57", Distance: "1 inch", Position: 0.30, LowCut: 80, HighCut: 7500, Level: 0 }, notes: "Small-cone cab. SM57 close to the cone, HighCut at 7.5k to tame small-speaker fizz." },
+          { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compressor (light)", settings: { Threshold: -36, Ratio: 2, Attack: 60, Release: 910, Mix: 0.74, Level: 0 }, notes: "Light parallel compression. Mix 0.74 keeps the dry attack of the pick. Optional. Bypass for the absolute rawest take." },
+          { position: 2, block_name: "Search Cortex Cloud for 'Magnatone' capture", block_category: "Amp", original_gear: "Small Magnatone or Ampeg combo (tweed stand-in)", settings: { Gain: 10.0, Bass: 5.0, Mid: 6.0, Treble: 5.0, Master: 8.0 }, notes: "Look for a cranked Magnatone capture first, then any small combo at its loudest: Ampeg, Champ, Silvertone or Valco. A capture gets closer to this lo-fi character than a stock small-amp model." },
+          { position: 3, block_name: "1x8 Tweed", block_category: "Cab", original_gear: "Built-in combo speaker", settings: { Mic: "SM57", Distance: "1 inch", Position: 0.30, LowCut: 80, HighCut: 7500, Level: 0 }, notes: "Small-cone cab. SM57 close to the cone, HighCut at 7.5k to tame small-speaker fizz." },
           { position: 4, block_name: "Spring Reverb", block_category: "Reverb", original_gear: "Tracking room ambience", settings: { Decay: 0.3, Predelay: 15, Mix: 18, Level: 0 }, notes: "Subtle spring matching the lo-fi tracking-room ambience." },
-          { position: 5, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 4.5, CenterFreq: 1000, Level: 0 }, notes: "Slight darken — small-amp captures can ice-pick on FRFR." },
+          { position: 5, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 4.5, CenterFreq: 1000, Level: 0 }, notes: "Slight darken. Small-amp captures can ice-pick on FRFR." },
         ],
-        notes: "Comp → Champ capture → 1x8 → spring → tilt EQ. Raw and simple is the whole point.",
+        notes: "Comp → small-combo capture → small cab → spring → tilt EQ. Raw and simple is the whole point.",
       },
       tonex: {
         chain_blocks: [
-          { position: 1, block_name: "Search ToneNET for 'Fender Champ' or 'small tube amp cranked'", block_category: "Tone Model", original_gear: "Small tube amp (cranked)", settings: {}, notes: "Search ToneNET for a cranked Fender Champ or small tube amp Tone Model capture. The lo-fi, raw overdrive character of a tiny amp at full volume is what defines the Black Keys sound." },
+          { position: 1, block_name: "Search ToneNET for 'Magnatone' or 'small tube amp cranked'", block_category: "Tone Model", original_gear: "Small Magnatone or Ampeg combo", settings: {}, notes: "Search ToneNET for a cranked Magnatone or other small combo Tone Model. A tiny amp at full volume, lo-fi and raw, is the Black Keys sound." },
         ],
-        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for cranked small amp captures — Fender Champ, Silvertone, or similar. Guitar straight into the Tone Model with no effects. The raw, lo-fi imperfections ARE the tone. P-90 pickup for extra grit.",
+        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for cranked small amp captures: Magnatone, Ampeg, Fender Champ or Silvertone. Guitar straight into the Tone Model. The raw, lo-fi imperfections are part of the tone. Bridge single-coil for extra bite.",
       },
       katana: {
         chain_blocks: [
-          { position: 1, block_name: "Blues Drive (Booster)", block_category: "Booster", original_gear: "None on the original — boost option for FRFR rigs", settings: { Drive: 2, Tone: 5, Level: 6 }, notes: "OPTIONAL booster, off by default. The original Lonely Boy has no pedals — but if your Katana is going through an FRFR cab that doesn't push back like a real cranked combo, a low-drive Blues Drive recreates the dimed-amp aggression. Toggle on via Boss Tone Studio." },
+          { position: 1, block_name: "Blues Drive (Booster)", block_category: "Booster", original_gear: "None documented; boost option for FRFR rigs", settings: { Drive: 2, Tone: 5, Level: 6 }, notes: "OPTIONAL booster, off by default. No drive pedal is documented on Lonely Boy. If your Katana runs into an FRFR cab that does not push back like a cranked combo, a low-drive Blues Drive adds some of that aggression. Toggle on via Boss Tone Studio." },
           { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Small tube amp", settings: { Gain: 9, Volume: 7, Bass: 5, Middle: 6, Treble: 5, Presence: 5 }, notes: "Crunch channel pushed hard for natural amp breakup. Gain at 9 cranks the preamp; Volume 7 keeps the master in check. The amp does all the work." },
-          { position: 3, block_name: "Spring", block_category: "Reverb", original_gear: "Tracking room ambience", settings: { Time: 3, PreDelay: 15, Tone: 5, EffectLevel: 3 }, notes: "Subtle spring reverb in the REV slot — small studio amp ambience, not a wash. Effect Level 3 keeps the rawness intact." },
+          { position: 3, block_name: "Spring", block_category: "Reverb", original_gear: "Tracking room ambience", settings: { Time: 3, PreDelay: 15, Tone: 5, EffectLevel: 3 }, notes: "Subtle spring reverb in the REV slot: small studio amp ambience, not a wash. Effect Level 3 keeps the rawness intact." },
         ],
-        notes: "Crunch channel cranked, P-90 straight in. Booster optional for FRFR rigs (off by default — the original is pedal-free). Touch of spring for the tracking-room ambience.",
+        notes: "Crunch channel cranked, guitar straight in. Booster optional for FRFR rigs (off by default). Touch of spring for the tracking-room ambience.",
       },
       fractal: {
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Attack: 38, Release: 200, Mix: 0.5, Level: 0 }, notes: "Light parallel comp evens out picking dynamics. Mix at 0.5 keeps the natural attack present." },
-          { position: 2, block_name: "5F1 Tweed", block_category: "Amp", original_gear: "Fender Champ", settings: { Drive: 10.0, Bass: 5.0, Mid: 6.0, Treble: 5.0, "MV": 8.0 }, notes: "Tiny Tweed amp model cranked for natural breakup. All the dirt comes from the amp." },
-          { position: 3, block_name: "1x8 Tweed", block_category: "Cab", original_gear: "Champ 1x8", settings: { Mic: "57 Dynamic", Distance: 1.0 }, notes: "Small speaker cab for compressed, lo-fi character. SM57 close to the cone." },
+          { position: 2, block_name: "5F1 Tweed", block_category: "Amp", original_gear: "Small Magnatone or Ampeg combo (tweed stand-in)", settings: { Drive: 10.0, Bass: 5.0, Mid: 6.0, Treble: 5.0, "MV": 8.0 }, notes: "Helix has no Magnatone or Ampeg guitar combo, so a small tweed model turned up is the stand-in. All the dirt comes from the amp." },
+          { position: 3, block_name: "1x8 Tweed", block_category: "Cab", original_gear: "Built-in combo speaker", settings: { Mic: "57 Dynamic", Distance: 1.0 }, notes: "Small speaker cab for compressed, lo-fi character. SM57 close to the cone." },
           { position: 4, block_name: "Spring 63", block_category: "Reverb", original_gear: "Tracking room ambience", settings: { Mix: 0.18, Decay: 0.3, Predelay: 15 }, notes: "Spring 63 reverb mirrors the lo-fi tracking-room ambience." },
-          { position: 5, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.45, CenterFreq: 1000, Level: 0 }, notes: "Slight darken — small-amp captures can ice-pick on FRFR." },
+          { position: 5, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.45, CenterFreq: 1000, Level: 0 }, notes: "Slight darken. Small-amp captures can ice-pick on FRFR." },
         ],
         notes: "Comp → 5F1 Tweed → 1x8 → spring → tilt EQ. All the dirt from the amp, raw and simple.",
       },
@@ -18991,19 +19021,19 @@ export const toneRecipes: ToneRecipe[] = [
             position: 2,
             block_name: "Green Scream",
             block_category: "Stomp",
-            original_gear: "None on the original — optional clean boost",
+            original_gear: "None documented; optional clean boost",
             settings: { Drive: 1.0, Tone: 5.0, Volume: 6.0 },
             notes:
-              "Slot A. OPTIONAL clean boost (off by default) for FRFR / studio-monitor rigs that don't push back like a real cranked combo. The original Lonely Boy has no pedals — leave bypassed for the absolute rawest take.",
+              "Slot A. OPTIONAL clean boost, off by default, for FRFR or studio-monitor rigs that do not push back like a cranked combo. No drive pedal is documented on Lonely Boy; leave it bypassed for the rawest take.",
           },
           {
             position: 3,
-            block_name: "Search Rig Exchange for 'Champ'",
+            block_name: "Search Rig Exchange for 'Magnatone' or 'small combo cranked'",
             block_category: "Profile",
-            original_gear: "Fender Champ / small tube amp",
+            original_gear: "Small Magnatone or Ampeg combo",
             settings: { Gain: 10.0, Bass: 5.0, Middle: 6.0, Treble: 5.0 },
             notes:
-              "Search Rig Exchange for cranked Fender Champ or similar small tube amp profiles. The entire tone comes from a tiny amp pushed to maximum. With Liquid Profiling, select the Fender tone stack. The MBritt Champ pack is excellent for this.",
+              "Search Rig Exchange for a cranked Magnatone profile, or a Champ or other small tube combo if none turns up. The entire tone comes from a tiny amp pushed to maximum.",
           },
           {
             position: 4,
@@ -19012,11 +19042,11 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Tracking room ambience",
             settings: { Decay: 0.3, Predelay: 15, Mix: 0.18 },
             notes:
-              "REV slot. Subtle spring reverb mirrors the tracking-room ambience on the recording. Mix 0.18 — present but never washy.",
+              "REV slot. Subtle spring reverb mirrors the tracking-room ambience on the recording. Mix 0.18: present but never washy.",
           },
         ],
         notes:
-          "Kemper profiles include the cab, so no separate cab block is needed. Cranked small-amp profile with a touch of spring reverb. Booster optional for FRFR rigs. Les Paul Junior with a P-90 for the raw, fat garage-rock tone. Keep it simple — the Black Keys way.",
+          "Kemper profiles include the cab, so no separate cab block is needed. Cranked small-amp profile with a touch of spring reverb. Booster optional for FRFR rigs. A Strat on the bridge pickup for the raw garage-rock tone. Keep it simple.",
       },
     },
     is_editorial: true,
@@ -19031,18 +19061,18 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "gary-clark-bright-lights-modern-blues",
     created_at: "2026-03-27",
     description:
-      "Gary Clark Jr.'s tone on Bright Lights is a modern take on classic blues guitar. An SG through a Fender Vibro-King produces a warm, fat clean tone that breaks up beautifully when he digs in. The tone has more midrange warmth than a typical Fender clean, thanks to the SG's humbuckers. Clark uses a Tube Screamer-style overdrive for solo boosts, pushing the amp into rich, singing sustain.",
+      "Gary Clark Jr.'s tone on Bright Lights is a modern take on classic blues guitar. His Epiphone Casino through a Fender Vibro-King produces a warm, fat clean tone that breaks up beautifully when he digs in. The tone has more midrange warmth than a typical Fender clean, thanks to the Casino's P-90s and hollow body. Clark uses a Tube Screamer-style overdrive for solo boosts, pushing the amp into rich, singing sustain.",
     tone_context: "full_song",
     guitar_specs: {
-      body_type: "solid",
-      model_name: "Gibson SG Standard",
-      pickup_config: "HH",
+      body_type: "hollow",
+      model_name: "Epiphone Casino",
+      pickup_config: "P90",
       pickup_position: "neck",
       string_count: 6,
       scale_length: "24.75",
       tuning: "standard",
       string_gauge: ".011-.050",
-      notable_mods: "Stock SG with PAF-style humbuckers. Neck pickup for the warm, fat blues tone.",
+      notable_mods: "Clark says he used his cherry red Epiphone Casino on a good portion of Blak and Blu, with an ES-335 on some tracks (MusicRadar). No source names the guitar on this track itself. Neck pickup for the warm, fat blues tone.",
     },
     signal_chain: [
       {
@@ -19067,7 +19097,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_color: "#ef4444",
         is_in_effects_loop: false,
         settings: { Volume: 6, Treble: 5, Bass: 5, Mid: 6, Reverb: 3, Speed: 0 },
-        notes: "The Vibro-King at moderate volume provides warm, touch-sensitive cleans that break up naturally when you play harder. The mid control adds extra warmth that pairs well with humbuckers.",
+        notes: "The Vibro-King at moderate volume provides warm, touch-sensitive cleans that break up naturally when you play harder. The mid control adds extra warmth that pairs well with P-90s.",
       },
       {
         position: 3,
@@ -19083,15 +19113,17 @@ export const toneRecipes: ToneRecipe[] = [
       },
     ],
     original_gear: {
-      guitar: "Gibson SG Standard, neck pickup",
+      guitar: "Epiphone Casino, neck pickup",
       effects: ["Tube Screamer-style overdrive (solo boost)"],
       amp: "Fender Vibro-King",
       cabinet: "Built-in 3x10 speakers",
       microphone: "Shure SM57",
       other_notes: "Clark's aggressive playing dynamics and use of the volume knob are key. He rides the amp's edge of breakup with his picking attack.",
     },
-    tags: ["blues", "modern-blues", "gary-clark-jr", "sg", "fender", "dynamic"],
+    tags: ["blues", "modern-blues", "gary-clark-jr", "casino", "fender", "dynamic"],
     sources: [
+      "https://musicradar.com/news/guitars/interview-gary-clark-jr-talks-blues-guitars-and-new-album-blak-and-blu-565165",
+      "https://www.guitarworld.com/features/interview-gary-clark-jr-discusses-his-new-album-blak-and-blu",
       "https://equipboard.com/pros/gary-clark-jr",
       "https://www.premierguitar.com/artists/gary-clark-jr-rig-rundown",
     ],
@@ -19101,12 +19133,12 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 0 }, notes: "Light parallel comp for dynamic consistency." },
           { position: 3, block_name: "Scream 808", block_category: "Distortion", enabled: false, original_gear: "Ibanez Tube Screamer (solo boost)", settings: { Drive: 4, Tone: 5.5, Level: 7 }, notes: "ALTERNATE drive (off by default). Stomp on for solo boost — adds mid-hump and sustain." },
-          { position: 4, block_name: "US Deluxe Vib", block_category: "Amp", original_gear: "Fender Vibro-King", settings: { Drive: 5.5, Bass: 5, Mid: 6, Treble: 5.5, Presence: 5, ChVol: 6.5, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Warm Fender at edge of breakup. Mid 0.60 for the SG humbucker pairing." },
+          { position: 4, block_name: "US Deluxe Vib", block_category: "Amp", original_gear: "Fender Vibro-King", settings: { Drive: 5.5, Bass: 5, Mid: 6, Treble: 5.5, Presence: 5, ChVol: 6.5, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Warm Fender at edge of breakup. Mid 0.60 for the Casino's P-90s." },
           { position: 5, block_name: "4x10 Tweed P10R", block_category: "Cab", original_gear: "Fender Vibro-King 3x10", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Dual-mic multi-10 cab. Closest match to a 3x10 Vibro-King." },
           { position: 6, block_name: "Spring", block_category: "Reverb", original_gear: "Vibro-King spring tank", settings: { Mix: 22, Decay: 0.8, Predelay: 20, LowCut: 200, HighCut: 6500 }, notes: "Spring reverb matching the Vibro-King's onboard tank." },
           { position: 7, block_name: "Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Global brightness adjustment for FRFR systems." },
         ],
-        notes: "Volume → comp → TS (off) → Vibro-King → 3x10 → spring → tilt EQ. SG neck pickup, dynamics are everything.",
+        notes: "Volume → comp → TS (off) → Vibro-King → 3x10 → spring → tilt EQ. Casino neck pickup, dynamics are everything.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -19142,7 +19174,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 5, block_name: "Spring Reverb", block_category: "Reverb", original_gear: "Vibro-King spring tank", settings: { Mix: 0.22, Decay: 0.8, Predelay: 20 }, notes: "Spring matching the onboard tank." },
           { position: 6, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Global brightness adjustment at chain end." },
         ],
-        notes: "Comp → TS (off) → Vibra-King → 3x10 → spring → tilt EQ. SG neck pickup. Dynamics are everything.",
+        notes: "Comp → TS (off) → Vibra-King → 3x10 → spring → tilt EQ. Casino neck pickup. Dynamics are everything.",
       },
       kemper: {
         chain_blocks: [
@@ -19183,7 +19215,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Kemper profiles include the cab. Comp → TS (off) → Vibro-King profile → spring. SG neck pickup; toggle the Green Scream for solo boost.",
+          "Kemper profiles include the cab. Comp → TS (off) → Vibro-King profile → spring. Casino neck pickup; toggle the Green Scream for solo boost.",
       },
     },
     is_editorial: true,
@@ -19198,67 +19230,69 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "bonamassa-sloe-gin-blues-rock-lead",
     created_at: "2026-03-27",
     description:
-      "Sloe Gin features Bonamassa's signature blues-rock lead tone: a vintage Les Paul through a Marshall and Dumble blend that produces a thick, creamy sustain with singing upper harmonics. The tone is rich and saturated but never loses note definition. Bonamassa's precise vibrato and dynamic control bring each note to life with an expressiveness that bridges classic Clapton-era blues with modern production values.",
+      "Sloe Gin's lead tone is thick and sustaining but stays clear. Bonamassa told MusicRadar the rig was a '59 reissue Les Paul into a Two-Rock Custom Signature Reverb and a Marshall Silver Jubilee, with EV speakers and a small board: a Boss DD-3 delay, a wah and possibly a chorus. He credits the EV speakers for a big clean tone that sounds distorted. We model the Jubilee as the lead voice.",
     tone_context: "solo",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Gibson Les Paul Standard (1959)",
+      model_name: "Gibson Les Paul ('59 reissue, with Bigsby)",
       pickup_config: "HH",
       pickup_position: "neck",
       string_count: 6,
       scale_length: "24.75",
       tuning: "standard",
       string_gauge: ".011-.052",
-      notable_mods: "Vintage 1959 Les Paul with PAF humbuckers. Neck pickup for the creamy, sustaining lead tone.",
+      notable_mods: "Bonamassa told MusicRadar he made the album with a '59 reissue Les Paul fitted with a Bigsby, the guitar his later signature model was based on. Neck pickup for the creamy, sustaining lead tone.",
     },
     signal_chain: [
       {
         position: 1,
-        category: "effect",
-        subcategory: "overdrive",
-        gear_slug: "ibanez-tube-screamer-ts808",
-        gear_name: "Tube Screamer (boost)",
+        category: "wet_effect",
+        subcategory: "delay",
+        gear_slug: "boss-dd3",
+        gear_name: "Boss DD-3 Digital Delay",
         icon_type: "boss_compact",
-        icon_color: "#22c55e",
+        icon_color: "#3b82f6",
         is_in_effects_loop: false,
-        settings: { Drive: 3, Tone: 5, Level: 7 },
-        notes: "Light overdrive to push the amps into further saturation. Adds mid-hump for sustain.",
+        settings: { Time: "250ms", Feedback: 20, Level: 15 },
+        notes: "The DD-3 is the one pedal Bonamassa names without hedging for this album. The settings are ours: a short, quiet repeat that lengthens the sustain without being heard as an echo.",
       },
       {
         position: 2,
         category: "preamp",
         subcategory: null,
-        gear_slug: "dumble-overdrive-special",
-        gear_name: "Dumble Overdrive Special",
-        icon_type: "fender_combo",
-        icon_color: "#c4a265",
+        gear_slug: "marshall-2555sl",
+        gear_name: "Marshall Silver Jubilee (with a Two-Rock Custom Signature Reverb)",
+        icon_type: "marshall_head",
+        icon_color: "#a1a1aa",
         is_in_effects_loop: false,
-        settings: { Volume: 6, Treble: 6, Mid: 6, Bass: 5, "OD Level": 6, "OD Ratio": 5 },
-        notes: "The Dumble provides the primary tonal character: transparent, touch-sensitive overdrive with rich harmonics and singing sustain.",
+        settings: { "Lead Master": 6, Treble: 6, Middle: 6, Bass: 5, Presence: 5, "Input Gain": 6 },
+        notes: "Bonamassa names two amps for the song: a Marshall Silver Jubilee and a Two-Rock Custom Signature Reverb. How he balanced them is not documented, and neither are his settings. We build on the Jubilee for the mid-forward lead voice; the Two-Rock adds clean body underneath. No source we opened puts a Dumble in his 2007 rig.",
       },
       {
         position: 3,
         category: "cabinet",
         subcategory: null,
-        gear_slug: "marshall-4x12-greenback",
-        gear_name: "Marshall 4x12 Cabinet",
+        gear_slug: null,
+        gear_name: "Cabinet with Electro-Voice speakers",
         icon_type: "cab_4x12",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: {},
-        notes: "Marshall 4x12 for the classic rock midrange and presence.",
+        notes: "Bonamassa says the cabs had EV speakers and credits them for the big, clean low end. The cab size and the EV model are not documented. EVs stay clean and tight where a Greenback would compress.",
       },
     ],
     original_gear: {
-      guitar: "Gibson Les Paul Standard (1959), neck pickup",
-      effects: ["Tube Screamer (light overdrive/boost)"],
-      amp: "Dumble Overdrive Special + Marshall (blended)",
-      cabinet: "Marshall 4x12",
-      microphone: "Shure SM57",
-      other_notes: "Bonamassa often blends a Dumble and a Marshall for a tone that has the Dumble's transparency with the Marshall's midrange aggression.",
+      guitar: "Gibson Les Paul ('59 reissue, Bigsby), neck pickup",
+      effects: ["Boss DD-3 delay", "Wah (model not stated)", "Possibly a TC chorus (Bonamassa is unsure)"],
+      amp: "Two-Rock Custom Signature Reverb + Marshall Silver Jubilee",
+      cabinet: "Cabinets with Electro-Voice speakers (size not documented)",
+      microphone: "Not documented (Shure SM57 is our choice)",
+      other_notes: "This is Bonamassa's own recollection of the 2007 album rig, given to MusicRadar. A Premier Guitar interview from October 2007 praises Two-Rock and mentions no Dumble. His Dumbles belong to later years.",
     },
-    tags: ["blues-rock", "blues", "lead", "sustain", "bonamassa", "dumble", "les-paul"],
+    tags: ["blues-rock", "blues", "lead", "sustain", "bonamassa", "marshall", "les-paul"],
     sources: [
+      "https://www.musicradar.com/news/joe-bonamassa-sloe-gin-interview",
+      "https://www.premierguitar.com/artists/interview-joe-bonamassa",
       "https://equipboard.com/pros/joe-bonamassa",
       "https://www.premierguitar.com/artists/joe-bonamassa-rig-rundown",
     ],
@@ -19267,53 +19301,53 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp for sustain articulation." },
-          { position: 3, block_name: "Scream 808", block_category: "Distortion", enabled: true, original_gear: "Ibanez TS808 (always-on boost)", settings: { Drive: 3, Tone: 5.5, Level: 7 }, notes: "DEFAULT-ON. Bonamassa's always-on TS boost — pushes the Dumble into singing saturation." },
-          { position: 4, block_name: "Cartographer", block_category: "Amp", original_gear: "Dumble Overdrive Special", settings: { Drive: 6, Bass: 5, Mid: 6, Treble: 6, Presence: 5.5, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Cartographer is Helix's Dumble-style boutique amp. Transparent, singing overdrive." },
-          { position: 5, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Marshall 4x12 Greenback", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Dual-mic Greenback — Bonamassa runs a Marshall cab paired with the Dumble for the British midrange." },
-          { position: 6, block_name: "Transistor Tape", block_category: "Delay", original_gear: "Analog delay (subtle)", settings: { Time: 250, Feedback: 20, Mix: 15, WowFlutter: 0.30, Headroom: 0.20, Spread: 0.30, Scale: 1, SyncSelect1: 0, TempoSync1: false, Level: 0 }, notes: "Subtle analog delay for sustain extension. Very low Mix — almost subliminal." },
+          { position: 3, block_name: "Scream 808", block_category: "Distortion", enabled: false, original_gear: "Optional boost (not on the documented board)", settings: { Drive: 3, Tone: 5.5, Level: 7 }, notes: "DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Switch it on only if the amp model needs help sustaining at low volume." },
+          { position: 4, block_name: "Brit 2203", block_category: "Amp", original_gear: "Marshall Silver Jubilee", settings: { Drive: 6, Bass: 5, Mid: 6, Treble: 6, Presence: 5.5, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Brit 2203 is the closest Marshall we have mapped to the Silver Jubilee. Mids forward, gain moderate; the sustain comes from the Les Paul neck pickup and volume." },
+          { position: 5, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Cabinet with EV speakers", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Bonamassa's cabs had EV speakers; the size is not documented. This Greenback 4x12 is a stand-in. If you have an EV-loaded IR, use it for a tighter, cleaner low end." },
+          { position: 6, block_name: "Transistor Tape", block_category: "Delay", original_gear: "Boss DD-3", settings: { Time: 250, Feedback: 20, Mix: 15, WowFlutter: 0.30, Headroom: 0.20, Spread: 0.30, Scale: 1, SyncSelect1: 0, TempoSync1: false, Level: 0 }, notes: "Stands in for the DD-3. Very low Mix, so it lengthens the sustain without reading as an echo." },
           { position: 7, block_name: "Dynamic Plate", block_category: "Reverb", original_gear: "Studio plate", settings: { Mix: 20, Decay: 1.8, LowCut: 130, HighCut: 8500, Level: 0, PreDelay: 40, BassFreq: 100, BassBoost: 0, VarDelayAmpl: 0.55, Damping: 4500, MatrFreq: 0.33 }, notes: "Medium-decay plate for studio dimension on the singing leads." },
           { position: 8, block_name: "Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Global brightness adjustment at chain end." },
         ],
-        notes: "Volume → comp → TS808 (on) → Dumble (Cartographer) → Greenback → analog delay → plate → tilt EQ. Les Paul neck pickup for creamy sustain.",
+        notes: "Volume → comp → boost (off) → Marshall (Brit 2203 for the Silver Jubilee) → 4x12 → delay → plate → tilt EQ. Les Paul neck pickup for creamy sustain.",
       },
       quad_cortex: {
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp for sustain articulation." },
-          { position: 2, block_name: "Green 808", block_category: "Drive", enabled: true, original_gear: "Ibanez TS808 (always-on)", settings: { Drive: 3.0, Tone: 5.0, Level: 7.0 }, notes: "DEFAULT-ON. Bonamassa's always-on TS boost." },
-          { position: 3, block_name: "Dumbbell ODS", block_category: "Amp", original_gear: "Dumble Overdrive Special", settings: { Gain: 6.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.0, Master: 7.0 }, notes: "Dumble for transparent, touch-sensitive overdrive." },
-          { position: 4, block_name: "4x12 Green 25", block_category: "Cab", original_gear: "Marshall 4x12 Greenback", settings: { Mic: "SM57", Distance: "1 inch", Position: 0.30, LowCut: 80, HighCut: 9000, Level: 0 }, notes: "Marshall cab paired with the Dumble for British midrange." },
-          { position: 5, block_name: "Analog Delay", block_category: "Delay", original_gear: "Analog delay", settings: { Time: 250, Feedback: 20, Mix: 15 }, notes: "Subtle analog delay for sustain extension." },
+          { position: 2, block_name: "Green 808", block_category: "Drive", enabled: false, original_gear: "Optional boost (not on the documented board)", settings: { Drive: 3.0, Tone: 5.0, Level: 7.0 }, notes: "DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Use it only if the amp needs help sustaining." },
+          { position: 3, block_name: "Brit 2203", block_category: "Amp", original_gear: "Marshall Silver Jubilee", settings: { Gain: 6.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.0, Master: 7.0 }, notes: "A hot-rodded Marshall stands in for the Silver Jubilee. Mids forward, gain moderate." },
+          { position: 4, block_name: "4x12 Green 25", block_category: "Cab", original_gear: "Cabinet with EV speakers", settings: { Mic: "SM57", Distance: "1 inch", Position: 0.30, LowCut: 80, HighCut: 9000, Level: 0 }, notes: "Stand-in cab. Bonamassa's had EV speakers; load an EV IR if you have one." },
+          { position: 5, block_name: "Analog Delay", block_category: "Delay", original_gear: "Boss DD-3", settings: { Time: 250, Feedback: 20, Mix: 15 }, notes: "Stands in for the DD-3. Low mix for sustain." },
           { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Studio plate", settings: { Decay: 1.8, Predelay: 40, Mix: 20, Level: 0 }, notes: "Medium plate for studio dimension." },
           { position: 7, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 5.0, CenterFreq: 1000, Level: 0 }, notes: "Global brightness adjustment at chain end." },
         ],
-        notes: "Comp → TS (on) → Dumble → Greenback → analog delay → plate → tilt EQ. A Dumble capture with always-on TS boost is the Bonamassa formula.",
+        notes: "Comp → boost (off) → Marshall → 4x12 → delay → plate → tilt EQ. The documented rig is a Silver Jubilee with a Two-Rock, EV speakers and a DD-3.",
       },
       tonex: {
         chain_blocks: [
-          { position: 1, block_name: "Search ToneNET for 'Dumble' or 'Dumble ODS'", block_category: "Tone Model", original_gear: "Dumble Overdrive Special", settings: {}, notes: "Search ToneNET for a Dumble ODS Tone Model capture. Dumble captures are highly sought after — look for captures with transparent, touch-sensitive overdrive. A Marshall capture can be blended for extra midrange." },
+          { position: 1, block_name: "Search ToneNET for 'Marshall Silver Jubilee 2555'", block_category: "Tone Model", original_gear: "Marshall Silver Jubilee", settings: {}, notes: "Search ToneNET for a Silver Jubilee 2555 capture at moderate gain. A Two-Rock capture also fits, since Bonamassa ran both amps on the album." },
         ],
-        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for Dumble ODS captures for Bonamassa's transparent, singing lead tone. The Tube Screamer boost is not available in TONEX — search for a TS808 Tone Model to stack before the Dumble, or use TONEX Pedal's built-in Overdrive at low settings. Les Paul neck pickup with heavy strings.",
+        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a Silver Jubilee capture, or a Two-Rock capture for a cleaner take. Add the built-in Delay at a low mix for the DD-3. Les Paul neck pickup with heavy strings.",
       },
       katana: {
         chain_blocks: [
-          { position: 1, block_name: "T-Scream", block_category: "Booster", enabled: true, original_gear: "Ibanez TS808 (always-on)", settings: { Drive: 3, Bottom: 5, Tone: 5, Level: 7 }, notes: "DEFAULT-ON. T-Scream as Bonamassa's always-on boost — pushes the Lead amp into singing saturation." },
-          { position: 2, block_name: "Lead", block_category: "Amp Type", original_gear: "Dumble ODS approximation", settings: { Gain: 6, Volume: 7, Bass: 5, Middle: 6, Treble: 6, Presence: 5 }, notes: "Lead channel with moderate gain — the Katana's closest match to the Dumble's touch sensitivity." },
-          { position: 3, block_name: "Analog Delay", block_category: "Delay", original_gear: "Analog delay", settings: { Time: 250, Feedback: 20, EffectLevel: 15 }, notes: "Subtle analog delay for sustain extension on lead lines." },
+          { position: 1, block_name: "T-Scream", block_category: "Booster", enabled: false, original_gear: "Optional boost (not on the documented board)", settings: { Drive: 3, Bottom: 5, Tone: 5, Level: 7 }, notes: "DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Use it only if the amp needs help sustaining." },
+          { position: 2, block_name: "Lead", block_category: "Amp Type", original_gear: "Marshall Silver Jubilee", settings: { Gain: 6, Volume: 7, Bass: 5, Middle: 6, Treble: 6, Presence: 5 }, notes: "Lead channel with moderate gain for the Jubilee's mid-forward lead voice." },
+          { position: 3, block_name: "Analog Delay", block_category: "Delay", original_gear: "Boss DD-3", settings: { Time: 250, Feedback: 20, EffectLevel: 15 }, notes: "Stands in for the DD-3. Low level, so it lengthens the sustain on lead lines." },
           { position: 4, block_name: "Plate", block_category: "Reverb", original_gear: "Studio plate", settings: { Time: 5, PreDelay: 30, Tone: 5, EffectLevel: 22 }, notes: "Medium plate for studio dimension on the singing leads." },
         ],
-        notes: "TS (on) → Lead amp → analog delay → plate. Les Paul neck pickup for creamy sustain.",
+        notes: "Boost (off) → Lead amp → delay → plate. Les Paul neck pickup for creamy sustain.",
       },
       fractal: {
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Attack: 38, Release: 200, Mix: 0.5, Level: 2 }, notes: "Light parallel comp for sustain articulation." },
-          { position: 2, block_name: "T808 OD", block_category: "Drive", enabled: true, original_gear: "Ibanez TS808 (always-on)", settings: { Drive: 3.0, Tone: 5.0, Level: 7.0 }, notes: "DEFAULT-ON. Bonamassa's always-on TS boost." },
-          { position: 3, block_name: "ODS-100 HRM", block_category: "Amp", original_gear: "Dumble Overdrive Special", settings: { Drive: 6.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.0, MV: 7.0 }, notes: "Fractal's Dumble model — transparent, singing overdrive." },
-          { position: 4, block_name: "4x12 Green 25W", block_category: "Cab", original_gear: "Marshall 4x12 Greenback", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 80, HighCut: 9000, Level: 0 }, notes: "Marshall cab for midrange presence." },
-          { position: 5, block_name: "Analog Mono", block_category: "Delay", original_gear: "Analog delay", settings: { Time: 250, Feedback: 20, Mix: 0.15 }, notes: "Subtle analog delay for sustain extension." },
+          { position: 2, block_name: "T808 OD", block_category: "Drive", enabled: false, original_gear: "Optional boost (not on the documented board)", settings: { Drive: 3.0, Tone: 5.0, Level: 7.0 }, notes: "DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Use it only if the amp needs help sustaining." },
+          { position: 3, block_name: "Brit Silver", block_category: "Amp", original_gear: "Marshall Silver Jubilee", settings: { Drive: 6.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.0, MV: 7.0 }, notes: "Brit Silver is Fractal's Silver Jubilee. Mids forward, gain moderate." },
+          { position: 4, block_name: "4x12 Green 25W", block_category: "Cab", original_gear: "Cabinet with EV speakers", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 80, HighCut: 9000, Level: 0 }, notes: "Stand-in cab. Bonamassa's had EV speakers; use an EV-loaded cab if your unit has one." },
+          { position: 5, block_name: "Analog Mono", block_category: "Delay", original_gear: "Boss DD-3", settings: { Time: 250, Feedback: 20, Mix: 0.15 }, notes: "Stands in for the DD-3. Low mix for sustain." },
           { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Studio plate", settings: { Mix: 0.20, Decay: 1.8, Predelay: 40 }, notes: "Medium plate for studio dimension." },
           { position: 7, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Global brightness adjustment at chain end." },
         ],
-        notes: "Comp → TS (on) → Dumble → Greenback → analog delay → plate → tilt EQ. Les Paul neck pickup.",
+        notes: "Comp → boost (off) → Brit Silver → 4x12 → delay → plate → tilt EQ. Les Paul neck pickup.",
       },
       kemper: {
         chain_blocks: [
@@ -19329,28 +19363,28 @@ export const toneRecipes: ToneRecipe[] = [
             position: 2,
             block_name: "Green Scream",
             block_category: "Stomp",
-            enabled: true,
-            original_gear: "Ibanez TS808 (always-on)",
+            enabled: false,
+            original_gear: "Optional boost (not on the documented board)",
             settings: { Drive: 3.0, Tone: 5.0, Volume: 7.0 },
             notes:
-              "Slot B. DEFAULT-ON. Bonamassa's always-on TS boost — pushes the Dumble profile into singing saturation.",
+              "Slot B. DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Use it only if the profile needs help sustaining.",
           },
           {
             position: 3,
-            block_name: "Search Rig Exchange for 'Dumble'",
+            block_name: "Search Rig Exchange for 'Marshall Silver Jubilee 2555'",
             block_category: "Profile",
-            original_gear: "Dumble Overdrive Special",
+            original_gear: "Marshall Silver Jubilee",
             settings: { Gain: 6.0, Bass: 5.0, Middle: 6.0, Treble: 6.0 },
             notes:
-              "Search Rig Exchange for Dumble ODS profiles. The Dumble's transparent, touch-sensitive overdrive with rich harmonics is the Bonamassa core. With Liquid Profiling, select the Dumble tone stack.",
+              "Search Rig Exchange for a Silver Jubilee 2555 profile, mid-forward and moderate gain. A Two-Rock profile also fits; Bonamassa ran both amps on the album.",
           },
           {
             position: 4,
             block_name: "Analog Delay",
             block_category: "Delay",
-            original_gear: "Analog delay",
+            original_gear: "Boss DD-3",
             settings: { Time: 250, Feedback: 20, Mix: 15 },
-            notes: "DLY slot. Subtle analog delay for sustain extension.",
+            notes: "DLY slot. Stands in for the DD-3. Low mix for sustain.",
           },
           {
             position: 5,
@@ -19362,7 +19396,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Kemper profiles include the cab. Comp → TS (on) → Dumble profile → analog delay → plate. Les Paul neck pickup, heavy strings, precise vibrato.",
+          "Kemper profiles include the cab. Comp → boost (off) → Silver Jubilee profile → delay → plate. Les Paul neck pickup, heavy strings, precise vibrato.",
       },
     },
     is_editorial: true,
@@ -19377,18 +19411,18 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "hammett-fade-to-black-clean-wah-solo",
     created_at: "2026-03-27",
     description:
-      "Fade to Black begins with one of metal's most beautiful clean arpeggios before building to a wah-drenched lead solo. Hammett's ESP through a Mesa Boogie with a Cry Baby wah creates two distinct tones: the clean intro uses the neck pickup through a clean channel for crystalline arpeggios, while the solo engages the lead channel with a wah for Hammett's signature vocal phrasing.",
+      "Fade to Black begins with one of metal's most beautiful clean arpeggios before building to a wah-drenched lead solo. Hammett's Gibson Flying V through a Mesa Boogie with a Cry Baby wah creates two distinct tones: the clean intro uses the neck pickup through a clean channel for crystalline arpeggios, while the solo engages the lead channel with a wah for Hammett's signature vocal phrasing.",
     tone_context: "full_song",
     guitar_specs: {
       body_type: "solid",
-      model_name: "ESP KH (custom)",
+      model_name: "Gibson Flying V (1979)",
       pickup_config: "HH",
       pickup_position: "neck",
       string_count: 6,
       scale_length: "24.75",
       tuning: "standard",
       string_gauge: ".009-.046",
-      notable_mods: "EMG 81/60 active pickups. Neck EMG 60 for the clean intro, bridge EMG 81 for the lead solo.",
+      notable_mods: "Hammett says his 1979 Flying V was his main studio guitar on Metallica's early albums, though no source names the guitar for this song. Guitar World reports he fitted EMGs to it only in the late 1980s, so in 1984 it had passive humbuckers. Neck pickup for the clean intro, bridge for the solo.",
     },
     signal_chain: [
       {
@@ -19429,7 +19463,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
     ],
     original_gear: {
-      guitar: "ESP KH, EMG 81 (bridge) / EMG 60 (neck)",
+      guitar: "Gibson Flying V (1979), passive humbuckers: neck for the intro, bridge for the solo",
       effects: ["Dunlop Cry Baby Wah"],
       amp: "Mesa/Boogie Mark IIC+ (clean and lead channels)",
       cabinet: "Mesa 4x12 with Celestion V30s",
@@ -19438,6 +19472,8 @@ export const toneRecipes: ToneRecipe[] = [
     },
     tags: ["thrash-metal", "metal", "wah", "clean", "solo", "metallica", "dynamic"],
     sources: [
+      "https://blabbermouth.net/news/metallicas-kirk-hammett-partners-with-gibson-to-create-his-1979-flying-v",
+      "https://www.guitarworld.com/news/gibson-kirk-hammett-1979-flying-v",
       "https://equipboard.com/pros/kirk-hammett",
       "https://www.premierguitar.com/artists/kirk-hammett-rig-rundown",
     ],
@@ -21673,11 +21709,11 @@ export const toneRecipes: ToneRecipe[] = [
     created_at: "2026-06-01",
     updated_at: "2026-06-21",
     description:
-      "One of the most-mythologized accidental tones in rock. Mark Knopfler tracked the Money for Nothing intro riff at AIR Studios Montserrat (April 1985) on a Gibson Les Paul Junior through a Laney Klipp 2x12 combo, with a Morley wah pedal kept half-cocked in front. The SM57 had slipped off its stand the night before and was pointing at the floor, four inches from the speaker — by accident. Engineer Neil Dorfsman and Knopfler heard it through the talkback, told the room not to touch anything, and tracked the riff exactly as it stood. The tone has never been re-created since.",
+      "One of the most-mythologized accidental tones in rock. Mark Knopfler tracked the Money for Nothing intro riff at AIR Studios Montserrat (April 1985) on a Gibson Les Paul Junior through a Laney combo by engineer Neil Dorfsman's account (a Les Paul Standard is also credited), with a Morley wah pedal kept half-cocked in front. The SM57 had slipped off its stand the night before and was pointing at the floor, four inches from the speaker — by accident. Engineer Neil Dorfsman and Knopfler heard it through the talkback, told the room not to touch anything, and tracked the riff exactly as it stood.",
     tone_context: "intro_riff",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Gibson Les Paul Junior (1958, single P-90)",
+      model_name: "Gibson Les Paul Junior (engineer's account; a Les Paul Standard is also credited)",
       pickup_config: "P90",
       pickup_position: "bridge",
       string_count: 6,
@@ -21685,7 +21721,7 @@ export const toneRecipes: ToneRecipe[] = [
       tuning: "standard",
       string_gauge: ".010-.046",
       notable_mods:
-        "Stock Gibson Les Paul Junior with a single P-90 dogear pickup at the bridge. Knopfler famously plays without a pick — bare fingers — so the P-90 hears the soft attack of the thumb and fingertips, which combined with the half-cocked wah is half the tone.",
+        "Accounts differ. Engineer Neil Dorfsman recalls a Les Paul Junior through a Laney (Sound on Sound). Christie's, which sold Knopfler's guitars in 2024, says his 1983 Les Paul Standard '59 reissue recorded the song. This recipe follows Dorfsman's account: a single P-90 at the bridge. Knopfler plays with bare fingers, so the pickup hears the soft attack of thumb and fingertips, which with the half-cocked wah is half the tone.",
     },
     signal_chain: [
       {
@@ -21742,7 +21778,7 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     original_gear: {
       guitar:
-        "1958 Gibson Les Paul Junior with single P-90 dogear bridge pickup, .010-.046 strings, standard tuning — played with bare fingers (no pick)",
+        "Gibson Les Paul Junior with a P-90 at the bridge (engineer's account; a 1983 Les Paul Standard reissue is also credited), .010-.046 strings, standard tuning, played with bare fingers (no pick)",
       effects: ["Morley Wah Pedal — kept half-cocked / partly open as a fixed mid-EQ boost, NOT swept"],
       amp: "Laney Klipp 2x12 combo (1980s), Volume around 7 — into singing breakup",
       cabinet: "Laney Klipp built-in 2x12",
@@ -21752,6 +21788,8 @@ export const toneRecipes: ToneRecipe[] = [
     },
     tags: ["rock", "classic-rock", "fingerpicking", "wah", "knopfler", "p90"],
     sources: [
+      "https://www.soundonsound.com/techniques/classic-tracks-dire-straits-money-nothing",
+      "https://www.christies.com.cn/en/stories/mark-knopfler-guitar-collection-a9058db914514f9b83516d99ff7c15f4",
       "https://www.toontrack.com/news/the-money-for-nothing-tone/",
       "https://guitar.com/news/music-news/mark-knopfler-guitar-tone-money-for-nothing-dire-straits/",
       "https://www.guitarplayer.com/news/classic-tones-money-for-nothing-dire-straits",
@@ -38505,11 +38543,11 @@ export const toneRecipes: ToneRecipe[] = [
     attribution_confidence: "pool",
     created_at: "2026-06-12",
     description:
-      "The blueprint for modern worship guitar. Nigel Hendroff builds this from a clean Gretsch into a chiming Vox AC30 held on the edge of breakup by an always-on boost — not a wall of gain, but an amp working just hard enough to bloom. A Strymon Timeline lays a dotted-eighth pulse under the verses while a BigSky hall washes everything wide, then the bridge swells into a big, reverb-soaked lead. The secret is the always-on boost and the ambient delay/reverb, not a distortion pedal. Key of D, 136 BPM.",
+      "The blueprint for modern worship guitar. This recipe builds it from a clean Gretsch into a chiming Vox AC30 held on the edge of breakup by an always-on boost — not a wall of gain, but an amp working just hard enough to bloom. A Strymon Timeline lays a dotted-eighth pulse under the verses while a BigSky hall washes everything wide, then the bridge swells into a big, reverb-soaked lead. The secret is the always-on boost and the ambient delay/reverb, not a distortion pedal. Key of D, 136 BPM.",
     tone_context: "full_song",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Gretsch G6134TFM-NH Signature Penguin",
+      model_name: "Gretsch (recording guitar not documented)",
       pickup_config: "HH",
       pickup_position: "bridge+neck",
       string_count: 6,
@@ -38517,7 +38555,7 @@ export const toneRecipes: ToneRecipe[] = [
       tuning: "standard",
       string_gauge: ".010-.046",
       notable_mods:
-        "Hendroff's signature Penguin carries two Broad'Tron BT-65 humbuckers voiced by Tim Shaw — brighter and more open than a stock humbucker, sitting between single-coil chime and humbucker thickness. The both-pickups middle position gives the jangly bed; the neck pickup rounds off the bridge lead. Stock .010-.046 nickel strings, standard tuning.",
+        "The guitar on this 2016 live recording is not documented: the album credits six electric guitarists and names no instruments. Hendroff is a long-time Gretsch player, and his signature Penguin (2022) postdates the recording, so treat the Gretsch here as a representative choice. Two humbuckers; the both-pickups middle position gives the jangly bed and the neck pickup rounds off the bridge lead. .010-.046 nickel strings, standard tuning.",
     },
     signal_chain: [
       {
@@ -38614,7 +38652,7 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     original_gear: {
       guitar:
-        "Gretsch G6134TFM-NH Signature Penguin with Broad'Tron BT-65 humbuckers, .010-.046, standard tuning",
+        "Gretsch with two humbuckers (representative; recording guitar not documented), .010-.046, standard tuning",
       effects: [
         "CMATMODS Deluxe Signa Comp (light compression)",
         "Jackson Audio Prism (always-on boost)",
@@ -38629,6 +38667,7 @@ export const toneRecipes: ToneRecipe[] = [
     },
     tags: ["worship", "ambient-worship", "ccm", "hendroff", "hillsong", "vox-ac30", "ambient"],
     sources: [
+      "https://www.guitarworld.com/news/gretsch-nigel-hendroff-signature-penguin",
       "https://en.wikipedia.org/wiki/Let_There_Be_Light_(album)",
       "https://www.multitracks.com/sounds/nigel-hendroff/bigsky-presets-by-nigel-hendroff-and-peter-james-bigsky/",
     ],
@@ -55404,11 +55443,11 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "myers-second-chance-lead",
     created_at: "2026-06-24",
     description:
-      "Shinedown's breakout radio anthem from 2008's The Sound of Madness. Zach Myers built it on a PRS Santana that he had converted into a semi-hollow -- the guitar he still brings out specifically for this song -- run into his longtime Diezel Herbert. The verses are chiming, clean arpeggios; the choruses and the soaring melodic lead push the amp into a smooth, vocal singing sustain. A polished, big-radio production with plate ambience holding it all together.",
+      "Shinedown's breakout radio anthem from 2008's The Sound of Madness. The studio guitars are not documented track by track: the album credits Zach Myers on rhythm, Nick Perri on lead and several session players. This recipe follows Myers' live rig for the song, a PRS Santana converted into a semi-hollow, into his Diezel Herbert. The verses are chiming, clean arpeggios; the choruses and the soaring melodic lead push the amp into a smooth, vocal singing sustain. A polished, big-radio production with plate ambience holding it all together.",
     tone_context: "lead",
     guitar_specs: {
       body_type: "semi_hollow",
-      model_name: "PRS Santana (semi-hollow conversion)",
+      model_name: "PRS Santana (semi-hollow conversion, live guitar)",
       pickup_config: "HH",
       pickup_position: "neck",
       string_count: 6,
@@ -55416,7 +55455,7 @@ export const toneRecipes: ToneRecipe[] = [
       tuning: "Standard E (E-A-D-G-B-E)",
       string_gauge: ".010-.046",
       notable_mods:
-        "Myers had a PRS Santana model transformed into a semi-hollow, and it's the guitar he specifically brings out for 'Second Chance.' The semi-hollow body adds a woody, airy resonance and bloom that suits the clean arpeggios and the singing lead; the neck humbucker rolled-back gives the warm, rounded clean, while the bridge handles the brighter chorus push.",
+        "Myers had a PRS Santana model transformed into a semi-hollow, and it's the guitar he brings out for 'Second Chance' on stage (Premier Guitar Rig Rundown, 2022). What was used on the 2008 recording is not documented. The semi-hollow body adds a woody, airy resonance and bloom that suits the clean arpeggios and the singing lead; the neck humbucker rolled-back gives the warm, rounded clean, while the bridge handles the brighter chorus push.",
     },
     signal_chain: [
       {
@@ -55487,16 +55526,18 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     original_gear: {
       guitar:
-        "PRS Santana converted to a semi-hollow -- the specific guitar Myers brings out for 'Second Chance'",
+        "PRS Santana converted to a semi-hollow, the guitar Myers brings out for 'Second Chance' live (2022); studio guitar not documented",
       effects: ["Studio compression", "Transparent boost (for the lead/chorus push)"],
       amp: "Diezel Herbert (Myers' main Shinedown head for nearly a decade)",
       cabinet: "Diezel 4x12 with Celestion V30 speakers",
       microphone: "Undocumented (Shure SM57 assumed)",
       other_notes:
-        "The Sound of Madness (2008) was produced by Rob Cavallo. The hard-verified facts are the semi-hollow PRS Santana (which Myers names as the 'Second Chance' guitar) and the Diezel Herbert as his documented main head; the boost, comp, exact cab and mic are inferred from his documented rig. The song lives on the clean-verse / singing-lead contrast -- the recipe defaults the boost off for the arpeggios and on for the chorus and lead.",
+        "The Sound of Madness (2008) was produced by Rob Cavallo. The documented facts are the semi-hollow PRS Santana as his live guitar for the song (2022) and the Diezel Herbert as his main head. The album credits Nick Perri on lead guitar and several session rhythm players with no per-track credit, so the studio guitars are unknown; the boost, comp, exact cab and mic are inferred from his documented rig. The song lives on the clean-verse / singing-lead contrast -- the recipe defaults the boost off for the arpeggios and on for the chorus and lead.",
     },
     tags: ["hard-rock", "post-grunge", "lead", "shinedown", "zach-myers", "prs"],
     sources: [
+      "https://www.premierguitar.com/videos/rig-rundown/shinedown-2022",
+      "https://en.wikipedia.org/wiki/The_Sound_of_Madness",
       "https://www.premierguitar.com/videos/rig-rundown/shinedown",
       "https://equipboard.com/pros/zach-myers",
       "https://en.wikipedia.org/wiki/Zach_Myers",
@@ -58676,19 +58717,19 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "tremonti-what-if-riff",
     created_at: "2026-07-01",
     description:
-      "The pummeling drop-D riff that opens Human Clay's heaviest cut. Mark Tremonti's rhythm sound on that album was a Mesa/Boogie Triple Rectifier with an Ibanez Tube Screamer slammed into the front, tracked through a PRS Singlecut — the Recto's tight, aggressive gain plus the TS mid-hump is the whole Creed crunch. Drop D tuning gives the riff its low, chugging weight. The Cornford RK100 handled leads; the Triple Rec is the rhythm engine here.",
+      "The pummeling drop-D riff that opens Human Clay's heaviest cut. Mark Tremonti has said the first two Creed records were made on Gibson Les Pauls, and that he is not sure which amp he used on Human Clay. We build the rhythm sound with a Mesa/Boogie Triple Rectifier and an Ibanez Tube Screamer slammed into the front: the Recto's tight, aggressive gain plus the TS mid-hump gets the Creed crunch. Drop D tuning gives the riff its low, chugging weight.",
     tone_context: "riff",
     guitar_specs: {
       body_type: "solid",
-      model_name: "PRS Singlecut (stoptail)",
+      model_name: "Gibson Les Paul",
       pickup_config: "HH",
       pickup_position: "bridge",
       string_count: 6,
-      scale_length: "25.0",
+      scale_length: "24.75",
       tuning: "drop D",
       string_gauge: ".011-.049",
       notable_mods:
-        "Tremonti tracked Human Clay on early stoptail PRS Singlecuts (pre-signature). He runs a D'Addario hybrid set — .011 for the low E/A/D, .010 for the G/B/E — so the dropped low D stays tight while the top strings bend easily. Bridge humbucker for the rhythm crunch.",
+        "Tremonti says the first two Creed records were made on Les Pauls: a red Les Paul Studio Lite on the debut and, as he recalls it, a Goldtop alongside it for Human Clay. His PRS guitars came after the album. He runs a D'Addario hybrid set (.011 for the low E/A/D, .010 for the G/B/E) so the dropped low D stays tight while the top strings bend easily. Bridge humbucker for the rhythm crunch.",
     },
     signal_chain: [
       {
@@ -58702,7 +58743,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Drive: 2, Tone: 6, Level: 8 },
         notes:
-          "A huge part of Tremonti's distorted tone is a Tube Screamer slammed into the front of a cranked Mesa. Low drive, high level — it tightens the low end and pushes the Recto into even more focused saturation, which is what makes the drop-D riff punch instead of flub.",
+          "A Tube Screamer in front of a Mesa is how Tremonti's later rigs are documented; nothing we opened ties one to Human Clay. We use it here for what it does: low drive and high level tighten the low end and push the amp into more focused saturation, so the drop-D riff punches instead of flubbing.",
       },
       {
         position: 2,
@@ -58715,7 +58756,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Gain: 7, Bass: 5, Middle: 5, Treble: 6, Presence: 6, Master: 5 },
         notes:
-          "The Triple Rectifiers were the main amps on Human Clay. Modern channel, high gain but not maxed — the tightness comes from the Screamer out front, not from dimeing the amp. Mids kept at 5 (not scooped) so the riff stays present in a dense mix.",
+          "Tremonti does not remember which amp he used on Human Clay. In 2024 he said it might have been a Hughes & Kettner Attax 100 and that a Mesa could have been it. Rectifiers are documented as his rhythm amp afterwards, so we build on one. Modern channel, high gain but not maxed; mids at 5, not scooped, so the riff stays present in a dense mix.",
       },
       {
         position: 3,
@@ -58728,7 +58769,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The Mesa oversized 4x12 with Celestion V30s is the Recto's natural partner — tight low end and a V30 midrange bump that helps the riff cut. The sealed oversized cab is part of why the tone is so focused.",
+          "The cab on Human Clay is not documented. A Mesa oversized 4x12 with Celestion V30s is the usual partner for a Rectifier: tight low end and a V30 midrange bump that helps the riff cut.",
       },
       {
         position: 4,
@@ -58741,20 +58782,21 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "on the cap edge, close" },
         notes:
-          "A close SM57 near the dust-cap edge is the standard Recto capture — it grabs the grind and attack without the on-axis harshness. The album guitars are tracked tight and dry, so mic placement does the shaping.",
+          "The mics on Human Clay are not documented. A close SM57 near the dust-cap edge is the standard way to record a Rectifier: it grabs the grind and attack without the on-axis harshness.",
       },
     ],
     original_gear: {
-      guitar: "PRS Singlecut (stoptail), bridge humbucker, drop D, D'Addario hybrid .011-.049",
+      guitar: "Gibson Les Paul, bridge humbucker, drop D, D'Addario hybrid .011-.049",
       effects: ["Ibanez Tube Screamer (tightening boost into the Mesa)"],
-      amp: "Mesa/Boogie Triple Rectifier (rhythm, main amp on Human Clay); Cornford RK100 for leads",
+      amp: "Mesa/Boogie Triple Rectifier (our reconstruction; Tremonti is unsure which amp he used on Human Clay)",
       cabinet: "Mesa/Boogie oversized 4x12 (Celestion V30)",
       microphone: "Shure SM57, close",
       other_notes:
-        "Tremonti's own account: the Triple Recs were the main amps on Human Clay, with a Cornford RK100 handling lead tones, and a Tube Screamer in front of the cranked Mesa is central to the distorted sound. His full PRS signature and later Bogner/Dumble rig postdate Creed. What If is in drop D.",
+        "Tremonti has said the first two Creed records were made on Les Pauls and that his PRS guitars came around 1999 to 2000. He is unsure which amp he used on Human Clay, so the Triple Rectifier and Tube Screamer here are our reconstruction of the sound, not a documented session rig. What If is in drop D.",
     },
     tags: ["post-grunge", "alternative-metal", "hard-rock", "drop-d", "creed", "riff"],
     sources: [
+      "https://www.musicradar.com/news/a-lot-of-our-best-songs-happened-that-way-mark-tremonti-on-the-key-to-creeds-success-on-human-clay-and-their-remarkable-comeback-25-years-on",
       "https://www.premierguitar.com/rig-rundown-creeds-mark-tremonti",
       "https://www.groundguitar.com/mark-tremonti-guitars-and-gear/",
       "https://www.vintageguitar.com/13821/mark-tremonti/",
@@ -74979,7 +75021,7 @@ export const toneRecipes: ToneRecipe[] = [
     attribution_confidence: "documented",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Manson MB-1 Matt Bellamy Signature",
+      model_name: "Manson custom (studio guitar not documented)",
       pickup_config: "H",
       pickup_position: "bridge",
       string_count: 6,
@@ -74987,7 +75029,7 @@ export const toneRecipes: ToneRecipe[] = [
       tuning: "standard",
       string_gauge: ".011-.049",
       notable_mods:
-        "The MB-1 is the guitar built as a production version of Bellamy's customs, released the same year as this album. Its defining feature is a Z.Vex Fuzz Factory wired into the body with its knobs on the face of the guitar, alongside a Kaoss Pad touchscreen and a Fernandes Sustainer in the neck position. On this song the on-board fuzz is not the point -- it is the whammy-bar guitar, used for the dive-bombs and the pitch gestures that punctuate the gallop, which is why a trem-equipped instrument matters more here than the fuzz circuit does.",
+        "No source we could open names the guitar on this recording. Bellamy's custom Mansons of the period share a bridge humbucker and a neck P-90 (Total Guitar, 2007), and he has described heavy whammy bar use on the song, so a trem-equipped humbucker guitar is the starting point. The Manson MB-1 signature model was not announced until 2009, three years after the album.",
     },
     signal_chain: [
       {
@@ -75058,11 +75100,11 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     original_gear: {
       guitar:
-        "Manson MB-1 Matt Bellamy Signature -- on-board Z.Vex Fuzz Factory, Kaoss Pad, Fernandes Sustainer, whammy bar",
+        "Manson custom with a whammy bar (studio guitar not documented)",
       effects: [
         "MXR Phase 90 (the defining effect on this part)",
         "DigiTech Whammy (octave-up gestures)",
-        "Z.Vex Fuzz Factory built into the guitar",
+        "Z.Vex Fuzz Factory",
       ],
       amp: "Diezel VH4",
       cabinet: "4x12 with Celestion V30s",
@@ -75072,6 +75114,7 @@ export const toneRecipes: ToneRecipe[] = [
     },
     tags: ["alternative-rock", "lead", "phaser", "high-gain", "bellamy", "muse", "diezel"],
     sources: [
+      "https://www.musicradar.com/reviews/guitars/manson-guitars-mb-1-standard-matt-bellamy-signature-guitar-241595",
       "https://en.wikipedia.org/wiki/Knights_of_Cydonia",
       "https://equipboard.com/pros/matthew-bellamy",
       "https://mixdownmag.com.au/features/gear-rundown-matt-bellamy/",
@@ -78291,7 +78334,7 @@ export const toneRecipes: ToneRecipe[] = [
     tone_context: "riff",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Gibson Les Paul (Fisher recalls a '65 Goldtop)",
+      model_name: "Gibson Les Paul",
       pickup_config: "HH",
       pickup_position: "bridge",
       string_count: 6,
@@ -78299,7 +78342,7 @@ export const toneRecipes: ToneRecipe[] = [
       tuning: "standard",
       string_gauge: "not documented",
       notable_mods:
-        "Fisher names a Les Paul for the album. Asked about his favourite guitar of the Heart years he said 'I think it was a '65 Gold Top with the standard humbuckers' -- hedged, and not tied to this record, so treat the year as his best recollection. Howard Leese's 1966 Telecaster (once owned by Mars Bonfire) is also on this song by Leese's own account, so the finished track blends a humbucker Les Paul with a single-coil Tele.",
+        "Fisher names a Les Paul for the album. Asked about his favourite guitar of the Heart years he said 'I think it was a '65 Gold Top with the standard humbuckers' (hedged, and not tied to this record). Gibson built no single-cut Les Pauls between 1961 and 1968, so the year cannot be right. Howard Leese's 1966 Telecaster (once owned by Mars Bonfire) is also on this song by Leese's own account, so the finished track blends a humbucker Les Paul with a single-coil Tele.",
     },
     signal_chain: [
       {
@@ -78356,7 +78399,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
     ],
     original_gear: {
-      guitar: "Gibson Les Paul (Fisher; he recalls a '65 Goldtop with humbuckers); Howard Leese's 1966 Telecaster also on the track",
+      guitar: "Gibson Les Paul with humbuckers (Fisher; year and finish not established); Howard Leese's 1966 Telecaster also on the track",
       effects: ["Univibe (Fisher, album-era; song use not documented)", "A distortion pedal Fisher can't recall (not specified)"],
       amp: "Fender Twin Reverb, played loud (Fisher; year not documented)",
       cabinet: "Twin Reverb's onboard 2x12",
@@ -78366,6 +78409,7 @@ export const toneRecipes: ToneRecipe[] = [
     },
     tags: ["classic-rock", "heart", "riff", "les-paul", "fender-twin", "70s-rock"],
     sources: [
+      "https://en.wikipedia.org/wiki/Gibson_Les_Paul",
       "https://web.archive.org/web/20091215085654/http://www.woodytone.com/2009/12/03/roger-fishers-heart-gear/",
       "https://vintageguitar.com/3654/howard-leese",
       "https://en.wikipedia.org/wiki/Crazy_on_You",
