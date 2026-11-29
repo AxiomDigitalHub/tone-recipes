@@ -928,6 +928,17 @@
   flex: 1;
 }
 .fk-preview .fk-recipe-titles a:hover { color: var(--fk-ink); }
+/* SEO fix 1: second line of the recipe H1 ("by Pink Floyd (David Gilmour):
+   solo tone recipe"). Part of the h1 for search, styled as a caption. */
+.fk-preview .fk-recipe-titles .fk-recipe-h1-sub {
+  display: block;
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--fk-ink-2);
+}
 .fk-preview .fk-recipe-summary { max-width: 620px; }
 .fk-preview .fk-recipe-actions {
   display: flex;

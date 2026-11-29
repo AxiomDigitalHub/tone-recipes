@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ChevronRight } from "lucide-react";
 import {
   artists,
   toneRecipes,
@@ -202,7 +201,9 @@ export default async function PreviewArtistDetail({
           <ul className="fkp-rows">
             {queue.map((s) => (
               <li key={s.slug}>
-                <Link href={`/song/${s.slug}`} className="fkp-row">
+                {/* Plain text, not a link: a song with no recipe has no page
+                    worth indexing (its /song/ stub is noindex). */}
+                <div className="fkp-row">
                   <span className="fkp-row-main">
                     <span className="fk-rowcard-title">{s.title}</span>
                     <span className="fk-caption">
@@ -210,8 +211,7 @@ export default async function PreviewArtistDetail({
                       {s.year ? ` · ${s.year}` : ""}
                     </span>
                   </span>
-                  <ChevronRight size={20} strokeWidth={1.75} aria-hidden />
-                </Link>
+                </div>
               </li>
             ))}
           </ul>
