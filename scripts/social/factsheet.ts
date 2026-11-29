@@ -11,7 +11,7 @@ import { numberTokens, SOURCE_BPM_RE, SOURCE_KEY_RE } from "./tokens";
 import type { Config, Fact, FactBlock, FactGuitar, FactSheet, FactTable, Format, LedgerRow, SlotPlan } from "./types";
 
 export const CTA: Record<Format, string> = {
-  sunday_sound: "Send this to whoever runs your Sunday rig.",
+  sunday_sound: "Send this to your music director.",
   knob_card: "Save this for your next rehearsal.",
   worship_rig: "Save this for your next rehearsal.",
   fix_it: "Save this for the next time it happens.",

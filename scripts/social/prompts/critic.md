@@ -10,6 +10,9 @@ Score the copy. Write {{criticPath}} — exactly this JSON, nothing around it:
   "reasons": ["one line for every 0 and for C2 = none"] }
 
 C1 stranger: slide1_headline alone makes sense to a guitarist who has never heard of Fader & Knob.
+   It must also be ONE claim in words a guitarist would say out loud. Score 0 if a second sentence
+   answers or explains the first (it gives away slide 2), or if it uses a word nobody says at
+   rehearsal ("your delay smears").
 C2 question — which visitor question slide 1 answers without the caption:
    Q1 what do I set it to · Q2 will it work on my gear · Q3 X or Y · Q4 sound like the record by
    Sunday · Q5 why does my rig sound wrong · Q6 what's new. "none" if it answers none (this blocks).

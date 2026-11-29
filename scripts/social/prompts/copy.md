@@ -12,13 +12,22 @@ record by Sunday / why does my rig sound wrong / what's new).
 
 WRITE {{copyPath}} — exactly this JSON, nothing around it:
 { "schema": "fk.copy.v1", "slotId": "{{slotId}}", "hook_style": "{{hookStyle}}",
-  "slide1_headline": "<=12 words",
-  "slide1_fact_ids": ["1 to 3 fact ids; code prints their display strings under the headline"],
+  "slide1_headline": "<=12 words. ONE claim, one sentence, then stop",
+  "slide1_fact_ids": ["1 to 3 fact ids that back the headline. They are NOT printed on the cover; the settings slides carry them"],
   "caption_line1": "<=110 chars; must differ from every recentLine1s entry",
   "caption_body": "<=60 words, 1-2 sentences of practical use (how to adapt it to their band/room)",
   "block_notes": [{ "blockId": "b07", "line": "<=14 words, condensed from that block's notes" }],
   "cited_facts": [{ "fact_id": "f07", "text": "the display string exactly as you used it" }] }
 block_notes is optional and only used for recipe-based Sunday Sound posts.
+
+THE COVER (slide 1) is the headline and a picture of the gear, nothing else.
+- Make one claim and stop. Do not answer it, explain it, or add a second sentence. The answer is
+  slide 2's job. Good: "All the Small Things is not scooped." Bad: "All the Small Things is not
+  scooped. Mids sit at 5.5." (the second sentence gives away the payoff).
+- Use words a guitarist says out loud at rehearsal. Good: "Your delay is fighting the drummer."
+  Bad: "Your delay smears." If you would not say it to a bandmate, do not write it.
+- Do not put the setting that fixes the problem in the headline. A number is fine only when the
+  number IS the claim ("The G12T-75 has less low end than a Greenback.").
 
 HARD RULES (code rejects violations; you get the reasons and at most two more tries):
 1. Any number you write must be the exact `display` of a fact you list in cited_facts (a minus

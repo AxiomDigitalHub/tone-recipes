@@ -181,8 +181,12 @@ export interface KnobCell {
   label: string;
   value: string;
   factId: string;
-  /** 0..1 position for the arc, only when the registry range is trustworthy. */
+  /** 0..1 indicator position, computed exactly as the recipe page's PreviewKnob does. */
   pos?: number;
+  /** 0..1 position of the amber neutral/recommended tick on the ring (site parity). */
+  neutralPos?: number;
+  /** Low/High Cut-style control: drawn as the site's horizontal fader, not a knob. */
+  fader?: boolean;
   off?: boolean;
 }
 
