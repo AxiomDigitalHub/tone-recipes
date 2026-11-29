@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { unauthorized } from "@/lib/oauth-discovery";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { canRequestTone } from "@/lib/tone-request-quota";
@@ -7,6 +7,8 @@ import {
   getAuthenticatedSupabase,
   getUserFromRequest,
 } from "@/lib/auth/request-user";
+import { sendOwnerAlert } from "@/lib/email";
+import { SITE_URL } from "@/lib/constants";
 
 export const runtime = "nodejs";
 
@@ -175,7 +177,30 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const after = quotaPayload({
+    // Tell the owner a request landed so it gets built. Runs after the
+    // response is sent; sendOwnerAlert never throws, so a mail failure can't
+    // fail the submission.
+    after(() =>
+      sendOwnerAlert({
+        subject: `Tone request: ${song_name}, ${artist_name}`,
+        heading: "New tone request",
+        rows: [
+          ["Song", song_name],
+          ["Artist", artist_name],
+          ["Part", part],
+          ["Notes", description || "None"],
+          ["Reference", reference_url || "None"],
+          ["From", user.email || user.id],
+          ["Plan", user.role],
+        ],
+        cta: {
+          href: `${SITE_URL}/dashboard/admin/moderation`,
+          label: "Open the request queue",
+        },
+      }),
+    );
+
+    const quotaAfter = quotaPayload({
       used: quota.used + 1,
       limit: quota.limit,
       remaining: Number.isFinite(quota.remaining)
@@ -183,7 +208,7 @@ export async function POST(req: NextRequest) {
         : quota.remaining,
     });
 
-    return NextResponse.json({ request: row as ToneRequest, ...after });
+    return NextResponse.json({ request: row as ToneRequest, ...quotaAfter });
   } catch (err) {
     console.error("Tone request route error:", err);
     return NextResponse.json(
