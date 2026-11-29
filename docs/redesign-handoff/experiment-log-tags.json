@@ -1,0 +1,219 @@
+{
+  "note": "Proposed type for each entry in src/data/experiment-log.ts, in file order. Titles are copied from that file to match on; do not change the titles in the source. Daniel has not reviewed these yet.",
+  "types": [
+    "Correction",
+    "New feature",
+    "Improvement",
+    "Quality check",
+    "Behind the scenes"
+  ],
+  "counts": {
+    "Behind the scenes": 5,
+    "New feature": 9,
+    "Correction": 17,
+    "Improvement": 5,
+    "Quality check": 4
+  },
+  "entries": [
+    {
+      "date": "2026-03-16",
+      "title": "Day one: can AI actually do this?",
+      "type": "Behind the scenes"
+    },
+    {
+      "date": "2026-03-22",
+      "title": "Ten tones, accounts, and a pedalboard view",
+      "type": "New feature"
+    },
+    {
+      "date": "2026-03-25",
+      "title": "The first downloadable presets",
+      "type": "New feature"
+    },
+    {
+      "date": "2026-03-26",
+      "title": "An audit finds 12 tones with wrong settings",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-03-28",
+      "title": "Fader & Knob, and a roster of AI writers",
+      "type": "New feature"
+    },
+    {
+      "date": "2026-03-29",
+      "title": "The site starts publishing on its own",
+      "type": "New feature"
+    },
+    {
+      "date": "2026-04-05",
+      "title": "38 presets were loading the wrong amp",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-04-07",
+      "title": "Fourteen homepages in two days",
+      "type": "Behind the scenes"
+    },
+    {
+      "date": "2026-04-08",
+      "title": "We explain what the AI actually does here",
+      "type": "Improvement"
+    },
+    {
+      "date": "2026-04-26",
+      "title": "Rebuilding our presets against Line 6's own files",
+      "type": "Improvement"
+    },
+    {
+      "date": "2026-05-01",
+      "title": "Fifty tones get a research deep-dive",
+      "type": "Quality check"
+    },
+    {
+      "date": "2026-05-03",
+      "title": "The redesign goes live, and the counters come down",
+      "type": "Improvement"
+    },
+    {
+      "date": "2026-06-26",
+      "title": "Axl: a chatbot that only knows guitar tone",
+      "type": "New feature"
+    },
+    {
+      "date": "2026-07-06",
+      "title": "We deleted our fake ratings and built this page",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-07-07",
+      "title": "Fired by our host, back online by dinner",
+      "type": "Behind the scenes"
+    },
+    {
+      "date": "2026-07-08",
+      "title": "21 errors in our three most-read guides",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-07-08",
+      "title": "A second AI whose only job is to fail the first",
+      "type": "Quality check"
+    },
+    {
+      "date": "2026-07-08",
+      "title": "Why bought presets fail, and what we ship now",
+      "type": "Improvement"
+    },
+    {
+      "date": "2026-07-08",
+      "title": "We built a preset for the pedal we were reporting on",
+      "type": "New feature"
+    },
+    {
+      "date": "2026-07-10",
+      "title": "One dashboard with the real numbers",
+      "type": "Behind the scenes"
+    },
+    {
+      "date": "2026-07-10",
+      "title": "Signing in sent you to the wrong page",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-07-13",
+      "title": "Ask us for a tone we don't have",
+      "type": "New feature"
+    },
+    {
+      "date": "2026-07-17",
+      "title": "Axl stops inventing settings it doesn't have",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-07-22",
+      "title": "The newsletter signup was showing people an error",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-07-25",
+      "title": "Most of our download buttons didn't work",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-07-25",
+      "title": "A quarter of our presets were dropping blocks",
+      "type": "Quality check"
+    },
+    {
+      "date": "2026-07-25",
+      "title": "Making the site readable by AI assistants",
+      "type": "New feature"
+    },
+    {
+      "date": "2026-07-26",
+      "title": "We cancelled the tool we'd planned since spring",
+      "type": "Behind the scenes"
+    },
+    {
+      "date": "2026-08-05",
+      "title": "Every recipe page now shows what we checked — and what we didn't",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-08-05",
+      "title": "Every compressor we shipped was set wrong",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-08-05",
+      "title": "The Quad Cortex and Katana files were quietly wrong",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-08-10",
+      "title": "The album-cover checker was crying wolf",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-08-15",
+      "title": "Tone pages were taking five seconds to load",
+      "type": "Improvement"
+    },
+    {
+      "date": "2026-08-16",
+      "title": "Every knob on every recipe page was broken",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-08-22",
+      "title": "Our blog images were inventing gear that doesn't exist",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-08-24",
+      "title": "Every tone request you sent us was failing",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-08-24",
+      "title": "The site gets its first real tests",
+      "type": "Quality check"
+    },
+    {
+      "date": "2026-09-15",
+      "title": "The site starts posting to social on its own",
+      "type": "New feature"
+    },
+    {
+      "date": "2026-09-29",
+      "title": "We had the wrong note for drop tunings",
+      "type": "Correction"
+    },
+    {
+      "date": "2026-10-08",
+      "title": "The album-cover checker lied again, the same way",
+      "type": "Correction"
+    }
+  ]
+}

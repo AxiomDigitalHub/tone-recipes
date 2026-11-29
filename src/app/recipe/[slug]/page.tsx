@@ -1,3 +1,4 @@
+import { sourceLabel } from "@/lib/source-titles";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -361,12 +362,7 @@ export default async function PreviewRecipePage({
             <h2 className="fk-t3">Sources</h2>
             <ul>
               {recipe.sources.map((url) => {
-                let label = url;
-                try {
-                  label = new URL(url).hostname.replace(/^www\./, "");
-                } catch {
-                  // Not a parseable URL: render the raw string.
-                }
+                const { title, site } = sourceLabel(url);
                 return (
                   <li key={url}>
                     <a
@@ -375,8 +371,9 @@ export default async function PreviewRecipePage({
                       rel="noopener noreferrer nofollow"
                       className="fk-link fk-body-sm"
                     >
-                      {label}
+                      {title}
                     </a>
+                    {site && <span className="fk-caption fk-sources-site">{site}</span>}
                   </li>
                 );
               })}

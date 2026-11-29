@@ -35,5 +35,18 @@ export function formatNote(text: string): string {
     const startsSentence = before.trim() === "" || /[.!?:]\s+$/.test(before);
     return startsSentence ? lowered.charAt(0).toUpperCase() + lowered.slice(1) : lowered;
   });
+  // No em dashes on the page (typed " -- " or "\u2014"). One dash in a
+  // sentence introduces what follows, so it becomes a colon. A pair sets
+  // off an aside, so it becomes commas.
+  out = out
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) => {
+      const DASH = /\s*(?:\s--\s|\u2014|\s\u2013\s)\s*/g;
+      const count = (sentence.match(DASH) || []).length;
+      if (count === 0) return sentence;
+      const mark = count === 1 && !sentence.includes(":") ? ": " : ", ";
+      return sentence.replace(DASH, mark);
+    })
+    .join(" ");
   return out;
 }
