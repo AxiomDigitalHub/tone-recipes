@@ -291,6 +291,10 @@ export default async function PreviewBlogPost({
               <MDXRemote
                 source={post.content}
                 options={{
+                  // Posts are our own repo content. Keep plain values like value={4}
+                  // (v6 strips them by default, which turned every knob into 0).
+                  // The library's dangerous-code block stays on.
+                  blockJS: false,
                   mdxOptions: {
                     remarkPlugins: [remarkGfm],
                     rehypePlugins: [
