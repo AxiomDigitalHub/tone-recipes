@@ -87,6 +87,20 @@ function timeAgo(dateStr: string): string {
   return `${months}mo ago`;
 }
 
+/** "Nov 3" for this year, "Nov 3, 2025" for older requests. */
+function askedOn(dateStr: string): string {
+  const d = new Date(dateStr);
+  const sameYear = d.getFullYear() === new Date().getFullYear();
+  return d.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    ...(sameYear ? {} : { year: "numeric" }),
+  });
+}
+
+const OPEN_STATUSES: ToneRequest["status"][] = ["pending", "in_progress"];
+const FINISHED_STATUSES: ToneRequest["status"][] = ["completed", "declined"];
+
 const REASON_LABELS: Record<string, string> = {
   spam: "Spam",
   harassment: "Harassment",
@@ -146,6 +160,13 @@ export default function ModerationPage() {
   const [toneRequestsError, setToneRequestsError] = useState<string | null>(null);
   const [toneAdminNotes, setToneAdminNotes] = useState<Record<string, string>>({});
   const [toneRecipeSlugs, setToneRecipeSlugs] = useState<Record<string, string>>({});
+  const [showFinished, setShowFinished] = useState(false);
+
+  // /dashboard/admin/moderation?tab=queue opens straight on the Request queue.
+  useEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get("tab");
+    if (tab === "queue") setActiveTab("tone_requests");
+  }, []);
 
   // Overview state
   const [stats, setStats] = useState<OverviewStats>({
@@ -297,14 +318,18 @@ export default function ModerationPage() {
     setToneRequestsError(null);
 
     try {
-      const data = await getRequests({ sort: "popular", limit: 50 });
+      // Open requests run oldest first, so the queue order is the build order.
+      // Finished ones show newest first, as a record of what shipped.
+      const data = showFinished
+        ? await getRequests({ statuses: FINISHED_STATUSES, sort: "newest", limit: 100 })
+        : await getRequests({ statuses: OPEN_STATUSES, sort: "oldest", limit: 200 });
       setToneRequests(data);
     } catch {
       setToneRequestsError("Failed to load tone requests.");
     } finally {
       setToneRequestsLoading(false);
     }
-  }, []);
+  }, [showFinished]);
 
   /* ---- Load data on tab switch ------------------------------------------ */
 
@@ -442,6 +467,12 @@ export default function ModerationPage() {
     );
   }
 
+  // A request marked built or declined drops out of the open queue at once,
+  // so the numbers always match what is left to build.
+  const visibleToneRequests = toneRequests.filter((r) =>
+    (showFinished ? FINISHED_STATUSES : OPEN_STATUSES).includes(r.status),
+  );
+
   const TABS: {
     value: ModerationTab;
     label: string;
@@ -449,7 +480,7 @@ export default function ModerationPage() {
   }[] = [
     { value: "reports", label: "Reports", icon: AlertTriangle },
     { value: "recipes", label: "Pending recipes", icon: BookOpen },
-    { value: "tone_requests", label: "Tone requests", icon: Music },
+    { value: "tone_requests", label: "Request queue", icon: Music },
     { value: "overview", label: "Overview", icon: BarChart3 },
   ];
 
@@ -708,6 +739,32 @@ export default function ModerationPage() {
         {/* ---- Tone Requests Tab ---- */}
         {activeTab === "tone_requests" && (
           <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-[var(--ink-muted)]">
+                {showFinished
+                  ? "Built and declined requests, newest first."
+                  : "Oldest request first. Build from the top down."}
+              </p>
+              <div className="flex gap-1 rounded-[var(--fk-r-md)] bg-[var(--paper-2)] p-1">
+                {[
+                  { finished: false, label: "Open" },
+                  { finished: true, label: "Finished" },
+                ].map((opt) => (
+                  <button
+                    key={opt.label}
+                    onClick={() => setShowFinished(opt.finished)}
+                    aria-pressed={showFinished === opt.finished}
+                    className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                      showFinished === opt.finished
+                        ? "bg-[var(--ink)] text-[var(--paper)]"
+                        : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
             {toneRequestsLoading ? (
               Array.from({ length: 3 }).map((_, i) => (
                 <CardSkeleton key={i} />
@@ -722,24 +779,34 @@ export default function ModerationPage() {
                   Try again
                 </button>
               </div>
-            ) : toneRequests.length === 0 ? (
+            ) : visibleToneRequests.length === 0 ? (
               <div className="flex flex-col items-center justify-center rounded-[var(--fk-r-lg)] bg-[var(--paper-2)] py-16">
                 <CheckCircle className="mb-4 h-10 w-10 text-[var(--ink-muted)]" />
                 <p className="text-lg font-semibold text-[var(--ink)]">
-                  No tone requests
+                  {showFinished ? "Nothing finished yet" : "The queue is empty"}
                 </p>
                 <p className="mt-1 text-sm text-[var(--ink-muted)]">
-                  No requests have been submitted yet.
+                  {showFinished
+                    ? "Requests you build or decline show up here."
+                    : "New tone requests land here in the order they come in."}
                 </p>
               </div>
             ) : (
-              toneRequests.map((req) => (
+              visibleToneRequests.map((req, index) => (
                 <div
                   key={req.id}
                   className="rounded-[var(--fk-r-lg)] bg-[var(--paper-2)] p-5"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
+                      {!showFinished && (
+                        <span
+                          className="acct-num text-sm font-semibold text-[var(--ink-muted)]"
+                          aria-label={`Number ${index + 1} in the queue`}
+                        >
+                          #{index + 1}
+                        </span>
+                      )}
                       <h3 className="text-base font-semibold text-[var(--ink)]">
                         {req.song_name}
                       </h3>
@@ -767,7 +834,9 @@ export default function ModerationPage() {
 
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)]">
                       <span>{req.part}</span>
-                      <span>{timeAgo(req.created_at)}</span>
+                      <span title={timeAgo(req.created_at)}>
+                        Asked {askedOn(req.created_at)}
+                      </span>
                     </div>
 
                     {req.description && (
