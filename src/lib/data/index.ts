@@ -892,6 +892,13 @@ export const artists: Artist[] = [
   genres: ["blues-rock", "blues", "hard-rock"],
   image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a2/ab/06/a2ab060c-86aa-3fe9-319f-d03dbf66095d/00077778616757.rgb.jpg/600x600bb.jpg",
 },
+  {
+    name: "Duff McKagan",
+    slug: "duff-mckagan",
+    bio: "Bassist of Guns N' Roses and a veteran of the Seattle punk scene. McKagan plays mostly with a pick, and his Appetite for Destruction sound is a Fender Jazz Bass Special into a Gallien-Krueger head, with a chorus pedal switched on for melodic passages such as the opening of Sweet Child O' Mine.",
+    genres: ["hard-rock", "rock", "punk"],
+    image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a0/4d/c4/a04dc484-03cc-02aa-fa82-5334fcb4bc16/18UMGIM24878.rgb.jpg/600x600bb.jpg",
+  },
 ];
 
 export const songs: Song[] = [
@@ -4626,6 +4633,21 @@ export const songs: Song[] = [
   external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=gary+moore+still+got+the+blues",
   external_video_url: "https://www.youtube.com/results?search_query=gary+moore+still+got+the+blues+guitar+lesson",
 },
+  {
+    artist_slug: "duff-mckagan",
+    title: "Sweet Child O' Mine (Bass)",
+    slug: "sweet-child-o-mine-bass-guns-n-roses",
+    album: "Appetite for Destruction",
+    album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a0/4d/c4/a04dc484-03cc-02aa-fa82-5334fcb4bc16/18UMGIM24878.rgb.jpg/600x600bb.jpg",
+    year: 1987,
+    genres: ["hard-rock", "rock"],
+    difficulty: "intermediate",
+    external_tab_url:
+      "https://www.songsterr.com/a/wsa/guns-n-roses-sweet-child-o-mine-tab-s137",
+    external_video_url:
+      "https://www.youtube.com/results?search_query=sweet+child+o+mine+bass+lesson",
+    spotify_track_id: "7o2CTH4ctstm8TNelqjb51",
+  },
 ];
 
 export const gearItems: GearItem[] = [
@@ -84512,6 +84534,208 @@ export const toneRecipes: ToneRecipe[] = [
   rating_avg: 0,
   rating_count: 0,
 },
+
+  // ---- Duff McKagan (Guns N' Roses) - Sweet Child O' Mine (bass) ----
+  {
+    id: "seed-mckagan-sweet-child-o-mine-bass",
+    song_slug: "sweet-child-o-mine-bass-guns-n-roses",
+    title: "Duff McKagan's Sweet Child O' Mine Bass Tone",
+    slug: "mckagan-sweet-child-o-mine-bass",
+    created_at: "2026-11-29",
+    description:
+      "Duff McKagan has named his Appetite for Destruction rig himself: a Japanese-made 1986 Fender Jazz Bass Special, Rotosound strings, a Gallien-Krueger 800RB head and an Acoustic cabinet loaded with two Electro-Voice speakers. The only effect is an old Ibanez guitar chorus pedal, which he switched on for the opening melody and the breakdown. The tone is clean and percussive, with enough top end that every note of the intro line reads clearly.",
+    tone_context: "full_song",
+    attribution_confidence: "documented",
+    guitar_specs: {
+      body_type: "solid",
+      model_name: "Fender Jazz Bass Special (1986, made in Japan), 4-string bass",
+      pickup_config: "SS",
+      pickup_position: "not documented (split-coil P and bridge J pickups)",
+      string_count: 4,
+      scale_length: "34",
+      tuning: "eb_standard",
+      tuning_custom: "Eb-Ab-Db-Gb, a half step down",
+      string_gauge: "Rotosound roundwounds, gauge not documented for 1987",
+      notable_mods:
+        "This is a bass recipe. The Jazz Bass Special pairs a split-coil Precision pickup with a Jazz pickup at the bridge on a Precision-style body with a slim Jazz neck. McKagan bought it at Guitar Center in 1986 with his share of the Geffen advance and calls it 'the sound of Appetite' (Bass Freq's Podcast, via Ultimate Guitar). He told Seymour Duncan it had Duncan pickups, but no source dates when they went in, and his pickup blend and tone knob settings are not documented. He is mainly a pick player (Dunlop Q&A, 2013). The half step down tuning comes from the record's pitch and published transcriptions, not from a band statement.",
+    },
+    signal_chain: [
+      {
+        position: 1,
+        category: "effect",
+        subcategory: "chorus",
+        gear_slug: null,
+        gear_name: "Ibanez guitar chorus pedal",
+        icon_type: "ibanez",
+        icon_color: "#a21caf",
+        is_in_effects_loop: false,
+        settings: { Speed: "slow, not documented", Depth: "moderate, not documented" },
+        notes:
+          "McKagan says he used an old Ibanez guitar chorus stompbox he bought for about 30 dollars, and that he switched it on 'in certain points like the beginning of Sweet Child O' Mine, and then the breakdown' (Ultimate Guitar). It is off for the verses and choruses, because a chorus on all the time would blur the low end under two guitars. Writers usually call it a CS9, but he has not named the model himself. He also said the band tried a rack chorus and 'it just wasn't my sound' (Killer Guitar Rigs, reporting a Reverb interview). The knob positions are not documented.",
+      },
+      {
+        position: 2,
+        category: "preamp",
+        subcategory: null,
+        gear_slug: null,
+        gear_name: "Gallien-Krueger 800RB",
+        icon_type: "amp_head",
+        icon_color: "#1f2937",
+        is_in_effects_loop: false,
+        settings: { Volume: 4, Treble: 6, "Hi-Mid": 6, "Lo-Mid": 5, Bass: 5, Boost: 3 },
+        notes:
+          "Asked for his Appetite gear, McKagan answered 'A GK 800RB bass head. Two EV 400 watt speakers in an Acoustic cab. Fender Jazz Special bass' (Dunlop Q&A, 2013). No session settings exist, so the numbers here are our starting point. The 800RB is solid state, which is why the tone stays clean and fast instead of sagging like a tube amp. Treble and high mids sit a little above noon because he wanted the attack to come through: 'I didn't want to have a big fuzz-tone bass where you couldn't hear the notes' (Guitar World).",
+      },
+      {
+        position: 3,
+        category: "cabinet",
+        subcategory: null,
+        gear_slug: null,
+        gear_name: "Acoustic cabinet with two Electro-Voice 400 watt speakers",
+        icon_type: "cab_2x12",
+        icon_color: "#111827",
+        is_in_effects_loop: false,
+        settings: { Speakers: "2 x Electro-Voice, size not documented" },
+        notes:
+          "This comes from the same Dunlop answer and is a single source. He does not give the speaker size. A pair of 15s is the likely layout for an Acoustic bass cabinet of that period, so the translations use a 2x15, but treat that as an assumption. EV speakers are stiff and clear, which suits a pick-played line that has to stay defined.",
+      },
+      {
+        position: 4,
+        category: "microphone",
+        subcategory: null,
+        gear_slug: null,
+        gear_name: "Direct to the console (reported)",
+        icon_type: "large_format",
+        icon_color: "#6b7280",
+        is_in_effects_loop: false,
+        settings: { Capture: "direct, amp blend not documented" },
+        notes:
+          "Izzy Stradlin said of the Rumbo sessions, 'We had the guitar amps isolated and the bass direct' (Guitar for the Practicing Musician, 1988, via the Appetite for Discussion archive). McKagan credits the 800RB and the EV cabinet for the album tone, so both may have been recorded, but no source says whether a miked cabinet was blended with the direct signal. That is why the translations keep the cabinet bright and tight: it has to sound close to a direct signal.",
+      },
+    ],
+    original_gear: {
+      guitar: "1986 Fender Jazz Bass Special (made in Japan, P and J pickups), Rotosound strings, played mostly with a pick, tuned a half step down",
+      effects: ["Ibanez guitar chorus pedal, switched on for the intro melody and the breakdown only"],
+      amp: "Gallien-Krueger 800RB head",
+      cabinet: "Acoustic cabinet with two Electro-Voice 400 watt speakers (speaker size not documented)",
+      microphone: "Bass reported as recorded direct (Izzy Stradlin, 1988); any cabinet mic is not documented",
+      other_notes:
+        "Recorded at Rumbo Recorders with producer Mike Clink for Appetite for Destruction (1987). Bass and drums were tracked live in the same room. McKagan wrote in It's So Easy that 'the bass was the loudest, roundest thing on the recordings' and that Clink put it right in the middle. The gear is documented for the album as a whole. The chorus placement is documented for this song by name. Amp settings, the direct box and any mic are not documented.",
+    },
+    tags: ["bass", "hard-rock", "guns-n-roses", "chorus", "gallien-krueger", "80s", "pick-bass"],
+    sources: [
+      "http://web.archive.org/web/20160208185235/http://www.jimdunlop.com/blog/dunlop-on-the-record-duff-mckagan/",
+      "https://www.ultimate-guitar.com/news/general_music_news/guns_n_roses_bassist_duff_mckagan_speaks_on_his_relationship_with_fender_talks_what_made_him_use_chorus_pedal__no_other_effect.html",
+      "https://www.guitarworld.com/features/duff-mckagan-guns-n-roses-sweet-child-o-mine",
+      "https://www.musicradar.com/news/duff-mckagan-whenever-i-play-live-i-play-in-anger-and-i-dive-in",
+      "https://killerguitarrigs.com/duff-mckagan-important-pedal-guns-n-roses-debut-album/",
+      "https://www.seymourduncan.com/blog/latest-updates/talking-bass-with-duff-mckagan",
+      "https://www.a-4-d.com/t4947-07-1987-appetite-for-destruction",
+      "https://en.wikipedia.org/wiki/Sweet_Child_o%27_Mine",
+    ],
+    platform_translations: {
+      helix: {
+        chain_blocks: [
+          {
+            position: 1,
+            block_name: "LA Studio Comp",
+            block_category: "Compressor",
+            original_gear: "Console and tape compression",
+            settings: { PeakReduction: 4, Gain: 5, Mix: 100, Level: 0 },
+            notes: "A slow optical compressor stands in for the leveling a direct bass gets at the console. Keep the reduction light, because the pick attack is the part of this tone you can't afford to flatten.",
+          },
+          {
+            position: 2,
+            block_name: "70s Chorus",
+            block_category: "Modulation",
+            original_gear: "Ibanez guitar chorus pedal",
+            settings: { Rate: 2.5, Depth: 5, Mix: 50, Level: 0 },
+            enabled: false,
+            notes: "Off by default, because McKagan only used the chorus on the intro melody and the breakdown. Put it on a footswitch or a snapshot. Helix has no Ibanez chorus, so this uses its other analog pedal chorus. Slow rate and medium depth give the wide, watery sound of the opening line without making the pitch wobble.",
+          },
+          {
+            position: 3,
+            block_name: "G Cougar 800",
+            block_category: "Amp",
+            original_gear: "Gallien-Krueger 800RB",
+            settings: { Drive: 3.5, Bass: 5, Mid: 5.5, Treble: 6, Presence: 5, ChVol: 6, Master: 5, Bias: 5, BiasX: 5, Sag: 5, Hum: 5, Ripple: 5 },
+            notes: "This is Helix's model of the 800RB, the amp McKagan names for the album. Drive stays low so the amp is clean, since he wanted every note audible. Treble sits above the bass control so the pick click carries the line through two Marshalls.",
+          },
+          {
+            position: 4,
+            block_name: "2x15 Brute",
+            block_category: "Cab",
+            original_gear: "Acoustic cabinet with two Electro-Voice speakers",
+            settings: { Mic: 7, Distance: 1, Position: 0.3, Angle: 0, LowCut: 40, HighCut: 6000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
+            notes: "Helix's 2x15 Brute is modeled on a Mesa cabinet with Electro-Voice speakers, which makes it the closest match to an EV-loaded cabinet. The speaker size on the original is an assumption. Mic close and near the center, because the record's bass is reported as a direct signal and a distant mic would make it sound roomy.",
+          },
+          {
+            position: 5,
+            block_name: "Parametric",
+            block_category: "EQ",
+            original_gear: "Console EQ",
+            settings: { LowFreq: 80, LowGain: 1, MidFreq: 900, MidGain: 2, HighFreq: 2500, HighGain: 1.5, Level: 0 },
+            notes: "A small lift around 900 Hz and 2.5 kHz, because that is where a pick on roundwound strings speaks. This is what lets the intro melody read on small speakers. Pull the mid gain back if you play with fingers and the tone gets nasal.",
+          },
+        ],
+        notes:
+          "LA Studio Comp -> 70s Chorus (off until the intro and breakdown) -> G Cougar 800 -> 2x15 Brute -> Parametric. There is no reverb block, because the bass on this record is dry and centered. Use both pickups or favor the P pickup, play with a pick near the bridge pickup, and tune a half step down to play along with the record. Amp and EQ values are starting points, not session settings.",
+      },
+      quad_cortex: {
+        chain_blocks: [
+          { position: 1, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Console and tape compression", settings: { Threshold: -18, Ratio: 3, Mix: 100, Level: 0 }, notes: "Light leveling, so the line sits steady without losing the pick attack." },
+          { position: 2, block_name: "Chorus", block_category: "Modulation", original_gear: "Ibanez guitar chorus pedal", settings: { Rate: 2.5, Depth: 5, Mix: 50 }, enabled: false, notes: "Off by default, because the chorus is only on for the intro melody and the breakdown. Assign it to a footswitch or a scene." },
+          { position: 3, block_name: "Search Cortex Cloud for 'GK 800RB' capture", block_category: "Capture", original_gear: "Gallien-Krueger 800RB", settings: { Gain: 3.5, Bass: 5, Mid: 5.5, Treble: 6 }, notes: "We could not confirm a stock 800RB model on the Quad Cortex, so use a clean capture of the real amp. Pick one without built-in drive, because the tone on the record is clean." },
+          { position: 4, block_name: "Search the cab list for a 2x15 or 4x10 bass cabinet", block_category: "Cab", original_gear: "Acoustic cabinet with two Electro-Voice speakers", settings: { Distance: 1, LowCut: 40, HighCut: 6000, Level: 0 }, notes: "Skip this block if your capture already includes a cabinet. Mic it close so the result stays near a direct sound, which is how the bass was reported as recorded." },
+          { position: 5, block_name: "Parametric-3", block_category: "EQ", original_gear: "Console EQ", settings: { MidFreq: 900, MidGain: 2, HighFreq: 2500, HighGain: 1.5, Level: 0 }, notes: "Small lifts at 900 Hz and 2.5 kHz bring out the pick, so the intro melody stays clear." },
+        ],
+        notes: "Comp -> chorus (off until the intro and breakdown) -> 800RB capture -> bass cabinet -> EQ. No reverb, because the bass on the record is dry. The capture and cabinet are searches, not stock model names we could verify.",
+      },
+      katana: {
+        chain_blocks: [
+          { position: 1, block_name: "Clean", block_category: "Amp Type", original_gear: "Gallien-Krueger 800RB", settings: { Gain: 25, Volume: 50, Bass: 55, Middle: 55, Treble: 60, Presence: 50, Master: 30 }, notes: "The standard Katana is a guitar amp, so this is a practice approximation. Clean is the only amp type that stays undistorted with a bass, which is what this tone needs. Keep the master low, because a guitar speaker is not built for bass at volume. The Katana Bass models are the better tool if you have one." },
+          { position: 2, block_name: "Chorus", block_category: "Mod", original_gear: "Ibanez guitar chorus pedal", settings: { Rate: 25, Depth: 50, EffectLevel: 50 }, enabled: false, notes: "Off by default, because the chorus is only used on the intro melody and the breakdown. Switch it in with the Mod button for those sections." },
+          { position: 3, block_name: "Parametric EQ", block_category: "FX", original_gear: "Console EQ", settings: { LowCut: 40, MidFreq: 900, MidGain: 2, HighMidFreq: 2500, HighMidGain: 2, Level: 0 }, notes: "Set in Tone Studio. The lifts at 900 Hz and 2.5 kHz bring out the pick attack, so the line stays readable through a guitar speaker." },
+        ],
+        notes: "Clean amp type -> chorus (off until the intro and breakdown) -> parametric EQ. No booster and no reverb, because the original is clean and dry. This is a guitar amp standing in for a bass rig, so keep the volume moderate.",
+      },
+      kemper: {
+        chain_blocks: [
+          { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Console and tape compression", settings: { Intensity: 3, Attack: 30, Volume: 0 }, notes: "Slot A, light, so the pick attack gets through before the compressor closes." },
+          { position: 2, block_name: "Vintage Chorus", block_category: "Stomp", original_gear: "Ibanez guitar chorus pedal", settings: { Rate: 2.5, Depth: 5, Mix: 50 }, enabled: false, notes: "Off by default, because the chorus belongs only on the intro melody and the breakdown." },
+          { position: 3, block_name: "Search Rig Exchange for 'GK 800RB' or 'Gallien Krueger 800'", block_category: "Profile", original_gear: "Gallien-Krueger 800RB + Acoustic cabinet", settings: { Gain: 2, Bass: 0, Middle: 1, Treble: 1.5, Presence: 0.5 }, notes: "Pick a clean 800RB bass profile. A direct or close-miked one is best, because the record's bass was reported as direct. The cabinet is part of the profile." },
+        ],
+        notes: "Comp -> chorus (off until the intro and breakdown) -> 800RB profile. No reverb, because the bass on the record is dry.",
+      },
+      fractal: {
+        chain_blocks: [
+          { position: 1, block_name: "Optical Compressor", block_category: "Compressor", original_gear: "Console and tape compression", settings: { Threshold: -18, Ratio: 3, Mix: 1, Level: 0 }, notes: "Light leveling, so the note lengths stay even without dulling the pick." },
+          { position: 2, block_name: "Analog Chorus", block_category: "Modulation", original_gear: "Ibanez guitar chorus pedal", settings: { Rate: 0.5, Depth: 0.5, Mix: 0.5 }, enabled: false, notes: "Off by default, because the chorus is only on for the intro melody and the breakdown. Put it on a scene or a switch." },
+          { position: 3, block_name: "SV Bass 2", block_category: "Amp", original_gear: "Gallien-Krueger 800RB", settings: { Drive: 2.5, Bass: 5, Mid: 5.5, Treble: 6.5, Presence: 5, MV: 4 }, notes: "We could not confirm an 800RB model in the Fractal amp list, so this uses the SVT-based bass model kept clean. It is a tube amp model standing in for a solid-state head, so keep Drive and MV low to stop it from compressing and growling. Treble is a touch higher than on Helix because this model is darker." },
+          { position: 4, block_name: "2x15 bass cabinet (choose from the factory bass cabs)", block_category: "Cab", original_gear: "Acoustic cabinet with two Electro-Voice speakers", settings: { Distance: 1, LowCut: 40, HighCut: 6000, Level: 0 }, notes: "Any tight 2x15 or 4x10 bass cab works, because the original speaker size is not documented. Mic it close so it stays near a direct sound." },
+          { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Console EQ", settings: { MidFreq: 900, MidGain: 2, HighFreq: 2500, HighGain: 1.5, Level: 0 }, notes: "Small lifts at 900 Hz and 2.5 kHz, because that is where the pick attack sits." },
+        ],
+        notes: "Comp -> chorus (off until the intro and breakdown) -> SV Bass 2 kept clean -> bass cabinet -> EQ. No reverb. The amp model is a stand-in, not a match for the 800RB.",
+      },
+      tonex: {
+        chain_blocks: [
+          {
+            position: 1,
+            block_name: "Search ToneNET for 'GK 800RB' or 'Gallien Krueger bass clean'",
+            block_category: "Tone Model",
+            original_gear: "Gallien-Krueger 800RB",
+            settings: {},
+            notes: "Look for a clean bass capture of an 800RB, direct or with a tight cabinet. Avoid captures with built-in grit, because this tone is clean. Add a chorus after it for the intro melody and the breakdown only, and turn it off for the rest of the song.",
+          },
+        ],
+        notes: "Capture-driven. A clean 800RB bass capture, a chorus for two sections, and no reverb.",
+      },
+    },
+    is_editorial: true,
+    view_count: 0,
+    rating_avg: 0,
+    rating_count: 0,
+  },
 ];
 
 // ---------------------------------------------------------------------------
