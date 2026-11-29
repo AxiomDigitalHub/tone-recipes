@@ -188,6 +188,8 @@ function tiltVals(block: PreviewBlockData): number[] | undefined {
   return [-2, -1, 0, 1, 2].map((s) => Math.max(0, Math.min(10, 5 + s * slope * 1.75)));
 }
 
+const MOD = /chorus|flang|phase|trem|vibe|vibrato|rotary|leslie|modulat|pitch|octav|whammy|harmon|synth|filter|envelope/;
+
 const COMBO = /combo|deluxe|twin|vibrolux|vibroverb|princeton|champ|bassman|tweed|ac ?30|ac ?15|vox|matchless|jazz ?chorus|jc-?120|blues junior|supro|1x1[02]|2x1[02]|katana/i;
 const MIC = /\bmic(rophone)?\b|sm ?57|sm ?58|md ?421|\bu ?[68]7\b|r-?121|ribbon|condenser|royer|sennheiser|neumann|shure|\be609\b/i;
 
@@ -198,6 +200,11 @@ const MIC = /\bmic(rophone)?\b|sm ?57|sm ?58|md ?421|\bu ?[68]7\b|r-?121|ribbon|
  */
 export function gearFor(block: PreviewBlockData, drivesBefore = 0, delaysBefore = 0): GearPick {
   const h = hay(block);
+  // A block that calls itself a modulation effect is one, whatever the gear
+  // it stands in for is called. "Harmonic Flanger" for a "short-delay
+  // chorus unit" is a flanger, not a delay.
+  const own = `${block.name} ${block.category ?? ""}`.toLowerCase();
+  const ownMod = MOD.test(own) && !/delay|echo|tape|reverb|\beq\b|equali/.test(own);
 
   if (block.variant === "amp") {
     const vals = slots(block, [
@@ -232,18 +239,18 @@ export function gearFor(block: PreviewBlockData, drivesBefore = 0, delaysBefore 
   if (/fuzz|muff|tone ?bender|face/.test(h)) {
     return { kind: "fuzz", vals: slots(block, [GAIN, LEVEL]) };
   }
-  if (/delay|echo|tape/.test(h)) {
+  if (!ownMod && /delay|echo|tape/.test(h)) {
     return {
       kind: delaysBefore % 2 === 0 ? "delay" : "delay2",
       vals: slots(block, [/^(time|delay)/i, /^(feedback|repeats|regen)/i, /^(mix|level|blend|wet)/i]),
       disp: delayReadout(block),
     };
   }
-  if (/reverb|hall|plate|spring|room|verb|shimmer|ambien/.test(h)) {
+  if (!ownMod && /reverb|hall|plate|spring|room|verb|shimmer|ambien/.test(h)) {
     const title = /spring/.test(h) ? undefined : /plate/.test(h) ? "PLATE" : /hall/.test(h) ? "HALL" : /room/.test(h) ? "ROOM" : "REVERB";
     return { kind: "reverb", title, vals: slots(block, [/^(mix|level|blend|wet|reverb)/i, /^(decay|time|dwell|size|length)/i, /^(pre|tone|damp)/i]) };
   }
-  if (/\beq\b|graphic|parametric|tilt|equali/.test(h)) {
+  if (!ownMod && /\beq\b|graphic|parametric|tilt|equali/.test(h)) {
     const tilt = tiltVals(block);
     if (tilt) return { kind: "eq", vals: tilt };
     const bands = block.controls
@@ -253,7 +260,7 @@ export function gearFor(block: PreviewBlockData, drivesBefore = 0, delaysBefore 
     const title = /graphic/.test(h) ? "GRAPHIC EQ" : /parametric/.test(h) ? "PARA EQ" : "EQ";
     return { kind: "eq", title, vals: bands.length === 5 ? bands : [5, 5, 5, 5, 5] };
   }
-  if (/chorus|flang|phase|trem|vibe|vibrato|rotary|leslie|modulat|pitch|octav|whammy|harmon|synth|filter|envelope/.test(h)) {
+  if (ownMod || MOD.test(h)) {
     const title = /flang/.test(h) ? "FLANGER" : /phase/.test(h) ? "PHASER" : /trem/.test(h) ? "TREMOLO"
       : /rotary|leslie/.test(h) ? "ROTARY" : /vibrato/.test(h) ? "VIBRATO" : /vibe/.test(h) ? "VIBE"
       : /octav/.test(h) ? "OCTAVE" : /pitch|whammy|harmon/.test(h) ? "PITCH" : /synth/.test(h) ? "SYNTH"

@@ -147,7 +147,7 @@ export default function SiteSubnav() {
     `fk-header-drawer-link${active ? " is-active" : ""}${quiet ? " is-quiet" : ""}`;
 
   return (
-    <header className={`fk-header${open ? " is-open" : ""}`}>
+    <header className={`fk-header${open ? " is-open" : ""}${menuOpen ? " is-menu-open" : ""}`}>
       <div className="fk-header-inner">
         <div className="fk-header-left">
           <Link href="/" className="fk-header-brand" aria-label="Fader & Knob home">

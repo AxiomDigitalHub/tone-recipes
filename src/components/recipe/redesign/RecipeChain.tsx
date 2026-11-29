@@ -10,6 +10,7 @@ import { dialBreak, dialsFor, gearForChain, gearTypeLabel, type GearPick } from 
 import type { BuyInfo } from "@/lib/gear/retail";
 import { useRig } from "@/lib/gear/use-rig";
 import { track } from "@/lib/analytics";
+import { formatNote } from "@/lib/format-note";
 import { useRecipePlatform } from "./RecipePlatform";
 
 /**
@@ -32,8 +33,8 @@ interface Item {
 
 function basedOn(block: PreviewBlockData): string {
   const s = (block.sub || "").trim();
-  if (s.startsWith("←")) return `Based on ${s.replace(/^←\s*/, "")}`;
-  return s;
+  if (s.startsWith("←")) return `Based on ${formatNote(s.replace(/^←\s*/, ""))}`;
+  return formatNote(s);
 }
 
 function BuyLink({
@@ -107,6 +108,17 @@ export default function RecipeChain({
     .map((block, i) => ({ block, pick: picks[i], i }))
     .filter((x): x is Item => x.pick !== null);
   const platformName = active?.short ?? "This platform";
+
+  // The cards sit two to a row and the amp takes a whole row. A card left
+  // alone on a row (before the amp, or last in the list) fills it.
+  const fillsRow = new Set<number>();
+  let col = 0;
+  items.forEach((it, n) => {
+    if (it.block.variant === "amp") { col = 0; return; }
+    const next = items[n + 1];
+    if (col === 0 && (!next || next.block.variant === "amp")) fillsRow.add(n);
+    else col = col === 0 ? 1 : 0;
+  });
 
   // Pedalboard: what is for sale, and what the viewer already owns.
   const shop = PB
@@ -185,7 +197,7 @@ export default function RecipeChain({
         )}
 
         <div className="fk-blockcards">
-          {items.map(({ block, pick, i }) => {
+          {items.map(({ block, pick, i }, n) => {
             const buy = PB ? pedalBuy[i] : null;
             const owned = buy ? rig.owned(block.name) : null;
             // Pedalboard cards carry the real gear's name; the note below says the rest.
@@ -194,7 +206,7 @@ export default function RecipeChain({
               <article
                 key={`${block.name}-${i}`}
                 id={`block-${i + 1}`}
-                className={`fk-blockcard r-lg${block.variant === "amp" ? " is-wide" : ""}`}
+                className={`fk-blockcard r-lg${block.variant === "amp" || fillsRow.has(n) ? " is-wide" : ""}`}
               >
                 <div className="fk-blockcard-main">
                   <div className="fk-blockcard-art r-md">

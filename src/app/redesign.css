@@ -529,6 +529,9 @@
   border-bottom: 1px solid var(--fk-line);
 }
 .fk-preview .fk-header.is-open { z-index: 9000; }
+/* The account menu drops below the header; lift the header so the page
+   (its own `.fk-preview > * { z-index: 1 }` layer) cannot paint over it. */
+.fk-preview .fk-header.is-menu-open { z-index: 9000; }
 .fk-preview .fk-header-inner {
   max-width: var(--fk-wrap);
   margin: 0 auto;
@@ -1154,9 +1157,20 @@
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
+  flex-direction: column;
+  max-width: 760px;
 }
+/* One source per row: the article title, then the site it is on. */
+.fk-preview .fk-sources li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--fk-line);
+}
+.fk-preview .fk-sources li:last-child { border-bottom: 1px solid var(--fk-line); }
+.fk-preview .fk-sources-site { white-space: nowrap; }
 
 @media (max-width: 640px) {
   .fk-preview .fk-recipe { padding-top: 20px; }

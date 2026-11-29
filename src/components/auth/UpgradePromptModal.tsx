@@ -116,7 +116,7 @@ export default function UpgradePromptModal({
           onClick={() => track("upgrade_prompt_click", { reason })}
           className="block w-full rounded-full bg-[var(--fk-ink)] py-2.5 text-center text-sm font-medium text-[var(--fk-paper)] transition-opacity hover:opacity-80"
         >
-          See Tone Pass
+          See Pass
         </Link>
 
         <button
