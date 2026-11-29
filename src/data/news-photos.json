@@ -269,18 +269,6 @@
     "page": "https://harleybenton.com/backstage/launches/limited-run-three-v30uk-cabs/",
     "fit": "light"
   },
-  "headrush-5-1-native-nam-tone3000-integration": {
-    "src": "https://www.headrushfx.com/assets/images/catalog/prime_ortho_mediak.png",
-    "credit": "HeadRush",
-    "page": "https://www.headrushfx.com/products/prime/index.html",
-    "fit": "light"
-  },
-  "headrush-5-2-two-nam-a2-blocks-calibration-metadata": {
-    "src": "https://www.headrushfx.com/assets/images/catalog/prime_ortho_mediak.png",
-    "credit": "HeadRush",
-    "page": "https://www.headrushfx.com/products/prime/index.html",
-    "fit": "light"
-  },
   "headrush-frfr-cab-8-12-baxandall-eq-high-cut": {
     "src": "https://www.headrushfx.com/assets/images/pdp/frfr12-frfr8/frfr12-carousel-image-01.png",
     "credit": "HeadRush",
@@ -431,12 +419,6 @@
     "page": "https://line6.com/helix-stadium-native-intro/",
     "fit": "cover"
   },
-  "line6-warns-against-hacked-hx-nam-a2-firmware": {
-    "src": "https://line6.com/data/6/0a020a3f8c046007053d2e4ee/image/png",
-    "credit": "Line 6",
-    "page": "https://line6.com/hx-stomp/",
-    "fit": "light"
-  },
   "manson-graham-coxon-gc-t-style-sustainiac-kill-switch": {
     "src": "https://mansonguitarworks.com/cdn/shop/files/GC-1_GrahamCoxon_CillaBlack_1H.jpg?v=1795106151&width=1600",
     "credit": "Manson",
@@ -486,7 +468,7 @@
     "fit": "light"
   },
   "mxr-flanger-doubler-pedal-dimebag-m126": {
-    "src": "https://cdn11.bigcommerce.com/s-n26aknlnlm/images/stencil/1280x1280/products/2425/images/12394/M226.MAIN__53733.1783364378.jpg?c=2",
+    "src": "https://cdn11.bigcommerce.com/s-n26aknlnlm/products/2425/images/12394/M226.MAIN__53733.1783364378.386.513.jpg?c=2",
     "credit": "MXR",
     "page": "https://www.jimdunlop.com/mxr-flanger-doubler/",
     "fit": "light"
@@ -498,7 +480,7 @@
     "fit": "light"
   },
   "mxr-textures-granular-synth-engine": {
-    "src": "https://cdn11.bigcommerce.com/s-n26aknlnlm/images/stencil/1280x1280/products/2424/images/12540/M310.MAIN__17253.1792441748.jpg?c=2",
+    "src": "https://cdn11.bigcommerce.com/s-n26aknlnlm/products/2424/images/12540/M310.MAIN__17253.1792441748.386.513.jpg?c=2",
     "credit": "MXR",
     "page": "https://www.jimdunlop.com/mxr-textures-granular-synth-engine/",
     "fit": "light"
@@ -645,12 +627,6 @@
     "src": "https://res.valeton.net/Uploads/wp/2026/03/GP-150-img-2000x1000-1.png",
     "credit": "Valeton",
     "page": "https://www.valeton.net/gp-150gp-180/",
-    "fit": "light"
-  },
-  "valeton-vds-series-dual-engine-stereo-pitch-modulation-delay-reverb-119": {
-    "src": "https://res.valeton.net/Uploads/wp/2026/10/VDS-3d-4.png",
-    "credit": "Valeton",
-    "page": "https://www.valeton.net/product/vds-3d/",
     "fit": "light"
   },
   "walrus-audio-canvas-expression-pedal-selectable-resistance": {
