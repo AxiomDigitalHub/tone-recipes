@@ -15,6 +15,7 @@ import type { ToneRecipe, PlatformTranslation, Platform } from "@/types/recipe";
 import type { PreviewBlockData } from "./PreviewBlocks";
 import { lookupParam } from "@/lib/parameters/registry";
 import { formatPickups, formatTuning, guitarModelName } from "@/lib/guitar-specs";
+import { formatNote } from "@/lib/format-note";
 
 /** Helix-convention color map — effect TYPE drives the color, not the
  *  individual gear. Every drive is yellow, every comp is teal, every
@@ -173,7 +174,7 @@ function nodeToBlock(
     values,
     ranges,
     kind: variant === "source" ? "input src" : variant === "cab" ? "cabinet / mic" : undefined,
-    notes: node.notes || undefined,
+    notes: node.notes ? formatNote(node.notes) : undefined,
   };
 }
 
@@ -217,7 +218,7 @@ function platformBlockToBlock(
     values,
     ranges,
     kind: variant === "source" ? "input src" : variant === "cab" ? "cabinet / mic" : undefined,
-    notes: block.notes || undefined,
+    notes: block.notes ? formatNote(block.notes) : undefined,
   };
 }
 

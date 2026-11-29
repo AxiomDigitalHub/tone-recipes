@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { PlatformTranslation, Platform } from "@/types/recipe";
 import { PLATFORMS } from "@/lib/constants";
+import { formatNote } from "@/lib/format-note";
 
 interface PlatformViewProps {
   translations: Partial<Record<Platform, PlatformTranslation>>;
@@ -81,7 +82,7 @@ export default function PlatformView({ translations }: PlatformViewProps) {
                   )}
                   {block.notes && (
                     <p className="mt-2 max-w-xs text-[10px] leading-relaxed text-[var(--ink-muted)]">
-                      {block.notes}
+                      {formatNote(block.notes)}
                     </p>
                   )}
                 </div>
@@ -102,7 +103,7 @@ export default function PlatformView({ translations }: PlatformViewProps) {
                 Tips
               </p>
               <p className="mt-1 text-sm leading-relaxed text-[var(--ink-muted)]">
-                {currentTranslation.notes}
+                {formatNote(currentTranslation.notes)}
               </p>
             </div>
           )}

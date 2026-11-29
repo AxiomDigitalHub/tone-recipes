@@ -140,7 +140,7 @@ export default function ChatRequestCard({ request }: { request: FkRequest }) {
               href="/dashboard/my-tones"
               className="fk-link"
             >
-              Track it in Your Tones →
+              Track it in My requests →
             </Link>
           </p>
         ) : (

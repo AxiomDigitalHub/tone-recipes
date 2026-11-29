@@ -131,7 +131,7 @@ export default async function WriterProfilePage({
               </p>
             ) : (
               <ul className="fkp-postlist">
-                {posts.slice(0, 30).map((p) => (
+                {posts.map((p) => (
                   <li key={p.slug}>
                     <Link href={`/blog/${p.slug}`} className="fkp-postlist-link">
                       <span className="fkp-postlist-head">

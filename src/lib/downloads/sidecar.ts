@@ -1,4 +1,5 @@
 import type { ToneRecipe, PlatformTranslation } from "@/types/recipe";
+import { formatNote } from "@/lib/format-note";
 
 /**
  * Sidecar assets bundled with every preset download (the "download pack").
@@ -54,14 +55,14 @@ export function buildToneNotes(
       lines.push(`   Stands in for: ${b.original_gear}`);
     }
     if (b.notes) {
-      lines.push(wrap(b.notes, "   "));
+      lines.push(wrap(formatNote(b.notes), "   "));
     }
     lines.push("");
   });
 
   if (translation.notes) {
     lines.push("The chain in one breath:");
-    lines.push(wrap(translation.notes));
+    lines.push(wrap(formatNote(translation.notes)));
     lines.push("");
   }
 

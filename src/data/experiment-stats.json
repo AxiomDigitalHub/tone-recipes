@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-10-10",
+  "generated_at": "2026-11-29",
   "first_commit": "2026-03-16",
-  "latest_commit": "2026-10-10",
-  "commits": 789,
-  "recipes": 245,
+  "latest_commit": "2026-11-28",
+  "commits": 943,
+  "recipes": 271,
   "platforms_covered": 6,
   "platforms_with_preset_files": 3,
-  "presets_downloadable": 245,
-  "blog_posts": 429,
+  "presets_downloadable": 271,
+  "blog_posts": 461,
   "ai_writers": 10,
-  "autonomous_daily_runs": 87,
-  "public_corrections": 26
+  "autonomous_daily_runs": 102,
+  "public_corrections": 27
 }

@@ -155,14 +155,7 @@ export default function Header() {
                     onClick={() => setDropdownOpen(false)}
                     className="block px-4 py-2 text-sm text-[var(--ink)] transition-colors hover:bg-[var(--paper)]"
                   >
-                    Your Tones
-                  </Link>
-                  <Link
-                    href="/dashboard/my-recipes"
-                    onClick={() => setDropdownOpen(false)}
-                    className="block px-4 py-2 text-sm text-[var(--ink)] transition-colors hover:bg-[var(--paper)]"
-                  >
-                    My Recipes
+                    My Requests
                   </Link>
                   <Link
                     href="/dashboard/notifications"
@@ -283,7 +276,7 @@ export default function Header() {
                   className="text-sm font-medium text-[var(--ink-muted)]"
                   onClick={() => setMobileOpen(false)}
                 >
-                  Your Tones
+                  My Requests
                 </Link>
                 <button
                   onClick={handleSignOut}

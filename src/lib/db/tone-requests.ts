@@ -92,7 +92,7 @@ export async function getRequests(options: {
 
 /**
  * Fetch every request a user has filed, newest first. Backs the
- * "Your Tones" dashboard view (backed by idx_tone_requests_user_month).
+ * "My requests" dashboard view (backed by idx_tone_requests_user_month).
  */
 export async function getRequestsForUser(userId: string): Promise<ToneRequest[]> {
   if (!isSupabaseConfigured()) return [];
