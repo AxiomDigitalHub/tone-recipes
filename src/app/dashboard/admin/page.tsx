@@ -219,6 +219,12 @@ export default function AdminDashboard() {
                 Manage recipes
               </Link>
               <Link
+                href="/dashboard/admin/moderation?tab=queue"
+                className="fk-btn fk-btn-sm fk-btn-secondary"
+              >
+                Request queue
+              </Link>
+              <Link
                 href="/dashboard/admin/moderation"
                 className="fk-btn fk-btn-sm fk-btn-secondary"
               >
