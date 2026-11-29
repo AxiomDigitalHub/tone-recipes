@@ -316,9 +316,15 @@ export async function sendOwnerAlert(opts: {
   heading: string;
   rows: Array<[string, string]>;
   urgent?: boolean;
+  /** Button under the table. Defaults to the Stripe dashboard. */
+  cta?: { href: string; label: string };
 }) {
   if (!process.env.RESEND_API_KEY) return { success: false, error: "no_key" };
   const headingColor = opts.urgent ? EMAIL.danger : EMAIL.ink;
+  const cta = opts.cta ?? {
+    href: "https://dashboard.stripe.com",
+    label: "Open Stripe Dashboard",
+  };
   const rowsHtml = opts.rows
     .map(
       ([k, v]) =>
@@ -336,7 +342,7 @@ export async function sendOwnerAlert(opts: {
         body: `
           ${eh2(esc(opts.heading), ` font-size: 18px; color: ${headingColor}; margin-bottom: 16px;`)}
           <table style="border-collapse: collapse; font-size: 14px; line-height: 1.5;">${rowsHtml}</table>
-          <p style="margin: 24px 0 0;">${ebtn("https://dashboard.stripe.com", "Open Stripe Dashboard &rarr;")}</p>`,
+          <p style="margin: 24px 0 0;">${ebtn(cta.href, `${esc(cta.label)} &rarr;`)}</p>`,
       }),
     });
     return { success: true };
