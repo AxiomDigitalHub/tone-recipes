@@ -906,3 +906,27 @@ html[data-theme="dark"] .fk-preview .fk-learn-logo img { filter: brightness(0); 
 }
 .fk-preview .fkp-hub-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fk-preview .fkp-hub-others { margin-top: 0; margin-bottom: 0; }
+/* Four tiles: two by two, so the fourth never sits alone on a row. */
+@media (min-width: 700px) {
+  .fk-preview .fkp-hub .fkp-hub-topics-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Phone: keep the artist and year on tone rows, under the title. */
+@media (max-width: 640px) {
+  .fk-preview .fkp-hub-tones .fk-guiderows a.has-thumb {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    row-gap: 2px;
+    align-items: center;
+  }
+  .fk-preview .fkp-hub-tones .fk-guiderows a.has-thumb .fk-thumb { grid-row: 1 / span 2; }
+  .fk-preview .fkp-hub-tones .fk-guiderows a.has-thumb .fk-guiderow-title { align-self: end; }
+  .fk-preview .fkp-hub-tones .fk-guiderows a.has-thumb .fk-guiderow-meta {
+    display: block;
+    align-self: start;
+    white-space: normal;
+    font-size: 14px;
+    line-height: 20px;
+  }
+}

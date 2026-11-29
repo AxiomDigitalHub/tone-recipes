@@ -348,7 +348,11 @@ export default async function PreviewPlatformDetail({
           <p className="fk-lead">{platform.tagline}</p>
         </div>
         {tiles.length > 0 && (
-          <div className="fk-learn-topics">
+          <div
+            className={
+              tiles.length === 4 ? "fk-learn-topics fkp-hub-topics-4" : "fk-learn-topics"
+            }
+          >
             {tiles.map((t) => (
               <a key={t.href} href={t.href} className="fk-card">
                 <Thumb {...t.art} />
