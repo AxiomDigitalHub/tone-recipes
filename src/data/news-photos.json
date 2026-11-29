@@ -161,6 +161,12 @@
     "page": "https://fr.fender.com/products/tone-master-59-twin-jb-edition",
     "fit": "light"
   },
+  "fender-tom-delonge-i-feel-so-box-car-racer-stratocaster-500-1699": {
+    "src": "https://tothestars.media/cdn/shop/files/BCR-I-Feel-So-Fender-Strat-Black-Front-Square.jpg?v=1795471923",
+    "credit": "To The Stars",
+    "page": "https://tothestars.media/products/tts-limited-edition-i-feel-so-fender-stratocaster",
+    "fit": "light"
+  },
   "fender-tone-master-pro-firmware-1-8-45-evh-5150": {
     "src": "https://cdn.shopify.com/s/files/1/0712/3510/9086/files/2274900000_fen_acc_frt_1_nr.png?v=1739997271&width=1600",
     "credit": "Fender",
@@ -454,6 +460,12 @@
     "credit": "Mooer",
     "page": "https://www.mooeraudio.com/products/244.html",
     "fit": "light"
+  },
+  "mooer-gtrs-wing-1000-headless-guitar-nam-a2-g200-899": {
+    "src": "https://omo-oss-image1.thefastimg.com/portal-saas/new2022113010221252588/cms/image/1ddfe6b4-2f8b-4767-8664-4f3c223b7d9e.jpg?vf=B7gH3s",
+    "credit": "Mooer",
+    "page": "https://www.mooeraudio.com/products/251.html",
+    "fit": "dark"
   },
   "mooer-meta-fx-swappable-firmware-stereo-effects": {
     "src": "https://omo-oss-image1.thefastimg.com/portal-saas/new2022113010221252588/cms/image/43df6ab2-fc69-4b6f-91cc-8e20a6a6ea0b.jpg?vf=B7gH3s",
