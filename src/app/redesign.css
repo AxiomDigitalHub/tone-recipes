@@ -1157,9 +1157,20 @@
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
+  flex-direction: column;
+  max-width: 760px;
 }
+/* One source per row: the article title, then the site it is on. */
+.fk-preview .fk-sources li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--fk-line);
+}
+.fk-preview .fk-sources li:last-child { border-bottom: 1px solid var(--fk-line); }
+.fk-preview .fk-sources-site { white-space: nowrap; }
 
 @media (max-width: 640px) {
   .fk-preview .fk-recipe { padding-top: 20px; }

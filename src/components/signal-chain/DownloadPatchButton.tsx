@@ -98,7 +98,7 @@ export default function DownloadPatchButton({
         const json = await res.json().catch(() => ({}));
         setUpgradeReason(
           json.error ??
-            "You've used all your free downloads. Upgrade to Tone Pass for unlimited.",
+            "You've used all your free downloads. Upgrade to Pass for unlimited.",
         );
         setUpgradeOpen(true);
         return;
