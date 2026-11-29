@@ -6,15 +6,16 @@ import {
   getPlatformInfo,
   getAllPlatforms,
   getRecipesForPlatform,
+  getBlogPostsForPlatform,
+  platformModelName,
 } from "@/lib/data/platforms";
-import {
-  getSongBySlug,
-  getArtistBySlug,
-} from "@/lib/data";
+import { getSongBySlug, getArtistBySlug } from "@/lib/data";
 import type { Platform } from "@/types/recipe";
+import { BLOG_CATEGORIES } from "@/lib/blog";
 import { monogramFor } from "@/components/v3/LpArt";
-import PostsRail from "@/app/_pages/PostsRail";
-import { findRelatedPosts } from "@/components/v3/findRelatedPosts";
+import Thumb, { type ThumbProps } from "@/components/gear/Thumb";
+import GuideIndex, { type GuideRow } from "@/components/blog/GuideIndex";
+import { thumbFor, TOPICS } from "@/lib/gear/thumbs";
 import { platformJsonLdSet } from "@/lib/seo/jsonld";
 
 export function generateStaticParams() {
@@ -216,6 +217,21 @@ const PLATFORM_FAMILY: Record<
   },
 };
 
+const shortDate = (iso: string) =>
+  iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "";
+const minutes = (readingTime: string) => readingTime.replace(/\s*read$/i, "");
+/** "Signal Chain" → "Signal chain". */
+const sentence = (label: string) => label.charAt(0) + label.slice(1).toLowerCase();
+
+/** How many tones show on the page before "See all". */
+const TONES_SHOWN = 8;
+
+/**
+ * A platform hub, laid out like the Learn page (/blog): subject tiles up
+ * top, a "start at the beginning" block, a wash band, every guide with
+ * filters, then the list rows. Shared by all six platforms; a section
+ * with no content for a platform is left out.
+ */
 export default async function PreviewPlatformDetail({
   params,
 }: {
@@ -226,242 +242,278 @@ export default async function PreviewPlatformDetail({
   if (!platform) notFound(); // dynamicParams=false makes this unreachable; belt-and-suspenders
 
   const recipes = getRecipesForPlatform(slug);
-  // Field Notes that talk about this platform: match by label,
-  // manufacturer, and the slug itself.
-  const platformPosts = findRelatedPosts({
-    keywords: [platform.label, platform.manufacturer, slug.replace(/_/g, " ")],
-    tags: [slug, platform.label.toLowerCase()],
-    categories: ["platform-guide"],
-    limit: 3,
-  });
-  const allPlatforms = getAllPlatforms();
   const family = PLATFORM_FAMILY[slug];
-
+  const others = getAllPlatforms().filter((p) => p.id !== slug);
   const { breadcrumb: platformBreadcrumb } = platformJsonLdSet(platform);
 
+  // Every guide that names this platform in its title or tags.
+  const posts = getBlogPostsForPlatform(slug);
+  const rows: GuideRow[] = posts.map((p) => ({
+    slug: p.slug,
+    title: p.headline,
+    date: shortDate(p.date),
+    read: minutes(p.readingTime),
+    category: p.category,
+    topic: thumbFor(p).topic,
+  }));
+  const topicCounts = new Map<string, number>();
+  const categoryCounts = new Map<string, number>();
+  for (const r of rows) {
+    topicCounts.set(r.topic, (topicCounts.get(r.topic) ?? 0) + 1);
+    categoryCounts.set(r.category, (categoryCounts.get(r.category) ?? 0) + 1);
+  }
+  const topicOptions = TOPICS.map((t) => ({ id: t.id, label: t.title, count: topicCounts.get(t.id) ?? 0 })).filter(
+    (t) => t.count > 0,
+  );
+  const categoryOptions = Object.entries(BLOG_CATEGORIES)
+    .map(([id, label]) => ({ id, label: sentence(label), count: categoryCounts.get(id) ?? 0 }))
+    .filter((c) => c.count > 0)
+    .sort((a, b) => b.count - a.count);
+
+  const steps = family?.preset_load ?? [];
+  const conventions = family?.conventions ?? [];
+  const gotchas = family?.gotchas ?? [];
+  const methodology = family?.methodology ?? [];
+
+  // The tiles at the top jump to the sections below.
+  const tiles: { href: string; title: string; blurb: string; art: ThumbProps }[] = [];
+  if (recipes.length > 0) {
+    tiles.push({
+      href: "#tones",
+      title: `${platform.label} tones`,
+      blurb: `${recipes.length} recipes with every block and setting.`,
+      art: {
+        pattern: "wave",
+        color: "amber",
+        layout: "scatter",
+        gearHeight: 150,
+        gear: [{ kind: "drive", vals: [7, 4, 6] }, { kind: "delay", vals: [6, 4, 3] }, { kind: "reverb" }],
+      },
+    });
+  }
+  if (rows.length > 0) {
+    tiles.push({
+      href: "#guides",
+      title: `${platform.label} guides`,
+      blurb: `${rows.length} guides that cover the ${platform.label}.`,
+      art: {
+        pattern: "path",
+        color: "blue",
+        layout: "stagger",
+        gearHeight: 96,
+        gear: [{ kind: "vol" }, { kind: "comp" }, { kind: "drive" }, { kind: "amp" }, { kind: "delay" }],
+      },
+    });
+  }
+  if (steps.length > 0) {
+    tiles.push({
+      href: "#start",
+      title: "Load a recipe",
+      blurb: `Get a preset onto your ${platform.label} in ${steps.length} steps.`,
+      art: { pattern: "ripple", color: "teal", frame: "close", gearHeight: 150, gear: [{ kind: "preamp" }] },
+    });
+  }
+  if (family) {
+    tiles.push({
+      href: "#family",
+      title: `The ${platform.label} family`,
+      blurb: `The ${family.models.length} units these recipes are built for.`,
+      art: { pattern: "tolex", gearHeight: 150, gear: [{ kind: "head" }, { kind: "cab" }] },
+    });
+  }
+
+  // "Start at the beginning": one column per kind of note this platform has.
+  const columns: { title: string; items: string[]; numbered?: boolean }[] = [];
+  if (steps.length > 0) columns.push({ title: "Load a recipe", items: steps, numbered: true });
+  if (conventions.length > 0) columns.push({ title: "How every patch is set up", items: conventions });
+  if (gotchas.length > 0) columns.push({ title: "Things to watch for", items: gotchas });
+
   return (
-    <div className="fk-wrap fkp-page">
+    <div className="fk-learn fkp-hub">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(platformBreadcrumb) }}
       />
-      <nav aria-label="Breadcrumb" className="fk-crumbs fk-caption">
-        <Link href="/">Home</Link>
-        <span aria-hidden="true">/</span>
-        <Link href="/platforms">Platforms</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{platform.label}</span>
-      </nav>
 
-      <header className={family?.photoUrl ? "fkp-profile" : "fkp-head"}>
-        <div className="fkp-profile-text">
+      <section className="fk-wrap fk-learn-top">
+        <div className="fk-learn-head">
+          <nav aria-label="Breadcrumb" className="fk-crumbs fk-caption">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/platforms">Platforms</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{platform.label}</span>
+          </nav>
           <h1 className="fk-display">{platform.label}</h1>
-          <p className="fk-lead fkp-measure">{platform.tagline}</p>
-          {platform.manufacturer && (
-            <ul className="fkp-tags" aria-label="Manufacturer">
-              <li className="fkp-tag">{platform.manufacturer}</li>
-            </ul>
-          )}
+          <p className="fk-lead">{platform.tagline}</p>
         </div>
-        {family?.photoUrl && (
-          <figure
-            className="fkp-photo"
-            aria-label={family.photoCaption ?? `${platform.label} family photo`}
+        {tiles.length > 0 && (
+          <div
+            className={
+              tiles.length === 4 ? "fk-learn-topics fkp-hub-topics-4" : "fk-learn-topics"
+            }
           >
-            <div className="fkp-profile-art">
-              {/* TODO: drop in actual product photography here. */}
-              <span className="fk-t3">{platform.label}</span>
-            </div>
-            {family.photoCaption && (
-              <figcaption className="fk-caption">{family.photoCaption}</figcaption>
-            )}
-          </figure>
+            {tiles.map((t) => (
+              <a key={t.href} href={t.href} className="fk-card">
+                <Thumb {...t.art} />
+                <div className="fk-card-body">
+                  <div className="fk-card-head">
+                    <h2 className="fk-t3">{t.title}</h2>
+                    <ChevronRight size={20} strokeWidth={1.75} aria-hidden />
+                  </div>
+                  <p className="fk-body-sm">{t.blurb}</p>
+                </div>
+              </a>
+            ))}
+          </div>
         )}
-      </header>
+      </section>
+
+      {columns.length > 0 && (
+        <section className="fk-wrap fk-learn-start" id="start">
+          <div className="fk-learn-rule">
+            <h2 className="fk-t2">Start at the beginning</h2>
+            <div className="fk-learn-paths">
+              {columns.map((col) => {
+                const List = col.numbered ? "ol" : "ul";
+                return (
+                  <div key={col.title} className="fk-learn-path">
+                    <h3 className="fk-rowcard-title">{col.title}</h3>
+                    <List className="fkp-hub-list">
+                      {col.items.map((item, i) => (
+                        <li key={item}>
+                          {col.numbered ? (
+                            <span className="fk-step-num" aria-hidden="true">
+                              {i + 1}
+                            </span>
+                          ) : (
+                            <span className="fkp-hub-dot" aria-hidden="true" />
+                          )}
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </List>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       {family && (
-        <section className="fkp-section">
-          <h2 className="fk-t2">About the {platform.label} family</h2>
-          <div className="fkp-family">
-            <p className="fk-body">{family.intro}</p>
-            <div className="fk-tile fkp-family-col">
-              <h3 className="fk-t3">Models in this family</h3>
-              <ul className="fkp-modellist">
+        <section className="fk-learn-platforms" id="family">
+          <div className="fk-learn-wash">
+            <div className="fk-wrap fk-learn-stack">
+              <div className="fk-learn-intro">
+                <h2 className="fk-t2">The {platform.label} family</h2>
+                <p className="fk-body fkp-hub-measure">{family.intro}</p>
+              </div>
+              <ul className="fk-learn-platgrid fkp-hub-models">
                 {family.models.map((m) => (
-                  <li key={m.name}>
-                    <span className="fk-label">{m.name}</span>
-                    <span className="fk-body-sm">{m.note}</span>
+                  <li key={m.name} className="fk-learn-plat r-lg">
+                    <h3 className="fk-t3">{m.name}</h3>
+                    <p className="fk-body-sm">{m.note}</p>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="fk-tile fkp-family-col">
-              <h3 className="fk-t3">Patch conventions on Fader &amp; Knob</h3>
-              <ul className="fkp-list fk-body-sm">
-                {family.conventions.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </div>
           </div>
         </section>
       )}
 
-      {family?.preset_load && family.preset_load.length > 0 && (
-        <section className="fkp-section">
-          <h2 className="fk-t2">Loading a {platform.label} recipe</h2>
-          <ol className="fkp-steps">
-            {family.preset_load.map((step, i) => (
-              <li key={i}>
-                <span className="fk-step-num" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <p className="fk-body">{step}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      {family?.methodology && family.methodology.length > 0 && (
-        <section className="fkp-section fkp-prose">
-          <h2 className="fk-t2">How we build {platform.label} patches</h2>
-          {family.methodology.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </section>
-      )}
-
-      {family?.gotchas && family.gotchas.length > 0 && (
-        <section className="fkp-section">
-          <h2 className="fk-t2">Things to watch for</h2>
-          <ul className="fkp-list fkp-measure">
-            {family.gotchas.map((g) => (
-              <li key={g}>{g}</li>
-            ))}
+      {recipes.length > 0 && (
+        <section className="fk-wrap fk-learn-new fkp-hub-tones" id="tones">
+          <h2 className="fk-t2">{platform.label} tones</h2>
+          <ul className="fk-guiderows">
+            {recipes.slice(0, TONES_SHOWN).map((r) => {
+              const song = getSongBySlug(r.song_slug);
+              const artist = song ? getArtistBySlug(song.artist_slug) : undefined;
+              return (
+                <li key={r.slug}>
+                  <Link href={`/recipe/${r.slug}?platform=${slug}`} className="has-thumb">
+                    <span className="fk-thumb r-md fkp-hub-cover" aria-hidden="true">
+                      {song?.album_art_url ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={song.album_art_url} alt="" loading="lazy" decoding="async" />
+                      ) : (
+                        <span className="fk-label">{monogramFor(artist?.name)}</span>
+                      )}
+                    </span>
+                    <span className="fk-guiderow-title">{song?.title ?? r.title}</span>
+                    <span className="fk-data fk-guiderow-meta">
+                      {[artist?.name, song?.year].filter(Boolean).join(" · ")}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
+          {recipes.length > TONES_SHOWN && (
+            <div>
+              <Link href={`/browse?platform=${slug}`} className="fk-btn fk-btn-secondary">
+                See all {recipes.length} {platform.label} tones
+              </Link>
+            </div>
+          )}
         </section>
       )}
 
-      <section className="fkp-section">
-        <h2 className="fk-t2">Why {platform.label} players use Fader &amp; Knob</h2>
-        <div className="fkp-tiles">
-          <div className="fk-tile fkp-linktile">
-            <h3 className="fk-t3">Block names you can search</h3>
-            <p className="fk-body-sm">
-              Every recipe lists the exact {platform.label}{" "}block names:
-              the same strings that show up in the editor or your
-              unit&apos;s display. No guessing which model matches what.
-            </p>
-          </div>
-          <div className="fk-tile fkp-linktile">
-            <h3 className="fk-t3">Parameters in your units</h3>
-            <p className="fk-body-sm">
-              Settings are translated to your platform&apos;s actual ranges,
-              not generic 0–10 marks. dB is dB. Hz is Hz. Time is ms.
-            </p>
-          </div>
-          <div className="fk-tile fkp-linktile">
-            <h3 className="fk-t3">Snapshots &amp; routing included</h3>
-            <p className="fk-body-sm">
-              Where the original tone uses snapshot switching, parallel
-              routing, or a specific footswitch assignment, we say so. You
-              shouldn&apos;t have to reverse-engineer it.
-            </p>
-          </div>
-        </div>
-      </section>
+      {rows.length > 0 && (
+        <section className="fk-wrap fk-learn-every" id="guides">
+          <h2 className="fk-t2">Every {platform.label} guide</h2>
+          <GuideIndex rows={rows} topics={topicOptions} categories={categoryOptions} />
+        </section>
+      )}
 
-      <section className="fkp-section">
-        <h2 className="fk-t2">The {platform.label} archive</h2>
-        <div className="fk-card-grid">
-          {recipes.slice(0, 12).map((r) => {
-            const rSong = getSongBySlug(r.song_slug);
-            const rArtist = rSong
-              ? getArtistBySlug(rSong.artist_slug)
-              : undefined;
+      {methodology.length > 0 && (
+        <section className="fk-wrap fk-learn-every" id="how">
+          <div className="fkp-prose">
+            <h2 className="fk-t2">How we build {platform.label} patches</h2>
+            {methodology.map((para) => (
+              <p key={para}>{para}</p>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Set Pack cross-link. Helix only: the pack is a Helix preset, and
+          a player looking for one is likely already on this page. */}
+      {slug === "helix" && (
+        <section className="fk-wrap fk-pillar-cta">
+          <div className="fk-tile fk-pillar-ctatile">
+            <div>
+              <h2 className="fk-t3">Playing a whole set?</h2>
+              <p className="fk-body fk-muted">
+                The Worship Set Pack is one Helix preset with eight snapshots, so you don&apos;t swap
+                patches between songs. It&apos;s built around an AC30 with a Klon and two delays, and it
+                runs on HX Stomp too.
+              </p>
+            </div>
+            <Link href="/set-packs/worship" className="fk-btn fk-btn-secondary">
+              See the Worship Set Pack
+            </Link>
+          </div>
+        </section>
+      )}
+
+      <section className="fk-wrap fk-learn-new" aria-labelledby="others-head">
+        <h2 id="others-head" className="fk-t2">Other modelers</h2>
+        <div className="fk-learn-logos fkp-platform-tiles fkp-hub-others">
+          {others.map((p) => {
+            const model = platformModelName(p);
             return (
               <Link
-                key={r.slug}
-                href={`/recipe/${r.slug}?platform=${slug}`}
-                className="fk-card"
+                key={p.id}
+                href={`/platforms/${p.id}`}
+                className="fk-learn-logo r-lg fkp-platform-tile"
+                aria-label={`${p.manufacturer} ${model}`}
               >
-                <div className="fk-card-art">
-                  {rSong?.album_art_url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={rSong.album_art_url}
-                      alt={`${rSong?.album ?? rSong?.title ?? r.title} cover`}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <span className="fk-t2" aria-hidden="true">
-                      {monogramFor(rArtist?.name)}
-                    </span>
-                  )}
-                </div>
-                <div className="fk-card-body">
-                  <div className="fk-card-head">
-                    <h3 className="fk-t3">{rSong?.title ?? r.title}</h3>
-                    <ChevronRight size={20} strokeWidth={1.75} aria-hidden />
-                  </div>
-                  <p className="fk-body-sm">{rArtist?.name ?? "Unknown"}</p>
-                  {rSong?.year ? <p className="fk-card-meta">{rSong.year}</p> : null}
-                </div>
+                <span className="fkp-platform-brand" aria-hidden="true">{p.manufacturer}</span>
+                <span className="fk-learn-wordmark" aria-hidden="true">{model}</span>
               </Link>
             );
           })}
-        </div>
-        {recipes.length > 12 && (
-          <div>
-            <Link href={`/browse?platform=${slug}`} className="fk-btn fk-btn-secondary">
-              See all {platform.label} recipes
-            </Link>
-          </div>
-        )}
-      </section>
-
-      {/* Field notes that talk about this platform */}
-      <PostsRail
-        title={`Field notes for ${platform.label} players`}
-        posts={platformPosts}
-      />
-
-      {/* Set Pack cross-link. Helix only: the pack is a Helix preset,
-          and this page is the highest-authority page on the site that a
-          player looking for one would already be on. The pack previously
-          had a single inbound internal link. */}
-      {slug === "helix" && (
-        <section className="fkp-section fkp-prose" aria-labelledby="setpack-head">
-          <h2 id="setpack-head" className="fk-t2">Playing a whole set?</h2>
-          <p>
-            Individual recipes get you one song. The{" "}
-            <Link href="/set-packs/worship">Worship Set Pack</Link> is the
-            other approach: one Helix preset with eight snapshots (clean,
-            drive, lead, ambient, swells) that covers an entire setlist
-            without swapping patches between songs. Built around an AC30
-            with a Klon and a pair of delays, and it works on HX Stomp too.
-          </p>
-        </section>
-      )}
-
-      {/* Other platforms */}
-      <section className="fkp-section">
-        <h2 className="fk-t2">Other modelers</h2>
-        <div className="fkp-tiles fkp-tiles-sm">
-          {allPlatforms
-            .filter((p) => p.id !== slug)
-            .map((p) => {
-              const recipesCount = getRecipesForPlatform(p.id).length;
-              return (
-                <Link key={p.id} href={`/platforms/${p.id}`} className="fk-tile fkp-jumper">
-                  <span className="fk-caption">{p.manufacturer}</span>
-                  <span className="fk-t3">{p.label}</span>
-                  <span className="fk-data fkp-muted">{recipesCount} recipes</span>
-                </Link>
-              );
-            })}
         </div>
       </section>
     </div>

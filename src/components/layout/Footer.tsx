@@ -74,9 +74,8 @@ export default function Footer() {
 
         <div className="fk-foot-bottom">
           <p className="fk-caption">
-            Part of Guitar Nerd Tools: <Link href="/">Fader &amp; Knob</Link> for
-            tone, <a href="https://diagramwiring.com">Diagram Wiring</a> for
-            wiring.
+            Need a wiring diagram? Try our sister site,{" "}
+            <a href="https://diagramwiring.com">Diagram Wiring</a>.
           </p>
           <p className="fk-caption">
             © {new Date().getFullYear()} Axiom Digital

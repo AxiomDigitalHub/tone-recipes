@@ -133,6 +133,10 @@ export default async function PreviewNewsArticle({
               source={post.content}
               components={{ ...settingsMdxComponents, ...blogMdxComponents }}
               options={{
+                // Posts are our own repo content. Keep plain values like value={4}
+                // (v6 strips them by default, which turned every knob into 0).
+                // The library's dangerous-code block stays on.
+                blockJS: false,
                 mdxOptions: {
                   remarkPlugins: [remarkGfm],
                   rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: "wrap" }]],

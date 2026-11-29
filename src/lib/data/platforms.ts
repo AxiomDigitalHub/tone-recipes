@@ -66,6 +66,18 @@ export function getAllPlatforms(): PlatformMeta[] {
     .filter(Boolean) as PlatformMeta[];
 }
 
+/** The model under the brand, where the platform label repeats the brand. */
+const MODEL_BY_PLATFORM: Record<string, string> = {
+  fractal: "Axe-Fx",
+  kemper: "Profiler",
+  katana: "Katana",
+};
+
+/** The model name for a brand-over-model tile ("Boss" over "Katana"). */
+export function platformModelName(p: PlatformMeta): string {
+  return MODEL_BY_PLATFORM[p.id] ?? p.label;
+}
+
 /** Get every recipe that has a translation for a given platform. */
 export function getRecipesForPlatform(platformId: string): ToneRecipe[] {
   return toneRecipes.filter(

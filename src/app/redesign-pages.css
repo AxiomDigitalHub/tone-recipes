@@ -867,3 +867,66 @@ html[data-theme="dark"] .fk-preview .fk-learn-logo img { filter: brightness(0); 
 @media (max-width: 720px) {
   .fk-preview .fkp-profile-figure { max-width: 360px; }
 }
+
+/* Platform hubs (/platforms/[slug]): the Learn layout, with text items in
+   the "Start at the beginning" columns and album art in the tone rows. */
+.fk-preview .fkp-hub { padding-bottom: 96px; }
+.fk-preview .fkp-hub .fk-learn-head > .fk-crumbs { margin-bottom: 12px; }
+.fk-preview .fkp-hub .fk-learn-top a.fk-card { scroll-margin-top: 24px; }
+.fk-preview .fkp-hub section[id] { scroll-margin-top: 24px; }
+.fk-preview .fkp-hub-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.fk-preview .fkp-hub-list > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--fk-ink);
+}
+.fk-preview .fkp-hub-list .fk-step-num { width: 28px; height: 28px; font-size: 13px; flex-shrink: 0; }
+.fk-preview .fkp-hub-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin: 8px 11px 0;
+  border-radius: var(--fk-r-pill);
+  background: var(--fk-ink-3);
+}
+.fk-preview .fkp-hub-measure { max-width: var(--fk-wrap-text); margin: 0; }
+.fk-preview .fkp-hub-models { list-style: none; margin: 0; padding: 0; }
+.fk-preview .fkp-hub-models p { margin: 0; color: var(--fk-ink-2); }
+.fk-preview .fkp-hub-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--fk-wash);
+  color: var(--fk-ink-2);
+}
+.fk-preview .fkp-hub-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fk-preview .fkp-hub-others { margin-top: 0; margin-bottom: 0; }
+/* Four tiles: two by two, so the fourth never sits alone on a row. */
+@media (min-width: 700px) {
+  .fk-preview .fkp-hub .fkp-hub-topics-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Phone: keep the artist and year on tone rows, under the title. */
+@media (max-width: 640px) {
+  .fk-preview .fkp-hub-tones .fk-guiderows a.has-thumb {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    row-gap: 2px;
+    align-items: center;
+  }
+  .fk-preview .fkp-hub-tones .fk-guiderows a.has-thumb .fk-thumb { grid-row: 1 / span 2; }
+  .fk-preview .fkp-hub-tones .fk-guiderows a.has-thumb .fk-guiderow-title { align-self: end; }
+  .fk-preview .fkp-hub-tones .fk-guiderows a.has-thumb .fk-guiderow-meta {
+    display: block;
+    align-self: start;
+    white-space: normal;
+    font-size: 14px;
+    line-height: 20px;
+  }
+}

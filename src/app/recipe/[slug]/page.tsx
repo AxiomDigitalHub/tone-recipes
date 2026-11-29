@@ -20,7 +20,6 @@ import { getBandName } from "@/lib/song-band";
 import RecipeInteractions from "./RecipeInteractions";
 import RecipeAudioDemo from "@/components/recipe/RecipeAudioDemo";
 import RecipeMicPick from "@/components/recipe/RecipeMicPick";
-import RecipeVerification from "@/components/recipe/RecipeVerification";
 import SpotifyEmbed from "@/components/ui/SpotifyEmbed";
 import { recipeJsonLdSet, recipeMediaJsonLd } from "@/lib/seo/jsonld";
 import audioDemos from "@/data/audio-demos.json";
@@ -339,13 +338,9 @@ export default async function PreviewRecipePage({
             statically rendered. */}
         <RecipeChain slug={recipe.slug} blocksByPlatform={blocksByPlatform} pedalBuy={pedalBuy} />
 
-        {/* What a program actually checked about this recipe: preset build
-            result, blocks that don't survive into the file, DSP cost, source
-            tier, attribution confidence, and the matching list of what nobody
-            checked. Sits directly under the settings because "can I trust
-            these numbers?" is the next question after reading them. */}
+        {/* The "What we checked" QA notes moved to the admin panel
+            (/dashboard/admin/recipes/[slug]/checks) on 2026-11-28. */}
         <div className="fk-recipe-section fk-recipe-section-md fk-recipe-legacy">
-          <RecipeVerification recipe={recipe} />
 
           {/* Self-produced tone demo (renders only when a clip exists). */}
           <RecipeAudioDemo demo={audioDemo} />

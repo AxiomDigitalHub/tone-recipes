@@ -93,12 +93,20 @@ export default function AdminRecipesList() {
                   )}
                 </td>
                 <td className="px-4 py-3 text-right">
-                  <Link
-                    href={`/recipe/${row.slug}`}
-                    className="text-xs text-[var(--ink)] underline underline-offset-2"
-                  >
-                    View
-                  </Link>
+                  <span className="inline-flex gap-3">
+                    <Link
+                      href={`/dashboard/admin/recipes/${row.slug}/checks`}
+                      className="text-xs text-[var(--ink)] underline underline-offset-2"
+                    >
+                      Checks
+                    </Link>
+                    <Link
+                      href={`/recipe/${row.slug}`}
+                      className="text-xs text-[var(--ink)] underline underline-offset-2"
+                    >
+                      View
+                    </Link>
+                  </span>
                 </td>
               </tr>
             ))}
