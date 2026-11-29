@@ -22,13 +22,13 @@ export interface SettingsGridProps {
   title?: string;
   /** Secondary descriptor under the title. Often the gear name or setting group. */
   subtitle?: string;
-  /** Gap between items. Default "md" matches a comfortable pedal spacing. */
+  /** Gap between items. Default "md" (16px) fits six standard knobs on one row in an article column. */
   gap?: "sm" | "md" | "lg";
 }
 
 const GAP_MAP = {
-  sm: 16,
-  md: 24,
+  sm: 12,
+  md: 16,
   lg: 36,
 } as const;
 
