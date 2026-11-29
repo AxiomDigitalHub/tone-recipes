@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getAllPlatforms } from "@/lib/data/platforms";
+import { getAllPlatforms, platformModelName } from "@/lib/data/platforms";
 import { collectionPageJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = {
@@ -15,12 +15,6 @@ export const metadata: Metadata = {
   },
 };
 
-/** The model under the brand, where the platform label repeats the brand. */
-const MODEL_BY_PLATFORM: Record<string, string> = {
-  fractal: "Axe-Fx",
-  kemper: "Profiler",
-  katana: "Katana",
-};
 
 export default function PreviewPlatformsIndex() {
   const platforms = getAllPlatforms();
@@ -65,7 +59,7 @@ export default function PreviewPlatformsIndex() {
             the blog. The whole tile is the link. */}
         <div className="fk-learn-logos fkp-platform-tiles">
           {platforms.map((p) => {
-            const model = MODEL_BY_PLATFORM[p.id] ?? p.label;
+            const model = platformModelName(p);
             return (
               <Link
                 key={p.id}
