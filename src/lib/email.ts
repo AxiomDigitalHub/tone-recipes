@@ -167,9 +167,9 @@ export async function sendWelcomeEmail(to: string, recipeName: string) {
           ${etile(`
             ${eh3("What's next?")}
             ${elist([
-              ea("https://faderandknob.com/browse", "Browse all 50+ tone recipes"),
+              ea("https://faderandknob.com/browse", "Browse the tone recipes"),
               ea("https://faderandknob.com/blog", "Read our tone guides and settings breakdowns"),
-              `${ea("https://faderandknob.com/signup", "Create a free account")} for 10 free preset downloads`,
+              `${ea("https://faderandknob.com/signup", "Create a free account")} for 5 preset downloads a month`,
             ])}
           `)}
           ${ep(
@@ -213,7 +213,7 @@ export async function sendNewsletterWelcome(to: string) {
           ${etile(`
             ${eh3("Start here")}
             ${elist([
-              `${ea("https://faderandknob.com/browse", "Browse 50+ tone recipes")}: filter by artist, song, or platform`,
+              `${ea("https://faderandknob.com/browse", "Browse the tone recipes")}: filter by artist, song, or platform`,
               `${ea("https://faderandknob.com/set-packs/worship", "Worship Set Pack")}: one preset, 8 snapshots, 30 songs mapped`,
               `${ea("https://faderandknob.com/how-it-works", "How it works")}: from song to your rig in three steps`,
             ])}
