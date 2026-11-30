@@ -131,6 +131,15 @@ function blockForKind(specs: SlideSpec[], kind: string): { cells?: KnobSource[];
     const g = s.groups?.find((x) => gearFor(groupCategory(x)) === kind);
     if (g) return { cells: g.cells, text: groupText(g) };
   }
+  // Knob-card tables ("Gain | 2", "Middle | 5"): plain 0–10 amp settings drive the dials too.
+  for (const s of specs) {
+    const rows = s.table?.rows.filter((r) => r.cells.length === 2) ?? [];
+    const cells = rows
+      .map((r) => ({ label: r.cells[0].text, v: Number(r.cells[1].text) }))
+      .filter((c) => Number.isFinite(c.v) && c.v >= 0 && c.v <= 10)
+      .map((c) => ({ label: c.label, pos: c.v / 10 }));
+    if (cells.length >= 3 && knobsFor(kind, cells).some((p) => p !== undefined)) return { cells };
+  }
   return {};
 }
 const groupText = (g: SlideGroup) => [g.title.text, g.subtitle?.text, g.tag?.text].filter(Boolean).join(" ");
@@ -139,14 +148,15 @@ const cellsForKind = (specs: SlideSpec[], kind: string) => blockForKind(specs, k
 const TOPICS: [RegExp, string, Pattern, string][] = [
   [/piezo|acoustic|quack|\beq\b|high.?pass|low.?cut|high.?cut/, "eq", "path", "blue"],
   [/delay|dotted|repeats|echo|tap tempo/, "delay", "ripple", "teal"],
-  [/reverb|shimmer|spring tank|plate|ambien/, "reverb", "ripple", "teal"],
+  [/pre-?delay|reverb|shimmer|spring tank|plate|ambien/, "reverb", "ripple", "teal"],
   [/speaker|\bcabs?\b|cabinet|celestion|greenback|g12|\birs?\b|\bmics?\b|ribbon/, "cab", "stripes", "sand"],
   [/swell|volume pedal|expression/, "vol", "path", "blue"],
   [/compress|squeeze|sustain/, "comp", "dots", "pink"],
   [/fuzz/, "fuzz", "wave", "lilac"],
   [/overdrive|boost|klon|screamer|distortion|drive pedal/, "drive", "wave", "amber"],
   [/chorus|tremolo|flanger|phaser|modulation/, "mod", "dots", "lilac"],
-  [/pod go|hx stomp|helix|snapshot|preset|quad cortex|modeler|katana|tonex|kemper/, "preamp", "dots", "green"],
+  [/katana|combo/, "amp", "dots", "green"],
+  [/pod go|hx stomp|helix|snapshot|preset|quad cortex|modeler|tonex|kemper/, "preamp", "dots", "green"],
   [/\bamps?\b|gain|\bmids?\b|scoop|treble|\bbass\b|presence|channel|headroom|tubes?/, "head", "wave", "amber"],
 ];
 const BY_FORMAT: Record<string, [string, Pattern, string]> = {

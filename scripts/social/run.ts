@@ -188,11 +188,18 @@ async function cmdRender() {
       }
       const outDir = path.join(dir, "slides");
       const files = await renderSpecs(browser, slides, outDir, CAROUSEL, (s) => String(s.index).padStart(2, "0"));
-      const [pinFile] = await renderSpecs(browser, [pin], dir, PIN, () => "pin");
-      writeJson(path.join(dir, "rendered.json"), { slides, pin, caption, slideFiles: files.map((f) => f.jpg), pinFile: pinFile.jpg, pngs: [...files.map((f) => f.png), pinFile.png] });
+      // The pin only ships when Pinterest is on; a pin that won't fit must not block the Instagram post.
+      let pinFile: { jpg: string; png: string } | null = null;
+      try {
+        [pinFile] = await renderSpecs(browser, [pin], dir, PIN, () => "pin");
+      } catch (e) {
+        if (loadConfig().platforms.pinterest) throw e;
+        console.log(`  ! ${fsheet.slotId}: pin skipped (${(e as Error).message.split("\n")[0]}); Pinterest is off`);
+      }
+      writeJson(path.join(dir, "rendered.json"), { slides, pin, caption, slideFiles: files.map((f) => f.jpg), pinFile: pinFile?.jpg ?? null, pngs: [...files.map((f) => f.png), ...(pinFile ? [pinFile.png] : [])] });
       fs.writeFileSync(path.join(dir, "caption.txt"), caption + "\n");
-      sheetRows.push([...files.map((f) => f.png), pinFile.png]);
-      console.log(`  ✓ ${fsheet.slotId}: ${files.length} slides + pin → ${rel(outDir)}`);
+      sheetRows.push([...files.map((f) => f.png), ...(pinFile ? [pinFile.png] : [])]);
+      console.log(`  ✓ ${fsheet.slotId}: ${files.length} slides${pinFile ? " + pin" : ""} → ${rel(outDir)}`);
     }
   } finally {
     await browser.close();
