@@ -18,6 +18,7 @@ import { lookupParam } from "@/lib/parameters/registry";
 import { platformLabel } from "@/lib/constants";
 import type { Metadata } from "next";
 import type { Platform, PlatformTranslation } from "@/types/recipe";
+import { formatNote } from "@/lib/format-note";
 
 /**
  * /recipe/[slug]/print: print-optimized version of the recipe, and the
@@ -334,7 +335,7 @@ export default async function RecipePrintPage({
                   {PLATFORM_MFR[platform]} · Translation
                 </p>
                 {translation.notes && (
-                  <p className="print-page-dek">{translation.notes}</p>
+                  <p className="print-page-dek">{formatNote(translation.notes)}</p>
                 )}
               </header>
 

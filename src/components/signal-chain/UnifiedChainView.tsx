@@ -19,6 +19,7 @@ import { usePlatformStore } from "@/lib/stores/platform-store";
 import { useAuth } from "@/lib/auth/auth-context";
 import { canViewAllPlatforms, canDownloadPresets, FREE_PLATFORM_LIMIT } from "@/lib/permissions";
 import { formatTuning, guitarModelName } from "@/lib/guitar-specs";
+import { formatNote } from "@/lib/format-note";
 
 /* ------------------------------------------------------------------ */
 /*  Pretext-style category → color mapping                             */
@@ -264,7 +265,7 @@ function NodeDetailDrawer({
   const name = node?.gear_name || platformBlock?.block_name || "";
   const settings = node?.settings || platformBlock?.settings || {};
   const settingEntries = Object.entries(settings);
-  const notes = node?.notes || platformBlock?.notes || "";
+  const notes = formatNote(node?.notes || platformBlock?.notes || "");
   const Icon = node
     ? getChainIcon(node.category, node.subcategory)
     : platformBlock
@@ -949,7 +950,7 @@ export default function UnifiedChainView({
           {activeTranslation.notes && selectedNodeIndex === null && (
             <div style={{ margin: "0 16px 16px", padding: 16, borderRadius: 8, background: "#0b0f1a" }}>
               <p style={{ fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: 1, color: activePlatformMeta?.color }}>Tips</p>
-              <p style={{ marginTop: 4, fontSize: 14, lineHeight: 1.6, color: "#7a8fa8" }}>{activeTranslation.notes}</p>
+              <p style={{ marginTop: 4, fontSize: 14, lineHeight: 1.6, color: "#7a8fa8" }}>{formatNote(activeTranslation.notes)}</p>
             </div>
           )}
         </>

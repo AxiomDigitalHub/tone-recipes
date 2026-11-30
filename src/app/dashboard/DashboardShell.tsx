@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { loginHref } from "@/lib/auth/redirect";
 import { useAuth } from "@/lib/auth/auth-context";
 import { TIERS } from "@/lib/permissions";
 import type { UserRole } from "@/lib/auth/auth-context";
@@ -24,8 +26,7 @@ const NAV_ITEMS = [
   { href: "/dashboard", label: "Overview" },
   { href: "/dashboard/saved", label: "Saved" },
   { href: "/dashboard/my-gear", label: "My gear" },
-  { href: "/dashboard/my-tones", label: "Your tones" },
-  { href: "/dashboard/my-recipes", label: "My recipes" },
+  { href: "/dashboard/my-tones", label: "My requests" },
   { href: "/dashboard/notifications", label: "Notifications" },
   { href: "/dashboard/settings", label: "Settings" },
 ] as const;
@@ -52,6 +53,14 @@ function tierLabelFor(role: UserRole | null | undefined): { label: string; isPai
 export default function DashboardShell({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
   const pathname = usePathname();
+  const router = useRouter();
+
+  // Signed out: every dashboard address goes to the one sign-in page, and
+  // sign-in brings the visitor back to the address they asked for.
+  const signedOut = !loading && !user;
+  useEffect(() => {
+    if (signedOut) router.replace(loginHref(pathname));
+  }, [signedOut, pathname, router]);
 
   const displayName = user?.displayName ?? user?.email ?? null;
   const tier = tierLabelFor(user?.role);
@@ -59,6 +68,21 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
   // is_moderator flag (so subscribing can't clobber it). See AuthUser.
   const isAdmin = user && (ADMIN_ROLES.has(user.role) || user.isModerator === true);
   const initials = initialsFrom(user?.displayName, user?.email);
+
+  // Nothing account-shaped renders until there is an account to show. The
+  // pages below fetch on mount, so holding them here also stops the
+  // signed-out "Loading" hang.
+  if (loading || !user) {
+    return (
+      <div className="container">
+        <div className="dashboard-page">
+          <p className="dashboard-identity-status" role="status">
+            {loading ? "Loading your account" : "Taking you to sign in"}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="container">

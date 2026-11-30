@@ -407,7 +407,7 @@ export default function RequestClient({
                   <p className="fk-body-sm fkp-flash" role="status">
                     Request submitted. It&apos;s now in the queue. Track it in{" "}
                     <Link href="/dashboard/my-tones" className="fk-link">
-                      your tones
+                      My requests
                     </Link>
                     .
                   </p>

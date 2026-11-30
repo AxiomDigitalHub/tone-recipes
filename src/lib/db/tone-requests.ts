@@ -59,25 +59,32 @@ export interface ToneRequest {
  */
 export async function getRequests(options: {
   status?: string;
-  sort?: "newest" | "popular";
+  /** Match any of these statuses (wins over `status`). */
+  statuses?: ToneRequest["status"][];
+  /** "oldest" is the admin Request queue: first asked, first built. */
+  sort?: "newest" | "popular" | "oldest";
   limit?: number;
   offset?: number;
 }): Promise<ToneRequest[]> {
   if (!isSupabaseConfigured()) return [];
 
-  const { status, sort = "popular", limit = 20, offset = 0 } = options;
+  const { status, statuses, sort = "popular", limit = 20, offset = 0 } = options;
   const supabase = getClient();
 
   let query = supabase
     .from("tone_requests")
     .select(PUBLIC_COLUMNS);
 
-  if (status) {
+  if (statuses && statuses.length > 0) {
+    query = query.in("status", statuses);
+  } else if (status) {
     query = query.eq("status", status);
   }
 
   if (sort === "popular") {
     query = query.order("upvotes", { ascending: false });
+  } else if (sort === "oldest") {
+    query = query.order("created_at", { ascending: true });
   } else {
     query = query.order("created_at", { ascending: false });
   }
@@ -92,7 +99,7 @@ export async function getRequests(options: {
 
 /**
  * Fetch every request a user has filed, newest first. Backs the
- * "Your Tones" dashboard view (backed by idx_tone_requests_user_month).
+ * "My requests" dashboard view (backed by idx_tone_requests_user_month).
  */
 export async function getRequestsForUser(userId: string): Promise<ToneRequest[]> {
   if (!isSupabaseConfigured()) return [];

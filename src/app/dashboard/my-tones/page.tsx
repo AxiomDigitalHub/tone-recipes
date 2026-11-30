@@ -115,7 +115,7 @@ export default function MyTonesPage() {
   if (authLoading || !user) {
     return (
       <div>
-        <h1 className="page-title page-title-sm">Your tones</h1>
+        <h1 className="page-title page-title-sm">My requests</h1>
         <p className="dashboard-inner-dek">Loading…</p>
       </div>
     );
@@ -126,7 +126,7 @@ export default function MyTonesPage() {
       {/* Header */}
       <div className="dashboard-notif-head">
         <div>
-          <h1 className="page-title page-title-sm">Your tones</h1>
+          <h1 className="page-title page-title-sm">My requests</h1>
           <p className="dashboard-inner-dek">
             Tones you&apos;ve requested. Completed ones link straight to the recipe.
           </p>

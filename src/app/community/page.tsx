@@ -6,11 +6,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/community" },
   title: "Community",
   description:
-    "Ask for a tone we don't cover yet, share your own recipe, or tell us about a mistake in one of ours.",
+    "Ask for a tone we don't cover yet, or tell us about a mistake in one of ours.",
   openGraph: {
     title: "Community | Fader & Knob",
     description:
-      "Ask for a tone we don't cover yet, share your own recipe, or tell us about a mistake in one of ours.",
+      "Ask for a tone we don't cover yet, or tell us about a mistake in one of ours.",
     type: "website",
   },
 };
@@ -27,7 +27,7 @@ export default function CommunityPage() {
       <header className="fkp-head">
         <h1 className="fk-display">Community</h1>
         <p className="fk-lead fkp-measure">
-          Ask for a tone, share your own, or tell us when we got one wrong.
+          Ask for a tone, or tell us when we got one wrong.
         </p>
       </header>
 
@@ -43,18 +43,6 @@ export default function CommunityPage() {
           </p>
           <div>
             <Link href="/request" className="fk-btn">Request a tone</Link>
-          </div>
-        </section>
-
-        <section className="fkc-item" aria-labelledby="community-share">
-          <h2 id="community-share" className="fk-t2">Share your own tone</h2>
-          <p>
-            You get the editor we use for our own recipes. Add your blocks in
-            order with your real settings, and we build the version for each
-            modeler.
-          </p>
-          <div>
-            <Link href="/dashboard/my-recipes/new" className="fk-btn">Submit a recipe</Link>
           </div>
         </section>
 
