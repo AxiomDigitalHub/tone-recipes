@@ -430,3 +430,9 @@ Source: a GSC Page indexing export ("All known pages", data through 11-15) and G
 - **⚠️ PARTIAL ALERT:** 3 of 5 worship posts are still absent from Google **156 days** after the 2026-06-26 submission.
 - **Bing AI citation log: ✅ captured** (the dashboard had a Microsoft session this week). See docs/BING_AI_CITATIONS.md.
 - **Verdict:** the site is healthy: sitemap 1,105 (+15), all `200`. Google worship coverage is still 2/5 and the open action from 11-20 hasn't changed: in GSC, check whether lincoln-brewster, bethel-music and phil-wickham sit in "Crawled – currently not indexed", request indexing, and get inbound links to them. Coverage is limited by **authority (0 backlinks)**, not page count.
+
+## 2026-11-30 (duplicate pulse run, addendum only)
+
+A second scheduled run fired a day after the 11-29 entry above. Its results match 11-29 exactly: sitemap **1,105**, homepage and lincoln-brewster `200`, Google `site:` still **2 of 5** worship posts (hillsong and elevation in; lincoln-brewster, bethel-music, phil-wickham out). Nothing changed, so no full entry.
+
+- **New side finding:** the Bethel tone is credited to **Paul Hislop** on `/guides/worship-guitar` (`src/app/guides/worship-guitar/page.tsx:79`) but to **David Hislop** on `/artist/david-hislop` and in `helix-worship-snapshots-sunday-morning`. A Google search summary repeated both names, so the mismatch is reaching search. Fix it against the worship attribution convention (Grade A/B). Not fixed here because it's outside the pulse's scope.

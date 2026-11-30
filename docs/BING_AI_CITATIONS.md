@@ -397,3 +397,7 @@ Pages 6–15: boss-katana-hidden-settings 965 · signal-chain-order-guide 840 ·
 **Trend readable yet? Volume yes; share direction yes, magnitudes no.** Five share snapshots now exist (10-12, 10-19, 11-09, 11-16, 11-29), but this pair is 13 days apart because 11-23 was skipped, so there is still only one adjacent on-cadence weekly pair since October. Direction is unchanged across all five: head and commercial terms erode by about 1 point per read, measured queries mostly hold. The new information this week is on volume: daily citations are down about 14% from early November.
 
 **Capture caveats:** only the top 25 of 103 queries and the top 25 of 482 pages were captured, without walking pagination. The worship numbers come from server-side searches, so they are complete. `Download all` CSVs were **not** committed (scheduled runs don't download files without approval). Days before 08-29 are now gone from the window.
+
+### 2026-11-30: duplicate run (addendum, no new read)
+
+A second scheduled run re-read the dashboard one day after the 11-29 entry. The window has shifted one day, to **08-30 → 11-28**: **59.7K** citations, **86** avg cited pages, **481** pages, **103** queries. The top 5 pages, top-25 queries, shares and worship list all match 11-29 within a few citations (FRFR 1.4K vs 1.3K; `frfr speaker` 217 · 53.71% vs 207 · 56.71%). The one new day, **11-28, shows 343** (possibly partial). With it the 11-22→28 week averages **557/day**, which extends the decline: 677 → 584 → 557. The next on-cadence read is due around 12-06.
