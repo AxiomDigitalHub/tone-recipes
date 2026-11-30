@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { stripe } from "@/lib/stripe";
 import { sendPurchaseWelcome, sendOwnerAlert } from "@/lib/email";
+import {
+  createPrintfulOrder,
+  getPrintfulOrder,
+  PrintfulError,
+} from "@/lib/printful";
 import type Stripe from "stripe";
 
 /**
@@ -71,6 +76,28 @@ function getSupabaseAdmin() {
  * super_admin with "pass".
  */
 const PROTECTED_ROLES = new Set(["admin", "super_admin"]);
+
+/**
+ * Map a Stripe price id back to the plan role it sells. Same env vars
+ * the checkout route reads. Returns null for anything else (set packs,
+ * merch, an unknown price) so callers leave the role alone.
+ */
+function roleForPriceId(priceId: string | undefined): "pass" | "pro" | null {
+  if (!priceId) return null;
+  if (
+    priceId === process.env.STRIPE_PASS_PRICE_ID_ANNUAL ||
+    priceId === process.env.STRIPE_PASS_PRICE_ID_MONTHLY
+  ) {
+    return "pass";
+  }
+  if (
+    priceId === process.env.STRIPE_PRO_PRICE_ID_ANNUAL ||
+    priceId === process.env.STRIPE_PRO_PRICE_ID_MONTHLY
+  ) {
+    return "pro";
+  }
+  return null;
+}
 
 /** True when the profile holds a staff role that billing must not touch. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -265,6 +292,127 @@ export async function POST(req: NextRequest) {
         "metadata_set_pack=", setPackSlug ?? "—",
       );
 
+      // Branch M: Printful merch. Guest checkout, so no userId. Turn the
+      // paid session into a Printful order; the PaymentIntent id is the
+      // Printful external_id, which makes redeliveries idempotent.
+      if (session.mode === "payment" && session.metadata?.fk_merch) {
+        const md = session.metadata;
+        const piId =
+          typeof session.payment_intent === "string"
+            ? session.payment_intent
+            : session.payment_intent?.id;
+        const ship = session.collected_information?.shipping_details;
+        const variantId = Number(md.pf_variant);
+        const quantity = Number(md.pf_qty);
+        const unitCents = Number(md.pf_unit_cents);
+        const amount = session.amount_total ?? 0;
+        const orderRows: Array<[string, string]> = [
+          ["Item", `${md.pf_variant} × ${md.pf_qty}`],
+          ["Customer", customerEmail ?? "unknown"],
+          ["Stripe session", session.id],
+        ];
+
+        if (!piId || !ship?.address?.line1 || !variantId || !quantity) {
+          console.error("[stripe-webhook] merch session missing order data:", session.id);
+          void sendOwnerAlert({
+            urgent: true,
+            subject: "PAID MERCH — order data missing, not sent to Printful",
+            heading: "Customer paid for merch but no Printful order was created",
+            rows: [...orderRows, ["Action", "Create the order in Printful by hand"]],
+          }).catch(() => {});
+          break; // Data problem — a retry won't fix it.
+        }
+
+        try {
+          const existing = await getPrintfulOrder(piId);
+          if (existing) {
+            console.log("[stripe-webhook] merch order already in Printful:", existing.id);
+            break;
+          }
+          const order = await createPrintfulOrder({
+            externalId: piId,
+            recipient: {
+              name: ship.name,
+              address1: ship.address.line1,
+              address2: ship.address.line2 ?? undefined,
+              city: ship.address.city ?? "",
+              state_code: ship.address.state ?? undefined,
+              country_code: ship.address.country ?? "US",
+              zip: ship.address.postal_code ?? "",
+              email: customerEmail,
+              phone: session.customer_details?.phone ?? undefined,
+            },
+            items: [{ syncVariantId: variantId, quantity, retailPriceCents: unitCents }],
+            shippingCents: session.shipping_cost?.amount_total ?? undefined,
+            taxCents: session.total_details?.amount_tax ?? undefined,
+          });
+          console.log(
+            "[stripe-webhook] SUCCESS: Printful order created",
+            "printful_id=", order.id,
+            "status=", order.status,
+          );
+
+          await supabase.from("events").insert({
+            name: "merch_purchase_complete",
+            user_id: null,
+            params: {
+              printful_order_id: order.id,
+              sync_variant_id: variantId,
+              quantity,
+              amount_cents: amount,
+              stripe_session_id: session.id,
+              livemode: event.livemode,
+            },
+          } as never);
+
+          if (customerEmail) {
+            void sendPurchaseWelcome({
+              to: customerEmail,
+              kind: "merch",
+              label: "Fader & Knob merch",
+              amountCents: amount,
+            }).catch((e) =>
+              console.error("[stripe-webhook] purchase welcome failed:", e),
+            );
+          }
+          void sendOwnerAlert({
+            subject: "Merch sold",
+            heading: "👕 New merch order → Printful",
+            rows: [
+              ...orderRows,
+              ["Amount", `$${(amount / 100).toFixed(2)}`],
+              ["Printful order", `${order.id} (${order.status})`],
+              ["Mode", event.livemode ? "LIVE" : "test"],
+            ],
+          }).catch(() => {});
+        } catch (err) {
+          const retryable = err instanceof PrintfulError ? err.retryable : true;
+          console.error("[stripe-webhook] Printful order failed:", err);
+          void sendOwnerAlert({
+            urgent: true,
+            subject: "PAID MERCH — Printful order failed",
+            heading: "Customer paid for merch but the Printful order failed",
+            rows: [
+              ...orderRows,
+              ["Error", err instanceof Error ? err.message : String(err)],
+              [
+                "Action",
+                retryable
+                  ? "Stripe will retry automatically; check Printful if this repeats"
+                  : "Fix (e.g. address) and create the order in Printful by hand",
+              ],
+            ],
+          }).catch(() => {});
+          if (retryable) {
+            // Printful down / rate-limited: let Stripe retry. The external_id
+            // lookup above stops a retry from double-ordering.
+            await releaseClaim();
+            return NextResponse.json({ error: "Printful error" }, { status: 500 });
+          }
+        }
+        break;
+      }
+
       // Branch A: one-time Set Pack purchase. Insert ownership row and
       // log the event. Subscription plans are no longer sold but the
       // existing branch is kept for any in-flight subscription events.
@@ -282,6 +430,9 @@ export async function POST(req: NextRequest) {
               stripe_payment_intent_id: session.payment_intent as string | null,
               amount_paid_cents: amount,
               currency,
+              // A re-purchase after a refund must clear the old refund
+              // stamp, or every access gate keeps treating it as refunded.
+              refunded_at: null,
             } as never,
             { onConflict: "user_id,pack_slug" },
           );
@@ -523,6 +674,54 @@ export async function POST(req: NextRequest) {
           userId,
         );
       }
+
+      // Plan switch (Pass <-> Pro) made in the billing portal: the
+      // subscription keeps its id and only its price changes, so no
+      // checkout.session.completed fires. Map the price back to a role.
+      const newRole = roleForPriceId(subscription.items.data[0]?.price?.id);
+      if (
+        userId &&
+        newRole &&
+        (subscription.status === "active" || subscription.status === "trialing")
+      ) {
+        const current = await supabase
+          .from("profiles")
+          .select("role, stripe_subscription_id")
+          .eq("id", userId)
+          .maybeSingle();
+        const row = current.data as {
+          role?: string;
+          stripe_subscription_id?: string | null;
+        } | null;
+        const isCurrentSub =
+          !row?.stripe_subscription_id ||
+          row.stripe_subscription_id === subscription.id;
+        if (
+          row &&
+          isCurrentSub &&
+          row.role !== newRole &&
+          !PROTECTED_ROLES.has(row.role ?? "")
+        ) {
+          const res = await supabase
+            .from("profiles")
+            .update({ role: newRole })
+            .eq("id", userId)
+            .select();
+          console.log(
+            "[stripe-webhook] plan switch:",
+            "userId=", userId,
+            "role=", newRole,
+            "error=", res.error?.message ?? "none",
+          );
+          if (res.error) {
+            await releaseClaim();
+            return NextResponse.json(
+              { error: "Database error" },
+              { status: 500 },
+            );
+          }
+        }
+      }
       break;
     }
 
@@ -551,6 +750,26 @@ export async function POST(req: NextRequest) {
       if (await isProtectedRole(supabase, userId)) {
         console.log(
           "[stripe-webhook] skipping downgrade: protected staff role",
+          "userId=", userId,
+        );
+        break;
+      }
+
+      // Only downgrade when the subscription that ended is the one on
+      // the profile. If the user has since started a different
+      // subscription (e.g. Pass -> Pro via a new checkout), the old one
+      // ending must not strip the plan they are still paying for.
+      const currentSub = await supabase
+        .from("profiles")
+        .select("stripe_subscription_id")
+        .eq("id", userId)
+        .maybeSingle();
+      const currentSubId = (
+        currentSub.data as { stripe_subscription_id?: string | null } | null
+      )?.stripe_subscription_id;
+      if (currentSubId && currentSubId !== subscription.id) {
+        console.log(
+          "[stripe-webhook] skipping downgrade: ended subscription is not the profile's current one",
           "userId=", userId,
         );
         break;

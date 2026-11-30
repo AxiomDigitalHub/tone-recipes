@@ -250,7 +250,7 @@ const OWNER_EMAIL = process.env.OWNER_EMAIL || "hello@faderandknob.com";
  */
 export async function sendPurchaseWelcome(opts: {
   to: string;
-  kind: "set_pack" | "subscription";
+  kind: "set_pack" | "subscription" | "merch";
   label: string; // e.g. "Worship set pack" or "Pro"
   amountCents?: number;
 }) {
@@ -261,17 +261,23 @@ export async function sendPurchaseWelcome(opts: {
   const subject =
     kind === "subscription"
       ? `You're in. Welcome to Fader & Knob ${esc(label)}`
-      : `Your ${esc(label)} is ready`;
+      : kind === "merch"
+        ? "Your Fader & Knob order is in"
+        : `Your ${esc(label)} is ready`;
   const ctaHref =
     kind === "subscription"
       ? "https://faderandknob.com/dashboard"
-      : "https://faderandknob.com/browse";
+      : kind === "set_pack"
+        ? "https://faderandknob.com/set-packs"
+        : "https://faderandknob.com/browse";
   const ctaLabel =
-    kind === "subscription" ? "Go to your dashboard" : "Open your Set Pack";
+    kind === "subscription" ? "Go to your dashboard" : kind === "merch" ? "Find your next tone" : "Open your Set Pack";
   const blurb =
     kind === "subscription"
       ? `You've got full access now: every recipe, every platform translation, every preset download. Load them into your rig and go play.`
-      : `Thanks for grabbing the ${estrong(esc(label))}. It's unlocked on your account. Download the preset, load the snapshots, and you're ready for Sunday.`;
+      : kind === "merch"
+        ? `Thanks for the order. Each piece is printed to order, so it usually ships within a week and arrives 5 to 10 business days after that. If anything's wrong with it, just reply to this email.`
+        : `Thanks for grabbing the ${estrong(esc(label))}. It's unlocked on your account. Download the preset, load the snapshots, and you're ready for Sunday.`;
   try {
     await resend.emails.send({
       from: FROM_EMAIL,

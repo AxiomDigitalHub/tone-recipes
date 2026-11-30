@@ -9803,3 +9803,124 @@
   left: 0;
   color: var(--ink-faint);
 }
+
+/* ═══ /shop — Printful merch ══════════════════════════════════════════════ */
+.fk-preview .shop-page { padding-bottom: 64px; }
+.fk-preview .shop-lede {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.5;
+  color: var(--ink-muted);
+  max-width: 620px;
+  margin: 0;
+}
+.fk-preview .shop-ordered {
+  border: 1px solid var(--ink);
+  background: var(--amber);
+  color: var(--ink);
+  padding: 14px 18px;
+  margin: 0 0 28px;
+  line-height: 1.5;
+}
+.fk-preview .shop-empty {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--paper-line);
+  padding: 32px 0;
+}
+.fk-preview .shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 28px;
+  margin-top: 8px;
+}
+.fk-preview .shop-card {
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+.fk-preview .shop-card-img {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--ink);
+}
+.fk-preview .shop-card-img img { object-fit: cover; }
+.fk-preview .shop-card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+.fk-preview .shop-card-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 400;
+  margin: 0;
+  color: var(--ink);
+}
+.fk-preview .shop-card-price {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  margin: -6px 0 0;
+  color: var(--ink);
+}
+.fk-preview .shop-opt { display: flex; flex-direction: column; gap: 8px; }
+.fk-preview .shop-opt-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.fk-preview .shop-opt-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.fk-preview .shop-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--paper-line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.fk-preview .shop-chip:hover:not(:disabled) { border-color: var(--ink); }
+.fk-preview .shop-chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.fk-preview .shop-chip:disabled {
+  color: var(--ink-faint);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.fk-preview .shop-buy {
+  margin-top: auto;
+  font-family: var(--font-cond);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 14px 22px;
+  background: var(--amber);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+.fk-preview .shop-buy:hover:not(:disabled) { background: var(--amber-2); color: var(--paper); }
+.fk-preview .shop-buy:disabled { opacity: 0.55; cursor: not-allowed; }
+.fk-preview .shop-error { color: #B3261E; font-size: 14px; margin: 0; }
+.fk-preview .shop-fineprint {
+  font-size: 13px;
+  color: var(--ink-faint);
+  margin-top: 40px;
+}

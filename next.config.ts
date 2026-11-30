@@ -115,6 +115,11 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "images.unsplash.com",
       },
+      // Printful product mockups (/shop)
+      {
+        protocol: "https",
+        hostname: "files.cdn.printful.com",
+      },
     ],
   },
   experimental: {
