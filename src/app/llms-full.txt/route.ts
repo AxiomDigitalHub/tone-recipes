@@ -41,10 +41,10 @@ Platform translations map amp models, effects, and settings to the equivalent bl
 ## Site structure
 
 ### Browse Recipes (/browse)
-Search and filter 50+ tone recipes. Filters include:
+Search and filter the tone recipes. Filters include:
 - **Genre**: rock, blues, grunge, alternative, hard-rock, metal, funk, classic-rock, indie, psychedelic, pop-rock, progressive, post-punk, punk, and more
 - **Platform**: filter by your specific modeler
-- **Sort**: by popularity, newest, or artist A-Z
+- **Sort**: newest, or A-Z by song or artist
 
 ### Recipe Pages (/recipe/[slug])
 Each recipe page includes:
@@ -96,7 +96,7 @@ Side-by-side comparison tool for viewing how the same tone recipe translates acr
 
 ## Content coverage
 
-### Artists (40+)
+### Artists
 Stevie Ray Vaughan, David Gilmour, Jimi Hendrix, Kurt Cobain, John Frusciante, Slash, Eddie Van Halen, The Edge, Eric Clapton, B.B. King, John Mayer, Carlos Santana, Tom Morello, Jack White, Dan Auerbach, Josh Homme, Billy Gibbons, Angus Young, James Hetfield, Tony Iommi, Jerry Garcia, Mark Knopfler, Albert King, Buddy Guy, Peter Green, Robby Krieger, Johnny Marr, Andy Summers, Alex Lifeson, Dimebag Darrell, Mike McCready, Kim Thayil, J Mascis, Kevin Shields, Robert Smith, Jonny Greenwood, Graham Coxon, Johnny Ramone, Joe Strummer, and more.
 
 ### Genres
@@ -112,7 +112,7 @@ Rock, Blues, Grunge, Alternative, Hard Rock, Metal, Classic Rock, Funk, Indie, P
 - Van Halen's eruption brown sound
 - The Edge's Where the Streets Have No Name delay tone
 - John Mayer's Gravity clean tone
-- And 40+ more
+- And many more
 
 ---
 
@@ -128,7 +128,7 @@ A: Every recipe is researched from documented gear, interviews, rig rundowns, an
 A: Presets are opaque: they either sound right on your setup or they don't. A tone recipe is transparent: you can see every setting, understand why it's there, and adjust intelligently for your specific guitar, pickups, and monitoring situation. Recipes teach you how tone works; presets just give you a file.
 
 **Q: Do I need an account?**
-A: No. All recipes and content are freely browsable. Accounts are only needed to save favorites.
+A: Not to read. All recipes and content are freely browsable. A free account is needed to download preset files (5 a month), use the tone chat, and request a tone. Paid plans: Pass ($49/yr or $4.99/mo) and Pro ($79/yr or $7.99/mo).
 
 **Q: What does "platform translation" mean?**
 A: The same tone recipe shows you which specific amp model, effect block, and settings to use on your particular modeler. A recipe calling for a Marshall JCM800-style amp will show you the exact model name and settings for Helix (Brit 2204), Quad Cortex (UK 2204), Katana (Brown), etc.

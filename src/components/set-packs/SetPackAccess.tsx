@@ -98,7 +98,7 @@ export default function SetPackAccess({
       } = await supabase.auth.getSession();
       if (!session?.access_token) {
         toast.error("Session expired. Sign in again.");
-        router.push(`/login?return=/set-packs/${packSlug}`);
+        router.push(`/login?next=/set-packs/${packSlug}`);
         return;
       }
 
@@ -191,7 +191,7 @@ export default function SetPackAccess({
         type="button"
         onClick={() => {
           track("set_pack_purchase_click", { pack_slug: packSlug, anon: true });
-          router.push(`/login?return=/set-packs/${packSlug}`);
+          router.push(`/login?next=/set-packs/${packSlug}`);
         }}
         className="fk-btn"
       >

@@ -47,7 +47,7 @@ export default function AdminRecipesList() {
           </p>
         </div>
         <Link
-          href="/admin/recipes/new"
+          href="/dashboard/admin/recipes/new"
           className="fk-btn fk-btn-sm"
         >
           + Add recipe
