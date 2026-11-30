@@ -5,7 +5,8 @@
  *   npx tsx scripts/social/run.ts gate --week [--start …] | --slot <slotId> [--copy-file <draft.json>]
  *   npx tsx scripts/social/run.ts render --week [--render-only]
  *   npx tsx scripts/social/run.ts publish --week [--dry-run] [--validate [--validate-media <url>]] [--live]
- *   npx tsx scripts/social/run.ts metrics | digest | status | reconcile
+ *   npx tsx scripts/social/run.ts metrics | digest | status | reconcile | experiments
+ *   (plan --no-experiments plans without the running test)
  *
  * SAFE BY DEFAULT: nothing is written to Zernio without --live, and --live still
  * refuses unless config.profileReady is true. --validate calls Zernio's
@@ -26,6 +27,8 @@ import { loadSlot, publishSlot, reconcile, slotDirs } from "./publish";
 import { composeCaption, composePin, composeSlides } from "./render/compose";
 import { CAROUSEL, contactSheet, launch, PIN, renderSpecs } from "./render/render";
 import { addDays, mondayOnOrAfter, planWeek } from "./scheduler";
+import { activeTest, baseVariants, CAPTION_MAX_WORDS, loadExperiments, loadExperimentState, reviewExperiments } from "./experiments";
+import { readMetrics } from "./metrics";
 import type { Copy, Critic, FactSheet, GateReport, SlotPlan } from "./types";
 
 loadEnvLocal();
@@ -81,15 +84,19 @@ async function cmdPlan() {
   const sentKeys = new Set([...latestByKey(ledger).values()].filter((r) => ["publishing", "scheduled", "pending_approval", "published", "unknown"].includes(r.state)).map((r) => r.slotId));
   const inv = buildInventory(cfg);
   const pins = Object.fromEntries((opt("pin") ?? "").split(",").filter(Boolean).map((kv) => kv.split("=") as [string, string]));
-  const plans = planWeek(weekStart, inv, ledger, cfg, loadSlotOverrides(), pins);
+  const expCfg = loadExperiments();
+  const expState = loadExperimentState();
+  const test = flag("no-experiments") ? null : activeTest(expCfg, expState);
+  const plans = planWeek(weekStart, inv, ledger, cfg, loadSlotOverrides(), pins, { test, base: baseVariants(expCfg, expState) });
   writeJson(planFile, plans);
   console.log(`\n=== Plan for week of ${weekStart} (${inv.filter((i) => !i.excluded).length} eligible items) ===`);
+  console.log(test ? `  test running: ${test.id} (${test.variable}: A=${test.arms.A}, B=${test.arms.B})` : "  no test running");
   for (const p of plans) {
     if (sentKeys.has(p.slotId)) {
       console.log(`  ${p.slotId}: already sent — untouched`);
       continue;
     }
-    const line = `${p.weekday} ${p.date} ${p.format.padEnd(12)} ${p.hookStyle} ${p.item ? `${p.item.sourceKind}:${p.item.slug}` : `SKIPPED (${p.skipped})`}${p.fallbackReason ? `  [fallback from ${p.requestedFormat}: ${p.fallbackReason}]` : ""}`;
+    const line = `${p.weekday} ${p.date} ${p.format.padEnd(12)} ${p.hookStyle}${p.experiment ? ` ${p.experiment.arm}=${p.experiment.value}` : ""} ${p.item ? `${p.item.sourceKind}:${p.item.slug}` : `SKIPPED (${p.skipped})`}${p.fallbackReason ? `  [fallback from ${p.requestedFormat}: ${p.fallbackReason}]` : ""}`;
     console.log("  " + line);
     if (!p.item) continue;
     const dir = slotDir(weekStart, p.slotId);
@@ -103,10 +110,11 @@ async function cmdPlan() {
       slotId: p.slotId,
       format: p.format,
       hookStyle: p.hookStyle,
+      captionMaxWords: String(CAPTION_MAX_WORDS[p.variants?.caption_length ?? "long"] ?? 60),
     };
     fs.writeFileSync(path.join(dir, "copy-request.md"), fillTemplate("copy.md", vars));
     fs.writeFileSync(path.join(dir, "critic-request.md"), fillTemplate("critic.md", vars));
-    append({ fkKey: fkKey("instagram", p.slotId, p.item.entityKey, p.format), slotId: p.slotId, date: p.date, platform: "instagram", format: p.format, entityKey: p.item.entityKey, sourceSlug: p.item.slug, hookStyle: p.hookStyle, state: "planned" });
+    append({ fkKey: fkKey("instagram", p.slotId, p.item.entityKey, p.format), slotId: p.slotId, date: p.date, platform: "instagram", format: p.format, entityKey: p.item.entityKey, sourceSlug: p.item.slug, hookStyle: p.hookStyle, ...(p.experiment ? { experiment: `${p.experiment.id}:${p.experiment.arm}` } : {}), state: "planned" });
   }
   console.log(`\nNext: write copy.json per slot (see copy-request.md), critic.json via a fresh subagent (critic-request.md), then \`run.ts gate --week --start ${weekStart}\`.\n`);
 }
@@ -233,6 +241,19 @@ async function main() {
       return cmdRender();
     case "publish":
       return cmdPublish();
+    case "experiments": {
+      // Read-only status. The Monday digest is what records decisions.
+      const cfg = loadConfig();
+      const today = opt("date") ?? todayIn(cfg.timezone);
+      const tmp = path.join(STATE_DIR, ".experiments-preview.json");
+      try {
+        if (fs.existsSync(path.join(STATE_DIR, "experiments-state.json"))) fs.copyFileSync(path.join(STATE_DIR, "experiments-state.json"), tmp);
+        reviewExperiments(today, readLedger(), readMetrics(), loadExperiments(), tmp).forEach((l) => console.log("  " + l));
+      } finally {
+        fs.rmSync(tmp, { force: true });
+      }
+      return;
+    }
     case "metrics": {
       if (!process.env.ZERNIO_API_KEY) throw new Error("ZERNIO_API_KEY not set");
       const r = await pullMetrics();

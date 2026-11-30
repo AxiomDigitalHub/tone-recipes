@@ -1,0 +1,65 @@
+{
+  "_note": "Test queue for the social routine. One test runs at a time; every other variable uses its current winner. The Monday digest scores each test and picks a winner. Research behind the order: docs/social-strategy/BEST_PRACTICES_2026-11.md. The routine never edits this file; Daniel does.",
+  "rules": {
+    "minPostsPerArm": 6,
+    "maxPostsPerArm": 12,
+    "minReachPerArm": 300,
+    "matureDays": 7,
+    "minLift": 0.2,
+    "maxP": 0.1
+  },
+  "defaults": {
+    "cta": "format",
+    "hook": "alternate",
+    "post_time": "11:30",
+    "caption_length": "long",
+    "hashtags": "5"
+  },
+  "queue": [
+    {
+      "id": "cta-send-vs-save",
+      "variable": "cta",
+      "arms": {
+        "A": "save",
+        "B": "send"
+      },
+      "why": "Sends (DM shares) are the signal Instagram says matters most for reach to new people. Saves are what we ask for today."
+    },
+    {
+      "id": "hook-problem-vs-fact",
+      "variable": "hook",
+      "arms": {
+        "A": "H1",
+        "B": "H2"
+      },
+      "why": "Slide 1 decides whether anyone swipes. H1 names a problem; H2 states a fact they didn't know."
+    },
+    {
+      "id": "time-midday-vs-evening",
+      "variable": "post_time",
+      "arms": {
+        "A": "11:30",
+        "B": "18:00"
+      },
+      "why": "Buffer's 9.6M-post study puts evenings ahead on most days. Our audience may differ, so we test it."
+    },
+    {
+      "id": "caption-long-vs-short",
+      "variable": "caption_length",
+      "arms": {
+        "A": "long",
+        "B": "short"
+      },
+      "why": "The carousel carries the settings. A short caption may get more people swiping instead of reading."
+    },
+    {
+      "id": "hashtags-5-vs-0",
+      "variable": "hashtags",
+      "arms": {
+        "A": "5",
+        "B": "0"
+      },
+      "why": "Instagram caps hashtags at 5 and says they don't add reach. If 0 does as well, drop them."
+    }
+  ]
+}
