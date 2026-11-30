@@ -23,6 +23,8 @@ import RecipeAudioDemo from "@/components/recipe/RecipeAudioDemo";
 import RecipeMicPick from "@/components/recipe/RecipeMicPick";
 import SpotifyEmbed from "@/components/ui/SpotifyEmbed";
 import { recipeJsonLdSet, recipeMediaJsonLd } from "@/lib/seo/jsonld";
+import { recipeH1, recipeSeoDescription, recipeSeoTitle } from "@/lib/recipe-seo";
+import { songHref } from "@/lib/song-href";
 import audioDemos from "@/data/audio-demos.json";
 import type { RecipeAudioDemo as RecipeAudioDemoData } from "@/types/recipe";
 import type { RatingStats } from "@/types/community";
@@ -67,17 +69,12 @@ export async function generateMetadata({
   }
   const song = getSongBySlug(recipe.song_slug);
   const artist = song ? getArtistBySlug(song.artist_slug) : undefined;
-  const title = `${recipe.title} - ${artist?.name || ""}`;
-  const description = recipe.description.slice(0, 160);
+  // SEO fix 1: song, part, band and "Helix Preset", under 60 characters
+  // with no "| Fader & Knob" suffix. OG and Twitter use the same title.
+  const title = recipeSeoTitle(recipe, song, artist);
+  const description = recipeSeoDescription(recipe, song, artist);
   return {
-    // recipe.title is already artist-led and keyword-rich (e.g. "Buck
-    // Dharma's Don't Fear the Reaper Clean Riff Tone"). Appending
-    // "- {artist}" AND the "| Fader & Knob" template pushed 17 recipe
-    // titles past ~60 chars (truncated in SERPs — flagged in the audit).
-    // Use the bare recipe title as the absolute <title> to stay under the
-    // limit; the fuller `title` string still feeds OG/Twitter below where
-    // length isn't penalized.
-    title: { absolute: recipe.title },
+    title: { absolute: title },
     description,
     // The platform switcher uses ?platform=<id> on the same page. Without
     // a canonical, every variant (?platform=helix, ?platform=fractal, …)
@@ -155,8 +152,13 @@ export default async function PreviewRecipePage({
     ...(recipe.signal_chain ?? []).map((n) => buyInfoFor(n)),
   ];
 
-  const band = song ? getBandName(song, artist) : null;
-  const credit = [artist?.name, band, song?.year].filter(Boolean).join(", ");
+  // The H1's second line names the band and guitarist, so the credit line
+  // under it keeps only the artist link and the year.
+  const h1 = recipeH1(recipe, song, artist);
+  const credit = [artist?.name, song?.year].filter(Boolean).join(", ");
+  // Only link the song when /song/{slug} is a real hub (2+ recipes). With
+  // one recipe it redirects straight back here, a second URL for this page.
+  const songLink = song ? songHref(song.slug) : null;
   const guitar = recipe.guitar_specs;
   const art = guitarArt(recipe.slug, guitar);
   const wiring = wiringLink(art.key);
@@ -250,9 +252,13 @@ export default async function PreviewRecipePage({
           {song && (
             <>
               <span aria-hidden="true">/</span>
-              <Link href={`/song/${song.slug}`} aria-current="page">
-                {song.title}
-              </Link>
+              {songLink ? (
+                <Link href={songLink} aria-current="page">
+                  {song.title}
+                </Link>
+              ) : (
+                <span aria-current="page">{song.title}</span>
+              )}
             </>
           )}
         </nav>
@@ -277,14 +283,20 @@ export default async function PreviewRecipePage({
                 )}
               </div>
               <div className="fk-recipe-titles">
-                <h1 className="fk-display">{song?.title ?? recipe.title}</h1>
+                <h1 className="fk-display">
+                  {h1.main}
+                  <span className="fk-recipe-h1-sub">
+                    {artist ? " " : ": "}
+                    {h1.sub}
+                  </span>
+                </h1>
                 {credit && (
                   <p className="fk-lead">
                     {artist ? (
                       <Link href={`/artist/${artist.slug}`}>{artist.name}</Link>
                     ) : null}
-                    {artist && (band || song?.year) ? ", " : ""}
-                    {[band, song?.year].filter(Boolean).join(", ")}
+                    {artist && song?.year ? ", " : ""}
+                    {song?.year}
                   </p>
                 )}
               </div>
