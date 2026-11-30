@@ -29,6 +29,11 @@ Three agents debated the rebuild of the autoposter: Mara Quinn (Marketing Lead),
 - `src/app/ig/` is the link page.
 - The proposed scheduled-task text is `PROPOSED_SKILL.md`. It is not installed yet.
 
+## Experiments and the AI line (2026-11-30)
+- **Experiment loop.** The routine now tests one thing at a time and keeps what wins. The queue is `scripts/social/experiments.json`; the logic is `scripts/social/experiments.ts`. Order: send vs save CTA, hook style, post time, caption length, hashtags. Each slot gets version A or B, balanced within each format. The Monday digest scores both versions on (saves + shares) per 1k reach, using posts at least 7 days old. A version wins with at least 6 posts and 300 reach each, a 20% lead, and a shuffle test saying luck is unlikely (p 0.1 or less). At 12 posts each with no clear winner, the default stays. Winners are saved in `docs/social-queue/v2/experiments-state.json`. Check progress with `run.ts experiments`.
+- **AI line removed.** At Daniel's request, captions, closing slides and Pinterest descriptions no longer say the settings were written by AI. No platform label is required for our typographic cards; see `BEST_PRACTICES_2026-11.md`.
+- **Research.** Current best practices with sources: `BEST_PRACTICES_2026-11.md`. `PROPOSED_SKILL.md` adds a monthly research step to the routine.
+
 ## Needs Daniel
 1. Pause the v1 task `faderandknob-social-autopost`.
 2. Fix the Instagram profile: avatar, and a bio with the AI disclosure.

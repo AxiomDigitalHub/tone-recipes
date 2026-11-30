@@ -15,6 +15,7 @@ import { latestByKey, readLedger } from "./ledger";
 import { readMetrics, score } from "./metrics";
 import { DIGEST_DIR, OVERRIDES_FILE, loadConfig, writeJson } from "./paths";
 import { runway, WEEKDAYS } from "./scheduler";
+import { reviewExperiments } from "./experiments";
 import type { Format, LedgerRow, MetricRow } from "./types";
 
 const FORMATS: Format[] = ["sunday_sound", "worship_rig", "knob_card", "new_tone", "fix_it"];
@@ -116,6 +117,8 @@ export async function buildDigest(today: string): Promise<{ file: string; text: 
   if (!cfg.fixItAllowlist.length) needs.push("Fix-It allowlist empty → Wednesday runs Knob Card. Review scripts/social/fixit-candidates.json");
   if (!cfg.profileReady) needs.push("profileReady=false — nothing will publish until the profile + /ig page are done");
   const signups = await socialSignups(since14);
+  // Experiment loop: score the running test, record a winner when there is one.
+  const experimentLines = reviewExperiments(today, readLedger(), metrics);
 
   const best = [...recent].sort((a, b) => (score(b.saves, b.shares, b.reach) ?? -1) - (score(a.saves, a.shares, a.reach) ?? -1));
   const label = (m?: MetricRow) => (m ? `${ledger.find((r) => r.fkKey === m.fkKey)?.slotId ?? m.zernioPostId} (${fmt(score(m.saves, m.shares, m.reach))})` : "—");
@@ -132,6 +135,9 @@ export async function buildDigest(today: string): Promise<{ file: string; text: 
     `Runway (entities left): ${run}`,
     `Decisions applied: ${decision}`,
     `Day-45 check: ${day45}`,
+    "",
+    "**Experiments**",
+    ...experimentLines.map((l) => `- ${l}`),
     "",
     "**Needs Daniel**",
     ...(needs.length ? needs.map((n) => `- ${n}`) : ["- nothing"]),

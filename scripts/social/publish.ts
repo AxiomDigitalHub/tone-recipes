@@ -61,7 +61,7 @@ export function buildBodies(
     scheduledFor,
     timezone: cfg.timezone,
     ...(requiresApproval ? { requiresApproval: true } : {}),
-    tags: ["fk-v2", `fmt:${fsx.format}`, `hook:${fsx.hookStyle}`, weekTag],
+    tags: ["fk-v2", `fmt:${fsx.format}`, `hook:${fsx.hookStyle}`, weekTag, ...(fsx.experiment ? [`exp:${fsx.experiment}`] : [])],
   };
   const out: { platform: SocialPlatform; key: string; body: Record<string, unknown> }[] = [];
   if (cfg.platforms.instagram) {
@@ -84,7 +84,7 @@ export function buildBodies(
       platform: "pinterest",
       key,
       body: {
-        content: `${a.copy.caption_line1}\n\n${a.copy.caption_body}\n\n${fsx.disclosure}`,
+        content: `${a.copy.caption_line1}\n\n${a.copy.caption_body}`,
         mediaItems: [{ type: "image", url: media.pin, altText: a.pin.altText.slice(0, 500) }],
         platforms: [
           {

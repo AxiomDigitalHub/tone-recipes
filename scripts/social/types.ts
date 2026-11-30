@@ -53,6 +53,10 @@ export interface SlotPlan {
   skipped?: string;
   hookStyle: HookStyle;
   scheduledFor: string; // local wall time "YYYY-MM-DDTHH:MM:00" (no offset; see Config.timezone)
+  /** Resolved post settings for this slot (experiments.ts): winners so far plus the running test's version. */
+  variants?: import("./experiments").Variants;
+  /** The running test and the version this slot got. */
+  experiment?: { id: string; variable: import("./experiments").Variable; arm: "A" | "B"; value: string };
 }
 
 export type FactKind = "setting" | "text" | "key" | "bpm" | "display";
@@ -127,7 +131,10 @@ export interface FactSheet {
   recentLine1s: string[];
   hashtags: string[];
   cta: string;
-  disclosure: string;
+  /** Caption body word cap (caption_length test); the gate enforces it. Default 60. */
+  captionMaxWords?: number;
+  /** "testId:arm" when this slot is part of a running test. */
+  experiment?: string;
 }
 
 export interface Copy {
@@ -258,6 +265,8 @@ export interface LedgerRow {
   hookStyle: HookStyle;
   hook?: string;
   captionLine1?: string;
+  /** "testId:arm" (experiments.ts). Written on the planned row. */
+  experiment?: string;
   state: LedgerState;
   zernioPostId?: string;
   platformPostUrl?: string;

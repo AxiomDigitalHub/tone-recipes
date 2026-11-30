@@ -23,8 +23,17 @@ Working dir: /Users/daniellivengood/Documents/Claude/tone-recipes
    - `npx tsx scripts/social/run.ts reconcile`
    - `npx tsx scripts/social/run.ts metrics`
    - `npx tsx scripts/social/run.ts status`
-3. Mondays only (America/Chicago), in this order:
+3. Mondays only (the timezone in scripts/social/config.json), in this order:
    a. `npx tsx scripts/social/run.ts digest`
+      The digest also scores the running A/B test (scripts/social/experiments.json) and, when
+      one version clearly wins, makes it the default and starts the next test. `plan` then
+      gives each slot its version automatically. Do not change a slot's version by hand.
+   a2. First Monday of the month only: research. Use web search to look for changes in the
+      last 30 days to how Instagram ranks posts, its limits (hashtags, carousel length) and its
+      AI label rules. Prefer Instagram's own posts and Adam Mosseri. Write a short dated note
+      with source links to docs/social-queue/v2/research/<date>.md. Compare it with
+      docs/social-strategy/BEST_PRACTICES_2026-11.md and list in the report any finding that
+      should change a test or a rule. Do not edit experiments.json, config or code; Daniel does.
    b. `npx tsx scripts/social/run.ts plan --week`
       (On a Monday this plans the current week. If a plan already exists, leave it.)
    c. For EACH slot directory the plan printed (docs/social-queue/v2/weeks/<monday>/<slotId>/):
@@ -45,7 +54,8 @@ Working dir: /Users/daniellivengood/Documents/Claude/tone-recipes
       The script refuses to post unless config.profileReady is true, and posts go to
       Zernio `pending_approval` while config.approvalMode is true (weeks 1–2). Both refusals
       are expected, not errors. Posts are scheduled for each slot's day at config.postTime.
-4. Report: the digest headline lines, each slot's state (scheduled / pending_approval /
+4. Report: the digest headline lines, the digest's Experiments lines (which test is running,
+   the score so far, any winner), each slot's state (scheduled / pending_approval /
    gate_failed / skipped + reason), the contact-sheet path
    (docs/social-queue/v2/weeks/<monday>/contact-sheet.jpg), and everything under
    "Needs Daniel".

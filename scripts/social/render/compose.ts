@@ -175,8 +175,7 @@ function closeSlide(fs: FactSheet): Omit<SlideSpec, "index" | "total" | "footer"
   const other = otherPlatformsLine(fs);
   if (other) lines.push(t(other));
   lines.push(t("Full settings: link in profile."));
-  lines.push(t(fs.disclosure));
-  return { kind: "close", kicker: t(fs.format === "sunday_sound" ? "Pass it on" : "Save it"), title: t(fs.cta), lines };
+  return { kind: "close", kicker: t(/^send\b/i.test(fs.cta) ? "Pass it on" : "Save it"), title: t(fs.cta), lines };
 }
 
 // ── New Tone: the song + its chain, laid out like the recipe page ───────────
@@ -378,6 +377,6 @@ export function composeCaption(fs: FactSheet, copy: Copy): string {
   tail.push(fs.cta);
   const other = otherPlatformsLine(fs);
   tail.push(`${other ? other + " " : ""}Full settings: link in profile.`);
-  tail.push(fs.disclosure);
-  return [...parts, tail.join("\n"), fs.hashtags.slice(0, 5).map((h) => `#${h}`).join(" ")].join("\n\n");
+  const tags = fs.hashtags.slice(0, 5).map((h) => `#${h}`).join(" ");
+  return [...parts, tail.join("\n"), ...(tags ? [tags] : [])].join("\n\n");
 }

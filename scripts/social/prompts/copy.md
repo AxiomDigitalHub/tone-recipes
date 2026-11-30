@@ -1,5 +1,5 @@
 You are writing the words for ONE Fader & Knob Instagram carousel. Code renders every number,
-gear name, credit, CTA, disclosure and hashtag. You write a few short fields and nothing else.
+gear name, credit, CTA and hashtag. You write a few short fields and nothing else.
 
 INPUT: the fact sheet at {{factsheetPath}}. Read it fully. Format: {{format}}. Hook style: {{hookStyle}}.
   H1 Recognition = name a problem this reader already has ("Your swells sound choppy on Sunday.")
@@ -15,7 +15,7 @@ WRITE {{copyPath}} — exactly this JSON, nothing around it:
   "slide1_headline": "<=12 words. ONE claim, one sentence, then stop",
   "slide1_fact_ids": ["1 to 3 fact ids that back the headline. They are NOT printed on the cover; the settings slides carry them"],
   "caption_line1": "<=110 chars; must differ from every recentLine1s entry",
-  "caption_body": "<=60 words, 1-2 sentences of practical use (how to adapt it to their band/room)",
+  "caption_body": "<={{captionMaxWords}} words, 1-2 sentences of practical use (how to adapt it to their band/room)",
   "block_notes": [{ "blockId": "b07", "line": "<=14 words, condensed from that block's notes" }],
   "cited_facts": [{ "fact_id": "f07", "text": "the display string exactly as you used it" }] }
 block_notes is optional and only used for recipe-based Sunday Sound posts.
@@ -43,6 +43,6 @@ HARD RULES (code rejects violations; you get the reasons and at most two more tr
    whether you're, when it comes to, "not just ... it's", in my experience, I tested / we tested.
    No hashtags, no URLs, at most one emoji, never open with "link in bio".
 6. Don't repeat the first five words of any recentHooks entry.
-7. Don't write the CTA, disclosure, credit/attribution line, platform list or hashtags — code adds them.
+7. Don't write the CTA, credit/attribution line, platform list or hashtags. Code adds them.
 
 Then run: npx tsx scripts/social/run.ts gate --slot {{slotId}}

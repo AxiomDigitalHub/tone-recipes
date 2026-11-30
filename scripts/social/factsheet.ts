@@ -6,6 +6,7 @@ import { parseBlog, isSettingsTable, type Table } from "./blog-parse";
 import { helixTiles } from "./render/site-chain";
 import { formatTuning, guitarModelName } from "@/lib/guitar-specs";
 import { usedRows } from "./ledger";
+import { CAPTION_MAX_WORDS } from "./experiments";
 import { SITE } from "./paths";
 import { numberTokens, SOURCE_BPM_RE, SOURCE_KEY_RE } from "./tokens";
 import type { Config, Fact, FactBlock, FactGuitar, FactSheet, FactTable, Format, LedgerRow, SlotPlan } from "./types";
@@ -17,7 +18,27 @@ export const CTA: Record<Format, string> = {
   fix_it: "Save this for the next time it happens.",
   new_tone: "Save this for when you build it.",
 };
-export const DISCLOSURE = "Settings researched and written by AI. Corrections are published on the site.";
+/** cta test: the same ask per format, as a save or as a send. "format" (no test) keeps CTA above. */
+export const SAVE_CTA: Record<Format, string> = {
+  sunday_sound: "Save this for Sunday.",
+  knob_card: "Save this for your next rehearsal.",
+  worship_rig: "Save this for your next rehearsal.",
+  fix_it: "Save this for the next time it happens.",
+  new_tone: "Save this for when you build it.",
+};
+export const SEND_CTA: Record<Format, string> = {
+  sunday_sound: "Send this to whoever runs your Sunday rig.",
+  knob_card: "Send this to a guitarist who needs these settings.",
+  worship_rig: "Send this to whoever plays electric at your church.",
+  fix_it: "Send this to someone fighting the same problem.",
+  new_tone: "Send this to a friend who plays this song.",
+};
+
+export function ctaFor(format: Format, variant: string | undefined): string {
+  if (variant === "save") return SAVE_CTA[format];
+  if (variant === "send") return SEND_CTA[format];
+  return CTA[format];
+}
 
 const PLATFORM_LABEL: Record<string, string> = {
   helix: "Helix",
@@ -115,6 +136,11 @@ function pickHashtags(cfg: Config, format: Format, extra: string[], rig = "Helix
     if (e && e.length >= 4 && e.length <= 30 && !generic.has(e) && !tags.includes(e)) tags.push(e);
   }
   return tags.slice(0, 5);
+}
+
+function hashtagCap(v: string | undefined): number {
+  const n = Number(v ?? 5);
+  return Number.isFinite(n) ? Math.max(0, Math.min(5, Math.floor(n))) : 5;
 }
 
 function recentHistory(ledger: LedgerRow[]) {
@@ -300,9 +326,10 @@ export function buildFactSheet(plan: SlotPlan, ledger: LedgerRow[], cfg: Config)
     tables,
     takeawayFactIds,
     ...recentHistory(ledger),
-    hashtags: pickHashtags(cfg, plan.format, extraTags, display.platformLabel),
-    cta: CTA[plan.format],
-    disclosure: DISCLOSURE,
+    hashtags: pickHashtags(cfg, plan.format, extraTags, display.platformLabel).slice(0, hashtagCap(plan.variants?.hashtags)),
+    cta: ctaFor(plan.format, plan.variants?.cta),
+    captionMaxWords: CAPTION_MAX_WORDS[plan.variants?.caption_length ?? "long"] ?? 60,
+    ...(plan.experiment ? { experiment: `${plan.experiment.id}:${plan.experiment.arm}` } : {}),
   };
 }
 
