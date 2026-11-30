@@ -12,7 +12,7 @@ name: Build & deploy staging (redesign)
 
 on:
   push:
-    branches: [redesign]
+    branches: [redesign, shop-beta]
   workflow_dispatch:
 
 concurrency:
