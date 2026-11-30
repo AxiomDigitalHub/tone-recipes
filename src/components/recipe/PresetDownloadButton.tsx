@@ -48,7 +48,7 @@ const PLATFORM_META: Record<
  * upgrade toast pointing at /pricing rather than a generic error.
  *
  * Behaviour by user state:
- *   - anonymous → sign-in toast + redirect to /login?return=/recipe/<slug>
+ *   - anonymous → sign-in toast + redirect to /login?next=/recipe/<slug>
  *   - signed in → POST with bearer token, save zip, success toast
  */
 export default function PresetDownloadButton({
@@ -78,10 +78,10 @@ export default function PresetDownloadButton({
     // back here after success.
     if (!user) {
       toast.info("Sign in to download presets.", {
-        href: `/login?return=${encodeURIComponent(`/recipe/${recipeSlug}`)}`,
+        href: `/login?next=${encodeURIComponent(`/recipe/${recipeSlug}`)}`,
         label: "Sign in",
       });
-      router.push(`/login?return=${encodeURIComponent(`/recipe/${recipeSlug}`)}`);
+      router.push(`/login?next=${encodeURIComponent(`/recipe/${recipeSlug}`)}`);
       return;
     }
 

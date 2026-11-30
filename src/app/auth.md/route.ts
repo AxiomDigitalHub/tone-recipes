@@ -106,7 +106,7 @@ curl -X POST "${SITE_URL}/api/tone-chat" \\
 - **Payments:** paid plans and set packs go through Stripe checkout at
   [${SITE_URL}/pricing](${SITE_URL}/pricing). Hand off to your user —
   agents must never enter payment details or complete a purchase.
-- **Tone requests** (paid feature) are submitted via the web UI at
+- **Tone requests** (2 a month free, 10 on Pass, 20 on Pro) are submitted via the web UI at
   [${SITE_URL}/request](${SITE_URL}/request).
 
 ## Revocation

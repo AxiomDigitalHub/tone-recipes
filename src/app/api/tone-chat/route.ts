@@ -212,7 +212,7 @@ export async function POST(req: NextRequest) {
       {
         error: isPaid
           ? "You've hit today's ceiling. Resets at midnight UTC."
-          : `Free accounts get ${FREE_DAILY_CAP} messages a day. Upgrade to the Pass for effectively unlimited tone talk.`,
+          : `Free accounts get ${FREE_DAILY_CAP} messages a day. Pass and Pro get ${PASS_DAILY_CAP} a day.`,
         upgrade: !isPaid,
         remaining: 0,
       },

@@ -76,7 +76,7 @@ export default function HowItWorksPage() {
 
         <p className="hiw-lede">
           Three steps from your favorite song to your rig. We do the
-          listening and map the chain; you get the numbers.
+          research and map the chain; you get the numbers.
         </p>
 
         <ol className="how-steps hiw-steps">

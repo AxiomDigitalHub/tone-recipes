@@ -1282,7 +1282,7 @@ export default function NewRecipePage() {
     <div className="mx-auto max-w-4xl px-4 py-12">
       <div className="mb-6 flex items-center gap-3">
         <Link
-          href="/admin/recipes"
+          href="/dashboard/admin/recipes"
           className="text-sm text-[var(--ink-muted)] hover:text-[var(--ink)]"
         >
           &larr; Back to recipes

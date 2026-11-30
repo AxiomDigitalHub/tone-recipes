@@ -34,7 +34,7 @@ export default function TermsPage() {
 
       <h2>Subscriptions</h2>
       <p>
-        Tone Pass and Pro subscriptions bill monthly. You can cancel from
+        Pass and Pro subscriptions bill annually or monthly. You can cancel from
         your dashboard at any time and keep access until the end of the
         billing period. We don&apos;t issue refunds for partial months.
       </p>

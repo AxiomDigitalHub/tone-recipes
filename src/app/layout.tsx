@@ -149,7 +149,7 @@ export default function RootLayout({
                     height: 60,
                   },
                   description:
-                    "Tone recipes from the songs you love. Signal chains, exact settings, and downloadable presets for Helix, Quad Cortex, TONEX, Fractal, Kemper, and Boss Katana.",
+                    "Tone recipes from the songs you love. Signal chains and exact settings for Helix, Quad Cortex, TONEX, Fractal, Kemper, and Boss Katana, with downloadable preset files for Helix, Quad Cortex, and Boss Katana.",
                 },
                 {
                   "@type": "WebSite",
