@@ -209,6 +209,8 @@ export interface ChainNode {
   color?: string;
   iconSvg: string;
   off?: boolean;
+  /** The block's settings with dial positions, so the drawing's knobs match the recipe. */
+  knobs?: Pick<KnobCell, "label" | "pos" | "fader">[];
 }
 
 export interface SlideSpec {

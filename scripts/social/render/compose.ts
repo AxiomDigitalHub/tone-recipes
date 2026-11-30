@@ -199,6 +199,7 @@ function chainNodes(fs: FactSheet): ChainNode[] {
       color: b.tile?.color,
       iconSvg: b.tile?.iconSvg ?? "",
       off: !b.enabled,
+      knobs: blockGroup(fs, b).cells.map((c) => ({ label: c.label, pos: c.pos, fader: c.fader })),
     };
   });
 }
