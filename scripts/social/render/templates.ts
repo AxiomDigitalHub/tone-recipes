@@ -42,6 +42,8 @@ export interface Theme {
   frame: Frame;
   /** Knob positions per entry of `gear`, read from the recipe (see knobsFor). */
   gearPos?: (number | undefined)[][];
+  /** Face name per entry of `gear` (FLANGER, ROOM…). */
+  gearFace?: (string | undefined)[];
   /** Delay readout, only ever copied from a cover fact line. */
   disp?: string;
   unit?: string;
@@ -80,6 +82,21 @@ export function gearFor(label: string): string {
   return "drive2";
 }
 
+/** The name printed on a drawing's face, so a flanger never reads "Chorus" and a room never reads "Spring". */
+const FACE_TEXT: Record<string, string> = { mod: "CHORUS", reverb: "SPRING", drive: "OVERDRIVE" };
+const FACE_NAMES: Record<string, [RegExp, string][]> = {
+  mod: [[/flang/, "FLANGER"], [/phas/, "PHASER"], [/trem/, "TREMOLO"], [/rotary|leslie/, "ROTARY"], [/vibrato|\bvibe\b|univibe/, "VIBE"], [/chorus/, "CHORUS"]],
+  reverb: [[/shimmer/, "SHIMMER"], [/plate/, "PLATE"], [/hall/, "HALL"], [/room|chamber/, "ROOM"], [/spring/, "SPRING"], [/ambien|cloud|swell|bloom/, "AMBIENT"]],
+  drive: [[/distortion|\brat\b|\bds-?1\b|\bdist\b/, "DISTORTION"], [/overdrive|screamer|808|klon|blues|drive/, "OVERDRIVE"]],
+};
+export function faceFor(kind: string, text: string | undefined): string | undefined {
+  const names = FACE_NAMES[kind];
+  if (!names || !text) return undefined;
+  const t = text.toLowerCase();
+  const hit = names.map(([re, n]) => ({ n, at: t.search(re) })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at)[0];
+  return hit?.n ?? (kind === "reverb" ? "REVERB" : kind === "mod" ? "MODULATION" : undefined);
+}
+
 /**
  * Which recipe setting each knob on a drawing stands for, in the drawing's knob order
  * (gear-art.ts / src/lib/gear/draw.ts). A knob with no matching setting keeps its
@@ -107,15 +124,17 @@ export function knobsFor(kind: string, cells: KnobSource[] | undefined): (number
 }
 
 /** The first block in the carousel drawn as `kind`: its knobs, from a chain node or a settings group. */
-function cellsForKind(specs: SlideSpec[], kind: string): KnobSource[] | undefined {
+function blockForKind(specs: SlideSpec[], kind: string): { cells?: KnobSource[]; text?: string } {
   for (const s of specs) {
-    const node = s.chain?.nodes.find((n) => !n.off && n.knobs?.length && gearFor(n.kind.text) === kind);
-    if (node) return node.knobs;
+    const node = s.chain?.nodes.find((n) => !n.off && gearFor(n.kind.text) === kind);
+    if (node) return { cells: node.knobs, text: [node.name.text, node.gear?.text, node.kind.text].join(" ") };
     const g = s.groups?.find((x) => gearFor(groupCategory(x)) === kind);
-    if (g) return g.cells;
+    if (g) return { cells: g.cells, text: groupText(g) };
   }
-  return undefined;
+  return {};
 }
+const groupText = (g: SlideGroup) => [g.title.text, g.subtitle?.text, g.tag?.text].filter(Boolean).join(" ");
+const cellsForKind = (specs: SlideSpec[], kind: string) => blockForKind(specs, kind).cells;
 
 const TOPICS: [RegExp, string, Pattern, string][] = [
   [/piezo|acoustic|quack|\beq\b|high.?pass|low.?cut|high.?cut/, "eq", "path", "blue"],
@@ -161,7 +180,7 @@ export function themeFor(specs: SlideSpec[]): Theme {
     const gear = uniq.filter((k) => want.has(k)).slice(0, 4);
     const pal = ["amber", "pink", "lilac", "green"][(h >>> 3) % 4];
     const kindsOut = gear.length ? gear : ["head"];
-    return { pattern: "wave", bg: PAL[pal][0], fg: PAL[pal][1], gear: kindsOut, gearPos: kindsOut.map((k) => knobsFor(k, cellsForKind(specs, k))), frame };
+    return { pattern: "wave", bg: PAL[pal][0], fg: PAL[pal][1], gear: kindsOut, gearPos: kindsOut.map((k) => knobsFor(k, cellsForKind(specs, k))), gearFace: kindsOut.map((k) => faceFor(k, blockForKind(specs, k).text)), frame };
   }
   const text = [first.title.text, ...first.lines.map((l) => l.text)].join(" ").toLowerCase();
   // The topic named first in the headline wins ("heavy compression, not reverb" is a compressor post).
@@ -169,7 +188,7 @@ export function themeFor(specs: SlideSpec[]): Theme {
     .filter((x) => x.at >= 0)
     .sort((a, b) => a.at - b.at)[0]?.t;
   const [gear, pattern, pal] = hit ? [hit[1], hit[2], hit[3]] : (BY_FORMAT[(first.kicker?.text ?? "").toLowerCase()] ?? ["head", "wave", "amber"]);
-  const theme: Theme = { pattern, bg: PAL[pal][0], fg: PAL[pal][1], gear: [gear], gearPos: [knobsFor(gear, cellsForKind(specs, gear))], frame };
+  const theme: Theme = { pattern, bg: PAL[pal][0], fg: PAL[pal][1], gear: [gear], gearPos: [knobsFor(gear, cellsForKind(specs, gear))], gearFace: [faceFor(gear, blockForKind(specs, gear).text ?? text)], frame };
   if (gear === "delay") {
     const ms = first.lines.map((l) => /(\d{2,4})\s*ms\b/.exec(l.text)).find(Boolean);
     if (ms) {
@@ -213,12 +232,16 @@ let uidN = 0;
 const DEFAULT_POS = [0.42, 0.5, 0.68, 0.58, 0.5, 0.55];
 
 /** A gear drawing at a pixel height. Knob positions are 0..1; the readout is optional. */
-export function gearSvg(kind: string, heightPx: number, opts: { pos?: (number | undefined)[]; disp?: string; unit?: string } = {}): string {
+export function gearSvg(kind: string, heightPx: number, opts: { pos?: (number | undefined)[]; disp?: string; unit?: string; face?: string } = {}): string {
   const art = GEAR_ART[kind] ?? GEAR_ART.drive2;
   let body = art.body.replace(/\{\{U\}\}/g, `fk${uidN++}`);
   for (let i = 0; i < art.k; i++) {
     const p = Math.max(0, Math.min(1, opts.pos?.[i] ?? DEFAULT_POS[i % DEFAULT_POS.length]));
     body = body.replace(new RegExp(`\\{\\{K${i}\\}\\}`, "g"), (-135 + p * 270).toFixed(1));
+  }
+  if (opts.face && FACE_TEXT[kind] && GEAR_ART[kind]) {
+    body = body.replace(`>${FACE_TEXT[kind]}<`, `>${esc(opts.face)}<`);
+    if (kind === "mod") body = body.replace(">VIBE / CHORUS<", ">MODULATION<");
   }
   body = body.replace(/\{\{DISP\}\}/g, esc(opts.disp ?? "")).replace(/\{\{UNIT\}\}/g, esc(opts.disp ? (opts.unit ?? "") : ""));
   const w = (heightPx * art.vw) / art.vh;
@@ -377,7 +400,7 @@ function groupHtml(g: SlideGroup, layout: "knobs" | "rows", showHead = true, dar
   if (g.iconSvg !== undefined) {
     // new_tone block card: the gear drawing stands where the line icon used to.
     const kind = gearFor(groupCategory(g));
-    return `<section class="bcard${g.off ? " off" : ""}"><div class="bh">${gearSvg(kind, 118, { pos: knobsFor(kind, g.cells) })}<div><h3>${tx(g.title)}</h3>${g.subtitle ? `<div class="og">${tx(g.subtitle)}</div>` : ""}</div>${g.tag ? `<span class="tag">${tx(g.tag)}</span>` : ""}</div>${groupInner(g, layout, dark)}</section>`;
+    return `<section class="bcard${g.off ? " off" : ""}"><div class="bh">${gearSvg(kind, 118, { pos: knobsFor(kind, g.cells), face: faceFor(kind, groupText(g)) })}<div><h3>${tx(g.title)}</h3>${g.subtitle ? `<div class="og">${tx(g.subtitle)}</div>` : ""}</div>${g.tag ? `<span class="tag">${tx(g.tag)}</span>` : ""}</div>${groupInner(g, layout, dark)}</section>`;
   }
   const head = !showHead ? "" : `<h3>${tx(g.title)}${g.subtitle ? ` <small>${tx(g.subtitle)}</small>` : ""}</h3>`;
   return `<section class="group${g.off ? " off" : ""}">${head}${groupInner(g, layout, dark)}</section>`;
@@ -387,7 +410,7 @@ function nodesHtml(nodes: ChainNode[]): string {
   const h = nodes.length > 8 ? 108 : 132;
   return `<div class="nodes">${nodes
     .map(
-      (n) => `<div class="node${n.off ? " off" : ""}">${gearSvg(gearFor(n.kind.text), h, { pos: knobsFor(gearFor(n.kind.text), n.knobs) })}
+      (n) => `<div class="node${n.off ? " off" : ""}">${gearSvg(gearFor(n.kind.text), h, { pos: knobsFor(gearFor(n.kind.text), n.knobs), face: faceFor(gearFor(n.kind.text), [n.name.text, n.gear?.text, n.kind.text].join(" ")) })}
 <div class="nm">${tx(n.name)}</div>${n.gear ? `<div class="og">${tx(n.gear)}</div>` : ""}${n.off ? `<div class="og">Off by default</div>` : ""}</div>`,
     )
     .join("")}</div>`;
@@ -418,7 +441,7 @@ function coverArt(theme: Theme, headline: string, size: number, w: number, h: nu
   const sum = theme.gear.reduce((n, k) => n + gearRatio(k), 0);
   gh = Math.min(gh, ((w - 144 + 28 * (theme.gear.length - 1)) / sum) * (multi ? 0.96 : tilt ? 0.8 : 1));
   const pieces = theme.gear.map((k, i) => {
-    const svg = gearSvg(k, gh, { pos: theme.gearPos?.[i], disp: theme.disp, unit: theme.unit });
+    const svg = gearSvg(k, gh, { pos: theme.gearPos?.[i], face: theme.gearFace?.[i], disp: theme.disp, unit: theme.unit });
     // A rig mixes it: amps and cabs sit straight, the pieces at each end lean out.
     if (!multi || k === "head" || k === "cab" || k === "amp" || k === "preamp") return svg;
     const deg = i === 0 ? -9 : i === theme.gear.length - 1 ? 8 : 0;
@@ -465,7 +488,7 @@ export function slideHtml(s: SlideSpec, w: number, h: number, themeIn?: Theme): 
       const first = groups[0];
       const delayTime = first?.cells.find((c) => /^time$/i.test(c.label) && /^\d{2,4}\s*ms$/.test(c.value));
       const artKind = first ? gearFor(s.kicker?.text && !/swell|per-block/i.test(s.kicker.text) ? s.kicker.text.split("+")[0] : groupCategory(first)) : "";
-      const art = cards || !first ? "" : gearSvg(artKind, 190, { pos: knobsFor(artKind, first.cells), disp: delayTime?.value.replace(/\s*ms$/, ""), unit: "ms" });
+      const art = cards || !first ? "" : gearSvg(artKind, 190, { pos: knobsFor(artKind, first.cells), face: faceFor(artKind, `${s.kicker?.text ?? ""} ${groupText(first)}`), disp: delayTime?.value.replace(/\s*ms$/, ""), unit: "ms" });
       return page(
         `<div class="head"><div><p class="kicker">${tx(s.kicker)}</p><h2 style="font-size:${size}px">${tx(s.title)}</h2></div>${art}</div>
 <div class="body" data-fit>${groups.map((g, _i, all) => groupHtml(g, s.layout ?? "knobs", !(all.length === 1 && g.title.text === s.title.text))).join("")}${s.lines.map((l) => `<p class="note">${tx(l)}</p>`).join("")}</div>${footer(s)}`,
@@ -535,7 +558,7 @@ export function slideHtml(s: SlideSpec, w: number, h: number, themeIn?: Theme): 
               .join("")}</tbody></table>`
           : "";
       return page(
-        `<div class="head"><div><h1 class="headline" style="font-size:${headSize(s.title.text, 84)}px" data-fit>${tx(s.title)}</h1><div class="facts">${chips}</div>${names ? `<p class="sub">${names}</p>` : ""}</div>${gearSvg(theme.gear[0], 230, { pos: theme.gearPos?.[0], disp: theme.disp, unit: theme.unit })}</div>
+        `<div class="head"><div><h1 class="headline" style="font-size:${headSize(s.title.text, 84)}px" data-fit>${tx(s.title)}</h1><div class="facts">${chips}</div>${names ? `<p class="sub">${names}</p>` : ""}</div>${gearSvg(theme.gear[0], 230, { pos: theme.gearPos?.[0], face: theme.gearFace?.[0], disp: theme.disp, unit: theme.unit })}</div>
 <div class="body" data-fit>${body}</div>${footer(s)}`,
         w,
         h,
