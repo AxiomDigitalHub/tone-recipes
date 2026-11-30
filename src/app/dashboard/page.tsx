@@ -461,7 +461,7 @@ export default function DashboardOverview() {
               Unlock unlimited preset downloads
             </h3>
             <p className="dashboard-upgrade-dek">
-              Tone Pass is $7/mo. Cancel anytime.
+              Pass is $49 a year, or $4.99 a month. Cancel anytime.
             </p>
           </div>
           <Link href="/pricing" className="hero-cta hero-cta-primary">

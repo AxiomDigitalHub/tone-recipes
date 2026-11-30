@@ -12,7 +12,7 @@ import {
 import { monogramFor } from "@/components/v3/LpArt";
 import ToneCard from "@/components/recipe/redesign/ToneCard";
 import PostsRail from "@/app/_pages/PostsRail";
-import { findRelatedPosts } from "@/components/v3/findRelatedPosts";
+import { findPostsAboutArtist } from "@/lib/related-posts";
 import { artistJsonLdSet } from "@/lib/seo/jsonld";
 import {
   getArtistPhoto,
@@ -82,18 +82,8 @@ export default async function PreviewArtistDetail({
     return s?.artist_slug === slug;
   });
 
-  // Field Notes that mention this artist or their songs
-  const artistPosts = findRelatedPosts({
-    keywords: [
-      artist.name,
-      // Last name is usually how a writer references them mid-paragraph
-      artist.name.split(" ").slice(-1)[0],
-      ...artistSongs.map((s) => s.title),
-    ],
-    tags: [artist.slug, ...(artist.genres ?? [])],
-    categories: ["artist-tone"],
-    limit: 3,
-  });
+  // Guides about this artist, their band or their songs. Nothing else.
+  const artistPosts = findPostsAboutArtist(artist, artistSongs, 3);
 
   const { musicGroup, breadcrumb } = artistJsonLdSet(artist);
   const queue = artistSongs.filter((s) => !recipes.some((r) => r.song_slug === s.slug));
