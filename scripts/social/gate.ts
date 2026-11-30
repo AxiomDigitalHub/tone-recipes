@@ -182,11 +182,11 @@ export function checkBanned(fs: FactSheet, copy: Copy): Check {
 }
 
 // ── D3 lengths ──────────────────────────────────────────────────────────────
-export function checkLengths(copy: Copy, caption: string): Check {
+export function checkLengths(copy: Copy, caption: string, captionMaxWords = 60): Check {
   const errs: string[] = [];
   if (words(copy.slide1_headline).length > 12) errs.push("slide1_headline > 12 words");
   if ((copy.caption_line1 ?? "").length > 110) errs.push("caption_line1 > 110 chars");
-  if (words(copy.caption_body).length > 60) errs.push("caption_body > 60 words");
+  if (words(copy.caption_body).length > captionMaxWords) errs.push(`caption_body > ${captionMaxWords} words`);
   (copy.block_notes ?? []).forEach((n, i) => {
     if (words(n.line).length > 14) errs.push(`block_notes[${i}] > 14 words`);
   });
@@ -260,7 +260,7 @@ export function runGate(
       checkNumbers(fs, copy),
       verifyRendered(fs, slides, caption),
       checkBanned(fs, copy),
-      checkLengths(copy, caption),
+      checkLengths(copy, caption, fs.captionMaxWords ?? 60),
       checkNovelty(fs, copy),
       checkHygiene(fs, copy),
       checkAttribution(fs, slides, caption),

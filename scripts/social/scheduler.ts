@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { matchesUnwrapped } from "./inventory";
 import { latestByKey, usedRows } from "./ledger";
+import { hookFromVariant, resolveSlot, type Test, type Variants } from "./experiments";
 import type { Attribution, Config, Format, HookStyle, InventoryItem, LedgerRow, SlotPlan } from "./types";
 
 export const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri"] as const;
@@ -100,6 +101,8 @@ export function planWeek(
   overrides: Record<string, Format> = {},
   /** Manual picks: weekday → source slug (e.g. --pin tue=hislop-goodness-of-god). Must be eligible for the slot's format. */
   pins: Record<string, string> = {},
+  /** Experiment loop: the running test (if any) and the current winners. Omit to plan exactly as before. */
+  lab?: { test: Test | null; base: Variants },
 ): SlotPlan[] {
   const plans: SlotPlan[] = [];
   WEEKDAYS.forEach((wd, i) => {
@@ -123,6 +126,8 @@ export function planWeek(
       item = pickItem(format, date, inv, ledger, plans, cfg);
     }
     const slotId = `${date}-${format}`;
+    const v = lab ? resolveSlot(lab, format, ledger, plans) : null;
+    const postTime = v?.variants.post_time ?? cfg.postTime;
     plans.push({
       slotId,
       date,
@@ -132,8 +137,10 @@ export function planWeek(
       fallbackReason,
       item,
       skipped: item ? undefined : "inventory_exhausted",
-      hookStyle: nextHookStyle(format, ledger, plans),
-      scheduledFor: `${date}T${cfg.postTime}:00`,
+      hookStyle: hookFromVariant(v?.variants.hook) ?? nextHookStyle(format, ledger, plans),
+      scheduledFor: `${date}T${postTime}:00`,
+      ...(v ? { variants: v.variants } : {}),
+      ...(v?.experiment ? { experiment: v.experiment } : {}),
     });
   });
   return plans;

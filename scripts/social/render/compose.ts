@@ -5,6 +5,7 @@
  * strings carry none and are still number-checked by gate.verifyRendered (Mara #4:
  * no hardcoded numbers in templates). Slide chrome (page index) is `structural`.
  */
+import { isHFaderControl } from "@/components/v3/preview-helpers";
 import { lookupParam } from "@/lib/parameters/registry";
 import { factById } from "../factsheet";
 import type { ChainNode, Copy, Fact, FactBlock, FactSheet, KnobCell, SlideGroup, SlideSpec, TextItem } from "../types";
@@ -19,19 +20,42 @@ const FORMAT_KICKER: Record<FactSheet["format"], string> = {
 
 const t = (text: string, factId?: string): TextItem => (factId ? { text, factId } : { text });
 
-function knobPos(f: Fact, category: string): number | undefined {
-  if (typeof f.value !== "number" || !f.label) return undefined;
+/**
+ * Mirrors the recipe page (recipe-to-blocks → PreviewKnob / PreviewHFader) so a card
+ * shows the same dial position a reader sees on the site: registry range when there
+ * is one, else 0–10; bipolar controls pivot at noon around `neutral`; cut controls
+ * are horizontal faders (default 0–100).
+ */
+function knobPos(f: Fact, category: string): Pick<KnobCell, "pos" | "neutralPos" | "fader"> {
+  if (typeof f.value !== "number" || !f.label) return {};
   const meta = lookupParam(f.label, category);
-  if (!meta || meta.kind !== "knob" || !meta.rangeVerified) return undefined;
-  if (f.value < meta.min || f.value > meta.max) return undefined;
-  return (f.value - meta.min) / (meta.max - meta.min || 1);
+  if (meta?.kind === "text") return {};
+  const fader = isHFaderControl(f.label);
+  const min = meta?.min ?? 0;
+  let max = meta?.max ?? (fader ? 100 : 10);
+  // Registry stores Mix/Feedback as 0–1; recipes carry Helix's 0–100 %. Read those as percent.
+  if (min === 0 && max === 1 && f.value > 1 && f.value <= 100) max = 100;
+  // The site clamps out-of-range values (e.g. Mix stored 0–100 against a 0–1 registry
+  // range pins the pointer at max). A card is a public claim, so those fall back to a tile.
+  if (f.value < min || f.value > max) return {};
+  const clamp = (n: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, n));
+  if (fader) return { pos: clamp((f.value - min) / (max - min || 1)), fader };
+  const neutral = meta?.neutral;
+  // Same as PreviewKnob.computeNorm.
+  const norm = (v: number) => {
+    const bipolar = neutral !== undefined && min < 0 && neutral > min && neutral < max;
+    if (!bipolar) return clamp((v - min) / (max - min || 1));
+    if (v >= neutral) return clamp(0.5 + 0.5 * ((v - neutral) / (max - neutral || 1)), 0.5, 1);
+    return clamp(0.5 - 0.5 * ((neutral - v) / (neutral - min || 1)), 0, 0.5);
+  };
+  return { pos: norm(f.value), neutralPos: neutral === undefined ? undefined : norm(neutral) };
 }
 
 function blockGroup(fs: FactSheet, b: FactBlock, opts: { offLabel?: string } = {}): SlideGroup {
   const facts = factById(fs);
   const cells: KnobCell[] = b.factIds.map((id) => {
     const f = facts.get(id)!;
-    return { label: f.label ?? "", value: f.display, factId: id, pos: knobPos(f, b.category) };
+    return { label: f.label ?? "", value: f.display, factId: id, ...knobPos(f, b.category) };
   });
   const nameFact = fs.facts.find((f) => f.id.startsWith("bn") && f.blockId === b.blockId);
   return {
@@ -72,7 +96,8 @@ function sundayBlockSlides(fs: FactSheet, copy: Copy): Omit<SlideSpec, "index" |
     const nCells = gs.reduce((n, b) => n + b.factIds.length, 0);
     out.push({
       kind: "block",
-      layout: nCells <= 12 ? "knobs" : "rows",
+      // Knobs first; renderSpecs falls back to rows if the dials don't fit.
+      layout: nCells <= 16 ? "knobs" : "rows",
       kicker: t("Amp + Cab"),
       title: t(gs.map((b) => b.name).join(" + ")),
       groups: gs.map((b) => blockGroup(fs, b)),
@@ -150,8 +175,7 @@ function closeSlide(fs: FactSheet): Omit<SlideSpec, "index" | "total" | "footer"
   const other = otherPlatformsLine(fs);
   if (other) lines.push(t(other));
   lines.push(t("Full settings: link in profile."));
-  lines.push(t(fs.disclosure));
-  return { kind: "close", kicker: t(fs.format === "sunday_sound" ? "Pass it on" : "Save it"), title: t(fs.cta), lines };
+  return { kind: "close", kicker: t(/^send\b/i.test(fs.cta) ? "Pass it on" : "Save it"), title: t(fs.cta), lines };
 }
 
 // ── New Tone: the song + its chain, laid out like the recipe page ───────────
@@ -174,6 +198,7 @@ function chainNodes(fs: FactSheet): ChainNode[] {
       color: b.tile?.color,
       iconSvg: b.tile?.iconSvg ?? "",
       off: !b.enabled,
+      knobs: blockGroup(fs, b).cells.map((c) => ({ label: c.label, pos: c.pos, fader: c.fader })),
     };
   });
 }
@@ -242,8 +267,8 @@ function knobSlides(fs: FactSheet, copy: Copy, maxSlides: number): Part[] {
     const cells = bs.reduce((n, b) => n + b.factIds.length, 0);
     out.push({
       kind: "block",
-      // Two cards of knob tiles fit up to 8 tiles; past that the chips layout keeps it on one slide.
-      layout: per === 2 && cells <= 8 ? "knobs" : "rows",
+      // Knobs (site-style dials) first; renderSpecs falls back to chips if they don't fit.
+      layout: per === 2 && cells <= 16 ? "knobs" : "rows",
       kicker: t("Per-block settings"),
       title: t("Every knob, broken out"),
       groups,
@@ -352,6 +377,6 @@ export function composeCaption(fs: FactSheet, copy: Copy): string {
   tail.push(fs.cta);
   const other = otherPlatformsLine(fs);
   tail.push(`${other ? other + " " : ""}Full settings: link in profile.`);
-  tail.push(fs.disclosure);
-  return [...parts, tail.join("\n"), fs.hashtags.slice(0, 5).map((h) => `#${h}`).join(" ")].join("\n\n");
+  const tags = fs.hashtags.slice(0, 5).map((h) => `#${h}`).join(" ");
+  return [...parts, tail.join("\n"), ...(tags ? [tags] : [])].join("\n\n");
 }

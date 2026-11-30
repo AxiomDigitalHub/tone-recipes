@@ -64,7 +64,8 @@ export function chainKindLabel(block: PreviewBlockData): string {
   if (/comp/.test(hay)) return "Comp";
   if (/volume|vol |pan/.test(hay)) return "Vol/Pan";
   if (/fuzz/.test(hay)) return "Fuzz";
-  if (/dist/.test(hay)) return "Dist";
+  // \b keeps "Distant room mic" (a reverb's original-gear note) from reading as distortion.
+  if (/\bdist\b|distortion/.test(hay)) return "Dist";
   if (/drive|screamer|808|overdrive|klon|bd-?2|blues|rat/.test(hay)) return "Drive";
   if (/delay|echo/.test(hay)) return "Delay";
   if (/reverb|hall|plate|spring|room/.test(hay)) return "Verb";
