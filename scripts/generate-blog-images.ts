@@ -174,6 +174,10 @@ const SUBJECT_OVERRIDES: Record<string, string> = {
     "a plain black floor footswitch unit with blank faceplate, one footswitch ring glowing red, low close angle on a dark wooden desk beside a laptop showing an audio waveform grid, no text, no logos",
   "delay-max-time-per-model-slow-tempo":
     "a plain small metal delay pedal with three blank knobs beside a plain matte black floor multi-effects unit with blank footswitches on a dark stage floor, one footswitch ring glowing red, low angle, light haze, smooth unmarked surfaces with no labels, logo, screen text, numbers, printing or lettering anywhere",
+  "speaker-level-di-cab-ir-capture-factor-out-power-amp":
+    "a plain unbranded tube guitar combo amp on a studio floor, a dynamic microphone on a short stand close to the speaker grille, a small plain metal box with two jacks wired between the amp and the cabinet by speaker cables, warm practical lamp light, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
+  "double-time-bpm-68-vs-136-worship-tempo-sync":
+    "a plain matte black floor multi-effects unit with blank footswitches on a church stage floor beside an open laptop whose screen shows only abstract colored grid lines and blocks, a pair of drumsticks resting nearby, soft stage light, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
   "how-great-is-our-god-chris-tomlin-guitar-tone-helix":
     "the body of a plain electric guitar on a stand, headstock out of frame, beside a plain black floor multi-effects unit with five blank footswitches on a carpeted church stage, empty chairs blurred behind, soft morning window light, no logos, no text, no numbers, no lettering",
   "capture-cab-ir-room-mic-export-length":

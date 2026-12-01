@@ -9142,3 +9142,135 @@ distance); the amp badge is gibberish lettering, no real brand.
 | AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
 | BA1 | double-time-bpm-worship-charts-68-vs-136-tempo-sync | Why Your Chart Says 136 and the Track Says 68: Double-Time BPM and Synced Effects | "song bpm double time delay," "68 or 136 bpm," "helix tempo sync wrong delay time" | fk-staff or Sean Nakamura | 4 — Modeler Masterclass | **Surfaced by R1.** Distinct from the 75-vs-148 6/8 post (that is a meter question; this is 4/4 counted two ways). **Gate 7 guard:** collect first-party listings where chart sources disagree by 2× (need at least three songs, fetched); table of what each synced note value becomes at both counts; which Helix/QC blocks follow tempo. Read `75-vs-148` post first — if it already covers 4/4 double-time, make this an update to it instead. |
 | BA2 | speaker-level-di-cab-ir-capture-factor-out-power-amp | Capturing a Cab IR Through a Tube Amp: What a Speaker-Level DI Removes | "cab ir capture tube amp," "mic + di ir capture," "reference ir cab-lab" | Sean Nakamura | 4 — Modeler Masterclass | **Surfaced by AZ2:** Fractal's Mic + DI method divides the mic signal by the amp's output. No post explains what that division does and doesn't remove (amp frequency response yes; speaker-impedance interaction is in both signals). **Gate 7 guard:** Fractal manual text (have), one more first-party source (Two Notes BlendIR or Cab-Lab docs — both 403 today, need a browser), and a worked REW version using a second input as reference. No listening claims. |
+
+---
+
+## Daily Run — 2026-12-01 (2 new posts + 1 refresh + 1 factual correction)
+
+### Posts published: speaker-level-di-cab-ir-capture-factor-out-power-amp, double-time-bpm-68-vs-136-worship-tempo-sync
+
+**Velocity:** `persona-velocity.ts` reported **4 posts in 7 days** (Nathan 2,
+Dev 1, Sean 1). BA2 → Sean (1 → 2). BA1 → fk-staff. Bars checked, quoted:
+Sean's "Vintage gear history/collecting / 'Tone is in the fingers'
+philosophical pieces / Live gigging logistics": an IR-capture signal-path
+question, clear. Collision checks: no double-time or speaker-level-di slug
+existed; the Firm Foundation post and the delay calculator cover 6/8 (×1.5
+miscount), not 4/4 ×2. AT3 still deferred.
+
+**BA1 slug/title changed from the queue.** Research found **no case where two
+first-party sources disagree by 2×**: MultiTracks and PraiseCharts agree
+wherever both publish a number. Every 2× pair is MultiTracks vs the
+algorithmic site songbpm.com. Title reframed to "Why a BPM Site Says 136 When
+Your Chart Says 68"; slug `double-time-bpm-68-vs-136-worship-tempo-sync`.
+
+**Gate 7 guards met** (research by sub-agents; fetched this run unless marked):
+- **BA1:** MultiTracks (A) vs songbpm.com (algorithmic, labelled as such):
+  King of Kings 68/136 (lengths 4:30/4:25), What a Beautiful Name 68/136
+  (songbpm length 3:58 vs 5:35 live — caveat stated), Battle Belongs 81/162,
+  Build My Life (Pat Barrett) 72/144, Living Hope 72/143, Goodness of God
+  63/126 (release may differ — caveat stated). PraiseCharts page JSON: King of
+  Kings 68, WABN live 67 (not shown on page). Ableton Live 12 manual (A):
+  detection "may show a tempo that is either twice as fast or half as slow",
+  ×2/÷2 buttons. MultiTracks help center (A): 6/8 "industry standard quarter
+  note BPM"; "Confirm that your BPM is accurate in the song details". Helix LT
+  manual (A): Tempo Select per snapshot/preset/global; 0.1 BPM resolution. QC
+  manual (A): Global vs Preset tempo mode. **Computed:** note-value table at
+  68 vs 136. **Gate 5:** expected scattered errors; all six doubles are clean
+  2× and all six are songs counted 63–81 BPM. **Not claimed:** Helix max BPM,
+  full Helix note-division list, "each tap = quarter note" (no Line 6 manual
+  read says so). Excluded as 6/8 per MultiTracks: Who You Say I Am, Graves
+  Into Gardens, O Come to the Altar.
+- **BA2:** Axe-Fx III Owner's Manual §14 (A, PDF, exact quotes): Mic Only
+  needs flat neutral power amp; Mic + DI "factors out" the power amp, "almost
+  any amp"; DI must be speaker-level, no cab emulation; wiring (OUT 2L/4L →
+  FX return, mic IN 2L, DI IN 2R, stereo); levels; preamp-distortion and
+  compression warnings; Ultra-Res/Full-Res 1.37 s; two sweeps ~5 s. Cab-Lab 4
+  manual (A): reference IR via RNDI. Blocks Guide (A): negative feedback
+  "follows speaker impedance curve"; "90+" impedance curves. X-Load LB-2
+  manual (A): Speaker Thru disconnects internal load, DI stays active; 8 Ω,
+  100 W; never into mic/instrument/line inputs. Torpedo Captor X manual (A):
+  reactive load, 100 W RMS; no reference-capture method. REW help (A): "Use
+  loopback as cal and timing reference", "Merge loopback response into IR",
+  20 dB cap re 1 kHz, limited-sweep artefact warning. **Inference, worded as
+  reasoning not as a quoted claim:** the DI records terminal voltage, so the
+  amp-speaker impedance interaction divides out — which is what a modeler
+  wants, since the amp model applies its own. **Computed:** watts → V RMS →
+  dBu table. **Gate 5:** expected the impedance interaction to be the
+  method's blind spot; the signal-path algebra says it cancels. **No listening
+  claims.** Not attempted: UA OX, Suhr, Boss Waza docs; Two Notes Captor X
+  product page 403; Fractal wiki 403.
+
+### SERP analysis
+
+| Post | Target query | Top results (standard search) | Gap our post fills | AI Overview? F&K cited? |
+|---|---|---|---|---|
+| double-time-bpm-68-vs-136-worship-tempo-sync | "song bpm double time delay 68 or 136 bpm helix tempo sync" | Line 6 KB tap-tempo article (two URLs), Line 6 forum threads (delay tempo between snapshots, note value vs ms, 6/8 tapping, MIDI clock), Apple Logic/MainStage delay docs, Spectrasonics "BPM delay x2", Sweetwater delay cheat sheet, KVR thread | Nobody explains where doubled worship tempos come from. Ours: six-song first-party vs algorithmic table, Ableton's documented detection error, 68/136 note-value table, snare check. | Not observable: search tool returns organic links only. |
+| speaker-level-di-cab-ir-capture-factor-out-power-amp | "mic + DI cab IR capture tube amp speaker level DI reference" | Fractal forum post, Premier Guitar IR explainers (several URLs), manualslib copy of the Axe-Fx III manual p.130, Neural Unity "DI capture + IR vs capture with cab" thread, SOS Cartmell, a ToneX IR-capture GitHub page, Captor product listing | The manual says what to wire, not what the division removes. Ours: per-method "what ends up in the IR" table, impedance-interaction argument, DI hardware rule (speaker thru), safety dBu table, REW loopback version. | Not observable. |
+| holy-forever-guitar-tone-helix (R1) | "holy forever guitar tone helix patch" | Worship Tutorials paid Helix/Fractal presets (Tomlin and Bethel versions), PraiseCharts Helix patches for other songs, MultiTracks preset packs, Nail The Mix | Still no free editorial guide. Ours now has the correct model, five-writer credit, a five-version key/BPM table and a map-matched snapshot layout. | Not observable. |
+
+### Refreshes
+
+| # | Slug | What changed | Why |
+|---|---|---|---|
+| R1 | holy-forever-guitar-tone-helix | **Factual correction + rewrite (debt #31, Holy Forever half).** (1) "Essex A30 Fawn Brt" (two models run together) → **Essex A30**; knob grid Mid/Presence → Drive/Bass/Treble/Cut/Ch Vol/Sag per `docs/HLX_EXEMPLAR_ANALYSIS.md`. (2) Writers "Tomlin with Brian and Jenn Johnson" → all five (Tomlin, Ingram, Wickham, B. Johnson, J. Johnson; CCLI 7201044 — PraiseCharts, Bethel, Wikipedia). (3) **Removed a human-testing claim** ("I built it that way first… in my headphones"). (4) New versions table (MultiTracks: Tomlin Db/72, Bethel F/72, CeCe Winans F/72, Christmas B/72, Yancy E/73) with dotted-eighth per version and capo moves. (5) Snapshots re-mapped to the MultiTracks map, which has **no bridge** — the climb is PC1·PC2·PC1·PC2 after C2; new Gate 5 moment. (6) Shazam's song-level electric credits named as credits only; rig-free. (7) QC + pedalboard section (Gate 10). (8) Visible correction note; "Not a Warm One" heading → "Not a Dark One". `updated: 2026-12-01`. Byline kept (Nathan). | A nonexistent model and a human-testing claim on a CCLI top-song guide. |
+| C1 | pod-go-worship-setup-snapshots-presets | **Factual correction (debt #31, second half):** "Essex A30 Fawn Brt" → Essex A30 (Start Here box + body), knob grid fixed (no Mid; Bass/Treble/Cut), note on the earlier name. `updated: 2026-12-01`. | Readers can't find a model that doesn't exist. **Debt #31 now closed.** |
+
+Also: inbound link from `capture-cab-ir-room-mic-export-length` to BA2 and
+from `what-a-beautiful-name-guitar-tone-helix` to BA1 (one sentence each; no
+`updated:` bump).
+
+**Gates (self-audit):**
+- **BA2** (Sean): self-references 1 ("I expected that to be the method's
+  blind spot"); signature phrases 0; Gate 6 clean; Gate 10: Axe-Fx III, REW
+  for any DAW, Helix, HX Stomp, QC, Iridium. Fractal's "completely separate
+  the speaker response" claim quoted and scoped (division explains the speaker
+  part; distortion removal attributed to swept-sine, not the DI).
+- **BA1** (fk-staff): editorial "we" ("we checked against their pages
+  today", "We expected…"); no first-person testing; Gate 6 clean; Gate 10:
+  Helix, QC, Playback/clock, pedalboard tap. Removed in self-audit: a claim
+  that songbpm's 82/86 readings for Raise a Hallelujah / Do It Again "aren't
+  doubled" (no first-party comparison); "usually half" → "often half".
+- **R1** (Nathan): self-references 1 (the new bridge expectation); first
+  person testing removed.
+- `validate-mdx.mts --changed --strict`: 6 files clean.
+
+**Image pipeline note:** overrides added for BA1 and BA2 (Flux 2 Pro, one
+render each, ≈ $0.11). BA2 rendered a combo amp on a desk with a condenser-
+style mic and a small metal box (gibberish badge "FISTEN", no real brand).
+BA1 rendered a black multi-effects unit on a rug beside a laptop with a
+colored grid and drumsticks (gibberish "ALTUREN" on the unit; laptop label
+gibberish). `image_alt` rewritten to match both.
+
+**Refresh debt carried forward** (items 1–18, 20–22, 24–30, 33–35, 37–40,
+42–46, 49–58 unchanged; **#31 done**):
+59. **NEW: WorshipTogether 403s everywhere** (curl, WebFetch, browser pane).
+    `what-a-beautiful-name-guitar-tone-helix` and the 11-24/11-27 logs cite
+    WorshipTogether values (WABN 68, Ten Thousand Reasons, How Great Is Our
+    God) that could not be re-checked today. Re-verify by hand.
+60. **NEW: Holy Forever Bethel album conflict.** MultiTracks files Bethel's
+    version under "Moments: Wait" (8:23); PraiseCharts, Bethel and Wikipedia
+    put it on *Come Up Here* (2023). R1 says "Bethel Music feat. Jenn Johnson"
+    without an album name. Resolve before naming one.
+61. **NEW: Helix note-division list + max BPM** unverified from a Line 6
+    manual (only "1/4", "dotted 1/8" examples found). BA1 hedges "on units
+    that offer the longer values"; several older posts state 1/4 dotted as a
+    Helix option. Confirm from the full Helix 3.x manual.
+62. **NEW: `goodness-of-god-guitar-tone-helix` uses "A30 Fawn Brt"** — a
+    real model name per `helix-cab-ir-pairings`, but the HLX exemplar doc only
+    lists A30 Fawn Nrm. Confirm the Brt variant exists in the Helix model list.
+
+### 2 New Topic Ideas (genuinely distinct questions, not keyword variants — per Gate 7 / Playbook §6)
+
+> Drained 2 (BA1, BA2), AT3 still deferred, added 2 — **queue now at 3.**
+> Bylines are best-fit proposals; the executing run re-checks velocity **and
+> quotes the never-assign bar it checked**, and verifies no colliding slug.
+>
+> **Rejected as re-slices:** (a) "Mic + DI capture in REW" — BA2's REW
+> section; (b) "King of Kings tempo 136" — BA1 table; (c) "Holy Forever
+> Bethel version Helix" — R1 versions table.
+
+| # | Slug | Title | Target queries | Writer | Pillar | AEO / non-commodity hook |
+|---|---|---|---|---|---|---|
+| AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
+| BB1 | king-of-kings-hillsong-guitar-tone-helix | King of Kings Guitar Tone on the Line 6 Helix (Hillsong Worship) | "king of kings guitar tone," "king of kings helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster | **Surfaced by BA1:** MultiTracks D/68/4/4/4:30 and PraiseCharts 68 already fetched. Derive a song-specific hook from its verified map — not tap, drone, 75-vs-148, version-drift, model-ceiling, capo-map, harmonic-rhythm, snapshot-ladder or double-time templates (link BA1 for tempo only). Rig-free unless an A/B source turns up. |
+| BB2 | reference-ir-cab-lab-power-amp-correction-after-capture | Fixing a Mic-Only Cab IR After the Fact: Reference IRs and Power-Amp Correction | "cab-lab reference ir," "remove power amp from ir," "ir captured through tube amp sounds boomy" | Dev Okonkwo | 4 — Modeler Masterclass | **Surfaced by BA2:** Cab-Lab 4's Ref IR Batch removes a power amp's coloration from IRs already captured, using a reference IR made with a speaker-level DI. **Gate 7 guard:** Cab-Lab manual procedure (have the PDF text), REW equivalent (divide two measurements — confirm REW's "Trace arithmetic" A/B wording on its help page), and the limits (a reference captured into a load box vs the real speaker gives a different answer — explain why). No listening claims. |

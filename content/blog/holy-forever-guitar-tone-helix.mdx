@@ -5,6 +5,7 @@ description: >-
   AC30 chime, a 625 ms dotted-eighth delay at 72 BPM, and a four-snapshot
   worship layout that keeps the anthem moving.
 date: '2026-07-17'
+updated: '2026-12-01'
 author: Nathan Cross
 author_slug: nathan-cross
 category: tone-recipes
@@ -29,35 +30,38 @@ takeaways:
     the ringing chord and the dotted-eighth delay grid, so keep the reverb
     around 30% and let the chime and the rhythm carry the room.
   - >-
-    The recording sits in Db at 72 BPM, which puts the dotted-eighth delay at
-    exactly 625 ms. Teams tap it too fast and turn the chorus busy; set it by
-    the number, not by feel.
+    MultiTracks lists Chris Tomlin's original in Db at 72 BPM in 4/4, and the
+    Bethel, CeCe Winans and Christmas versions at the same 72. The dotted-eighth
+    delay is 625 ms in every one of them; only the capo moves.
   - >-
-    The amp is a bright AC30 voice — on the Helix, the Essex A30 Fawn Brt into
-    the 2x12 Blue Bell (Alnico Blue) cab, the chime cab, not the warmer
-    Greenback used for softer worship tones.
+    The amp is a bright AC30 voice. On the Helix, the Essex A30 (the AC30 Top
+    Boost model) into the 2x12 Blue Bell cab, not the Greenback cab used for
+    softer worship tones.
+  - >-
+    The MultiTracks map of the original has no bridge. The climb is a
+    pre-chorus pair played twice in a row, so the drive snapshot goes there, not
+    on a bridge that isn't in the song.
   - >-
     Unlike a lot of Bethel-lineage tones, a Klon-style boost belongs here — a
     Minotaur nearly always on through the choruses gives the anthem its lift
     without a full distortion.
   - >-
-    Four snapshots — Pad, Clean, Drive, and a big Lead for the "Holy forever"
-    tag — cover the whole song, with trails on so the delay and reverb never cut
+    Four snapshots (Pad, Clean, Drive, and Lead for the last choruses and tag)
+    cover the whole map, with trails on so the delay and reverb never cut
     between sections.
 faq:
   - q: 'What key and tempo is Holy Forever, and what delay time does that give?'
     a: >-
-      The Chris Tomlin / Bethel recording is in Db at 72 BPM in 4/4. A
-      dotted-eighth delay at 72 BPM is (60000 / 72) × 0.75, which lands at
-      exactly 625 ms. A straight quarter note is 833 ms. Most teams that
-      struggle with the part have the delay set too fast — dial 625 ms and the
-      choruses lock in.
+      Chris Tomlin's original, from the 2022 album Always, is in Db at 72 BPM in
+      4/4 according to MultiTracks and PraiseCharts. Bethel's version with Jenn
+      Johnson is in F, also at 72. A dotted-eighth delay at 72 BPM is
+      (60000 / 72) × 0.75, exactly 625 ms; a quarter note is 833 ms.
   - q: What amp and cab give the Holy Forever guitar tone on the Helix?
     a: >-
-      A bright AC30 chime. On the Helix, use the Essex A30 Fawn Brt amp into the
-      2x12 Blue Bell (Alnico Blue) cab — the same chime cab behind Way Maker and
-      What a Beautiful Name, not the darker Greenback cab used for wash-forward
-      tones like Goodness of God. Set the cab high cut around 7.5–8 kHz, then
+      A bright AC30 chime. On the Helix, use the Essex A30 amp (the AC30 Top
+      Boost model) into the 2x12 Blue Bell cab, the same chime cab behind Way
+      Maker, not the darker Greenback cab used for wash-forward tones like
+      Goodness of God. Set the cab high cut around 7.5–8 kHz, then
       pull it down if the top end turns harsh through the PA.
   - q: How much reverb should be on the Holy Forever tone?
     a: >-
@@ -72,16 +76,25 @@ faq:
       Holy Forever wants a Klon-style boost — on the Helix, a Minotaur — nearly
       always on through the choruses for the anthemic lift, with a mid-pushing
       overdrive stacked on top only for the final "Holy forever" tag.
+  - q: Who wrote Holy Forever, and who played guitar on it?
+    a: >-
+      Chris Tomlin, Jason Ingram, Phil Wickham, Brian Johnson and Jenn Johnson
+      (CCLI 7201044). Song-level credits on Shazam list Taylor Johnson, Daniel
+      Carson and Courtlan Clement on electric guitar for Tomlin's recording, but
+      no source documents their rigs, so this build is a fitting sound, not a
+      copy of one.
   - q: Can I build this tone on an HX Stomp?
     a: >-
       Yes. Collapse to six blocks: Volume Pedal, Deluxe Comp, Minotaur, Essex
-      A30 Fawn Brt with the Blue Bell cab, a dotted-eighth delay at 625 ms, and
+      A30 with the Blue Bell cab, a dotted-eighth delay at 625 ms, and
       a hall or shimmer reverb. Run three snapshots — Pad, Clean, and Lead — and
       set the single boost hot enough to carry the big tag on its own.
 ---
 
 > **Start Here: The Holy Forever Tone in Five Blocks:**
-> 1. Amp: **Essex A30 Fawn Brt** into a **2x12 Blue Bell** cab, for the bright AC30 chime
+> *Updated 1 December 2026: corrected the amp model name (earlier versions said "Essex A30 Fawn Brt", which is not a Helix model) and its controls, completed the writer credits, and re-mapped the snapshots to the MultiTracks song map.*
+
+> 1. Amp: **Essex A30** into a **2x12 Blue Bell** cab, for the bright AC30 chime
 > 2. Compressor: **Deluxe Comp**, always on, evens the swells and the strummed eighths
 > 3. Boost/Drive: **Minotaur** (Klon-style) nearly always on; **Teemah** stacked for the tag
 > 4. Delay: dotted eighth at 72 BPM (**625 ms**), repeats moderately dark, mix ~25%
@@ -93,20 +106,37 @@ faq:
 
 There are two ways a worship guitar part gets big, and Holy Forever picks the harder one. It can be big the way an ambient pad is big: reverb everywhere, notes swelled in until the guitar is more weather than instrument. Or it can be big the way an anthem is big: a chord that rings, a delay that keeps time with the room, and a lead line that arrives when the whole congregation is already singing the title back at you. Holy Forever is the second kind, and if you build it like the first, you get a tone that sounds enormous alone and disappears the moment a hundred people start singing.
 
-That distinction drives every setting below. This walkthrough builds the sound from an empty [Helix](/platforms/helix) preset, grounded in the song itself: Db, 72 BPM, a slow 4/4 adoration anthem written by Chris Tomlin with Brian and Jenn Johnson. Every block name is exact and ports to Helix Floor, LT, HX Stomp, and Native. It is a build-this-sound guide, not a claim about one session player's exact rig. The goal is the tone on the record and, more to the point, the tone your team needs on Sunday.
+That distinction drives every setting below. This walkthrough builds the sound from an empty [Helix](/platforms/helix) preset, grounded in the song itself: Db, 72 BPM, a slow 4/4 anthem written by Chris Tomlin, Jason Ingram, Phil Wickham, Brian Johnson and Jenn Johnson, and released on Tomlin's *Always* in 2022. Every block name is exact and ports to Helix Floor, LT, HX Stomp, and Native. It is a build-this-sound guide, not a claim about anyone's rig. Shazam's song credits list Taylor Johnson, Daniel Carson and Courtlan Clement on electric guitar for Tomlin's recording; nobody has published what they played through. The goal is the tone your team needs on Sunday.
 
-## The Amp: A Bright AC30, Not a Warm One
+## Which Version Is Your Team Playing?
 
-Holy Forever chimes. Where a wash-forward tone wants the top rolled off, this one wants the top left on. The ringing high end is what makes a slow whole-note chord feel like light coming through a window. On the Helix that is the **Essex A30 Fawn Brt** into the bright **2x12 Blue Bell** (Alnico Blue) cab. That is the same chime cab behind [Way Maker](/blog/way-maker-guitar-tone-helix), and it is deliberately the opposite choice from the Greenback cab that gives [Goodness of God](/blog/goodness-of-god-guitar-tone-helix) its wool. If you want to understand why one speaker moves the tone this far, the [Blue-versus-Greenback breakdown](/blog/alnico-blue-vs-greenback-ac30-worship) is the whole story in one post.
+MultiTracks lists a lot of versions, and the useful news is that almost all of them share a tempo:
 
-<SettingsGrid title="Amp" subtitle="Essex A30 Fawn Brt">
+| Version (MultiTracks) | Key | BPM | Length | Dotted eighth |
+|---|---|---|---|---|
+| Chris Tomlin, *Always* (original) | Db | 72 | 5:10 | 625 ms |
+| Bethel Music feat. Jenn Johnson | F | 72 | 8:23 | 625 ms |
+| CeCe Winans | F | 72 | 9:42 | 625 ms |
+| Chris Tomlin, Christmas Songs of Worship | B | 72 | 5:52 | 625 ms |
+| Yancy | E | 73 | 5:09 | 616 ms |
+
+So the delay settings below carry across versions untouched; only the capo changes (capo 1 with C shapes for Db, open or capo 3 with D shapes for F). What does change is the map. The Bethel and CeCe Winans versions run much longer, and the CeCe Winans map adds bridge sections the original doesn't have. The snapshots below follow the original.
+
+## The Amp: A Bright AC30, Not a Dark One
+
+Holy Forever chimes. Where a wash-forward tone wants the top rolled off, this one wants the top left on. The ringing high end is what makes a slow whole-note chord feel like light coming through a window. On the Helix that is the **Essex A30**, the AC30 Top Boost model, into the bright **2x12 Blue Bell** cab. That is the same chime cab behind [Way Maker](/blog/way-maker-guitar-tone-helix), and it is deliberately the opposite choice from the Greenback cab that gives [Goodness of God](/blog/goodness-of-god-guitar-tone-helix) its wool. If you want to understand why one speaker moves the tone this far, the [Blue-versus-Greenback breakdown](/blog/alnico-blue-vs-greenback-ac30-worship) is the whole story in one post.
+
+
+<SettingsGrid title="Amp" subtitle="Essex A30">
   <Knob name="Drive" value={4.5} />
-  <Knob name="Bass" value={4.5} />
-  <Knob name="Mid" value={5.5} />
-  <Knob name="Treble" value={6} />
-  <Knob name="Presence" value={5.5} />
-  <Knob name="Sag" value={4} />
+  <Knob name="Bass" value={5} />
+  <Knob name="Treble" value={6.5} />
+  <Knob name="Cut" value={5} />
+  <Knob name="Ch Vol" value={7} />
+  <Knob name="Sag" value={5} />
 </SettingsGrid>
+
+There is no Mid knob on this model. Its tone controls are Bass, Treble and Cut, as on the real Top Boost, so the chime is shaped by Treble and Cut against each other rather than by a mid scoop.
 
 On the cab, set the low cut near 90 Hz and the **high cut around 7.5–8 kHz**. That is brighter than most worship patches, on purpose, but bright is where this tone can turn on you. Through a dark room it sings; through a bright PA it can arrive as an ice pick in the 3 kHz range. If that happens, do not re-voice the whole amp. Pull the cab high cut down toward 7 kHz first. That single move is the fix, and it is covered in depth in [why your worship tone turns harsh through the PA](/blog/worship-guitar-harsh-through-pa-quick-fix).
 
@@ -114,7 +144,7 @@ On the cab, set the low cut near 90 Hz and the **high cut around 7.5–8 kHz**. 
 
 The delay is where Holy Forever either locks in or falls apart. The recording runs at **72 BPM**, and the part rides a dotted-eighth delay. The math is the standard worship formula, `(60000 / BPM) × 0.75`, which at 72 BPM gives **exactly 625 ms**. Not "around 600." 625.
 
-I expected this song to want the same reverb-drenched treatment as the softer Bethel tones: reverb up past 40%, delay tucked underneath. That build sounds gorgeous alone and turns to soup the second a band is underneath it. What makes the chorus feel like it is moving is the dotted-eighth grid: those evenly spaced repeats are the pulse the congregation leans on. Bury them under reverb and the anthem stops walking forward. So the delay comes up and the reverb comes down.
+What makes the chorus feel like it is moving is the dotted-eighth grid: those evenly spaced repeats are the pulse the congregation leans on. Bury them under reverb and the anthem stops walking forward. So the delay comes up and the reverb comes down.
 
 | Parameter | Setting | Why |
 |---|---|---|
@@ -137,21 +167,25 @@ A lot of Bethel-lineage tones stay clean and let the reverb do everything. Holy 
 
 For the final tag (the repeated "Holy forever" that lands when the whole room is singing), stack a **Teemah** (mid-pushing overdrive, Gain 4.5, Tone 6, Level 6) on top of the Minotaur. Two stages of gentle drive, not one loud one, so a lead line sings over a full band without turning into a rock tone. Keep a **Deluxe Comp** (Threshold −30, Ratio 4, Mix 60%) always on ahead of the drives so the swelled chords and the strummed eighths bloom at the same level.
 
-## Verse, Chorus, Tag: The Snapshot Layout
+## The Snapshot Layout, From the Song Map
 
-Holy Forever is a slow climb: reflective verses, choruses that open into the title, and a final tag that is the emotional peak of most services that use it. Four snapshots cover it:
+I expected the build to happen in a bridge, because that's where most anthems put it. MultiTracks' map of the original has no section called Bridge at all:
 
-| Snapshot | Song moment | Drives | Delay mix | Reverb mix |
+Intro · V1 · PC1 · PC2 · C1 · V2 · Tag · C1 · C2 · **PC1 · PC2 · PC1 · PC2** · C1 · C2 · Tag · Ending
+
+The climb is the pre-chorus pair played twice back to back, straight after the second chorus. That run is where the song gets bigger, and it is where the drive snapshot belongs. A layout that waits for a bridge never switches. Four snapshots cover the map:
+
+| Snapshot | Map sections | Drives | Delay mix | Reverb mix |
 |---|---|---|---|---|
-| 1: Pad | Intro, verses | Off | 18% | 34% |
-| 2: Clean | Chorus 1, pre-tag | Minotaur on | 25% | 30% |
-| 3: Drive | Big choruses | Minotaur on | 28% | 28% |
-| 4: Lead | "Holy forever" tag | Minotaur + Teemah | 30% | 26% |
+| 1: Pad | Intro, V1, V2 | Off | 18% | 34% |
+| 2: Clean | First PC1–PC2, first C1, first Tag, C1–C2 | Minotaur on | 25% | 30% |
+| 3: Drive | The double pre-chorus run | Minotaur on, harder pick | 28% | 28% |
+| 4: Lead | Last C1–C2, final Tag, Ending | Minotaur + Teemah | 30% | 26% |
 
 - **Snapshot 1: Pad.** Volume-swell territory. Drives off, delay tucked low, reverb at its highest so the quiet opening has air. Swell the chords in; a picked attack here breaks the spell.
-- **Snapshot 2: Clean.** The first chorus opens up. The Minotaur comes on for weight, the delay mix rises so the dotted eighth starts driving the part, and the reverb steps back because the band is now filling the space.
-- **Snapshot 3: Drive.** The big repeated choruses. Same blocks, pushed. Strummed eighths ring and the delay grid is the engine.
-- **Snapshot 4: Lead.** The tag. Both drives on for a singing lead, delay up a touch, and notice the reverb goes *down* as the song gets bigger. A long tail smears a melodic line; the moment is already huge because the room is singing, so the reverb only keeps the lead from sounding dry.
+- **Snapshot 2: Clean.** The first pre-chorus and chorus open up. The Minotaur comes on for weight, the delay mix rises so the dotted eighth starts driving the part, and the reverb steps back because the band is now filling the space.
+- **Snapshot 3: Drive.** The four pre-chorus passes in a row. Same blocks, pushed. Strummed eighths ring and the delay grid is the engine. Switch on the first PC1 of the run, not halfway through it.
+- **Snapshot 4: Lead.** The last choruses and the tag. Both drives on for a singing lead, delay up a touch, and notice the reverb goes *down* as the song gets bigger. A long tail smears a melodic line; the moment is already huge because the room is singing, so the reverb only keeps the lead from sounding dry.
 
 Turn **trails on** so the delay and reverb tails carry across every snapshot change. The wash should never audibly cut between sections. That seam is the fastest way to remind a congregation there is a guy with a pedalboard up there.
 
@@ -161,7 +195,11 @@ Put a **Volume Pedal** block first in the chain on EXP 1. In the verses, heel ba
 
 ## On an HX Stomp
 
-Collapse to six blocks: Volume Pedal · Deluxe Comp · Minotaur · Essex A30 Fawn Brt (Blue Bell cab) · dotted-eighth delay (625 ms) · hall or shimmer reverb, across three snapshots: Pad, Clean, Lead. You lose the two-stage tag drive, so set the Minotaur hot enough to carry the final "Holy forever" on its own, and let the volume pedal handle the dynamics between sections.
+Collapse to six blocks: Volume Pedal · Deluxe Comp · Minotaur · Essex A30 (Blue Bell cab) · dotted-eighth delay (625 ms) · hall or shimmer reverb, across three snapshots: Pad, Clean, Lead. You lose the two-stage tag drive, so set the Minotaur hot enough to carry the final "Holy forever" on its own, and let the volume pedal handle the dynamics between sections.
+
+## On a Quad Cortex or a Pedalboard
+
+The recipe isn't Helix-specific. On a **Quad Cortex**, use an AC30-family amp model or a capture of a Top Boost AC30 at the edge of breakup, a 2x12 Alnico Blue-style cab, a Klon-style boost before the amp, and a digital delay set to 625 ms (or 1/8 dotted with the scene tempo at 72). The same four scenes map onto the same sections. On a **pedalboard**, a Vox-style amp or a clean amp with an AC30-voiced drive does the chime; put a Klon-style boost ahead of it, a compressor first, a delay with tap or a preset at 625 ms, and a hall reverb last. Without snapshots, the double pre-chorus is a two-switch move: boost harder, delay mix up.
 
 If you would rather run one preset for the whole service than a patch per song, the [four-snapshot Sunday morning system](/blog/helix-worship-snapshots-sunday-morning) is this same architecture generalized. Holy Forever lives almost entirely in its Pad and Lead snapshots.
 

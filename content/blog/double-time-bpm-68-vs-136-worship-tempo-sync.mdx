@@ -1,0 +1,149 @@
+---
+title: >-
+  Why a BPM Site Says 136 When Your Chart Says 68: Double-Time Tempos and Synced
+  Delays
+seo_title: 'BPM Site Says 136, Chart Says 68: Double-Time Tempo Fix'
+description: >-
+  Six worship songs where BPM sites list double the chart tempo, what storing
+  136 instead of 68 does to synced delays, and a snare check to settle it.
+date: '2026-12-01'
+author_slug: fk-staff
+category: modeler-masterclass
+tags:
+  - tempo
+  - tap-tempo
+  - dotted-eighth-delay
+  - worship
+  - helix
+  - quad-cortex
+  - multitracks
+  - ableton-live
+image: /images/blog/double-time-bpm-68-vs-136-worship-tempo-sync.jpg
+image_alt: >-
+  A black multi-effects unit with lit footswitch rings on a rug beside a laptop showing a colored tempo grid and a pair of drumsticks
+takeaways:
+  - >-
+    For six popular 4/4 worship songs, MultiTracks lists between 63 and 81 BPM
+    and the algorithmic site songbpm.com lists exactly or almost exactly double:
+    King of Kings 68 vs 136, Battle Belongs 81 vs 162, Build My Life 72 vs 144.
+  - >-
+    Ableton's own manual says its tempo detection may show "twice as fast or
+    half as slow" and gives ×2 and ÷2 buttons to fix it. A doubled number is a
+    counting error, not a different arrangement.
+  - >-
+    Store 136 instead of 68 and every synced note value comes out at half its
+    length: the 662 ms dotted eighth becomes 331 ms, and a 1/8 tremolo pulses
+    twice as fast.
+  - >-
+    The fix is to store the chart tempo. If you must keep the doubled number,
+    pick the note value twice as long on every synced block: 1/4 dotted for the
+    dotted eighth, 1/4 for the eighth.
+  - >-
+    To check by ear, count along with the snare. In a 4/4 ballad the backbeat
+    should land on 2 and 4; if it lands only on 3, you are counting double.
+faq:
+  - q: Is What a Beautiful Name 68 or 136 BPM?
+    a: >-
+      68 BPM in 4/4, according to MultiTracks. The 136 figure comes from
+      songbpm.com, an algorithmic tempo site, and is the same tempo counted in
+      eighth notes. Store 68 on a modeler or click track.
+  - q: Why do BPM websites list double the tempo of worship songs?
+    a: >-
+      Their numbers come from automatic tempo detection, which often locks onto
+      the eighth-note pulse of a slow song. Ableton's manual says its own
+      detection may show a tempo "twice as fast or half as slow" than the real
+      one. Every doubled case we checked was a song MultiTracks counts between
+      63 and 81 BPM.
+  - q: What happens to my dotted-eighth delay if I set 136 instead of 68?
+    a: >-
+      It gets half as long. A dotted eighth is 662 ms at 68 BPM and 331 ms at
+      136. The repeats still land on the grid, but on a dotted sixteenth, which
+      sounds like a fast gallop instead of the wide worship delay.
+  - q: Can I keep a doubled tempo and fix it with note values?
+    a: >-
+      Yes. At double tempo, every note value one step longer gives the original
+      time: 1/4 dotted at 136 equals 1/8 dotted at 68, and 1/4 at 136 equals 1/8
+      at 68. It has to be done on every synced block, including modulation, so
+      storing the chart tempo is simpler.
+  - q: How do I tell by ear whether a song is 68 or 136?
+    a: >-
+      Count four beats along with the drums. In a 4/4 worship ballad the snare
+      normally hits on 2 and 4. If your count puts the snare only on 3, every
+      beat you are counting is an eighth note and your tempo is double.
+  - q: Does MultiTracks Playback send the doubled tempo over MIDI clock?
+    a: >-
+      A clock follows the tempo stored for the song, and MultiTracks' own
+      listings are the counted tempos (68 for What a Beautiful Name). Problems
+      start when someone types in a number from a BPM site. MultiTracks' help
+      center tells users to confirm the BPM against the song details on
+      MultiTracks.com.
+---
+
+Search a slow worship song's tempo and there is a decent chance one result says 68 and another says 136. Neither is a different arrangement. They are the same song counted two ways, and the number that ends up in your modeler decides whether a tempo-synced dotted eighth is the wide, walking delay the song needs or a fast gallop at half the length.
+
+Here is where the doubled numbers come from, for six songs we checked against their pages today:
+
+| Song | MultiTracks (time sig 4/4) | songbpm.com | Ratio |
+|---|---|---|---|
+| King of Kings (Hillsong Worship) | 68 | 136 | 2.0 |
+| What a Beautiful Name (Hillsong Worship) | 68 | 136 | 2.0 |
+| Battle Belongs (Phil Wickham) | 81 | 162 | 2.0 |
+| Build My Life (Pat Barrett) | 72 | 144 | 2.0 |
+| Living Hope (Phil Wickham) | 72 | 143 | 1.99 |
+| Goodness of God (Bethel Music) | 63 | 126 | 2.0 |
+
+PraiseCharts agrees with MultiTracks where it publishes a number (68 for King of Kings, 67 for the live What a Beautiful Name). Two caveats on matching: songbpm's What a Beautiful Name entry runs 3:58 against the 5:35 live recording MultiTracks lists, and its Goodness of God entry is a live recording that may not be the same release. King of Kings is the cleanest case, with lengths of 4:25 and 4:30.
+
+## The Doubling Is a Detection Error
+
+songbpm.com's numbers come from automatic analysis, not from someone counting the song. Automatic tempo detection has a known failure, and Ableton documents it in its own manual: the BPM field "may show a tempo that is either twice as fast or half as slow", and Live gives you ×2 and ÷2 buttons to correct it.
+
+We expected the doubled numbers to be scattered errors: a 136 here, a 101 there. They aren't. All six land at almost exactly twice the counted tempo, and all six are songs MultiTracks counts between 63 and 81 BPM. A slow ballad has a steady eighth-note pulse in the hi-hat or the strummed guitar, and that pulse is the strongest regular event an algorithm can find. The slower the song, the more likely the eighth note wins.
+
+So the rule for sourcing a tempo is simple: use a number a person counted. MultiTracks, PraiseCharts, the publisher's chart, or your own count against the record. Treat BPM sites, DAW auto-detect and phone apps as a starting point that may need halving.
+
+## What 136 Does to Every Synced Block
+
+Store 136 and every tempo-synced note value is computed from a quarter note of 441 ms instead of 882 ms. Nothing sounds broken. Everything is just half as long:
+
+| Note value | At 68 BPM | At 136 BPM | What 136 gives you, in the song's terms |
+|---|---|---|---|
+| 1/2 | 1,765 ms | 882 ms | A quarter note |
+| 1/4 dotted | 1,324 ms | 662 ms | A dotted eighth |
+| 1/4 | 882 ms | 441 ms | An eighth note |
+| 1/8 dotted | 662 ms | 331 ms | A dotted sixteenth |
+| 1/8 | 441 ms | 221 ms | A sixteenth note |
+
+Every value is 60,000 ÷ BPM × note length in beats, rounded to the millisecond. The worship default, a dotted eighth, lands at 331 ms. Those repeats are still on the grid, which is why the mistake survives rehearsal: under steady picking it reads as a busy gallop rather than as an error. Our [What a Beautiful Name build](/blog/what-a-beautiful-name-guitar-tone-helix) uses exactly that 331 ms as a deliberate choice; the problem is getting it by accident on a song that wants 662.
+
+Modulation follows the same rule. A tremolo or chorus synced to 1/8 at 136 runs at a sixteenth-note rate. Anything set in milliseconds instead of a note value is unaffected, which is how a rig ends up with one delay at the right time and another at half.
+
+## Two Ways to Fix It
+
+**Store the counted tempo.** On a Helix, set the preset or snapshot tempo to 68. The Helix LT manual describes a Tempo Select setting that stores the tempo per snapshot, per preset, or globally; per preset is what you want for a song-per-preset setup. On a Quad Cortex, set Tempo to Preset Mode so the value is stored with the preset, then enter 68. Then set the note values as the song asks.
+
+**Or keep the doubled number and move every note value one step longer.** At 136, 1/4 dotted gives the 662 ms dotted eighth, 1/4 gives the eighth note, and 1/2 gives the quarter. This works only if you change every synced block, and only on units that offer the longer values. It also leaves the next person who opens the preset with a tempo that doesn't match the chart. Storing 68 is less to remember.
+
+One limit applies whichever way you go. The time a note value asks for doesn't change, so a 1/2 note at 68 still needs 1,765 ms. Plenty of delay models can't produce that, and Line 6 says the Helix then picks the closest value in tempo and in range, often half. The [slow-tempo delay limits post](/blog/delay-max-time-per-model-slow-tempo) has the floor for each model.
+
+## The Snare Check
+
+When you only have a recording and two conflicting numbers, count it.
+
+1. Start the song and count "1, 2, 3, 4" at the speed you think is right.
+2. Listen for the snare. In a 4/4 worship ballad it normally lands on 2 and 4.
+3. If it lands on 2 and 4, your count is the tempo. If it lands only on 3, you are counting eighth notes; halve the number.
+
+The rule is a convention, not a law: some songs keep the snare off until the last chorus, or play half-time on purpose in one section. Check the full-band section, not the intro.
+
+## Clock and Click Tracks
+
+If a click or tracks system sends MIDI clock, the modeler follows whatever number the song has there. MultiTracks' listings are the counted tempos, so a song loaded from MultiTracks at 68 clocks the Helix at 68. The trouble starts when someone types a number into the song details from a BPM site. MultiTracks' help center, in its article on click tracks, tells users to "confirm that your BPM is accurate in the song details on MultiTracks.com". Our [Helix MIDI clock guide](/blog/helix-midi-clock-playback-click-worship) covers the setup.
+
+That same help article deals with a related trap that isn't doubling. In 6/8, Playback counts tempo "using the industry standard quarter note BPM", so 6/8 songs have a third way to be miscounted, by a factor of 1.5. That one is worked through in our [Firm Foundation build](/blog/firm-foundation-cody-carnes-guitar-tone-helix) and the [6/8 section of the delay calculator](/blog/delay-time-bpm-calculator).
+
+## On a Pedalboard
+
+A pedal delay with tap tempo has no stored number to get wrong, so the same mistake happens at the footswitch. Tap along with the hi-hat in a slow song and you will tap eighth notes, and a delay set to a dotted-eighth subdivision will give you the 331 ms gallop. Tap with the snare's beat count from the check above, or set the delay in milliseconds from the table and skip tapping for that song; the [no-tap dotted-eighth guide](/blog/dotted-eighth-delay-no-tap-tempo) has the method.
+
+For any song already in your set, the fastest audit is to open each preset, read the stored tempo, and compare it with the chart. Anything above about 120 on a song the band calls a ballad deserves the snare check.

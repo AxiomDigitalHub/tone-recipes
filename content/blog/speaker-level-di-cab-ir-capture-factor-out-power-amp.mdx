@@ -1,0 +1,172 @@
+---
+title: 'Capturing a Cab IR Through a Tube Amp: What a Speaker-Level DI Removes'
+seo_title: 'Cab IR Capture Through a Tube Amp: Mic + DI Explained'
+description: >-
+  Mic + DI cab IR capture divides the mic by the amp's speaker-terminal signal.
+  What that removes, what it keeps, the wiring, and the REW version.
+date: '2026-12-01'
+author_slug: sean-nakamura
+category: modeler-masterclass
+tags:
+  - impulse-response
+  - ir-capture
+  - axe-fx-iii
+  - cab-lab
+  - room-eq-wizard
+  - load-box
+  - speaker-impedance
+  - helix
+  - quad-cortex
+image: /images/blog/speaker-level-di-cab-ir-capture-factor-out-power-amp.jpg
+image_alt: >-
+  A tube guitar combo amp on a desk with a microphone on a short stand in front of it and a small metal box with cables running between them
+takeaways:
+  - >-
+    A Mic + DI capture divides the microphone signal by the voltage at the amp's
+    speaker terminals. Everything upstream of those terminals cancels, including
+    the tube amp's tone and its reaction to the speaker's impedance.
+  - >-
+    The result describes the speaker, cab, mic, preamp and room only, which is
+    the same thing a flat solid-state power amp gives you with a mic-only
+    capture. Fractal's Axe-Fx III manual says the method lets "almost any amp"
+    be used.
+  - >-
+    A mic-only IR captured through a tube guitar amp keeps that amp's response
+    into the speaker. Load it after an amp model that simulates speaker
+    impedance and the resonance gets applied twice.
+  - >-
+    The DI has to tap the amp while the real speaker is connected. Fractal's
+    X-Load LB-2 does this through its Speaker Thru jack, which disconnects the
+    internal load; a load box with no speaker connected leaves nothing for the
+    mic to capture.
+  - >-
+    In REW, put the DI on the loopback input and use "Use loopback as cal and
+    timing reference". REW caps that correction at 20 dB relative to 1 kHz, so
+    sweep full range and keep the amp clean.
+faq:
+  - q: What does the DI do in a Mic + DI cab IR capture?
+    a: >-
+      It records the voltage the amp puts across the speaker. Dividing the mic
+      recording by that signal removes everything that happened before the
+      speaker terminals: the interface output, the amp's EQ and the power amp's
+      frequency response. What is left is the speaker, cab, mic, preamp and
+      room.
+  - q: >-
+      Does Mic + DI remove the interaction between the tube amp and the speaker
+      impedance?
+    a: >-
+      Yes, as long as the DI taps the amp while the real speaker is connected.
+      That interaction shows up as a change in the voltage at the speaker
+      terminals, and the DI records that voltage, so it divides out. That is the
+      right result for a modeler, whose amp models apply their own power amp
+      response.
+  - q: Can I capture a cab IR with a tube amp and just a mic?
+    a: >-
+      You can, but Fractal's Axe-Fx III manual says a mic-only IR includes
+      whatever coloration the power amp adds, and asks for a flat, neutral,
+      full-range power amp for that method. A tube guitar amp is neither, so its
+      tone and its speaker interaction end up baked into the IR.
+  - q: What DI box do I need for Mic + DI IR capture?
+    a: >-
+      One made for speaker-level signals with no cabinet emulation, per
+      Fractal's manual, and with a speaker through-jack so the real cab stays
+      connected. Fractal names its own X-Load LB-2; Cab-Lab's manual names the
+      Rupert Neve Designs RNDI for making reference IRs. An amp's own DI output
+      also works if it is not speaker-emulated.
+  - q: Can I do Mic + DI capture without an Axe-Fx III?
+    a: >-
+      Yes, in Room EQ Wizard. Feed the DI's line output to the input REW uses as
+      its loopback reference and choose "Use loopback as cal and timing
+      reference". REW subtracts the loopback path's frequency response from the
+      measurement, which is the same division, up to a 20 dB limit.
+  - q: Is it safe to plug a speaker output into an audio interface?
+    a: >-
+      No. Even 10 watts into 8 ohms is about 8.9 volts RMS, around +21 dBu,
+      before you count the risk of running a tube amp without a load. Always go
+      through a speaker-level DI with the speaker or a load connected, and never
+      patch a speaker output or thru jack into a mic, instrument or line input.
+---
+
+A cab impulse response (IR) is supposed to describe the speaker, the cabinet and the microphone. The awkward part of capturing one is that something has to drive the speaker, and whatever drives it ends up in the measurement too. Fractal Audio's Axe-Fx III manual offers two ways round that: use a flat, neutral power amp, or record a speaker-level DI alongside the mic so the amp can be "factored out". The second method lets you capture through the tube amp you already own. This post works through what that division actually removes, because the answer is a bit better than it first looks.
+
+| Capture method | What ends up in the IR |
+|---|---|
+| Mic only, flat solid-state power amp | Speaker, cab, mic, mic preamp, room |
+| Mic only, tube guitar amp | All of the above, plus the amp's EQ and its response into that speaker's impedance |
+| Mic + DI, any amp (real speaker connected) | Speaker, cab, mic, mic preamp, room |
+| Mic + DI with a load box and no speaker | Nothing useful: the speaker never moves |
+
+## What the DI Records
+
+Follow the sweep. It leaves the interface, goes through the amp, and arrives at the speaker terminals as a voltage. From there the speaker turns voltage into air pressure, the cab and room shape it, and the mic and preamp turn it back into a signal.
+
+The mic recording is the product of two stages: everything up to the speaker terminals, and everything after them. A speaker-level DI on those terminals records the first stage on its own. Divide one recording by the other and the first stage cancels. That division is the whole method.
+
+Fractal's manual describes the wiring in exactly those terms. The amp's speaker output goes into the DI's speaker input, the DI's speaker out goes on to the cab, the mic goes to Input 2 Left and the DI's line output to Input 2 Right, with Input 2 set to stereo. The sweep comes from Output 2 or 4 into the amp's effects return, or its guitar input if there is no return, with the amp "as clean a setting as possible".
+
+## The Impedance Question
+
+The obvious objection: a tube power amp doesn't deliver a flat voltage into a guitar speaker. Fractal's own Blocks Guide describes how low negative feedback gives a response that "follows speaker impedance curve", with emphasized bass and treble resonance, and its Speaker page talks about the impedance curve "influencing how the power amp reacts at different frequencies". The amp and speaker are a coupled system. Surely the DI can't separate them?
+
+I expected that to be the method's blind spot: the DI would cancel the amp's EQ but leave the impedance interaction in the IR. Working through the signal path says otherwise. The interaction shows up as the amp putting more or less voltage across the speaker at certain frequencies. That voltage is precisely what the DI records. So when the speaker's resonance pulls the amp's output up around the low-frequency peak, the bump is in the DI signal and in the mic signal, and it divides out.
+
+What remains is the speaker's response to a voltage, which is what a modeler needs. The amp block in front of the IR is the part that is supposed to supply the power amp's reaction to the speaker. Fractal's amp blocks do it with a selectable speaker impedance curve, "90+ high-resolution" of them, according to the Blocks Guide. An IR that already contains a tube amp's resonance bump would get it a second time from the model.
+
+This is also why the mic-only method asks for a solid-state pro amp. Fractal says to use one, rather than "a guitar-oriented amp, which would add tonal coloration". A power amp built to hold a flat voltage across its load gets you to the same voltage-to-pressure measurement without a second channel. Mic + DI gets there with any amp.
+
+Fractal claims more than that for its own implementation: the manual says the Axe-Fx can "remove distortion, completely separate the speaker response, and produce a pure and accurate IR." The division explains the speaker-response part. The distortion part is a property of the swept-sine capture, not of the DI.
+
+## What the Division Can't Remove
+
+Everything after the speaker terminals stays, which is the point, but it includes a few things you might not want:
+
+1. **The capture level.** The IR describes the speaker at the level you swept it. Fractal says the sweep should push the speaker to "optimal" levels without being uncomfortable or causing distortion. A speaker swept quietly in the corner and a speaker at band volume behave differently, and the IR only knows one of them.
+2. **The mic preamp.** The manual warns: "Do NOT allow the mic preamp to distort or the result will be an IR with excess high end." It also warns that compression "can cause the IR to misrepresent the source." Nothing in the DI channel corrects for either.
+3. **The room.** The mic hears reflections, and the DI doesn't. If you want room in the IR, the [room-mic export guide](/blog/capture-cab-ir-room-mic-export-length) covers what length each device keeps.
+4. **The DI itself.** The division assumes the DI channel is flat. A passive speaker-level DI is close to that, but any tilt in it becomes an inverse tilt in the IR.
+
+## The Hardware Rule That Matters
+
+The DI has to tap the amp while the real speaker is connected. Fractal's X-Load LB-2 manual spells out how its Speaker Thru jack works: connecting a speaker "disconnects the internal load and connects the Amp In jack to the speaker instead", and the DI output stays active. That is the configuration Mic + DI needs: the amp sees the actual speaker, the DI reads the voltage across it, and the speaker makes sound for the mic.
+
+A reactive load box run without a speaker doesn't do that job. The amp is driving a simulated impedance, and the speaker you're trying to capture is silent. Two Notes' Torpedo Captor X manual, for example, describes its reactive load as simulating "the complex impedance of a real speaker"; that is a recording tool, not a capture reference. Its manual describes no reference-capture method.
+
+The equipment checklist from Fractal's manual and the LB-2 manual:
+
+1. A DI "specifically designed to work with speaker level signals" with no on-board cabinet emulation. An amp's own DI output works if it is not speaker-emulated.
+2. A speaker through-jack on the DI, so the cab stays in circuit.
+3. Matched impedance. The LB-2 is an 8-ohm device, rated to 100 W, and its manual warns that mismatching can damage the amp.
+4. Never connect the Speaker Thru to "any mic, instrument or line-level inputs".
+
+That last rule is easy to underrate, because the numbers are bigger than they feel:
+
+| Amp output into 8 ohms | Voltage across the speaker | Level |
+|---|---|---|
+| 1 W | 2.8 V RMS | about +11 dBu |
+| 10 W | 8.9 V RMS | about +21 dBu |
+| 50 W | 20 V RMS | about +28 dBu |
+| 100 W | 28 V RMS | about +31 dBu |
+
+(Voltage is √(watts × ohms); dBu is 20 × log₁₀(V ÷ 0.775).) Most interface line inputs clip somewhere in the +18 to +24 dBu range, and that's before the question of a tube amp losing its load.
+
+## Doing It in REW Instead of an Axe-Fx III
+
+Room EQ Wizard (REW) has no feature called Mic + DI, but its loopback reference does the same division. Its help describes two loopback modes: one for timing only, and "Use loopback as cal and timing reference", which also compensates for the loopback path's frequency response. With "Merge loopback response into IR" it "subtracts the loopback path frequency response from the measured response and produces a corresponding impulse response."
+
+In a normal setup the loopback is a cable from the interface output back to an input. Here, the DI's line output stands in for that cable. The "loopback path" becomes the interface, the amp and the speaker terminals: exactly the stage you want to divide out.
+
+1. **Wire it as Fractal does.** Interface output into the amp's effects return, amp speaker out into the DI, DI speaker thru to the cab, mic to one interface input, DI line out to the other.
+2. **Set the DI channel as REW's loopback input,** and choose "Use loopback as cal and timing reference" with the merge option on.
+3. **Sweep full range.** REW warns the merge "may have artefacts in the IR if used with sweeps over a limited frequency range."
+4. **Keep the amp clean and its EQ near flat.** REW limits the subtraction to 20 dB, referenced to the 1 kHz level. Wherever the DI channel sits more than 20 dB below its 1 kHz level, the correction stops and the amp's roll-off stays in the IR.
+5. **Export to your device's slot length,** with the peak at the start of the file. The [export guide](/blog/capture-cab-ir-room-mic-export-length) has the table: 2,048 samples at 48 kHz for Helix, 1,024 for Quad Cortex, up to 500 ms at 96 kHz for Iridium.
+
+REW's help also notes the cal option "may introduce errors at the frequency extremes where the channel match can degrade". For a guitar cab IR, the extremes are where the speaker has already rolled off, so this matters less than it would for a room measurement.
+
+## Using the IR
+
+On an Axe-Fx III, the built-in capture does this for you: Mic + DI mode, two sweeps of about five seconds, with Ultra-Res for close-miked IRs and Full-Res for captures up to 1.37 seconds. Cab-Lab 4 can also apply a separate reference IR afterward, made with a DI like the RNDI, to clean up IRs captured through a coloured power amp.
+
+On a Helix, HX Stomp or Quad Cortex, load the REW export after an amp model the same way you'd load any third-party IR. If an old mic-only capture through your tube amp sounds boomy or doubled-up in the lows after an amp model, the resonance being applied twice is a reasonable suspect, and recapturing with a DI reference is the cleaner fix than an EQ notch. For the general rules on placing and trimming IRs, see the [impulse response guide](/blog/impulse-response-ir-guide), and for the hardware side of load boxes, [reactive load box vs. attenuator](/blog/reactive-load-box-vs-attenuator).
+
+The short version: the DI doesn't need to be clever about the tube amp. It only needs to record the voltage the speaker received, and the division takes care of the rest.
