@@ -12,14 +12,20 @@ import type { SyndicationPost } from "./content";
 /*  A platform is enabled only when every env var it needs is present.        */
 /* -------------------------------------------------------------------------- */
 
-export type SyndicationMode = "full" | "excerpt";
+export type SyndicationMode = "full" | "excerpt" | "social" | "handoff";
+export type BrandId = "fk" | "dw";
 
 export interface Article {
   post: SyndicationPost;
-  /** Mode-appropriate HTML body. */
+  /** Mode-appropriate HTML body (full/excerpt only). */
   html: string;
   /** Same body as Markdown (Hashnode wants Markdown). */
   markdown: string;
+  /** social/handoff: the platform's own short take (see takes.ts). */
+  text?: string;
+  /** Where `text` came from, for the run report. */
+  textSource?: "model" | "template";
+  textNote?: string;
 }
 
 export interface PublishResult {
@@ -35,7 +41,13 @@ export interface Platform {
   flattenTables?: boolean;
   /** Env vars that must all be set for the platform to run. */
   requiredEnv: string[];
-  publish(article: Article, opts: { draft: boolean }): Promise<PublishResult>;
+  /** Which sites post here. Default: Fader & Knob only. */
+  brands?: BrandId[];
+  /** social/handoff: which take to write (takes.ts). */
+  take?: "linkedin" | "x" | "instagram" | "substack";
+  /** Least days between two posts from one brand on this platform. */
+  minGapDays?: number;
+  publish(article: Article, opts: { draft: boolean; brand: BrandId }): Promise<PublishResult>;
 }
 
 const env = (k: string) => process.env[k]?.trim() ?? "";
