@@ -4626,6 +4626,18 @@ export const songs: Song[] = [
   external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=gary+moore+still+got+the+blues",
   external_video_url: "https://www.youtube.com/results?search_query=gary+moore+still+got+the+blues+guitar+lesson",
 },
+{
+  artist_slug: "eddie-van-halen",
+  title: "Humans Being",
+  slug: "humans-being-van-halen",
+  album: "Best of Van Halen, Vol. 1",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/34/15/80/341580d4-dae6-2809-8797-ee7930ddb643/603497891085.jpg/600x600bb.jpg",
+  year: 1996,
+  genres: ["hard-rock", "rock"],
+  difficulty: "advanced",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=van+halen+humans+being",
+  external_video_url: "https://www.youtube.com/results?search_query=van+halen+humans+being+guitar+solo+lesson",
+},
 ];
 
 export const gearItems: GearItem[] = [
@@ -84505,6 +84517,251 @@ export const toneRecipes: ToneRecipe[] = [
         },
       ],
       notes: "Capture-driven. Pedal distortion into a clean JTM45, subtle chorus, medium plate, neck pickup.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+{
+  id: "seed-evh-humans-being",
+  song_slug: "humans-being-van-halen",
+  title: "Van Halen's Humans Being Lead Guitar Tone",
+  slug: "evh-humans-being-lead",
+  created_at: "2026-12-01",
+  description:
+    "Humans Being was cut at Eddie Van Halen's 5150 Studios in early 1996 for the Twister soundtrack, with Bruce Fairbairn producing and Erwin Musper engineering, the same team as Balance. Eddie said of his 1996 tracks that the meat of the sound is the Peavey 5150, and on Balance he miked one cab with two SM57s and ran an Eventide harmonizer on everything to spread the guitar across the stereo field. This recipe builds the lead and solo tone on that rig.",
+  tone_context: "lead",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "Peavey Wolfgang prototype (inferred; not documented for this song)",
+    pickup_config: "H",
+    pickup_position: "bridge",
+    string_count: 6,
+    scale_length: "25.5",
+    tuning: "standard (inferred)",
+    string_gauge: "not documented",
+    notable_mods:
+      "No source we could open names the guitar on Humans Being. Eddie told Guitar World (December 1996) that he used the prototype Peavey with the Steinberger tremolo on Me Wise Magic, recorded later in 1996. So a Wolfgang prototype with a single bridge humbucker and a locking tremolo is our best guess. On Balance in 1994 he also used Music Man guitars. Standard tuning is assumed; the tuning is not documented.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Peavey 5150 head (lead channel)",
+      icon_type: "amp_head",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { "Lead Pre Gain": 7, Low: 5, Mid: 6, High: 6.5, Resonance: 5, Presence: 5.5, "Lead Post Gain": 4 },
+      notes:
+        "Eddie on his 1996 tracks: \"The meat and the beef of the sound is the 5150.\" On Balance he said pretty much everything was recorded with the 5150 amp. The settings are not documented, so these are ours. Pre gain sits at 7 rather than full because the solo is melodic and full of slides and harmonics, and those need note definition. The 5150 has more gain on tap than this part uses. Mids are kept up so the lead cuts through a busy band mix.",
+    },
+    {
+      position: 2,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Peavey 5150 4x12 cabinet (inferred for the studio)",
+      icon_type: "cab_4x12",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { Speakers: "not documented" },
+      notes:
+        "A 1993 live rig listing has Eddie running his 5150 head into Peavey 4x12 cabinets. Which cabinet he used at 5150 Studios for this song is not documented. A closed-back 4x12 gives the lead a firm, punchy low end, which keeps the fast runs tight instead of boomy.",
+    },
+    {
+      position: 3,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Two Shure SM57s on one cabinet",
+      icon_type: "sm57",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Placement: "two close mics on one speaker cabinet; exact placement not documented" },
+      notes:
+        "Eddie told Guitar World in 1995: \"As usual, I have two Shure SM-57's miking one cabinet.\" That is the Balance sessions, about a year before this song, with the same engineer. Two 57s give the bright, forward midrange that lets the solo sit on top of the track.",
+    },
+    {
+      position: 4,
+      category: "wet_effect",
+      subcategory: "pitch",
+      gear_slug: null,
+      gear_name: "Eventide harmonizer, slight detune (model not named; H3000 per a 1993 rig listing)",
+      icon_type: "rack_fx",
+      icon_color: "#3b82f6",
+      is_in_effects_loop: false,
+      settings: { Mode: "detune", Setting: "Eddie: \"set to detune to 98\"" },
+      notes:
+        "On Balance, Eddie said \"everything has the Eventide harmonizer on it\" and that he used it only to split his guitar to both sides of the stereo field, with a small detune so it \"harmonizes just a little.\" That is why his 1990s tone sounds wide and slightly shimmery rather than like one dry amp. He does not explain what his \"98\" means in cents, so the translations use a small detune of our own.",
+    },
+    {
+      position: 5,
+      category: "wet_effect",
+      subcategory: "delay",
+      gear_slug: null,
+      gear_name: "Roland SDE-3000 digital delay (best guess for the studio)",
+      icon_type: "rack_fx",
+      icon_color: "#22c55e",
+      is_in_effects_loop: false,
+      settings: { Time: "not documented", Mix: "low" },
+      notes:
+        "A 1993 rig listing pairs each of Eddie's effected cabinets with an SDE-3000 delay. Nothing we could open says delay was used on Humans Being. A short, quiet echo is our addition to give the held solo notes some trail, as a mixed record would. Keep it low or leave it off.",
+    },
+  ],
+  original_gear: {
+    guitar: "Not documented for this song; a Peavey Wolfgang prototype is our best guess (Eddie used the Peavey prototype on Me Wise Magic later in 1996)",
+    effects: ["Eventide harmonizer set to a slight detune, used to spread the guitar to both sides (Eddie, Balance era)", "Roland SDE-3000 delay (1993 live rig listing; studio use on this song is our guess)"],
+    amp: "Peavey 5150 head (Eddie: \"the meat and the beef of the sound is the 5150\", 1996)",
+    cabinet: "4x12 cabinet; Peavey 4x12s per a 1993 rig listing; speakers not documented",
+    microphone: "Two Shure SM57s on one cabinet (Eddie, Balance sessions)",
+    other_notes:
+      "Humans Being came after Balance and was recorded at 5150 Studios starting in January 1996 for the Twister soundtrack and released as a single in April 1996. Bruce Fairbairn produced and Erwin Musper engineered. Eddie said the tracks were finished six weeks before Sammy Hagar came in to sing. It also appears on Best of Van Halen, Vol. 1. No source we found describes the gear for this song on its own, so the rig here comes from Eddie's own accounts of the Balance sessions (1994) and his 1996 tracks, made in the same studio with the same producer and engineer. Rolling Stone describes the solo as full of sliding octaves and police-siren dissonance, with its first part repeated later in the song.",
+  },
+  tags: ["hard-rock", "van-halen", "high-gain", "lead", "solo"],
+  sources: [
+    "https://www.vhlinks.com/pages/interviews/evh/gw1296.php",
+    "https://www.guitarworld.com/features/1995-guitar-world-interview-eddie-van-halen-regains-his-balance",
+    "https://www.vhnd.com/2017/03/06/5150-at-5150/",
+    "https://en.wikipedia.org/wiki/Humans_Being",
+    "https://ultimateclassicrock.com/van-halen-humans-being/",
+    "https://au.rollingstone.com/music/music-lists/eddie-van-halen-20-greatest-guitar-solos-17734/humans-being-1996-17754/",
+    "https://equipboard.com/pros/eddie-van-halen",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        {
+          position: 1,
+          block_name: "Noise Gate",
+          block_category: "Dynamics",
+          original_gear: "Gain-structure housekeeping",
+          settings: { Threshold: -54, Decay: 0.3, Level: 0 },
+          notes:
+            "A 5150 lead channel hisses between phrases, and this solo has gaps between its sections. The threshold is low so the gate closes in silence but does not chop off the long held notes and harmonic squeals.",
+        },
+        {
+          position: 2,
+          block_name: "Deluxe Comp",
+          block_category: "Compressor",
+          original_gear: "Mix compression",
+          settings: { Threshold: -18, Ratio: 2, Knee: 6, Attack: 25, Release: 160, Mix: 30, Level: 0 },
+          notes:
+            "Not part of Eddie's documented rig. It is mixed in at 30 percent so picked and tapped notes come out at an even level, the way they do on a finished record. Keep it light because the 5150 already compresses.",
+        },
+        {
+          position: 3,
+          block_name: "PV Panama",
+          block_category: "Amp",
+          original_gear: "Peavey 5150 head (lead channel)",
+          settings: { Drive: 7, Bass: 5, Mid: 6, Treble: 6.5, Presence: 5.5, Resonance: 5, ChVol: 6, Master: 6, Bias: 5, BiasX: 5, Sag: 4.5, Hum: 4, Ripple: 4 },
+          notes:
+            "Helix's Peavey 5150, the amp Eddie co-designed and named as the core of his 1996 sound. Drive at 7 keeps the sliding octaves and harmonics clear. Push it to 8 only if your guitar has a low-output pickup. Mid at 6 helps the lead cut through the rhythm track. Sag a little under halfway keeps fast runs tight.",
+        },
+        {
+          position: 4,
+          block_name: "4x12 Cali V30",
+          block_category: "Cab",
+          original_gear: "Peavey 4x12 cabinet",
+          settings: { Mic: 0, Distance: 1, Position: 0.3, Angle: 0, LowCut: 80, HighCut: 7500, Level: 0, Pan: 0.5, Delay: 0 },
+          notes:
+            "Helix has no Peavey 5150 cab, so this closed-back V30 4x12 stands in. Mic 0 is the 57 dynamic, because Eddie says he miked his cab with SM57s. Close and a little off-centre gives the bright, forward bite of his 1990s records. HighCut at 7500 takes the fizz off a high-gain lead.",
+        },
+        {
+          position: 5,
+          block_name: "Simple Pitch",
+          block_category: "Pitch/Synth",
+          original_gear: "Eventide harmonizer, slight detune",
+          settings: { Interval1: 0, Cents1: -10, Time1: 15, LevelVoice1: 0, PanDry: 0, PanVoice1: 1, Mix: 50, Level: 0 },
+          notes:
+            "This copies Eddie's stated use of the Eventide: the dry guitar on one side and a slightly detuned copy on the other, so the lead sounds wide. Minus 10 cents and 15 ms is our setting, since his \"98\" is not explained. On a mono rig, lower Mix to 30 so it reads as a gentle thickening.",
+        },
+        {
+          position: 6,
+          block_name: "Vintage Digital",
+          block_category: "Delay",
+          original_gear: "Roland SDE-3000 (best guess)",
+          settings: { Time: 360, Feedback: 18, Mix: 12, Level: 0 },
+          notes:
+            "Our addition. No source puts delay on this song, but a short, quiet digital echo gives the held notes a trail, in the spirit of the SDE-3000s in his rig. Keep Mix low so the fast runs do not smear.",
+        },
+        {
+          position: 7,
+          block_name: "Room",
+          block_category: "Reverb",
+          original_gear: "Studio ambience",
+          settings: { Mix: 10, Decay: 0.6, Predelay: 10, LowCut: 160, HighCut: 6500, Level: 0 },
+          notes:
+            "A small, quiet room for the studio space around close-miked guitars. Keep it low. The cuts stop the tail from muddying the bass or adding hiss.",
+        },
+      ],
+      notes:
+        "Gate, light comp, 5150 lead channel, V30 4x12 with a 57, detune split, a quiet delay and a small room. No drive pedal: Eddie got his gain from the amp. Use the bridge humbucker. For the rhythm parts, drop Drive to about 6.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -54, Decay: 30 }, notes: "Closes in the gaps between phrases without cutting off held notes." },
+        { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Mix compression", settings: { Threshold: -18, Ratio: 2, Attack: 25, Release: 160, Mix: 30, Level: 0 }, notes: "Light, for even note levels across picked and tapped runs. Not part of Eddie's documented rig." },
+        { position: 3, block_name: "5153 Red Ch", block_category: "Amp", original_gear: "Peavey 5150 head (lead channel)", settings: { Gain: 7.0, Bass: 5.0, Mid: 6.0, Treble: 6.5, Presence: 5.5, Master: 6.0, Sag: 4.5 }, notes: "The 5153 red channel descends from the 5150 Eddie used. Its gain is tighter, so keep it at 7 and add mids for a singing lead." },
+        { position: 4, block_name: "4x12 V30", block_category: "Cab", original_gear: "Peavey 4x12 cabinet", settings: { Mic: "57 Dynamic", Distance: 1.0, Position: 0.3, LowCut: 80, HighCut: 7500, Level: 0 }, notes: "A closed-back 4x12 with a 57, as Eddie miked his cab. Close and slightly off-centre for bite." },
+        { position: 5, block_name: "Digital Delay", block_category: "Delay", original_gear: "Roland SDE-3000 (best guess)", settings: { Time: 360, Feedback: 18, Mix: 12, Level: 0 }, notes: "Our addition: a short, quiet echo for the held notes." },
+        { position: 6, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Studio ambience", settings: { Decay: 0.6, Predelay: 10, Mix: 10, Level: 0 }, notes: "Small and quiet, for the space around close mics." },
+      ],
+      notes:
+        "Gate, comp, 5153 Red, V30 4x12, delay and a small room. For Eddie's stereo detune, add a pitch block after the cab with one voice about 10 cents flat, panned opposite the dry guitar, if your firmware has one.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Brown", block_category: "Amp Type", original_gear: "Peavey 5150 head (lead channel)", settings: { Gain: 65, Volume: 60, Bass: 50, Middle: 60, Treble: 65, Presence: 55, Master: 60 }, notes: "BROWN is Boss's take on the EVH sound and the right type for a 5150 lead. Gain at 65 keeps the slides and harmonics clear." },
+        { position: 2, block_name: "Digital", block_category: "Delay", original_gear: "Roland SDE-3000 (best guess)", settings: { Time: 360, Feedback: 18, EffectLevel: 12 }, notes: "Our addition: short and quiet, for a trail on held notes." },
+        { position: 3, block_name: "Room", block_category: "Reverb", original_gear: "Studio ambience", settings: { Time: 1, PreDelay: 10, Tone: 5, EffectLevel: 10 }, notes: "Small room, low level, for a little space." },
+      ],
+      notes:
+        "Brown amp type, a quiet delay and a small room. The Katana cannot split a detuned copy to the other side of a stereo field the way Eddie's Eventide did, so that part is left out. Use the bridge humbucker.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -54 }, notes: "Input gate, light, so held notes ring out." },
+        { position: 2, block_name: "Compressor", block_category: "Compressor", original_gear: "Mix compression", settings: { Intensity: 2.0, Attack: 25, Volume: 0.0 }, notes: "Stomp A, light, for even note levels." },
+        { position: 3, block_name: "Search Rig Exchange for 'Peavey 5150 lead' or '5150 block letter'", block_category: "Profile", original_gear: "Peavey 5150 head and 4x12", settings: { Gain: 7.0, Bass: 5.0, Middle: 6.0, Treble: 6.5, Presence: 5.5 }, notes: "Choose an original block-letter 5150 lead-channel profile miked with a 57, not a 5150 III. The later amps are more scooped than Eddie's mid-1990s sound." },
+        { position: 4, block_name: "Detune", block_category: "Pitch", original_gear: "Eventide harmonizer, slight detune", settings: { Detune: -10, Mix: 30 }, notes: "Stomp slot. A small detune for the width Eddie got from his Eventide. Our amount, since his setting is not explained." },
+        { position: 5, block_name: "Single Delay", block_category: "Delay", original_gear: "Roland SDE-3000 (best guess)", settings: { Time: 360, Feedback: 18, Mix: 12 }, notes: "DLY slot. Our addition, short and quiet." },
+        { position: 6, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Studio ambience", settings: { Decay: 0.6, Predelay: 10, Mix: 10 }, notes: "REV slot. Small and quiet." },
+      ],
+      notes:
+        "Gate, light comp, a block-letter 5150 profile, a small detune, a quiet delay and a small room. No cab block, because the profile carries the cab.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -54, Ratio: 3, Release: 30 }, notes: "Light, so the gaps are quiet and the held notes ring." },
+        { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Mix compression", settings: { Threshold: -18, Ratio: 2, Attack: 25, Release: 160, Mix: 0.3, Level: 0 }, notes: "Light, for even note levels. Not in Eddie's documented rig." },
+        { position: 3, block_name: "PVH 6160 Block", block_category: "Amp", original_gear: "Peavey 5150 head (lead channel)", settings: { Drive: 7.0, Bass: 5.0, Mid: 6.0, Treble: 6.5, Presence: 5.5, MV: 6.0 }, notes: "Fractal's model of the original block-letter Peavey 5150 lead channel, the amp Eddie named. Drive at 7 keeps the solo's slides and harmonics defined." },
+        { position: 4, block_name: "4x12 5153 V30", block_category: "Cab", original_gear: "Peavey 4x12 cabinet", settings: { Mic: "57 Dynamic", Distance: 1.0, LowCut: 80, HighCut: 7500, Level: 0 }, notes: "A closed-back V30 4x12 with a 57. If you have two cab slots, blend a second 57 to copy Eddie's two-mic setup." },
+        { position: 5, block_name: "Pitch", block_category: "Pitch", original_gear: "Eventide harmonizer, slight detune", settings: { Type: "Dual Detune", Detune1: -10, Detune2: 0, Mix: 0.5 }, notes: "One voice slightly flat. Pan it opposite the dry signal for the stereo spread Eddie described." },
+        { position: 6, block_name: "Digital Mono", block_category: "Delay", original_gear: "Roland SDE-3000 (best guess)", settings: { Time: 360, Feedback: 0.18, Mix: 0.12 }, notes: "Our addition, short and quiet." },
+        { position: 7, block_name: "Room", block_category: "Reverb", original_gear: "Studio ambience", settings: { Mix: 0.1, Decay: 0.6, Predelay: 10 }, notes: "Small and quiet." },
+      ],
+      notes:
+        "Gate, light comp, PVH 6160 Block, V30 4x12, detune, a quiet delay and a small room. Run the detune on its own row panned to one side for the closest match to Eddie's stereo split.",
+    },
+    tonex: {
+      chain_blocks: [
+        {
+          position: 1,
+          block_name: "Search ToneNET for 'Peavey 5150 lead' or '5150 block letter'",
+          block_category: "Tone Model",
+          original_gear: "Peavey 5150 head into a 4x12, miked with SM57s",
+          settings: {},
+          notes:
+            "Choose an original 5150 lead-channel capture with the cab included, at medium-high gain, made without a boost pedal. Avoid 5150 III and 6505+ captures, which are tighter and more scooped than Eddie's 1996 sound.",
+        },
+      ],
+      notes:
+        "TONEX supplies the 5150 and cab. Add a small detune after it for width, a quiet short delay, and a little room reverb.",
     },
   },
   is_editorial: true,
