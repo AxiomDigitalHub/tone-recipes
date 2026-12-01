@@ -1,0 +1,83 @@
+{
+  "subject": "Sunday Setlist — December 6: the carol that breaks your dotted eighth",
+  "preheader": "Second Sunday of Advent: six songs with the delay time for each, and the 6/8 one where the usual math goes wrong.",
+  "headline": "The Advent song that breaks your dotted eighth",
+  "sundayDate": "December 6",
+  "open": "Second Sunday of Advent. The candles are multiplying, and so are the carols. If your setlist hasn't landed yet, these six are safe bets. One of them is in 6/8, and that's where the usual delay math goes wrong.",
+  "intro": "Four of these six sit near the top of PraiseCharts' Christmas and Advent lists, both updated November 30. The other two are staples. Same rig as always: an AC30-style amp (Essex A30 on Helix), a Klon-style boost left on, one delay, one plate. Tempos run from 68 to 128 BPM, plus one 6/8 song that needs its own setting.",
+  "songs": [
+    {
+      "title": "Light of the World (Sing Hallelujah)",
+      "artist": "We The Kingdom",
+      "featured": true,
+      "key": "D",
+      "bpm": 54,
+      "tone": "From the Advent list, and this week's trap. MultiTracks lists it in D, 6/8, at 54 BPM, and Worship Together says 108. Read the 54 as eighth-note pairs (our usual 6/8 rule) and the two agree: an eighth note is 556 ms. Set the delay there (3 repeats, mix 18%), not the 833 ms a dotted-eighth formula gives you. Verses on snapshot 5 (Clean Ambi), choruses on 6 (Ambi Drive).",
+      "links": [
+        { "label": "Delay time by BPM, including 6/8", "url": "/blog/delay-time-bpm-calculator" },
+        { "label": "Why the dotted eighth breaks in 6/8", "url": "/blog/dotted-eighth-delay-no-tap-tempo" }
+      ]
+    },
+    {
+      "title": "Hark! The Herald Angels Sing",
+      "artist": "Charity Gayle",
+      "key": "F",
+      "bpm": 120,
+      "delayMs": 375,
+      "tone": "No. 2 on the Christmas list. At 375 ms the repeats sit under picked lines, so use 3 repeats at 20%. Play it on snapshot 2 (Drive) and save 3 (Drive+) for the last chorus.",
+      "links": [
+        { "label": "Helix snapshots for Sunday morning", "url": "/blog/helix-worship-snapshots-sunday-morning" }
+      ]
+    },
+    {
+      "title": "Joy to the World (Unspeakable Joy)",
+      "artist": "Chris Tomlin",
+      "key": "D",
+      "bpm": 128,
+      "delayMs": 352,
+      "tone": "On the Advent list, and the fastest song here. At 352 ms the repeats crowd the strums, so drop the mix to 12%. Snapshot 2 (Drive) throughout, then 3 (Drive+) on the 'unspeakable joy' refrain.",
+      "links": [
+        { "label": "Why your delay sounds muddy", "url": "/blog/why-delay-sounds-muddy" }
+      ]
+    },
+    {
+      "title": "In the Presence of the King",
+      "artist": "Charity Gayle",
+      "key": "G",
+      "bpm": 73,
+      "delayMs": 616,
+      "tone": "No. 1 on the Christmas list. Slow and open: 616 ms, 2 repeats, swells on snapshot 5 (Clean Ambi). Let 6 (Ambi Drive) carry the build instead of jumping straight to full drive.",
+      "links": [
+        { "label": "Volume swell technique", "url": "/blog/volume-swell-technique" }
+      ]
+    },
+    {
+      "title": "Holy Forever (Christmas)",
+      "artist": "Chris Tomlin",
+      "key": "B",
+      "bpm": 72,
+      "delayMs": 625,
+      "tone": "Still No. 3. Same 72 BPM as the standard version, only in B, so last week's 625 ms preset works as it is.",
+      "links": [
+        { "label": "Holy Forever guitar tone on Helix", "url": "/blog/holy-forever-guitar-tone-helix" }
+      ]
+    },
+    {
+      "title": "Way Maker",
+      "artist": "Leeland",
+      "key": "E",
+      "bpm": 68,
+      "delayMs": 662,
+      "tone": "The perennial staple. 662 ms with the mix near 30%. The verses are volume-pedal pads on snapshot 5 (Clean Ambi), and the boost comes in at the chorus on 6 (Ambi Drive).",
+      "links": [
+        { "label": "Full recipe: Casey Moore's Way Maker tone", "url": "/recipe/moore-way-maker" },
+        { "label": "Way Maker guitar tone on Helix", "url": "/blog/way-maker-guitar-tone-helix" }
+      ]
+    }
+  ],
+  "fact": {
+    "value": "833 ms",
+    "text": "What the dotted-eighth formula gives you for Light of the World at 54 BPM. It lands between the notes of a 6/8 bar. The eighth note, 556 ms, doesn't."
+  },
+  "outro": "Which carols are you playing on December 13 and 20, and in what key? Hit reply. The ones that keep showing up get recipes next. Everything else is at faderandknob.com/guides/worship-guitar, and the Worship Set Pack is there if you'd rather load presets than build them."
+}
