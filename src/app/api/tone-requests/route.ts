@@ -9,6 +9,7 @@ import {
 } from "@/lib/auth/request-user";
 import { sendOwnerAlert } from "@/lib/email";
 import { SITE_URL } from "@/lib/constants";
+import { checkEmail } from "@/lib/email-check";
 
 export const runtime = "nodejs";
 
@@ -177,6 +178,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Server-side email check. The address comes from the account, not this
+    // form, so a mistyped one (e.g. "name@gmail.com.com") is flagged to the
+    // owner rather than blocking a signed-in user who can't edit it here.
+    const emailCheck = user.email ? checkEmail(user.email) : null;
+    const emailWarning =
+      emailCheck && !emailCheck.ok
+        ? `Account email looks mistyped. ${emailCheck.error}`
+        : null;
+
     // Tell the owner a request landed so it gets built. Runs after the
     // response is sent; sendOwnerAlert never throws, so a mail failure can't
     // fail the submission.
@@ -191,6 +201,7 @@ export async function POST(req: NextRequest) {
           ["Notes", description || "None"],
           ["Reference", reference_url || "None"],
           ["From", user.email || user.id],
+          ...(emailWarning ? [["Email check", emailWarning] as [string, string]] : []),
           ["Plan", user.role],
         ],
         cta: {
