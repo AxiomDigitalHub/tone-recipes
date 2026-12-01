@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/Logo";
+import { SOCIAL_PROFILES } from "@/lib/social-profiles";
 
 /**
  * Site footer (redesign, build order step 1). Styles: src/app/redesign.css.
@@ -55,6 +56,18 @@ export default function Footer() {
               Tone recipes for modeler players. Every recipe is built from the
               original recording: the gear, the chain, the sources.
             </p>
+            {/* Same list the "your tone is live" email uses, so both stay in step. */}
+            {SOCIAL_PROFILES.length > 0 && (
+              <ul className="fk-foot-social" aria-label="Follow Fader & Knob">
+                {SOCIAL_PROFILES.map((p) => (
+                  <li key={p.url}>
+                    <a href={p.url} target="_blank" rel="noopener noreferrer me">
+                      Follow us on {p.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           <div className="fk-foot-cols">
             {columns.map((col) => (

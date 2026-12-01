@@ -74,7 +74,7 @@ export default function RecipeInteractions({
   return (
     <div className="recipe-feedback fkp-feedback">
       {/* Rating section */}
-      <section id="rate" className="fkp-feedback-section">
+      <section className="fkp-feedback-section">
         <h2 className="fk-t2">Rate this tone</h2>
         <div className="fk-tile fkp-rating">
           {/* Overall rating display */}

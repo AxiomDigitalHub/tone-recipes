@@ -83,18 +83,27 @@ beforeEach(() => {
 });
 
 describe("buildToneReadyEmail", () => {
-  it("names the song and artist and links the recipe and its rating section", async () => {
+  it("names the song and artist and links the recipe", async () => {
     const { buildToneReadyEmail } = await loadEmail();
     const { subject, html, text } = buildToneReadyEmail(INPUT);
 
     expect(subject).toBe("Your tone is live: Humans Being by Van Halen");
     const url = "https://faderandknob.com/recipe/van-halen-humans-being-lead";
     expect(html).toContain(`href="${url}"`);
-    expect(html).toContain(`href="${url}#rate"`);
     expect(text).toContain(`Open the recipe: ${url}`);
-    expect(text).toContain(`Rate this recipe: ${url}#rate`);
     expect(html).toContain("Humans Being");
     expect(html).toContain("Van Halen");
+  });
+
+  it("asks for a private reply, never a public rating", async () => {
+    const { buildToneReadyEmail } = await loadEmail();
+    const { html, text } = buildToneReadyEmail(INPUT);
+    expect(text).toContain("Just reply to this email");
+    for (const s of [html, text]) {
+      expect(s).not.toMatch(/\brat(e|ing)\b/i);
+      expect(s).not.toMatch(/review/i);
+      expect(s).not.toContain("#rate");
+    }
   });
 
   it("has no em dashes and no AI-made line", async () => {
@@ -116,20 +125,21 @@ describe("buildToneReadyEmail", () => {
     expect(html).toContain("&lt;script&gt;");
   });
 
-  it("hides the follow line while no social profiles are set", async () => {
+  it("hides the follow line when no social profiles are set", async () => {
     const { buildToneReadyEmail } = await loadEmail();
     const { html, text } = buildToneReadyEmail(INPUT);
-    expect(html).not.toContain("Follow Fader");
-    expect(text).not.toContain("Follow Fader");
+    expect(html).not.toContain("Follow us");
+    expect(text).not.toContain("Follow us");
   });
 
   it("shows a follow link for each configured profile", async () => {
     h.profiles = [{ label: "Instagram", url: "https://www.instagram.com/example" }];
     const { buildToneReadyEmail } = await loadEmail();
     const { html, text } = buildToneReadyEmail(INPUT);
-    expect(html).toContain("Follow Fader &amp; Knob on");
     expect(html).toContain('href="https://www.instagram.com/example"');
-    expect(text).toContain("Instagram https://www.instagram.com/example");
+    expect(html).toContain("Follow us on Instagram");
+    expect(text).toContain("Post your take and tag us.");
+    expect(text).toContain("Instagram: https://www.instagram.com/example");
   });
 });
 
@@ -159,6 +169,8 @@ describe("sendToneRequestReady", () => {
     expect(arg.to).toBe("player@gmail.com");
     expect(arg.subject).toBe("Your tone is live: Humans Being by Van Halen");
     expect(arg.text).toBeTruthy();
+    // Replies are the feedback channel, so they must reach the owner.
+    expect(arg.replyTo).toBe("hello@faderandknob.com");
   });
 
   it("skips a mistyped address without calling Resend", async () => {
@@ -267,5 +279,15 @@ describe("POST /api/tone-requests/[id]/notify", () => {
     r.sendReady.mockResolvedValue({ success: false, skipped: "invalid_address" });
     const { body } = await call();
     expect(body).toEqual({ sent: false, reason: "invalid_address" });
+  });
+});
+
+describe("SOCIAL_PROFILES", () => {
+  it("points Instagram at the faderandknobb profile with no tracking query", async () => {
+    const actual = await vi.importActual<typeof import("@/lib/social-profiles")>("@/lib/social-profiles");
+    expect(actual.SOCIAL_PROFILES).toContainEqual({
+      label: "Instagram",
+      url: "https://www.instagram.com/faderandknobb",
+    });
   });
 });

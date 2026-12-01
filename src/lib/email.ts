@@ -697,24 +697,30 @@ export function buildToneReadyEmail(opts: ToneReadyEmailInput): {
   const song = opts.songName.trim();
   const artist = opts.artistName.trim();
   const recipeUrl = `${SITE_URL}/recipe/${encodeURIComponent(opts.recipeSlug)}`;
-  const rateUrl = `${recipeUrl}#rate`;
 
+  // Follow line, in the body where it is seen. Only profiles in
+  // SOCIAL_PROFILES with an https URL; hidden when the list is empty.
   const follow = SOCIAL_PROFILES.filter((p) => /^https:\/\//.test(p.url));
+  const joinNames = (names: string[]) =>
+    names.length <= 2 ? names.join(" and ") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
   const followHtml =
     follow.length > 0
-      ? efine(
-          `Follow Fader &amp; Knob on ${follow
-            .map((p) => efa(esc(p.url), esc(p.label)))
-            .join(follow.length === 2 ? " and " : ", ")}.`,
-        )
+      ? ep(`${joinNames(follow.map((p) => ea(esc(p.url), `Follow us on ${esc(p.label)}`, " font-weight: 500;")))}
+          for new tones as they go live. Playing this one? Post your take and tag us.`)
       : "";
   const followText =
     follow.length > 0
-      ? `Follow Fader & Knob: ${follow.map((p) => `${p.label} ${p.url}`).join(", ")}`
-      : "";
+      ? [
+          `${joinNames(follow.map((p) => `Follow us on ${p.label}`))} for new tones as they go live. Playing this one? Post your take and tag us.`,
+          ...follow.map((p) => `${p.label}: ${p.url}`),
+          "",
+        ]
+      : [];
 
   const subject = `Your tone is live: ${song} by ${artist}`;
 
+  // Feedback is private on purpose: a reply to this email reaches the
+  // owner (REPLY_TO), not a public rating on the recipe page.
   const html = emailShell({
     subtitle: TAGLINE,
     body: `
@@ -723,19 +729,16 @@ export function buildToneReadyEmail(opts: ToneReadyEmailInput): {
         The recipe is up now, with the full signal chain and the settings to dial it in.`)}
       <div style="margin: 28px 0;">${ebtn(esc(recipeUrl), "Open the recipe &rarr;")}</div>
       ${etile(`
-        ${eh3("How close did we get?")}
-        ${ep(`Once you have played it, please rate the recipe. It takes a few seconds,
-          and it tells other players whether this one nails the sound.
-          If something is off, leave a comment on the recipe page and we will take another pass.`)}
-        ${ea(esc(rateUrl), "Rate this recipe &rarr;", " font-weight: 500;")}
+        ${eh3("Did it nail the tone?")}
+        ${ep(`Just reply to this email and tell us how it sounds on your rig.
+          If something is off, we will take another pass.`, " margin-bottom: 0;")}
       `)}
-      ${ep(`Thanks for the request. Questions? Just reply to this email.<br /><br />
+      ${followHtml}
+      ${ep(`Thanks for the request.<br /><br />
         Daniel<br />
         <span style="color: ${EMAIL.ink3}; font-size: 13px;">Fader &amp; Knob</span>`, " margin-bottom: 0;")}`,
-    footer: `
-      ${efine(`You're receiving this because you requested this tone at
-        ${efa(SITE_URL, SITE_URL.replace(/^https?:\/\//, ""))}.`)}
-      ${followHtml}`,
+    footer: efine(`You're receiving this because you requested this tone at
+      ${efa(SITE_URL, SITE_URL.replace(/^https?:\/\//, ""))}.`),
   });
 
   const text = [
@@ -745,18 +748,16 @@ export function buildToneReadyEmail(opts: ToneReadyEmailInput): {
     "",
     `Open the recipe: ${recipeUrl}`,
     "",
-    "How close did we get? Once you have played it, please rate the recipe. It takes a few seconds, and it tells other players whether this one nails the sound. If something is off, leave a comment on the recipe page and we will take another pass.",
+    "Did it nail the tone? Just reply to this email and tell us how it sounds on your rig. If something is off, we will take another pass.",
     "",
-    `Rate this recipe: ${rateUrl}`,
-    "",
-    "Thanks for the request. Questions? Just reply to this email.",
+    ...followText,
+    "Thanks for the request.",
     "",
     "Daniel",
     "Fader & Knob",
     "",
     "---",
     `You're receiving this because you requested this tone at ${SITE_URL.replace(/^https?:\/\//, "")}.`,
-    ...(followText ? [followText] : []),
   ].join("\n");
 
   return { subject, html, text };

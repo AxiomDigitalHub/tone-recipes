@@ -1,11 +1,8 @@
 /**
  * Fader & Knob's own social profiles, for "follow us" links in emails and
- * anywhere else that wants them.
- *
- * Empty on purpose: the site does not link to any of its own social
- * profiles yet, and a guessed handle could send people to someone else's
- * account. Add a profile here once its URL is confirmed and every email
- * footer that uses this list shows the follow line automatically.
+ * anywhere else that wants them. Add only confirmed URLs (the handle is
+ * "faderandknobb", with two b's). Every email that uses this list shows the
+ * follow line for each entry automatically.
  */
 export interface SocialProfile {
   /** Network name as shown to readers, e.g. "Instagram". */
@@ -14,4 +11,6 @@ export interface SocialProfile {
   url: string;
 }
 
-export const SOCIAL_PROFILES: SocialProfile[] = [];
+export const SOCIAL_PROFILES: SocialProfile[] = [
+  { label: "Instagram", url: "https://www.instagram.com/faderandknobb" },
+];
