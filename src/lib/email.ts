@@ -1,5 +1,7 @@
 import { Resend } from "resend";
 import { unsubscribeUrl } from "@/lib/unsubscribe-token";
+import { SITE_URL } from "@/lib/constants";
+import { SOCIAL_PROFILES } from "@/lib/social-profiles";
 
 // Lazy init: only create the Resend client when the API key exists.
 // Callers should check before calling email functions, but we also
@@ -647,3 +649,149 @@ export async function sendSequenceEmail(opts: {
   }
 }
 
+
+// ============================================================================
+// Tone request fulfilled
+//
+// Sent when a moderator marks a tone request Completed with a live recipe
+// (POST /api/tone-requests/[id]/notify). Transactional: it answers the
+// requester's own request, so it carries no unsubscribe footer, the same as
+// the purchase email.
+// ============================================================================
+
+/**
+ * Cheap deliverability check for an address we are about to send to.
+ * Only rejects shapes that cannot be a working inbox: no "@", spaces, a
+ * doubled ending such as "gmail.com.com", or a ".con"-style typo. PR 515
+ * adds a fuller sign-up check (src/lib/email-check.ts); this stays
+ * self-contained so the send path does not depend on that landing.
+ */
+export function isLikelyDeliverable(raw: string | null | undefined): boolean {
+  const email = String(raw ?? "").trim();
+  if (!email || email.length > 254) return false;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return false;
+  const labels = email.slice(email.lastIndexOf("@") + 1).toLowerCase().split(".");
+  if (labels.some((l) => l === "")) return false;
+  const tld = labels[labels.length - 1];
+  if (!/^[a-z]{2,24}$/.test(tld)) return false;
+  if (["con", "cmo", "ocm", "comm", "coom", "vom", "xom"].includes(tld)) return false;
+  // "gmail.com.com", "yahoo.net.net": the same ending typed twice.
+  if (labels.length >= 3 && labels[labels.length - 1] === labels[labels.length - 2]) {
+    return false;
+  }
+  return true;
+}
+
+export interface ToneReadyEmailInput {
+  songName: string;
+  artistName: string;
+  recipeSlug: string;
+}
+
+/** Subject, HTML and plain-text bodies for the "your tone is live" email. */
+export function buildToneReadyEmail(opts: ToneReadyEmailInput): {
+  subject: string;
+  html: string;
+  text: string;
+} {
+  const song = opts.songName.trim();
+  const artist = opts.artistName.trim();
+  const recipeUrl = `${SITE_URL}/recipe/${encodeURIComponent(opts.recipeSlug)}`;
+  const rateUrl = `${recipeUrl}#rate`;
+
+  const follow = SOCIAL_PROFILES.filter((p) => /^https:\/\//.test(p.url));
+  const followHtml =
+    follow.length > 0
+      ? efine(
+          `Follow Fader &amp; Knob on ${follow
+            .map((p) => efa(esc(p.url), esc(p.label)))
+            .join(follow.length === 2 ? " and " : ", ")}.`,
+        )
+      : "";
+  const followText =
+    follow.length > 0
+      ? `Follow Fader & Knob: ${follow.map((p) => `${p.label} ${p.url}`).join(", ")}`
+      : "";
+
+  const subject = `Your tone is live: ${song} by ${artist}`;
+
+  const html = emailShell({
+    subtitle: TAGLINE,
+    body: `
+      ${eh2("Your tone request is live")}
+      ${ep(`You asked for ${estrong(esc(song))} by ${estrong(esc(artist))}.
+        The recipe is up now, with the full signal chain and the settings to dial it in.`)}
+      <div style="margin: 28px 0;">${ebtn(esc(recipeUrl), "Open the recipe &rarr;")}</div>
+      ${etile(`
+        ${eh3("How close did we get?")}
+        ${ep(`Once you have played it, please rate the recipe. It takes a few seconds,
+          and it tells other players whether this one nails the sound.
+          If something is off, leave a comment on the recipe page and we will take another pass.`)}
+        ${ea(esc(rateUrl), "Rate this recipe &rarr;", " font-weight: 500;")}
+      `)}
+      ${ep(`Thanks for the request. Questions? Just reply to this email.<br /><br />
+        Daniel<br />
+        <span style="color: ${EMAIL.ink3}; font-size: 13px;">Fader &amp; Knob</span>`, " margin-bottom: 0;")}`,
+    footer: `
+      ${efine(`You're receiving this because you requested this tone at
+        ${efa(SITE_URL, SITE_URL.replace(/^https?:\/\//, ""))}.`)}
+      ${followHtml}`,
+  });
+
+  const text = [
+    "Your tone request is live",
+    "",
+    `You asked for ${song} by ${artist}. The recipe is up now, with the full signal chain and the settings to dial it in.`,
+    "",
+    `Open the recipe: ${recipeUrl}`,
+    "",
+    "How close did we get? Once you have played it, please rate the recipe. It takes a few seconds, and it tells other players whether this one nails the sound. If something is off, leave a comment on the recipe page and we will take another pass.",
+    "",
+    `Rate this recipe: ${rateUrl}`,
+    "",
+    "Thanks for the request. Questions? Just reply to this email.",
+    "",
+    "Daniel",
+    "Fader & Knob",
+    "",
+    "---",
+    `You're receiving this because you requested this tone at ${SITE_URL.replace(/^https?:\/\//, "")}.`,
+    ...(followText ? [followText] : []),
+  ].join("\n");
+
+  return { subject, html, text };
+}
+
+/**
+ * Email the requester that their tone recipe is live. Never throws.
+ * Returns `skipped` (no send attempted) for a missing key or an address
+ * that cannot be a working inbox, so the caller can report why.
+ */
+export async function sendToneRequestReady(
+  opts: ToneReadyEmailInput & { to: string },
+): Promise<{ success: boolean; skipped?: "no_key" | "invalid_address"; error?: unknown }> {
+  if (!process.env.RESEND_API_KEY) return { success: false, skipped: "no_key" };
+  if (!isLikelyDeliverable(opts.to)) {
+    console.warn("[tone-ready] skipped: address looks undeliverable");
+    return { success: false, skipped: "invalid_address" };
+  }
+  const { subject, html, text } = buildToneReadyEmail(opts);
+  try {
+    const { error } = await resend.emails.send({
+      from: FROM_EMAIL,
+      to: opts.to.trim(),
+      replyTo: REPLY_TO,
+      subject,
+      html,
+      text,
+    });
+    if (error) {
+      console.error("Failed to send tone-ready email:", error);
+      return { success: false, error };
+    }
+    return { success: true };
+  } catch (error) {
+    console.error("Failed to send tone-ready email:", error);
+    return { success: false, error };
+  }
+}
