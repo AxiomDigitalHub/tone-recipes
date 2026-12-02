@@ -12821,7 +12821,7 @@ export const toneRecipes: ToneRecipe[] = [
     created_at: "2026-03-25",
     updated_at: "2026-06-21",
     description:
-      "Brian May's tone on Bohemian Rhapsody is built on a unique combination: his homemade Red Special guitar played with a sixpence coin, a Dallas Rangemaster treble booster slamming the front end of a Vox AC30. The treble booster adds gain and upper-harmonic sparkle, pushing the AC30's Top Boost channel into a rich, creamy overdrive. May's multi-tracked guitar harmonies on this song create an orchestral wall of sound, but each individual guitar part has this distinctive bright, singing character.",
+      "Brian May's tone on Bohemian Rhapsody is built on a unique combination: his homemade Red Special guitar played with a sixpence coin, a Dallas Rangemaster treble booster slamming the front end of a Vox AC30. The treble booster adds gain and upper-harmonic sparkle, pushing the AC30's Normal channel, at full volume, into a rich, creamy overdrive. May's multi-tracked guitar harmonies on this song create an orchestral wall of sound, but each individual guitar part has this distinctive bright, singing character.",
     tone_context: "full_song",
     guitar_specs: {
       body_type: "semi_hollow",
@@ -12854,13 +12854,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "preamp",
         subcategory: null,
         gear_slug: "vox-ac30",
-        gear_name: "Vox AC30 (Top Boost)",
+        gear_name: "Vox AC30 (Normal channel)",
         icon_type: "fender_combo",
         icon_color: "#8b4513",
         is_in_effects_loop: false,
-        settings: { Volume: 7, Treble: 6, Bass: 4, Cut: 5, Master: 7 },
+        settings: { Volume: 10, Cut: 5 },
         notes:
-          "The AC30's Top Boost channel pushed by the Rangemaster produces a harmonically rich overdrive. The chiming character of the AC30 combined with the treble booster's bite creates May's signature singing tone.",
+          "May plugs into the Normal channel, not Top Boost, with the volume all the way up. That channel has no bass or treble knobs, so the Rangemaster and the Cut control shape the top end. Pushed by the booster, it produces a harmonically rich overdrive. The chiming character of the AC30 combined with the treble booster's bite creates May's signature singing tone.",
       },
       {
         position: 3,
@@ -12905,7 +12905,7 @@ export const toneRecipes: ToneRecipe[] = [
     original_gear: {
       guitar: "Brian May Red Special (homemade), played with a sixpence coin",
       effects: ["Dallas Rangemaster Treble Booster", "Tape Delay (Echoplex)"],
-      amp: "Vox AC30 (Top Boost channel, cranked)",
+      amp: "Vox AC30 (Normal channel, full volume)",
       cabinet: "Vox AC30 built-in 2x12 Celestion Blue speakers",
       microphone: "Neumann U87 + SM57 blend",
       other_notes:
@@ -12966,7 +12966,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 6,
             block_name: "Essex A30",
             block_category: "Amp",
-            original_gear: "Vox AC30 with Top Boost",
+            original_gear: "Vox AC30 (May uses the Normal channel)",
             settings: {
               Drive: 6.5,
               Bass: 4,
@@ -13112,7 +13112,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
       tonex: {
         chain_blocks: [
-          { position: 1, block_name: "Search ToneNET for 'Vox AC30' or 'Brian May'", block_category: "Tone Model", original_gear: "Vox AC30 (Top Boost)", settings: {}, notes: "Search ToneNET for an AC30 Tone Model capture, ideally with a Rangemaster treble booster in the chain. Brian May-specific captures may include the treble booster character. The Red Special guitar played with a sixpence coin is essential to the tone." },
+          { position: 1, block_name: "Search ToneNET for 'Vox AC30' or 'Brian May'", block_category: "Tone Model", original_gear: "Vox AC30 (Normal channel)", settings: {}, notes: "Search ToneNET for an AC30 Tone Model capture, ideally with a Rangemaster treble booster in the chain. Brian May-specific captures may include the treble booster character. The Red Special guitar played with a sixpence coin is essential to the tone." },
         ],
         notes: "TONEX uses AI-captured Tone Models. Search ToneNET for AC30 or Brian May captures. The Rangemaster treble booster is not available in TONEX — search for captures that include it in the chain, or use an external treble booster pedal. TONEX Pedal users: use the built-in Delay and Reverb for tape delay and plate reverb. Multi-tracked guitar harmonies are a huge part of the Bohemian Rhapsody sound.",
       },
