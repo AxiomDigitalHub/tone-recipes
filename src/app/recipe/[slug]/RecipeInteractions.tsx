@@ -30,7 +30,7 @@ export default function RecipeInteractions({
   recipeSlug,
   initialStats,
 }: RecipeInteractionsProps) {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const recordView = useRecentlyViewedStore((s) => s.record);
   const [stats, setStats] = useState<RatingStats>(initialStats ?? EMPTY_STATS);
   const [userRating, setUserRating] = useState<number | null>(null);
@@ -40,6 +40,27 @@ export default function RecipeInteractions({
   useEffect(() => {
     if (recipeSlug) recordView(recipeSlug);
   }, [recipeSlug, recordView]);
+
+  // Count this page view on our side (aggregate only: slug + day). Waits
+  // for auth to settle so admins and moderators aren't counted, and uses
+  // sessionStorage so a refresh in the same tab session doesn't count twice.
+  useEffect(() => {
+    if (!recipeSlug || authLoading) return;
+    if (user?.role === "admin" || user?.role === "super_admin" || user?.isModerator) return;
+    const key = `fk-viewed:${recipeSlug}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {
+      // Storage blocked (private mode): the server's rate limit still dedupes.
+    }
+    fetch("/api/recipe-views", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ slug: recipeSlug }),
+      keepalive: true,
+    }).catch(() => {});
+  }, [recipeSlug, authLoading, user?.role, user?.isModerator]);
 
   const loadRatings = useCallback(async () => {
     try {
