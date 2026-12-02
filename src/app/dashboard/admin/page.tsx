@@ -28,6 +28,12 @@ interface Growth {
     total: number;
     top: { slug: string; count: number }[];
   } | null;
+  views: {
+    total30d: number;
+    total7d: number;
+    since: string | null;
+    top: { slug: string; count: number }[];
+  } | null;
   set_packs: {
     purchases: {
       active: number;
@@ -272,7 +278,7 @@ function GrowthSection({
     );
   }
 
-  const { accounts, paid, newsletter, downloads, set_packs, funnel } = growth;
+  const { accounts, paid, newsletter, downloads, views, set_packs, funnel } = growth;
 
   return (
     <section className="mb-10">
@@ -444,6 +450,47 @@ function GrowthSection({
             </table>
           </div>
         </>
+      )}
+
+      {/* Most viewed tones (first-party counts) */}
+      <h3 className="mb-1 text-sm font-semibold text-[var(--ink-muted)]">
+        Most viewed tones (30d)
+      </h3>
+      <p className="mb-3 text-xs text-[var(--ink-muted)]">
+        Counted on our side, one per visitor session, bots and admins left out.
+        {views?.since ? ` Counting since ${views.since}.` : ""}
+        {views ? ` ${views.total7d} views in the last 7 days, ${views.total30d} in 30.` : ""}
+      </p>
+      {views && views.top.length > 0 ? (
+        <div className="mb-6 overflow-hidden rounded-lg border border-[var(--fk-line)]">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-[var(--fk-line)] bg-[var(--paper-2)] text-xs text-[var(--ink-muted)]">
+              <tr>
+                <th className="px-4 py-3">Recipe</th>
+                <th className="px-4 py-3 text-right">Views</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--fk-line)]">
+              {views.top.map(({ slug, count }, i) => (
+                <tr key={slug} className="hover:bg-[var(--paper-2)]">
+                  <td className="px-4 py-3 font-medium text-[var(--ink)]">
+                    <span className="mr-3 inline-block w-6 text-right text-[var(--ink-muted)]">
+                      {i + 1}
+                    </span>
+                    <a href={`/recipe/${slug}`} className="hover:underline">
+                      {slug}
+                    </a>
+                  </td>
+                  <td className="px-4 py-3 text-right text-[var(--ink-muted)]">{count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="mb-6 text-sm text-[var(--ink-muted)]">
+          {views ? "No views counted yet." : "View counts are not available yet."}
+        </p>
       )}
 
       {/* Server events */}
