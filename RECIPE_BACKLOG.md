@@ -367,16 +367,16 @@ backlog id and is referenced by the Done table; it is an identity, not a rank.
 | 932 | 480 | Helena (lead) | My Chemical Romance | Ray Toro | Three Cheers for Sweet Revenge (2004) | Studio rig NOT documented. 2026-11-29: only era-level sightings (Epiphone Elitist Les Paul, TSL100 by fan video ID); no Benson/Plotnikoff/Toro account of the sessions; a JVM410H claim online is impossible (JVM launched 2007) | needs-research |
 | 976 | 480 | Just Like Heaven (intro) | The Cure | Robert Smith | Kiss Me Kiss Me Kiss Me (1987) | Studio rig NOT documented. 2026-11-29: nothing ties a Jazzmaster or JC-120 to this track; Boss CH-1 did not exist until 1989; who played the descending lead (Smith or Thompson) is itself undocumented | needs-research |
 | 300 | 390 | Hysteria (riff) | Muse | Matt Bellamy | Absolution (2003) | Bellamy's Manson → Marshall, fuzz + Big Muff-style riff over bass-driven groove | done |
-| 323 | 390 | Spoonman (riff) | Soundgarden | Kim Thayil | Superunknown (1994) | Guild S-100 → Mesa/Boogie Dual Rectifier, drop-D, CAE boost, behind-the-bridge harmonics | queued |
-| 325 | 390 | Outshined (riff) | Soundgarden | Kim Thayil | Badmotorfinger (1991) | Guild S-100 → Peavey VTM-120 + Music Man HD-130, Drop-D heavy groove | queued |
-| 337 | 390 | Mayonaise (layered rhythm) | Smashing Pumpkins | Corgan/Iha | Siamese Dream (1993) | Strat + Les Paul Custom → twin Marshall JCM800s, Big Muff wash, shimmering clean layers | queued |
+| 323 | 390 | Spoonman (riff) | Soundgarden | Kim Thayil | Superunknown (1994) | Studio rig NOT documented for this track. 2026-12-02: no song-specific source; the riff is most likely Cornell's (GW 2019: Cornell cut almost all rhythm parts, via Marshall JMP + Mesa Dual Rectifier blend), not Thayil's; Thayil himself is unsure whether Superunknown was Peavey VTMs or Mesas; CAE boost is his 2012 rig (anachronistic); 'behind-the-bridge harmonics' unsupported | needs-research |
+| 325 | 390 | Outshined (riff) | Soundgarden | Kim Thayil | Badmotorfinger (1991) | Guild S-100 → Peavey VTM-120 + Music Man HD-130, Drop-D heavy groove | done |
+| 337 | 390 | Mayonaise (layered rhythm) | Smashing Pumpkins | Corgan/Iha | Siamese Dream (1993) | Strat + Les Paul Custom → twin Marshall JCM800s, Big Muff wash, shimmering clean layers | done |
 | 302 | — | Knights of Cydonia (lead) | Muse | Matt Bellamy | Black Holes and Revelations (2006) | Bellamy's Manson MIDI → Marshall, Whammy + fuzz, galloping surf lead | done |
-| 349 | 390 | Bound for the Floor (riff) | Local H | Scott Lucas | As Good as Dead (1996) | modified Fender Strat (SG bridge pickup + bass pickup) → Matchless Super Chief + Vox AC15 into Marshall cabs | queued |
-| 372 | 390 | Angel of Death (rhythm) | Slayer | Jeff Hanneman / Kerry King | Reign in Blood (1986) | B.C. Rich (Hanneman Bich / King Mockingbird w/ DiMarzio Super Distortion) → Marshall JCM800 2203 + stock 4x12, TS boost, Boss GE-10 EQ; dry, reverb-less | queued |
+| 349 | 390 | Bound for the Floor (riff) | Local H | Scott Lucas | As Good as Dead (1996) | Studio amp NOT documented. 2026-12-02: Matchless Super Chief/AC15/Marshall cabs and the SG-bridge mod are the 2012 MusicRadar live rig; 1996 session guitar was a worn Japanese Strat (Spin 2026); Sun-Times 1996 says a real bass was used on some album cuts, track unknown; DOD FX59/FX20-B tie only via Equipboard auction captions | needs-research |
+| 372 | 390 | Angel of Death (rhythm) | Slayer | Jeff Hanneman / Kerry King | Reign in Blood (1986) | B.C. Rich (Hanneman Bich / King Mockingbird w/ DiMarzio Super Distortion) → Marshall JCM800 2203 + stock 4x12, TS boost, Boss GE-10 EQ; dry, reverb-less | done |
 | 305 | — | Would? (riff) | Alice in Chains | Jerry Cantrell | Dirt (1992) | Cantrell's G&L Rampage → Bogner Fish preamp/Mesa, drop-D, wah NEEDS-RESEARCH 2026-09-27 -- this row cannot inherit the Dirt session gear, which is the trap it sets. 'Would?' was produced by Rick Parashar at London Bridge Studio in Seattle for the Singles soundtrack, months before the Dave Jerden sessions that made the rest of the album, so the three-amp frequency split documented for Dirt does not describe this track. No source found names the amp on the Parashar session. The Blue Dress G&L Rampage is safe; the amp is not. cantrell-rooster-lead shipped this run and carries the Jerden method properly -- do not copy it onto this row. Also the 'drop-D' here is unverified: Rooster and most of Dirt are a half step down in standard. | needs-research |
 | 309 | — | Rooster (intro/leads) | Alice in Chains | Jerry Cantrell | Dirt (1992) | G&L Rampage "Blue Dress" (Duncan JB) → Bogner-modded Marshall/Rockman-blend rhythm, EHX Small Stone phaser + flanger over intro | done |
-| 556 | 390 | China Cat Sunflower (lead) | Grateful Dead | Jerry Garcia | Europe '72 (1972) | "Alligator" 1957 Strat + Alembic Stratoblaster → Fender Twin Reverb, bell-clear single-coil runs | queued |
-| 604 | 390 | Still Got the Blues (title / slow) | Gary Moore | Gary Moore | Still Got the Blues (1990) | 1959 Les Paul "Stripe" neck pickup → Marshall JTM45 + 1960B, Marshall Guv'nor boost | queued |
+| 556 | 390 | China Cat Sunflower (lead) | Grateful Dead | Jerry Garcia | Europe '72 (1972) | "Alligator" 1957 Strat + Alembic Stratoblaster → Fender Twin Reverb, bell-clear single-coil runs | done |
+| 604 | 390 | Still Got the Blues (title / slow) | Gary Moore | Gary Moore | Still Got the Blues (1990) | 1959 Les Paul "Stripe" neck pickup → Marshall JTM45 + 1960B, Marshall Guv'nor boost | done |
 | 610 | 390 | Sweet Dreams (Roy Buchanan / slow) | Roy Buchanan | Roy Buchanan | Roy Buchanan (1972) | 1953 Telecaster → Fender Vibrolux, clean, pinch-harmonic squeals, no pedals | queued |
 | 652 | 390 | You Give Love a Bad Name (solo) | Bon Jovi | Richie Sambora | Slippery When Wet (1986) | Kramer (DiMarzio PAFs) → 100W Marshall + Mesa Recto, doubled | queued |
 | 665 | 390 | Round and Round (solo) | Ratt | Warren DeMartini | Out of the Cellar (1984) | Charvel super-Strat (Floyd) → Marshall Super Lead, Fender Super Champ blend | queued |
@@ -1281,6 +1281,11 @@ successful run.)
 | 2026-11-29 | page-good-times-bad-times-riff | 812 |
 | 2026-11-29 | toro-welcome-to-the-black-parade-lead | 930 |
 | 2026-11-29 | bellamy-hysteria-guitar | 300 |
+| 2026-12-02 | thayil-outshined-riff | 325 |
+| 2026-12-02 | corgan-mayonaise-guitar | 337 |
+| 2026-12-02 | slayer-angel-of-death-rhythm | 372 |
+| 2026-12-02 | garcia-china-cat-sunflower-lead | 556 |
+| 2026-12-02 | moore-still-got-the-blues-lead | 604 |
 
 
 ### Corrections applied this run (2026-08-12)
@@ -1517,6 +1522,28 @@ existing Walsh / Keuning / Thayil / Corgan band-member recipes).
   Line tour.
 
 ### needs-research
+
+- **2026-12-02 run: #323, #349 skipped; five shipped sketches were wrong.**
+  - **#323 Spoonman (Soundgarden, 1994)** — nothing song-specific exists in
+    any source we could open. The backlog premise is the wrong guitarist:
+    Guitar World (2019) says Cornell cut almost all of Superunknown's rhythm
+    parts, through a Marshall JMP 50 blended with a Mesa Dual Rectifier, so the
+    7/4 riff is most likely his. Thayil told Guitar World (2023) he isn't sure
+    whether the album was still Peavey VTMs or Mesas. The CAE boost is his
+    2012 King Animal rig. Re-queue only if the June 1994 Guitar Player
+    "Alone in the Superunknown" text, or a Beinhorn/Kasper track note, surfaces.
+  - **#349 Bound for the Floor (Local H, 1996)** — the backlog chain is the
+    2012 MusicRadar live rig. The 1996 session guitar was a worn Japanese Strat
+    (Spin, 2026); no source names a studio amp, cab or mic, and the 1996
+    Sun-Times says a real bass was used on some album cuts. Re-queue if a
+    Haigler/Katz or Lucas account of the As Good as Dead amps turns up.
+  - Where the shipped rows' sketches were wrong (the recipes carry the corrected gear): Outshined (no source for VTM-120 /
+    HD-130 models; Thayil says Peavey, Music Man, Mesa "probably"); Mayonaise
+    (one JCM800 head, not twin; the song guitar is the $65 Kimberly); Angel of
+    Death (guitars disputed; TS and GE-10 unsupported); China Cat (Alligator
+    is a 1955 Strat; blaster undated; Twin is era-only); Still Got the Blues
+    (Guv'nor was the distortion into a clean JTM45, not a boost; guitar is the
+    1988-bought '59, not Greeny).
 
 - **2026-11-29 run: #810, #932, #976 skipped; four gear sketches corrected.**
   - **#810 Black Magic Woman (Peter Green, 1968 single)** — the guitar is

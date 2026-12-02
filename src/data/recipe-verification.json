@@ -2028,5 +2028,37 @@
     ],
     "droppedCount": 1,
     "substitutedCount": 7
+  },
+  "thayil-outshined-riff": {
+    "level": "partial",
+    "completePlatforms": [],
+    "droppedCount": 2,
+    "substitutedCount": 9
+  },
+  "corgan-mayonaise-guitar": {
+    "level": "partial",
+    "completePlatforms": [],
+    "droppedCount": 1,
+    "substitutedCount": 6
+  },
+  "slayer-angel-of-death-rhythm": {
+    "level": "partial",
+    "completePlatforms": [],
+    "droppedCount": 1,
+    "substitutedCount": 6
+  },
+  "garcia-china-cat-sunflower-lead": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 6
+  },
+  "moore-still-got-the-blues-lead": {
+    "level": "partial",
+    "completePlatforms": [],
+    "droppedCount": 2,
+    "substitutedCount": 9
   }
 }

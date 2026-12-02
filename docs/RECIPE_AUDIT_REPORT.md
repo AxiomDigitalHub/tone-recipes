@@ -1,8 +1,8 @@
 # Recipe Audit Report
 
-**Date:** 2026-11-29
-**Recipes:** 275
-**Clean (no errors, no warns):** 275
+**Date:** 2026-12-02
+**Recipes:** 280
+**Clean (no errors, no warns):** 280
 **Warn-only:** 0
 **With errors:** 0
 
@@ -16,8 +16,8 @@
 
 | Rule | Severity | Recipes failing | Description |
 | --- | --- | --- | --- |
-| `settings-outside-unverified-range` | info | 275 / 275 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
-| `katana-kemper-multidrive-default-off` | info | 31 / 275 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
+| `settings-outside-unverified-range` | info | 280 / 280 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
+| `katana-kemper-multidrive-default-off` | info | 31 / 280 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
 
 ---
 
@@ -305,6 +305,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `corgan-mayonaise-guitar` — ✓ clean
+
+*Smashing Pumpkins' Mayonaise Guitar Tone*
+
+Passes every rule.
+
 ### `cronise-freya-riff` — ✓ clean
 
 *Freya Doom Riff*
@@ -512,6 +518,12 @@ Passes every rule.
 ### `gallagher-wonderwall-jangly-rhythm` — ✓ clean
 
 *Noel Gallagher's Wonderwall Jangly Rhythm Tone*
+
+Passes every rule.
+
+### `garcia-china-cat-sunflower-lead` — ✓ clean
+
+*Jerry Garcia's China Cat Sunflower Lead Tone (Europe '72)*
 
 Passes every rule.
 
@@ -1139,6 +1151,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `moore-still-got-the-blues-lead` — ✓ clean
+
+*Gary Moore's Still Got the Blues Lead Tone*
+
+Passes every rule.
+
 ### `moore-way-maker` — ✓ clean
 
 *Casey Moore's Way Maker Ambient Swell Tone*
@@ -1469,6 +1487,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `slayer-angel-of-death-rhythm` — ✓ clean
+
+*Slayer's Angel of Death Rhythm Tone*
+
+Passes every rule.
+
 ### `slayer-raining-blood-rhythm` — ✓ clean
 
 *Slayer's Raining Blood Rhythm Tone*
@@ -1568,6 +1592,12 @@ Passes every rule.
 ### `thayil-black-hole-sun-rotary-verse` — ✓ clean
 
 *Black Hole Sun's Watery Rotary Verse Tone*
+
+Passes every rule.
+
+### `thayil-outshined-riff` — ✓ clean
+
+*Soundgarden's Outshined Riff Tone*
 
 Passes every rule.
 
