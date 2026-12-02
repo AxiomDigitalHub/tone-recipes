@@ -11025,13 +11025,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Mesa/Boogie 4x12 Rectifier Cabinet",
+        gear_name: "Marshall 4x12 Cabinets",
         icon_type: "cab_4x12",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "A Mesa 4x12 with Celestion Vintage 30 speakers provides a tight, modern low end with a pronounced upper-midrange presence. The V30 speakers are the standard for metal guitar tones.",
+          "Marshall 4x12s, driven by a 100-watt Marshall power amp. Flemming Rasmussen recorded each guitar through two different cabinets. A Mesa Rectifier cab is a common modern stand-in, but it did not exist yet in 1986.",
       },
       {
         position: 3,
@@ -11051,15 +11051,17 @@ export const toneRecipes: ToneRecipe[] = [
       guitar:
         "Jackson Custom Shop King V, Seymour Duncan Invader bridge pickup, standard tuning, .011-.048 strings",
       effects: [],
-      amp: "Mesa/Boogie Mark IIC+ (Lead channel)",
-      cabinet: "Mesa/Boogie 4x12 with Celestion Vintage 30 speakers",
-      microphone: "Shure SM57 (close-miked)",
+      amp: "Mesa/Boogie Mark IIC+ (Lead channel) used as a preamp into a 100-watt Marshall power amp",
+      cabinet: "Marshall 4x12 cabinets (two per guitar)",
+      microphone: "Shure SM57 (close-miked), plus room mics",
       other_notes:
         "Hetfield's relentless all-downstroke picking technique is the most critical element of the Master of Puppets tone. The percussive, aggressive attack of downpicking cannot be replicated with alternate picking — it is a fundamental part of the sound. The tight palm muting and precise rhythmic articulation are what make the riffs sound so powerful.",
     },
     tags: ["thrash-metal", "metal", "rhythm", "high-gain", "hetfield", "metallica", "mesa"],
     sources: [
       "https://equipboard.com/pros/james-hetfield",
+      "https://www.guitarworld.com/features/metallica-master-of-puppets",
+      "https://tapeop.com/interviews/172/flemming-rasmussen-riding-the-sweet-silence",
     ],
     platform_translations: {
       helix: {
