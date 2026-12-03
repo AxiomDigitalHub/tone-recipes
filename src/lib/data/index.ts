@@ -84557,7 +84557,7 @@ export const toneRecipes: ToneRecipe[] = [
       tuning_custom: "Eb-Ab-Db-Gb, a half step down",
       string_gauge: "Rotosound roundwounds, gauge not documented for 1987",
       notable_mods:
-        "This is a bass recipe. The Jazz Bass Special pairs a split-coil Precision pickup with a Jazz pickup at the bridge on a Precision-style body with a slim Jazz neck. McKagan bought it at Guitar Center in 1986 with his share of the Geffen advance and calls it 'the sound of Appetite' (Bass Freq's Podcast, via Ultimate Guitar). He told Seymour Duncan it had Duncan pickups, but no source dates when they went in, and his pickup blend and tone knob settings are not documented. He is mainly a pick player (Dunlop Q&A, 2013). The half step down tuning comes from the record's pitch and published transcriptions, not from a band statement.",
+        "This is a bass recipe. The Jazz Bass Special pairs a split-coil Precision pickup with a Jazz pickup at the bridge on a Precision-style body with a slim Jazz neck. McKagan bought it at Guitar Center in 1986 with his share of the Geffen advance and calls it 'the sound of Appetite' (Bass Freq's Podcast, via Ultimate Guitar). He told Seymour Duncan it had Duncan pickups, but no source dates when they went in. That interview calls the bass a Precision Bass Special while McKagan elsewhere calls it a Jazz Special; the P-style body and pickup with a Jazz neck explain why both names get used. His pickup blend and tone knob settings are not documented. He is mainly a pick player (Dunlop Q&A, 2013). The half step down tuning comes from the record's pitch and published transcriptions, not from a band statement.",
     },
     signal_chain: [
       {
@@ -84571,7 +84571,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Speed: "slow, not documented", Depth: "moderate, not documented" },
         notes:
-          "McKagan says he used an old Ibanez guitar chorus stompbox he bought for about 30 dollars, and that he switched it on 'in certain points like the beginning of Sweet Child O' Mine, and then the breakdown' (Ultimate Guitar). It is off for the verses and choruses, because a chorus on all the time would blur the low end under two guitars. Writers usually call it a CS9, but he has not named the model himself. He also said the band tried a rack chorus and 'it just wasn't my sound' (Killer Guitar Rigs, reporting a Reverb interview). The knob positions are not documented.",
+          "McKagan says he used an old Ibanez guitar chorus stompbox he bought for about 30 dollars, and that he switched it on 'in certain points like the beginning of Sweet Child O' Mine, and then the breakdown' (Ultimate Guitar). It is off for the verses and choruses, because a chorus on all the time would blur the low end under two guitars. One gear writeup calls it a CS9, but he has not named the model himself. He also said the band tried a rack chorus and 'it just wasn't my sound' (Killer Guitar Rigs, reporting a Reverb interview). The knob positions are not documented.",
       },
       {
         position: 2,
@@ -84584,7 +84584,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Volume: 4, Treble: 6, "Hi-Mid": 6, "Lo-Mid": 5, Bass: 5, Boost: 3 },
         notes:
-          "Asked for his Appetite gear, McKagan answered 'A GK 800RB bass head. Two EV 400 watt speakers in an Acoustic cab. Fender Jazz Special bass' (Dunlop Q&A, 2013). No session settings exist, so the numbers here are our starting point. The 800RB is solid state, which is why the tone stays clean and fast instead of sagging like a tube amp. Treble and high mids sit a little above noon because he wanted the attack to come through: 'I didn't want to have a big fuzz-tone bass where you couldn't hear the notes' (Guitar World).",
+          "Asked for his Appetite gear, McKagan answered 'A GK 800RB bass head. Two EV 400 watt speakers in an Acoustic cab. Fender Jazz Special bass' (Dunlop Q&A, 2013). No session settings exist, so the numbers here are a starting point. The 800RB is solid state, which helps keep the tone clean and fast instead of sagging like a tube amp. Treble and high mids sit a little above noon because he wanted the attack to come through: 'I didn't want to have a big fuzz-tone bass where you couldn't hear the notes' (Guitar World).",
       },
       {
         position: 3,
@@ -84597,7 +84597,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Speakers: "2 x Electro-Voice, size not documented" },
         notes:
-          "This comes from the same Dunlop answer and is a single source. He does not give the speaker size. A pair of 15s is the likely layout for an Acoustic bass cabinet of that period, so the translations use a 2x15, but treat that as an assumption. EV speakers are stiff and clear, which suits a pick-played line that has to stay defined.",
+          "This comes from the same Dunlop answer and is a single source. He does not give the speaker size, and EV made 400 watt drivers in both 15 and 18 inch sizes. The translations use a 2x15 to match the two EV speakers he names, but the size is unknown. Acoustic's best-known bass cabinets of the era were 1x18, so an 18 is just as likely. EV speakers are stiff and clear, which suits a pick-played line that has to stay defined.",
       },
       {
         position: 4,
@@ -84610,7 +84610,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Capture: "direct, amp blend not documented" },
         notes:
-          "Izzy Stradlin said of the Rumbo sessions, 'We had the guitar amps isolated and the bass direct' (Guitar for the Practicing Musician, 1988, via the Appetite for Discussion archive). McKagan credits the 800RB and the EV cabinet for the album tone, so both may have been recorded, but no source says whether a miked cabinet was blended with the direct signal. That is why the translations keep the cabinet bright and tight: it has to sound close to a direct signal.",
+          "Izzy Stradlin said of the Rumbo sessions, 'We had the guitar amps isolated and the bass direct' (Guitar for the Practising Musician, 1988, via the Appetite for Discussion archive). McKagan credits the 800RB and the EV cabinet for the album tone, so both may have been recorded, but no source says whether a miked cabinet was blended with the direct signal. That is why the translations keep the cabinet bright and tight: it has to sound close to a direct signal.",
       },
     ],
     original_gear: {
@@ -84667,7 +84667,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Cab",
             original_gear: "Acoustic cabinet with two Electro-Voice speakers",
             settings: { Mic: 7, Distance: 1, Position: 0.3, Angle: 0, LowCut: 40, HighCut: 6000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
-            notes: "Helix's 2x15 Brute is modeled on a Mesa cabinet with Electro-Voice speakers, which makes it the closest match to an EV-loaded cabinet. The speaker size on the original is an assumption. Mic close and near the center, because the record's bass is reported as a direct signal and a distant mic would make it sound roomy.",
+            notes: "Helix's 2x15 Brute is modeled on a Mesa cabinet with Electro-Voice speakers, which makes it the closest match to an EV-loaded cabinet. The speaker size on the original is unknown. If you want the cabinet brand instead, Helix's 1x18 Woody Blue is based on an Acoustic 360 cabinet. Mic close and near the center, because the record's bass is reported as a direct signal and a distant mic would make it sound roomy.",
           },
           {
             position: 5,
@@ -84679,17 +84679,17 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "LA Studio Comp -> 70s Chorus (off until the intro and breakdown) -> G Cougar 800 -> 2x15 Brute -> Parametric. There is no reverb block, because the bass on this record is dry and centered. Use both pickups or favor the P pickup, play with a pick near the bridge pickup, and tune a half step down to play along with the record. Amp and EQ values are starting points, not session settings.",
+          "LA Studio Comp -> 70s Chorus (off until the intro and breakdown) -> G Cougar 800 -> 2x15 Brute -> Parametric. There is no reverb block, because the bass was reportedly recorded direct and mixed in the center. Use both pickups or favor the P pickup, play with a pick near the bridge pickup, and tune a half step down to play along with the record. Amp and EQ values are starting points, not session settings.",
       },
       quad_cortex: {
         chain_blocks: [
           { position: 1, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Console and tape compression", settings: { Threshold: -18, Ratio: 3, Mix: 100, Level: 0 }, notes: "Light leveling, so the line sits steady without losing the pick attack." },
           { position: 2, block_name: "Chorus", block_category: "Modulation", original_gear: "Ibanez guitar chorus pedal", settings: { Rate: 2.5, Depth: 5, Mix: 50 }, enabled: false, notes: "Off by default, because the chorus is only on for the intro melody and the breakdown. Assign it to a footswitch or a scene." },
-          { position: 3, block_name: "Search Cortex Cloud for 'GK 800RB' capture", block_category: "Capture", original_gear: "Gallien-Krueger 800RB", settings: { Gain: 3.5, Bass: 5, Mid: 5.5, Treble: 6 }, notes: "We could not confirm a stock 800RB model on the Quad Cortex, so use a clean capture of the real amp. Pick one without built-in drive, because the tone on the record is clean." },
+          { position: 3, block_name: "Search Cortex Cloud for 'GK 800RB' capture", block_category: "Capture", original_gear: "Gallien-Krueger 800RB", settings: { Gain: 3.5, Bass: 5, Mid: 5.5, Treble: 6 }, notes: "No stock 800RB model is listed for the Quad Cortex, so use a clean capture of the real amp. Pick one without built-in drive, because the tone on the record is clean." },
           { position: 4, block_name: "Search the cab list for a 2x15 or 4x10 bass cabinet", block_category: "Cab", original_gear: "Acoustic cabinet with two Electro-Voice speakers", settings: { Distance: 1, LowCut: 40, HighCut: 6000, Level: 0 }, notes: "Skip this block if your capture already includes a cabinet. Mic it close so the result stays near a direct sound, which is how the bass was reported as recorded." },
           { position: 5, block_name: "Parametric-3", block_category: "EQ", original_gear: "Console EQ", settings: { MidFreq: 900, MidGain: 2, HighFreq: 2500, HighGain: 1.5, Level: 0 }, notes: "Small lifts at 900 Hz and 2.5 kHz bring out the pick, so the intro melody stays clear." },
         ],
-        notes: "Comp -> chorus (off until the intro and breakdown) -> 800RB capture -> bass cabinet -> EQ. No reverb, because the bass on the record is dry. The capture and cabinet are searches, not stock model names we could verify.",
+        notes: "Comp -> chorus (off until the intro and breakdown) -> 800RB capture -> bass cabinet -> EQ. No reverb, because the bass was reportedly recorded direct. The capture and cabinet are searches, not stock model names.",
       },
       katana: {
         chain_blocks: [
@@ -84697,7 +84697,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "Chorus", block_category: "Mod", original_gear: "Ibanez guitar chorus pedal", settings: { Rate: 25, Depth: 50, EffectLevel: 50 }, enabled: false, notes: "Off by default, because the chorus is only used on the intro melody and the breakdown. Switch it in with the Mod button for those sections." },
           { position: 3, block_name: "Parametric EQ", block_category: "FX", original_gear: "Console EQ", settings: { LowCut: 40, MidFreq: 900, MidGain: 2, HighMidFreq: 2500, HighMidGain: 2, Level: 0 }, notes: "Set in Tone Studio. The lifts at 900 Hz and 2.5 kHz bring out the pick attack, so the line stays readable through a guitar speaker." },
         ],
-        notes: "Clean amp type -> chorus (off until the intro and breakdown) -> parametric EQ. No booster and no reverb, because the original is clean and dry. This is a guitar amp standing in for a bass rig, so keep the volume moderate.",
+        notes: "Clean amp type -> chorus (off until the intro and breakdown) -> parametric EQ. No booster and no reverb, because the original is clean and was reportedly recorded direct. This is a guitar amp standing in for a bass rig, so keep the volume moderate.",
       },
       kemper: {
         chain_blocks: [
@@ -84705,13 +84705,13 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "Vintage Chorus", block_category: "Stomp", original_gear: "Ibanez guitar chorus pedal", settings: { Rate: 2.5, Depth: 5, Mix: 50 }, enabled: false, notes: "Off by default, because the chorus belongs only on the intro melody and the breakdown." },
           { position: 3, block_name: "Search Rig Exchange for 'GK 800RB' or 'Gallien Krueger 800'", block_category: "Profile", original_gear: "Gallien-Krueger 800RB + Acoustic cabinet", settings: { Gain: 2, Bass: 0, Middle: 1, Treble: 1.5, Presence: 0.5 }, notes: "Pick a clean 800RB bass profile. A direct or close-miked one is best, because the record's bass was reported as direct. The cabinet is part of the profile." },
         ],
-        notes: "Comp -> chorus (off until the intro and breakdown) -> 800RB profile. No reverb, because the bass on the record is dry.",
+        notes: "Comp -> chorus (off until the intro and breakdown) -> 800RB profile. No reverb, because the bass was reportedly recorded direct.",
       },
       fractal: {
         chain_blocks: [
           { position: 1, block_name: "Optical Compressor", block_category: "Compressor", original_gear: "Console and tape compression", settings: { Threshold: -18, Ratio: 3, Mix: 1, Level: 0 }, notes: "Light leveling, so the note lengths stay even without dulling the pick." },
           { position: 2, block_name: "Analog Chorus", block_category: "Modulation", original_gear: "Ibanez guitar chorus pedal", settings: { Rate: 0.5, Depth: 0.5, Mix: 0.5 }, enabled: false, notes: "Off by default, because the chorus is only on for the intro melody and the breakdown. Put it on a scene or a switch." },
-          { position: 3, block_name: "SV Bass 2", block_category: "Amp", original_gear: "Gallien-Krueger 800RB", settings: { Drive: 2.5, Bass: 5, Mid: 5.5, Treble: 6.5, Presence: 5, MV: 4 }, notes: "We could not confirm an 800RB model in the Fractal amp list, so this uses the SVT-based bass model kept clean. It is a tube amp model standing in for a solid-state head, so keep Drive and MV low to stop it from compressing and growling. Treble is a touch higher than on Helix because this model is darker." },
+          { position: 3, block_name: "SV Bass 2", block_category: "Amp", original_gear: "Gallien-Krueger 800RB", settings: { Drive: 2.5, Bass: 5, Mid: 5.5, Treble: 6.5, Presence: 5, MV: 4 }, notes: "No 800RB model is listed in the Fractal amp list, so this uses the SVT-based bass model kept clean. It is a tube amp model standing in for a solid-state head, so keep Drive and MV low to stop it from compressing and growling. Treble is a touch higher than on Helix because this model is darker." },
           { position: 4, block_name: "2x15 bass cabinet (choose from the factory bass cabs)", block_category: "Cab", original_gear: "Acoustic cabinet with two Electro-Voice speakers", settings: { Distance: 1, LowCut: 40, HighCut: 6000, Level: 0 }, notes: "Any tight 2x15 or 4x10 bass cab works, because the original speaker size is not documented. Mic it close so it stays near a direct sound." },
           { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Console EQ", settings: { MidFreq: 900, MidGain: 2, HighFreq: 2500, HighGain: 1.5, Level: 0 }, notes: "Small lifts at 900 Hz and 2.5 kHz, because that is where the pick attack sits." },
         ],
