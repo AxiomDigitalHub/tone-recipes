@@ -161,7 +161,10 @@ export default async function PreviewRecipePage({
   const songLink = song ? songHref(song.slug) : null;
   const guitar = recipe.guitar_specs;
   const art = guitarArt(recipe.slug, guitar);
-  const wiring = wiringLink(art.key);
+  // Bass recipes: there is no bass drawing, and every guitar drawing and
+  // wiring link would be wrong, so the card shows the facts only.
+  const isBass = /\bbass\b/i.test(guitar?.model_name ?? "");
+  const wiring = isBass ? null : wiringLink(art.key);
   const facts: [string, string][] = guitar
     ? ([
         ["Pickups", guitar.pickup_config ? formatPickups(guitar) : ""],
@@ -317,14 +320,16 @@ export default async function PreviewRecipePage({
           {guitar && (
             <div className="fk-guitarcard r-lg">
               {/* Decorative: the model name is the card's heading. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={art.src}
-                alt={art.alt}
-                width={260}
-                height={205}
-                className="fk-guitarcard-art"
-              />
+              {!isBass && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={art.src}
+                  alt={art.alt}
+                  width={260}
+                  height={205}
+                  className="fk-guitarcard-art"
+                />
+              )}
               <div className="fk-guitarcard-facts">
                 <h2 className="fk-t3">{guitarModelName(guitar) || "Guitar"}</h2>
                 <dl>
