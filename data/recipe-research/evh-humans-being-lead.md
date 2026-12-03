@@ -9,18 +9,18 @@
 
 ## Recording context
 
-- **Release:** single, April 23 1996; opening track of the *Twister* soundtrack (May 7 1996); also on *Best of Van Halen, Vol. 1* (October 22 1996). Length 5:10.
-- **Studio:** 5150 Studios (Eddie's home studio). Source: UCR, VHND.
+- **Release:** single, April 23 1996; opening track of the *Twister* soundtrack (May 7 1996); also on *Best Of Volume I* (October 22 1996). Length 5:10 or 5:14 (Wikipedia gives both). The Twister soundtrack date was not confirmed from a source opened here.
+- **Studio:** 5150 Studios (Eddie's home studio). Source: UCR. VHND does not name the studio.
 - **Producer:** Bruce Fairbairn (also credited with lyric input per UCR).
 - **Engineer:** Erwin Musper, credited by VHND as "responsible for the sound" on Balance and Humans Being.
-- **Timing:** sessions began around January 1996 (Wikipedia). Eddie told Guitar World the tracks were finished six weeks before Sammy Hagar sang on them (via UCR).
-- Same studio, producer and engineer as *Balance* (1994), so the Balance-era interviews are the closest documented rig.
+- **Timing:** early 1996. Wikipedia says the song was written in or after January 1996 but gives no session dates. Eddie told Guitar World the tracks were finished six weeks before Sammy Hagar sang on them (via UCR).
+- Same studio as *Balance* (1994), with the same producer (Fairbairn) and one of its engineers (Musper); Plotnikoff and Fraser are not credited on this song. So the Balance-era interviews are the closest documented rig.
 
 ## Guitar
 
 - **Not documented for this song.**
 - Best guess: Peavey Wolfgang prototype. Guitar World, December 1996 (Steven Rosen): "On 'Me Wise Magic' I'm using the protoype Peavey withe the Steinberger tremolo." Me Wise Magic was recorded later in 1996.
-- Equipboard says the Wolfgang was first shown to Eddie in March 1995.
+- Equipboard says that in March 1995 Peavey showed Eddie a copy of his Music Man to demonstrate build quality. That was not a Wolfgang. A flat-top Wolfgang prototype is dated to December 1995 (Reverb listing), and the Wolfgang was shown at NAMM in January 1996.
 - Tuning and string gauge: not documented. Recipe assumes standard tuning.
 
 ## Pedalboard / rack
@@ -37,9 +37,9 @@ Quotes, Guitar World Feb 1995 (Balance):
 
 ## Amp and cab
 
-- **Amp:** Peavey 5150. Guitar World Dec 1996, on the 1996 tracks: "The meat and the beef of the sound is the 5150." On Balance: "Pretty much everything was recorded with the 5150 amp."
+- **Amp:** Peavey 5150. Guitar World Dec 1996: "The meat and the beef of the sound is the 5150." Not verified: the source page returns 403, and a second-hand copy places the line next to talk of the David Lee Roth tracks (Me Wise Magic), not Humans Being. On Balance: "Pretty much everything was recorded with the 5150 amp."
 - **Cab:** 4x12. A 1993 live rig listing (Equipboard summary) has three Peavey 4x12s, one dry and two effected. Studio cab and speakers not documented.
-- **Settings:** not documented. Recipe settings are our own.
+- **Settings:** not documented. Recipe settings are estimates.
 
 ## Microphones
 
@@ -55,7 +55,7 @@ Quotes, Guitar World Feb 1995 (Balance):
 - Amp: PV Panama (Peavey 5150 model). Drive around 7, mids up.
 - Cab: 4x12 Cali V30 with the 57 dynamic (no Peavey cab in Helix).
 - Detune: Simple Pitch, Interval 0, about -10 cents, dry panned one side and voice the other.
-- Delay and reverb: our additions, kept low.
+- Delay and reverb: added for a mixed-record feel, kept low.
 
 ## Sources
 
