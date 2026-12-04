@@ -9274,3 +9274,137 @@ gibberish). `image_alt` rewritten to match both.
 | AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
 | BB1 | king-of-kings-hillsong-guitar-tone-helix | King of Kings Guitar Tone on the Line 6 Helix (Hillsong Worship) | "king of kings guitar tone," "king of kings helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster | **Surfaced by BA1:** MultiTracks D/68/4/4/4:30 and PraiseCharts 68 already fetched. Derive a song-specific hook from its verified map — not tap, drone, 75-vs-148, version-drift, model-ceiling, capo-map, harmonic-rhythm, snapshot-ladder or double-time templates (link BA1 for tempo only). Rig-free unless an A/B source turns up. |
 | BB2 | reference-ir-cab-lab-power-amp-correction-after-capture | Fixing a Mic-Only Cab IR After the Fact: Reference IRs and Power-Amp Correction | "cab-lab reference ir," "remove power amp from ir," "ir captured through tube amp sounds boomy" | Dev Okonkwo | 4 — Modeler Masterclass | **Surfaced by BA2:** Cab-Lab 4's Ref IR Batch removes a power amp's coloration from IRs already captured, using a reference IR made with a speaker-level DI. **Gate 7 guard:** Cab-Lab manual procedure (have the PDF text), REW equivalent (divide two measurements — confirm REW's "Trace arithmetic" A/B wording on its help page), and the limits (a reference captured into a load box vs the real speaker gives a different answer — explain why). No listening claims. |
+
+---
+
+## Daily Run — 2026-12-04 (2 new posts + 1 refresh/factual correction + 1 wording fix)
+
+### Posts published: king-of-kings-hillsong-guitar-tone-helix, reference-ir-cab-lab-power-amp-correction-after-capture
+
+**Velocity:** `persona-velocity.ts` reported **4 posts in 7 days** (Dev 1,
+fk-staff 1, Nathan 1, Sean 1). BB1 → Nathan (1 → 2). BB2 → Dev (1 → 2). Bars
+checked, quoted: Nathan's "Metal or high-gain / Budget/punk rig guides /
+Vintage gear collecting": a slow worship song, clear. Dev's "Live rig or
+pedalboard reviews / High-gain or metal tones / Vintage gear or gear
+history": a studio IR-processing question, clear. Collision checks: no
+king-of-kings, reference-ir or cab-lab slug existed. AT3 still deferred.
+
+**Gate 7 guards met** (research by sub-agents; fetched this run unless marked):
+- **BB1:** MultiTracks (A): Hillsong Worship *Awake* D/68/4/4/4:30, map Intro,
+  V1, Turnaround, C, Turnaround, V2, Turnaround, C, Turnaround, V3, V4,
+  Turnaround, C, Tag, Outro, Ending; "includes tempo variations" note; label
+  Hillsong Music Australia 2019; MultiTracks sells only MainStage/Ableton
+  patches. Other versions: *Rey de Reyes* D/68, Ligertwood *EIGHT* D/68/4:29,
+  *Infinity* D/68/4:25 (turnarounds labelled Interlude), *At Easter*
+  A/76.5/4:14, Chandler Moore G/69/4:45. PraiseCharts (A): D, 4/4, "Slow",
+  68, CCLI 7127647, © 2018 (Hillsong says 2019 — post states only the 2019
+  single date), sells a Helix patch (generic PRS/partscaster build).
+  **Hillsong's official lead sheet PDF (A)**: ♩=68; verse D/F#–G, A–D;
+  chorus D–G / Bm–Asus–A / D–G / Bm7–G–A–D; **verse 3 alone starts Bm–G**;
+  verse 4 "like VERSE 1"; tag D/F#–G–A–D. Wikipedia (B): *Awake* 11 Oct 2019,
+  lead single 12 Jul 2019, producers Ligertwood and Chislett; **no guitar
+  personnel anywhere; post is rig-free.** **Non-commodity hook (new template —
+  not tap, drone, 75-vs-148, version-drift, model-ceiling, capo-map,
+  harmonic-rhythm, snapshot-ladder or double-time):** six turnarounds in 16
+  sections → put the turnaround on one stomp (boost + delay-mix min/max)
+  instead of a snapshot per section; two snapshots total. **Gate 5:**
+  expected the Bm verse to be a breakdown; the sheet has no band-out mark and
+  the map runs V3 straight into V4 — the longest stretch with no turnaround.
+  Not verified and not claimed: turnaround/outro chords, where tempo varies.
+- **BB2:** Cab-Lab 4 manual v1.01 (A, PDF): feature list "RefIR Batch utility
+  applies a reference IR to remove coloration imparted by a power amp"; Tools
+  › Ref IR Batch text, RNDI named; **no algorithm, options or warnings
+  documented** (post says so). Axe-Fx III manual §14 (A): Mic Only note on
+  Cab-Lab reference IR + "you might as well use Mic + DI"; DI must have no
+  cab emulation. Fractal forum, company account (C venue, manufacturer
+  author), Dec 2014: "even so-called 'flat' power amps aren't all that flat…";
+  30 ft cable 2–3 dB mid scoop corrected with a reference "off the speaker".
+  REW help (A): Trace Arithmetic division, IR result when both traces have
+  IRs, regularisation 0–25% of divisor average, frequency-span limit
+  reverting to numerator over 1 octave, results "typically not causal"; WAV
+  export formats and min-phase option. Radial JDX page (A): has speaker
+  emulation → **queue brief's "JDX-type box" was wrong; post warns against
+  it.** OwnHammer doc via Strymon (A): "driven by a neutral/reference power
+  amplifier". SOS/Cartmell (B): "a flat-response solid-state amplifier". Rod
+  Elliott ESP (B/C): tube output impedance ~½–2× nominal. Fractal Blocks
+  Guide (A): "follows speaker impedance curve". **Gate 5:** expected the
+  reference to matter only for tube amps; Fractal's 2014 statement and the
+  cable example say otherwise. **No listening claims**; REW starting values
+  (60 Hz–12 kHz span, ~5% regularisation) are labelled as starting points.
+  Not attempted: Cab-Lab 3 manual (404), Fractal wiki (403), Stereophile (403).
+
+### SERP analysis
+
+| Post | Target query | Top results (standard search) | Gap our post fills | AI Overview? F&K cited? |
+|---|---|---|---|---|
+| king-of-kings-hillsong-guitar-tone-helix | "king of kings hillsong guitar tone helix patch" | PraiseCharts King of Kings Helix patch (two URLs), HX Stomp patch, patch pack, PraiseCharts Helix patches for other Hillsong songs, two WorshipTutorials chord pages | Only paid patches; no editorial guide. Ours: five-version key/BPM table, MultiTracks map with six turnarounds, footswitch-not-snapshot layout, V3/V4 handling, lead-sheet chords. | Not observable: search tool returns organic links only. |
+| reference-ir-cab-lab-power-amp-correction-after-capture | "cab-lab reference ir remove power amp coloration from impulse response" | Fractal forum threads (several, 2014–2020), Gearspace IR threads, SOS Cartmell, Premier Guitar and Guitar World IR explainers, KVR | No page explains the procedure end to end; Cab-Lab's manual is two sentences. Ours: what-to-do table, REW free version with regularisation/span, what has to match, JDX warning. | Not observable. |
+| goodness-of-god-guitar-tone-helix (R1) | "goodness of god guitar tone helix bpm delay" | PraiseCharts Helix and HX Stomp patch pages, unrelated Sweetwater/Line 6 delay articles, a Scribd tone guide | Still no free editorial guide with the right tempo. Ours now: 63 BPM, two-version table, delay note values, map-matched five snapshots. | Not observable. |
+
+### Refreshes
+
+| # | Slug | What changed | Why |
+|---|---|---|---|
+| R1 | goodness-of-god-guitar-tone-helix | **Factual correction + rewrite.** (1) Tempo **82 → 63 BPM** (MultiTracks Bethel *Victory* Ab/63/4/4/5:03 and CeCe Winans Ab/63/4/4/5:02; PraiseCharts Ab, 4/4, "Slow", CCLI 7117726, © 2018). Delay 549 ms → **714 ms** dotted eighth; 476/952 ms added. (2) **Rig attribution removed:** "credited to David Hislop… Gretsch-into-AC30" — Wikipedia's *Victory* personnel is album-level, five electric players; now stated that way. Greenback cab kept and labelled a choice. (3) **Removed a human-testing claim** ("We put this song in rotation… at my church"). (4) Amp A30 Fawn Brt (real model, but Mid/Presence grid unverified) → **Essex A30** with the doc-verified Drive/Bass/Treble/Cut/Sag grid, matching siblings. (5) Snapshots re-mapped to the MultiTracks map (Bridge ×2 → Interlude → Chorus → Vamp → Chorus → Tag); new Gate 5 moment (peak is the interlude, not the bridge); delay note value switches to straight eighths under strumming. (6) Versions table, QC + pedalboard (Gate 10), visible correction note, `seo_title`, new takeaways/FAQ. `updated: 2026-12-04`. Byline kept (Nathan). **Embedded recipe `hislop-goodness-of-god` in `src/lib/data/index.ts`**: tempo strings and Time values fixed 82/549 → 63/714 (7 lines, scoped to that recipe). | A wrong tempo (by 30%) and an unsourced rig on the CCLI #1 song (PraiseCharts' CCLI Top 100 mirror lists it first, updated 2026-12-03). |
+| C1 | acoustic-body-ir-capture-your-own-guitar | **Wording fix (debt #58):** "it took a null test to see" → reasoning from what the tool measures. No `updated:` bump (no reader-facing change in substance). | First-person test claim under an AI byline. |
+
+Also: King of Kings and Goodness of God rows added to the song table in
+`worship-guitar-tone-helix` ("Four of seven" → "Four of nine"); one-sentence
+link from `speaker-level-di-cab-ir-capture-factor-out-power-amp` to BB2. No
+`updated:` bumps.
+
+**Gates (self-audit):**
+- **BB1** (Nathan): self-references 1 ("I expected the minor verse…");
+  signature phrases 0; Gate 6 clean; Gate 10: Helix, HX Stomp, QC,
+  pedalboard. No lyrics quoted. Removed in self-audit: an unverified claim
+  that Helix footswitch states "follow the snapshot" (reworded to the
+  documented per-snapshot bypass state, with a rehearsal check for the delay
+  mix) and a QC "hybrid layout" name.
+- **BB2** (Dev): self-references 1 ("I expected the reference IR to matter
+  only for tube amps"); signature phrases 0; Gate 6 clean (one spatial
+  metaphor for the doubled resonance); Gate 10: Cab-Lab, REW (free, all
+  OSes), Helix, QC, Iridium. "Usually" generalisations about commercial IRs
+  softened to "often".
+- **R1** (Nathan): self-references 1 (the bridge expectation); first-person
+  testing removed.
+- `validate-mdx.mts --changed --strict`: 6 files clean.
+
+**Image pipeline note:** overrides added for BB1 and BB2 (Flux 2 Pro, one
+render each, ≈ $0.11; default gpt-image-1 throttled 8/8 again). BB1 rendered a
+natural-finish guitar and a black floor unit on a sunlit wooden floor with
+pews (not the dim stage asked for); the unit's small markings are illegible.
+BB2 rendered a black combo amp (not a cab) with a studio condenser, a small
+metal box and a laptop curve; amp badge gibberish, no real brand. `image_alt`
+rewritten to match both.
+
+**Refresh debt carried forward** (items 1–18, 20–22, 24–30, 33–35, 37–40,
+42–46, 49–57, 59–61 unchanged; **#58 done**; **#62 closed** — A30 Fawn Brt
+exists per `model-map.ts`, but the post now uses Essex A30):
+63. **NEW: `hislop-goodness-of-god` recipe description** still says "David
+    Hislop runs a Gretsch Filter'Tron into a UK Vox AC30 loaded with
+    Greenbacks…" as fact; the recipe is marked `attribution_confidence:
+    "pool"` but the copy reads as documented. Reword per the worship
+    attribution convention (same class as #49, #54).
+64. **NEW: Helix footswitch min/max + snapshot interaction** (BB1) is worded
+    cautiously; confirm from the Helix manual whether a controller-assigned
+    parameter's value resets on snapshot change, then tighten BB1's text.
+65. **NEW: Cab-Lab Ref IR algorithm** is undocumented; users (not Fractal)
+    say it applies the inverse. If Fractal publishes details, add them to BB2.
+66. **NEW: King of Kings © year** conflict (PraiseCharts 2018 vs Hillsong
+    2019); BB1 states neither as copyright, only the 2019 single date.
+
+### 2 New Topic Ideas (genuinely distinct questions, not keyword variants — per Gate 7 / Playbook §6)
+
+> Drained 2 (BB1, BB2), AT3 still deferred, added 2 — **queue now at 3.**
+> Bylines are best-fit proposals; the executing run re-checks velocity **and
+> quotes the never-assign bar it checked**, and verifies no colliding slug.
+>
+> **Rejected as re-slices:** (a) "King of Kings At Easter Helix" — BB1
+> versions table; (b) "REW divide two IRs" — BB2's REW section; (c)
+> "Goodness of God CeCe Winans tone" — R1 versions table.
+
+| # | Slug | Title | Target queries | Writer | Pillar | AEO / non-commodity hook |
+|---|---|---|---|---|---|---|
+| AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
+| BC1 | helix-footswitch-min-max-two-parameters-one-switch | One Footswitch, Two Changes: Helix Controller Min/Max vs Snapshots | "helix footswitch control two parameters," "helix min max footswitch," "helix snapshot vs stomp" | Sean Nakamura | 4 — Modeler Masterclass | **Surfaced by BB1 (debt #64).** When does a section change belong on a stomp with min/max values instead of a snapshot? **Gate 7 guard:** Helix 3.x manual text on Controller Assign min/max, the rule that a parameter can't be both snapshot- and controller-controlled (confirm wording), what happens to a controller value on snapshot recall; HX Stomp and QC equivalents from their manuals. Worked example table. No listening claims. |
+| BC2 | living-hope-phil-wickham-guitar-tone-helix | Living Hope Guitar Tone on the Line 6 Helix (Phil Wickham) | "living hope guitar tone," "living hope helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster | **Surfaced by BA1:** MultiTracks 72 already seen (songbpm 143). Fetch the full map, lead sheet chords and versions; derive a song-specific hook not in the used templates list (now also: turnaround-stomp). Rig-free unless an A/B source turns up. |

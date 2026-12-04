@@ -111,7 +111,7 @@ The most-shared DIY recipe goes: record the DI and the mic, use an EQ-match plug
 
 Every step of that runs. You get a `.wav`, it loads, and the guitar sounds better than it did.
 
-**I assumed the problem with it would be accuracy — that the match would be a bit off, that the curve would be coarse.** What I found is more structural than that, and it took a null test to see: an EQ match is a magnitude operation. It measures how much energy sits at each frequency and builds a filter with that frequency response. Phase is not measured, so the tool assigns minimum phase, which is the mathematically simplest choice consistent with the magnitude.
+**I assumed the problem with it would be accuracy — that the match would be a bit off, that the curve would be coarse.** The real problem is more structural than that, and it follows from what the tool measures: an EQ match is a magnitude operation. It measures how much energy sits at each frequency and builds a filter with that frequency response. Phase is not measured, so the tool assigns minimum phase, which is the mathematically simplest choice consistent with the magnitude.
 
 A minimum-phase filter has essentially no time structure. Its impulse response is a brief click that decays in a few milliseconds. Body resonance is *entirely* time structure — a top and back that keep moving after the string stops, ringing for a hundred milliseconds or more at frequencies the shape of the box decides. Magnitude-only cannot express that. So the file you built is an EQ curve in a container that says IR on it.
 

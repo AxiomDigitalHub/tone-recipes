@@ -38884,7 +38884,7 @@ export const toneRecipes: ToneRecipe[] = [
     attribution_confidence: "pool",
     created_at: "2026-06-12",
     description:
-      "Bethel's swelling live-guitar atmosphere. David Hislop runs a Gretsch Filter'Tron into a UK Vox AC30 loaded with Greenbacks, with JHS overdrives for grit and a Strymon Timeline / BigSky / El Capistan rig doing the heavy lifting. The verses are volume-swell pads soaked in shimmer and plate reverb; the final choruses drive harder as the JHS Superbolt and The Kilt push the AC30. It's an ambient bed first, a lead second. Key of Ab, 82 BPM.",
+      "Bethel's swelling live-guitar atmosphere. David Hislop runs a Gretsch Filter'Tron into a UK Vox AC30 loaded with Greenbacks, with JHS overdrives for grit and a Strymon Timeline / BigSky / El Capistan rig doing the heavy lifting. The verses are volume-swell pads soaked in shimmer and plate reverb; the final choruses drive harder as the JHS Superbolt and The Kilt push the AC30. It's an ambient bed first, a lead second. Key of Ab, 63 BPM.",
     tone_context: "full_song",
     guitar_specs: {
       body_type: "hollow",
@@ -38973,7 +38973,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "strymon",
         icon_color: "#8b5cf6",
         is_in_effects_loop: false,
-        settings: { Time: "dotted 1/8 @ 82 BPM", Repeats: 4, Mix: 28 },
+        settings: { Time: "dotted 1/8 @ 63 BPM", Repeats: 4, Mix: 28 },
         notes:
           "A dotted-eighth digital delay (Timeline) for rhythmic repeats plus the El Capistan tape delay for warmth and wow/flutter under the pads. Together they thicken the swells without a defined slap — the repeats blur into the reverb to build the wide bed.",
       },
@@ -39020,7 +39020,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 4, block_name: "Teemah", block_category: "Distortion", original_gear: "JHS The Kilt (mid push)", enabled: false, settings: { Gain: 4.5, Tone: 6, Level: 6 }, notes: "ALTERNATE drive (off by default). Mid-pushing overdrive to stack with the Superbolt for the biggest chorus lead. Pick one or stack — not both on in the verses." },
           { position: 5, block_name: "A30 Fawn Brt", block_category: "Amp", original_gear: "Vox AC30/6 Top Boost (Greenbacks)", settings: { Drive: 5.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.0, ChVol: 6.0, Master: 4.0, Bias: 5.0, BiasX: 5.0, Sag: 6.0, Hum: 4.0, Ripple: 4.0 }, notes: "AC30 Top Boost voiced warmer for the Greenback rig — Mid up, Treble moderate, Sag up for the compressed bloom. Cleans up for verse pads, thickens with the drives." },
           { position: 6, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Vox 2x12 Celestion Greenback", settings: { Mic: 5, Distance: 2.0, Position: 0.5, Angle: 0, LowCut: 100, HighCut: 7000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "Greenback IR for the warmer, midrange-forward Hislop voice (closest Helix Greenback model). HighCut 7000 rolls off the top the way Greenbacks do; LowCut clears mud under the swells." },
-          { position: 7, block_name: "Adriatic Delay", block_category: "Delay", original_gear: "Strymon Timeline + El Capistan", settings: { Time: 549, Feedback: 35, Mix: 28, LowCut: 200, HighCut: 5500, Level: 0 }, notes: "Dotted-eighth at 82 BPM (≈549 ms) with tape-style filtering. HighCut 5500 keeps the repeats dark so they blur into the reverb rather than slapping — the El Cap warmth in one block." },
+          { position: 7, block_name: "Adriatic Delay", block_category: "Delay", original_gear: "Strymon Timeline + El Capistan", settings: { Time: 714, Feedback: 35, Mix: 28, LowCut: 200, HighCut: 5500, Level: 0 }, notes: "Dotted-eighth at 63 BPM (≈714 ms) with tape-style filtering. HighCut 5500 keeps the repeats dark so they blur into the reverb rather than slapping — the El Cap warmth in one block." },
           { position: 8, block_name: "Plateaux", block_category: "Reverb", original_gear: "Strymon BigSky (shimmer/plate)", settings: { Mix: 42, Decay: 8.0, Predelay: 15, LowCut: 150, HighCut: 7000, Level: 0 }, notes: "Big shimmer/plate wash — the featured atmosphere. High mix; LowCut 150 / HighCut 7000 keep the huge tail from going muddy or fizzy under the band." },
         ],
         notes:
@@ -39032,7 +39032,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "Timmy", block_category: "Drive", original_gear: "JHS The Kilt / Superbolt", enabled: false, settings: { Drive: 4.0, Tone: 5.5, Level: 6.0 }, notes: "DEFAULT-OFF. Mid-pushing overdrive for the driven choruses — off for verse pads." },
           { position: 3, block_name: "UK 30 TopBoost", block_category: "Amp", original_gear: "Vox AC30/6 Top Boost (Greenbacks)", settings: { Gain: 5.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.0, Master: 6.0 }, notes: "AC30 Top Boost voiced warmer; cleans up for swells, thickens with the drive." },
           { position: 4, block_name: "2x12 Greenback", block_category: "Cab", original_gear: "Vox 2x12 Celestion Greenback", settings: { Mic: "SM57", Distance: 2.0, Position: 0.5, LowCut: 100, HighCut: 7000, Level: 0 }, notes: "Greenback cab for the midrange-forward Hislop voice." },
-          { position: 5, block_name: "Digital Delay", block_category: "Delay", original_gear: "Strymon Timeline + El Capistan", settings: { Time: 549, Feedback: 35, Mix: 28 }, notes: "Dotted-eighth at 82 BPM, kept dark so it blurs into the reverb." },
+          { position: 5, block_name: "Digital Delay", block_category: "Delay", original_gear: "Strymon Timeline + El Capistan", settings: { Time: 714, Feedback: 35, Mix: 28 }, notes: "Dotted-eighth at 63 BPM, kept dark so it blurs into the reverb." },
           { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Strymon BigSky (shimmer/plate)", settings: { Decay: 8.0, Predelay: 15, Mix: 42, Level: 0 }, notes: "Big shimmer/plate wash — the featured atmosphere of the tone." },
         ],
         notes: "Comp → drive (choruses) → AC30 Greenback → delay → big plate/shimmer. Mirrors the Helix chain; the reverb carries the Bethel atmosphere.",
@@ -39047,7 +39047,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Overdrive", block_category: "Booster", original_gear: "JHS Superbolt / The Kilt", enabled: false, settings: { Drive: 4, Bottom: 5, Tone: 6, Level: 6 }, notes: "DEFAULT-OFF. Mid-pushing overdrive in the Booster slot for the driven choruses; off in the verse pads." },
           { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Vox AC30/6 Top Boost (Greenbacks)", settings: { Gain: 4, Volume: 6, Bass: 5, Middle: 6, Treble: 6, Presence: 5, Master: 6 }, notes: "Crunch character voiced warmer (Mid up, Treble moderate) for the Greenback AC30. Cleans up for swells with the guitar volume." },
-          { position: 3, block_name: "Delay", block_category: "Delay", original_gear: "Strymon Timeline + El Capistan", settings: { Time: 549, Feedback: 35, EffectLevel: 30 }, notes: "Dotted-eighth at 82 BPM, kept subtle so it feeds the reverb wash." },
+          { position: 3, block_name: "Delay", block_category: "Delay", original_gear: "Strymon Timeline + El Capistan", settings: { Time: 714, Feedback: 35, EffectLevel: 30 }, notes: "Dotted-eighth at 63 BPM, kept subtle so it feeds the reverb wash." },
           { position: 4, block_name: "Reverb", block_category: "Reverb", original_gear: "Strymon BigSky (shimmer/plate)", settings: { Time: 8, PreDelay: 15, Tone: 5, EffectLevel: 45 }, notes: "Big plate-style wash for the swelling Bethel atmosphere. High level — the reverb is featured." },
         ],
         notes: "Overdrive (off until choruses) → Crunch channel → dotted-eighth delay → big reverb. Use the volume knob for the verse swell pads; the reverb is the centerpiece.",
@@ -39056,7 +39056,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Walrus Audio Deep Six", settings: { Intensity: 4.5, Attack: 50, Volume: 0.0 }, notes: "Slot A. 1176-style comp smooths the volume swells before the profile." },
           { position: 2, block_name: "Search Rig Exchange for 'Vox AC30 Greenback'", block_category: "Profile", original_gear: "Vox AC30/6 Top Boost (Greenbacks)", settings: { Gain: 4.0, Bass: 5.0, Middle: 6.0, Treble: 6.0, Presence: 5.0 }, notes: "Search Rig Exchange for a Greenback-loaded AC30 profile — warmer than a stock Blue AC30. The profile includes the cab, so no separate cab block." },
-          { position: 3, block_name: "Delay", block_category: "Delay", original_gear: "Strymon Timeline + El Capistan", settings: { Time: 549, Feedback: 35, Mix: 28 }, notes: "Dotted-eighth at 82 BPM, dark repeats feeding the reverb." },
+          { position: 3, block_name: "Delay", block_category: "Delay", original_gear: "Strymon Timeline + El Capistan", settings: { Time: 714, Feedback: 35, Mix: 28 }, notes: "Dotted-eighth at 63 BPM, dark repeats feeding the reverb." },
           { position: 4, block_name: "Hall Reverb", block_category: "Reverb", original_gear: "Strymon BigSky (shimmer/plate)", settings: { Decay: 8.0, Predelay: 15, Mix: 42 }, notes: "REV slot. Big shimmer/plate-style wash — the featured atmosphere. The Kemper's reverb can stack a pitch/shimmer voice for the octave bloom." },
         ],
         notes: "Kemper profiles include the cab, so no separate cab block. Comp → AC30 Greenback profile → dotted-eighth delay → big shimmer reverb. The drive lives in pushing the profile harder for the choruses.",
@@ -39067,7 +39067,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "T808 Mod", block_category: "Drive", original_gear: "JHS The Kilt / Superbolt", settings: { Drive: 4.0, Tone: 5.5, Level: 6.0 }, notes: "DEFAULT-ON for choruses — mid-pushing overdrive into the AC30. Back the level down or bypass for verse pads." },
           { position: 3, block_name: "AC-30 TB", block_category: "Amp", original_gear: "Vox AC30/6 Top Boost (Greenbacks)", settings: { Drive: 5.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.0, MV: 6.0, Cut: 5.0 }, notes: "Fractal's AC30 Top Boost voiced warmer for the Greenback rig." },
           { position: 4, block_name: "2x12 Greenback", block_category: "Cab", original_gear: "Vox 2x12 Celestion Greenback", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 100, HighCut: 7000, Level: 0 }, notes: "Greenback 2x12 for the midrange-forward Hislop voice." },
-          { position: 5, block_name: "Digital Delay", block_category: "Delay", original_gear: "Strymon Timeline + El Capistan", settings: { Time: 549, Feedback: 35, Mix: 0.28 }, notes: "Dotted-eighth at 82 BPM, dark repeats feeding the reverb." },
+          { position: 5, block_name: "Digital Delay", block_category: "Delay", original_gear: "Strymon Timeline + El Capistan", settings: { Time: 714, Feedback: 35, Mix: 0.28 }, notes: "Dotted-eighth at 63 BPM, dark repeats feeding the reverb." },
           { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Strymon BigSky (shimmer/plate)", settings: { Mix: 0.42, Decay: 8.0, Predelay: 15 }, notes: "Big shimmer/plate wash — the featured atmosphere." },
         ],
         notes: "Studio comp → mid drive → AC-30 TB → Greenback 2x12 → dotted-eighth delay → big plate/shimmer. Mirrors Helix; the reverb carries the Bethel sound.",

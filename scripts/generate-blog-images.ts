@@ -178,6 +178,10 @@ const SUBJECT_OVERRIDES: Record<string, string> = {
     "a plain unbranded tube guitar combo amp on a studio floor, a dynamic microphone on a short stand close to the speaker grille, a small plain metal box with two jacks wired between the amp and the cabinet by speaker cables, warm practical lamp light, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
   "double-time-bpm-68-vs-136-worship-tempo-sync":
     "a plain matte black floor multi-effects unit with blank footswitches on a church stage floor beside an open laptop whose screen shows only abstract colored grid lines and blocks, a pair of drumsticks resting nearby, soft stage light, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
+  "king-of-kings-hillsong-guitar-tone-helix":
+    "the body of a plain electric guitar leaning against a plain matte black floor multi-effects unit with blank footswitches on a dim church stage floor, a blank sheet of paper taped to the floor beside it, soft blue stage light, headstock out of frame, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
+  "reference-ir-cab-lab-power-amp-correction-after-capture":
+    "a plain unbranded guitar speaker cabinet with a dynamic microphone on a short stand in front of the grille, a small plain metal box with two jacks cabled to it, and a laptop on a desk whose screen shows only an abstract smooth curve on a dark grid, desk lamp light, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
   "how-great-is-our-god-chris-tomlin-guitar-tone-helix":
     "the body of a plain electric guitar on a stand, headstock out of frame, beside a plain black floor multi-effects unit with five blank footswitches on a carpeted church stage, empty chairs blurred behind, soft morning window light, no logos, no text, no numbers, no lettering",
   "capture-cab-ir-room-mic-export-length":
