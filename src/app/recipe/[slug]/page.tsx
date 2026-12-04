@@ -23,7 +23,7 @@ import RecipeAudioDemo from "@/components/recipe/RecipeAudioDemo";
 import RecipeMicPick from "@/components/recipe/RecipeMicPick";
 import SpotifyEmbed from "@/components/ui/SpotifyEmbed";
 import { recipeJsonLdSet, recipeMediaJsonLd } from "@/lib/seo/jsonld";
-import { recipeH1, recipeSeoDescription, recipeSeoTitle } from "@/lib/recipe-seo";
+import { isBassRecipe, recipeH1, recipeSeoDescription, recipeSeoTitle } from "@/lib/recipe-seo";
 import { songHref } from "@/lib/song-href";
 import audioDemos from "@/data/audio-demos.json";
 import type { RecipeAudioDemo as RecipeAudioDemoData } from "@/types/recipe";
@@ -88,7 +88,7 @@ export async function generateMetadata({
       song?.title,
       "tone recipe",
       "signal chain",
-      "guitar tone",
+      isBassRecipe(recipe) ? "bass tone" : "guitar tone",
       ...(recipe.tags ?? []),
     ].filter(Boolean) as string[],
     openGraph: {
@@ -161,7 +161,10 @@ export default async function PreviewRecipePage({
   const songLink = song ? songHref(song.slug) : null;
   const guitar = recipe.guitar_specs;
   const art = guitarArt(recipe.slug, guitar);
-  const wiring = wiringLink(art.key);
+  // Bass recipes: there is no bass drawing, and every guitar drawing and
+  // wiring link would be wrong, so the card shows the facts only.
+  const isBass = isBassRecipe(recipe);
+  const wiring = isBass ? null : wiringLink(art.key);
   const facts: [string, string][] = guitar
     ? ([
         ["Pickups", guitar.pickup_config ? formatPickups(guitar) : ""],
@@ -317,14 +320,16 @@ export default async function PreviewRecipePage({
           {guitar && (
             <div className="fk-guitarcard r-lg">
               {/* Decorative: the model name is the card's heading. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={art.src}
-                alt={art.alt}
-                width={260}
-                height={205}
-                className="fk-guitarcard-art"
-              />
+              {!isBass && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={art.src}
+                  alt={art.alt}
+                  width={260}
+                  height={205}
+                  className="fk-guitarcard-art"
+                />
+              )}
               <div className="fk-guitarcard-facts">
                 <h2 className="fk-t3">{guitarModelName(guitar) || "Guitar"}</h2>
                 <dl>
