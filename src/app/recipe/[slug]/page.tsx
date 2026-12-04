@@ -23,7 +23,7 @@ import RecipeAudioDemo from "@/components/recipe/RecipeAudioDemo";
 import RecipeMicPick from "@/components/recipe/RecipeMicPick";
 import SpotifyEmbed from "@/components/ui/SpotifyEmbed";
 import { recipeJsonLdSet, recipeMediaJsonLd } from "@/lib/seo/jsonld";
-import { recipeH1, recipeSeoDescription, recipeSeoTitle } from "@/lib/recipe-seo";
+import { isBassRecipe, recipeH1, recipeSeoDescription, recipeSeoTitle } from "@/lib/recipe-seo";
 import { songHref } from "@/lib/song-href";
 import audioDemos from "@/data/audio-demos.json";
 import type { RecipeAudioDemo as RecipeAudioDemoData } from "@/types/recipe";
@@ -88,7 +88,7 @@ export async function generateMetadata({
       song?.title,
       "tone recipe",
       "signal chain",
-      "guitar tone",
+      isBassRecipe(recipe) ? "bass tone" : "guitar tone",
       ...(recipe.tags ?? []),
     ].filter(Boolean) as string[],
     openGraph: {
@@ -163,7 +163,7 @@ export default async function PreviewRecipePage({
   const art = guitarArt(recipe.slug, guitar);
   // Bass recipes: there is no bass drawing, and every guitar drawing and
   // wiring link would be wrong, so the card shows the facts only.
-  const isBass = /\bbass\b/i.test(guitar?.model_name ?? "");
+  const isBass = isBassRecipe(recipe);
   const wiring = isBass ? null : wiringLink(art.key);
   const facts: [string, string][] = guitar
     ? ([
