@@ -11098,13 +11098,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Mesa/Boogie 4x12 Rectifier Cabinet",
+        gear_name: "Marshall 4x12 Cabinets",
         icon_type: "cab_4x12",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "A Mesa 4x12 with Celestion Vintage 30 speakers provides a tight, modern low end with a pronounced upper-midrange presence. The V30 speakers are the standard for metal guitar tones.",
+          "Marshall 4x12s, driven by a 100-watt Marshall power amp. Flemming Rasmussen recorded each guitar through two different cabinets. A Mesa Rectifier cab is a common modern stand-in, but it did not exist yet in 1986.",
       },
       {
         position: 3,
@@ -11124,15 +11124,17 @@ export const toneRecipes: ToneRecipe[] = [
       guitar:
         "Jackson Custom Shop King V, Seymour Duncan Invader bridge pickup, standard tuning, .011-.048 strings",
       effects: [],
-      amp: "Mesa/Boogie Mark IIC+ (Lead channel)",
-      cabinet: "Mesa/Boogie 4x12 with Celestion Vintage 30 speakers",
-      microphone: "Shure SM57 (close-miked)",
+      amp: "Mesa/Boogie Mark IIC+ (Lead channel) used as a preamp into a 100-watt Marshall power amp",
+      cabinet: "Marshall 4x12 cabinets (two per guitar)",
+      microphone: "Shure SM57 (close-miked), plus room mics",
       other_notes:
         "Hetfield's relentless all-downstroke picking technique is the most critical element of the Master of Puppets tone. The percussive, aggressive attack of downpicking cannot be replicated with alternate picking — it is a fundamental part of the sound. The tight palm muting and precise rhythmic articulation are what make the riffs sound so powerful.",
     },
     tags: ["thrash-metal", "metal", "rhythm", "high-gain", "hetfield", "metallica", "mesa"],
     sources: [
       "https://equipboard.com/pros/james-hetfield",
+      "https://www.guitarworld.com/features/metallica-master-of-puppets",
+      "https://tapeop.com/interviews/172/flemming-rasmussen-riding-the-sweet-silence",
     ],
     platform_translations: {
       helix: {
@@ -12894,7 +12896,7 @@ export const toneRecipes: ToneRecipe[] = [
     created_at: "2026-03-25",
     updated_at: "2026-06-21",
     description:
-      "Brian May's tone on Bohemian Rhapsody is built on a unique combination: his homemade Red Special guitar played with a sixpence coin, a Dallas Rangemaster treble booster slamming the front end of a Vox AC30. The treble booster adds gain and upper-harmonic sparkle, pushing the AC30's Top Boost channel into a rich, creamy overdrive. May's multi-tracked guitar harmonies on this song create an orchestral wall of sound, but each individual guitar part has this distinctive bright, singing character.",
+      "Brian May's tone on Bohemian Rhapsody is built on a unique combination: his homemade Red Special guitar played with a sixpence coin, a Dallas Rangemaster treble booster slamming the front end of a Vox AC30. The treble booster adds gain and upper-harmonic sparkle, pushing the AC30's Normal channel, at full volume, into a rich, creamy overdrive. May's multi-tracked guitar harmonies on this song create an orchestral wall of sound, but each individual guitar part has this distinctive bright, singing character.",
     tone_context: "full_song",
     guitar_specs: {
       body_type: "semi_hollow",
@@ -12927,13 +12929,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "preamp",
         subcategory: null,
         gear_slug: "vox-ac30",
-        gear_name: "Vox AC30 (Top Boost)",
+        gear_name: "Vox AC30 (Normal channel)",
         icon_type: "fender_combo",
         icon_color: "#8b4513",
         is_in_effects_loop: false,
-        settings: { Volume: 7, Treble: 6, Bass: 4, Cut: 5, Master: 7 },
+        settings: { Volume: 10, Cut: 5 },
         notes:
-          "The AC30's Top Boost channel pushed by the Rangemaster produces a harmonically rich overdrive. The chiming character of the AC30 combined with the treble booster's bite creates May's signature singing tone.",
+          "May plugs into the Normal channel, not Top Boost, with the volume all the way up. That channel has no bass or treble knobs, so the Rangemaster and the Cut control shape the top end. Pushed by the booster, it produces a harmonically rich overdrive. The chiming character of the AC30 combined with the treble booster's bite creates May's signature singing tone.",
       },
       {
         position: 3,
@@ -12978,7 +12980,7 @@ export const toneRecipes: ToneRecipe[] = [
     original_gear: {
       guitar: "Brian May Red Special (homemade), played with a sixpence coin",
       effects: ["Dallas Rangemaster Treble Booster", "Tape Delay (Echoplex)"],
-      amp: "Vox AC30 (Top Boost channel, cranked)",
+      amp: "Vox AC30 (Normal channel, full volume)",
       cabinet: "Vox AC30 built-in 2x12 Celestion Blue speakers",
       microphone: "Neumann U87 + SM57 blend",
       other_notes:
@@ -13039,7 +13041,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 6,
             block_name: "Essex A30",
             block_category: "Amp",
-            original_gear: "Vox AC30 with Top Boost",
+            original_gear: "Vox AC30 (May uses the Normal channel)",
             settings: {
               Drive: 6.5,
               Bass: 4,
@@ -13185,7 +13187,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
       tonex: {
         chain_blocks: [
-          { position: 1, block_name: "Search ToneNET for 'Vox AC30' or 'Brian May'", block_category: "Tone Model", original_gear: "Vox AC30 (Top Boost)", settings: {}, notes: "Search ToneNET for an AC30 Tone Model capture, ideally with a Rangemaster treble booster in the chain. Brian May-specific captures may include the treble booster character. The Red Special guitar played with a sixpence coin is essential to the tone." },
+          { position: 1, block_name: "Search ToneNET for 'Vox AC30' or 'Brian May'", block_category: "Tone Model", original_gear: "Vox AC30 (Normal channel)", settings: {}, notes: "Search ToneNET for an AC30 Tone Model capture, ideally with a Rangemaster treble booster in the chain. Brian May-specific captures may include the treble booster character. The Red Special guitar played with a sixpence coin is essential to the tone." },
         ],
         notes: "TONEX uses AI-captured Tone Models. Search ToneNET for AC30 or Brian May captures. The Rangemaster treble booster is not available in TONEX — search for captures that include it in the chain, or use an external treble booster pedal. TONEX Pedal users: use the built-in Delay and Reverb for tape delay and plate reverb. Multi-tracked guitar harmonies are a huge part of the Bohemian Rhapsody sound.",
       },
