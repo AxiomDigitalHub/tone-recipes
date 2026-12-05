@@ -10,7 +10,9 @@ import {
   htmlToMarkdown,
   type SyndicationPost,
 } from "@/lib/syndication/content";
-import { PLATFORMS, isEnabled, type Article, type Platform } from "@/lib/syndication/platforms";
+import { PLATFORMS, type Article, type BrandId, type Platform } from "@/lib/syndication/platforms";
+import { parseRssFeed } from "@/lib/syndication/feed";
+import { SOCIAL_PLATFORMS, mediumClosingLine, writeTake, zernioAccountId } from "@/lib/syndication/social";
 
 /**
  * GET /api/cron/syndicate
@@ -38,6 +40,11 @@ import { PLATFORMS, isEnabled, type Article, type Platform } from "@/lib/syndica
  *   ?dry=1&platform=x&slug=y   return the exact HTML that would be sent
  *   ?platform=x                run one platform only
  *   ?slug=y                    run one post only (ignores the date window)
+ *   ?brand=fk|dw               one site only (dw = Diagram Wiring, read from DW_FEED_URL)
+ *
+ * Social (LinkedIn, X, Instagram via Zernio) and hand-off (Medium import,
+ * Substack Note emailed to Daniel) channels: src/lib/syndication/social.ts.
+ * Each gets its own take, spaced by the platform's minGapDays.
  */
 
 export const dynamic = "force-dynamic";
@@ -64,6 +71,17 @@ function intEnv(name: string, fallback: number): number {
 function internalOrigin(req: NextRequest): string {
   const port = req.nextUrl.port || process.env.PORT || "3000";
   return `http://127.0.0.1:${port}`;
+}
+
+const ALL_PLATFORMS: Platform[] = [...PLATFORMS, ...SOCIAL_PLATFORMS];
+const brandsOf = (p: Platform): BrandId[] => p.brands ?? ["fk"];
+/** Ledger key for a post. F&K keeps bare slugs (rows from before brands existed); sister sites are prefixed. */
+const ledgerSlug = (brand: BrandId, slug: string) => (brand === "fk" ? slug : `${brand}:${slug}`);
+const brandOfLedgerSlug = (slug: string): BrandId => (slug.startsWith("dw:") ? "dw" : "fk");
+
+/** Days a post must be live on our site before this platform gets it. */
+function delayFor(p: Platform, fullDelayDays: number): number {
+  return p.mode === "full" || p.id === "medium-import" ? fullDelayDays : EXCERPT_DELAY_DAYS;
 }
 
 function toSyndicationPost(p: BlogPost): SyndicationPost {
@@ -106,14 +124,64 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: `Bad SYNDICATE_SINCE: ${sinceEnv}` }, { status: 500 });
   }
 
-  const platforms = PLATFORMS.filter((p) => !onlyPlatform || p.id === onlyPlatform);
+  const onlyBrand = params.get("brand") as BrandId | null;
+  const platforms = ALL_PLATFORMS.filter((p) => !onlyPlatform || p.id === onlyPlatform);
   if (onlyPlatform && platforms.length === 0) {
     return NextResponse.json({ error: `Unknown platform: ${onlyPlatform}` }, { status: 400 });
   }
-  const enabled = platforms.filter(isEnabled);
-  const disabled = platforms
-    .filter((p) => !isEnabled(p))
-    .map((p) => ({ platform: p.id, missingEnv: p.requiredEnv.filter((k) => !process.env[k]?.trim()) }));
+
+  // ---- Sources: F&K's own blog, plus Diagram Wiring's RSS feed when set ----
+  const sources: { brand: BrandId; posts: SyndicationPost[] }[] = [];
+  const sourceErrors: { brand: BrandId; error: string }[] = [];
+  if (!onlyBrand || onlyBrand === "fk") {
+    // Oldest first, so a backlog goes out in publish order.
+    sources.push({ brand: "fk", posts: getAllPosts().slice().reverse().map(toSyndicationPost) });
+  }
+  const dwFeed = process.env.DW_FEED_URL?.trim();
+  if (dwFeed && (!onlyBrand || onlyBrand === "dw")) {
+    try {
+      const res = await fetch(dwFeed, { headers: { "user-agent": "fk-syndicator" }, cache: "no-store", signal: AbortSignal.timeout(30_000) });
+      if (!res.ok) throw new Error(`feed returned ${res.status}`);
+      const origin = process.env.DW_SITE_ORIGIN?.trim() || "https://diagramwiring.com";
+      const posts = parseRssFeed(await res.text(), origin)
+        .filter((p) => p.date)
+        .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+      sources.push({ brand: "dw", posts });
+    } catch (e) {
+      sourceErrors.push({ brand: "dw", error: (e as Error).message });
+    }
+  }
+
+  /** Is this platform switched on for this brand? Social ones need a connected Zernio account. */
+  const readiness = new Map<string, string | null>();
+  async function notReadyReason(p: Platform, brand: BrandId): Promise<string | null> {
+    const key = `${p.id}:${brand}`;
+    if (readiness.has(key)) return readiness.get(key)!;
+    let why: string | null = null;
+    const missing = p.requiredEnv.filter((k) => !process.env[k]?.trim());
+    if (missing.length) why = `missing env: ${missing.join(", ")}`;
+    else if (p.id === "medium-import" && brand === "fk" && process.env.MEDIUM_TOKEN?.trim()) why = "Medium API token set; the medium platform posts instead";
+    else if (p.mode === "social") {
+      try {
+        if (!(await zernioAccountId(p.id as "linkedin" | "x" | "instagram", brand))) why = `no connected ${p.label} account in the ${brand} Zernio profile`;
+      } catch (e) {
+        why = (e as Error).message.slice(0, 300);
+      }
+    }
+    readiness.set(key, why);
+    return why;
+  }
+
+  const enabled: { platform: string; brand: BrandId; mode: string }[] = [];
+  const disabled: { platform: string; brand: BrandId; why: string }[] = [];
+  for (const p of platforms) {
+    for (const b of brandsOf(p)) {
+      if (onlyBrand && b !== onlyBrand) continue;
+      const why = await notReadyReason(p, b);
+      if (why) disabled.push({ platform: p.id, brand: b, why });
+      else enabled.push({ platform: p.id, brand: b, mode: p.mode });
+    }
+  }
 
   // ---- Ledger (optional in dry mode so a preview works before migration 029) ----
   let admin: SupabaseClient | null = null;
@@ -151,9 +219,6 @@ export async function GET(req: NextRequest) {
     .filter((r) => r.status === "pending" && now - Date.parse(r.updated_at) > 3_600_000)
     .map((r) => ({ platform: r.platform, slug: r.slug, since: r.updated_at }));
 
-  // Oldest first, so a backlog goes out in publish order.
-  const allPosts = getAllPosts().slice().reverse();
-
   // ---- Rendered body, fetched once per slug over loopback ----
   const bodyCache = new Map<string, string>();
   const origin = internalOrigin(req);
@@ -171,7 +236,14 @@ export async function GET(req: NextRequest) {
     return body;
   }
 
-  async function buildArticle(platform: Platform, post: SyndicationPost): Promise<Article> {
+  async function buildArticle(platform: Platform, post: SyndicationPost, brand: BrandId): Promise<Article> {
+    if (platform.mode === "social" || platform.mode === "handoff") {
+      if (platform.id === "medium-import") {
+        return { post, html: "", markdown: "", text: mediumClosingLine(post, brand), textSource: "template" };
+      }
+      const take = await writeTake(platform.take!, post, brand);
+      return { post, html: "", markdown: "", text: take.text, textSource: take.source, textNote: take.note };
+    }
     let html: string;
     if (platform.mode === "full") {
       const body = cleanBodyHtml(await renderedBody(post.slug), {
@@ -191,9 +263,13 @@ export async function GET(req: NextRequest) {
 
   // ---- Single-article preview ----
   if (dry && onlyPlatform && onlySlug) {
-    const p = allPosts.find((x) => x.slug === onlySlug);
-    if (!p) return NextResponse.json({ error: `No post ${onlySlug}` }, { status: 404 });
-    const article = await buildArticle(platforms[0], toSyndicationPost(p));
+    const brand: BrandId = onlyBrand ?? "fk";
+    const p = sources.find((s) => s.brand === brand)?.posts.find((x) => x.slug === onlySlug);
+    if (!p) return NextResponse.json({ error: `No ${brand} post ${onlySlug}` }, { status: 404 });
+    const article = await buildArticle(platforms[0], p, brand);
+    if (article.text !== undefined) {
+      return NextResponse.json({ platform: platforms[0].id, brand, text: article.text, source: article.textSource, note: article.textNote });
+    }
     const wantMd = params.get("format") === "md";
     return new NextResponse(wantMd ? article.markdown : article.html, {
       headers: { "content-type": wantMd ? "text/markdown; charset=utf-8" : "text/html; charset=utf-8" },
@@ -203,86 +279,112 @@ export async function GET(req: NextRequest) {
   const results: Record<string, unknown>[] = [];
 
   // A dry run plans every platform, so the output can be checked before any
-  // tokens exist; real runs only touch platforms whose env is complete.
-  for (const platform of dry ? platforms : enabled) {
-    const delayMs = (platform.mode === "full" ? delayDays : EXCERPT_DELAY_DAYS) * DAY_MS;
-    const candidates = allPosts
-      .filter((p) => {
-        if (onlySlug) return p.slug === onlySlug;
-        const t = Date.parse(p.date);
-        return !Number.isNaN(t) && t >= since && t <= now - delayMs;
-      })
-      .filter((p) => {
-        const row = ledgerMap.get(ledgerKey(platform.id, p.slug));
-        return !row || (row.status === "failed" && row.attempts < MAX_ATTEMPTS);
-      })
-      .slice(0, onlySlug ? 1 : perRun);
+  // tokens exist; real runs only touch platforms that are switched on.
+  for (const platform of platforms) {
+    for (const brand of brandsOf(platform)) {
+      const source = sources.find((s) => s.brand === brand);
+      if (!source) continue;
+      const notReady = await notReadyReason(platform, brand);
+      if (notReady && !dry) continue;
 
-    for (const p of candidates) {
-      const post = toSyndicationPost(p);
-      const base = { platform: platform.id, slug: p.slug, mode: platform.mode };
-      const existing = ledgerMap.get(ledgerKey(platform.id, p.slug));
-
-      let article: Article;
-      try {
-        article = await buildArticle(platform, post);
-      } catch (e) {
-        results.push({ ...base, outcome: "render_failed", error: (e as Error).message });
-        continue;
+      // Spacing: one brand's posts on one platform stay minGapDays apart.
+      let perPlatform = onlySlug ? 1 : perRun;
+      if (platform.minGapDays && !onlySlug) {
+        const last = ledger
+          .filter((r) => r.platform === platform.id && r.status === "published" && brandOfLedgerSlug(r.slug) === brand)
+          .reduce((m, r) => Math.max(m, Date.parse(r.updated_at)), 0);
+        if (last && now - last < platform.minGapDays * DAY_MS) {
+          results.push({ platform: platform.id, brand, outcome: "spacing", nextAfter: new Date(last + platform.minGapDays * DAY_MS).toISOString() });
+          continue;
+        }
+        perPlatform = 1;
+      } else if (platform.mode === "social" && !onlySlug) {
+        perPlatform = 1;
       }
 
-      if (dry) {
-        results.push({
-          ...base,
-          outcome: isEnabled(platform) ? "would_publish" : "would_publish_once_configured",
-          draft,
-          htmlChars: article.html.length,
-        });
-        continue;
-      }
-      const db = admin!;
+      const delayMs = delayFor(platform, delayDays) * DAY_MS;
+      const candidates = source.posts
+        .filter((p) => {
+          if (onlySlug) return p.slug === onlySlug;
+          const t = Date.parse(p.date);
+          return !Number.isNaN(t) && t >= since && t <= now - delayMs;
+        })
+        .filter((p) => {
+          const row = ledgerMap.get(ledgerKey(platform.id, ledgerSlug(brand, p.slug)));
+          return !row || (row.status === "failed" && row.attempts < MAX_ATTEMPTS);
+        })
+        .slice(0, perPlatform);
 
-      // Claim the slot before the remote call (see migration 029).
-      const attempts = (existing?.attempts ?? 0) + 1;
-      const claim = existing
-        ? await db
+      for (const post of candidates) {
+        const slugKey = ledgerSlug(brand, post.slug);
+        const base = { platform: platform.id, brand, slug: post.slug, mode: platform.mode };
+        const existing = ledgerMap.get(ledgerKey(platform.id, slugKey));
+
+        let article: Article;
+        try {
+          article = await buildArticle(platform, post, brand);
+        } catch (e) {
+          results.push({ ...base, outcome: "render_failed", error: (e as Error).message });
+          continue;
+        }
+
+        if (dry) {
+          results.push({
+            ...base,
+            outcome: notReady ? "would_publish_once_configured" : "would_publish",
+            ...(notReady ? { notReady } : {}),
+            draft,
+            ...(article.text !== undefined
+              ? { text: article.text, textSource: article.textSource, ...(article.textNote ? { textNote: article.textNote } : {}) }
+              : { htmlChars: article.html.length }),
+          });
+          continue;
+        }
+        const db = admin!;
+
+        // Claim the slot before the remote call (see migration 029).
+        const attempts = (existing?.attempts ?? 0) + 1;
+        const claim = existing
+          ? await db
+              .from("syndication_ledger")
+              .update({ status: "pending", attempts, error: null, updated_at: new Date().toISOString() })
+              .eq("platform", platform.id)
+              .eq("slug", slugKey)
+              .eq("status", "failed")
+              .select("id")
+          : await db
+              .from("syndication_ledger")
+              .insert({ platform: platform.id, slug: slugKey, mode: platform.mode, status: "pending" })
+              .select("id");
+        if (claim.error || !claim.data?.length) {
+          results.push({ ...base, outcome: "claim_skipped", error: claim.error?.message ?? "already claimed" });
+          continue;
+        }
+
+        try {
+          const r = await platform.publish(article, { draft, brand });
+          await db
             .from("syndication_ledger")
-            .update({ status: "pending", attempts, error: null, updated_at: new Date().toISOString() })
+            .update({
+              status: "published",
+              remote_id: r.remoteId,
+              remote_url: r.remoteUrl,
+              updated_at: new Date().toISOString(),
+            })
             .eq("platform", platform.id)
-            .eq("slug", p.slug)
-            .eq("status", "failed")
-            .select("id")
-        : await db
+            .eq("slug", slugKey);
+          const outcome = platform.mode === "handoff" ? "handed_off" : draft ? "drafted" : "published";
+          results.push({ ...base, outcome, url: r.remoteUrl, ...(article.textSource ? { textSource: article.textSource } : {}) });
+        } catch (e) {
+          const message = (e as Error).message.slice(0, 1000);
+          console.error(`[syndicate] ${platform.id}/${slugKey} failed:`, message);
+          await db
             .from("syndication_ledger")
-            .insert({ platform: platform.id, slug: p.slug, mode: platform.mode, status: "pending" })
-            .select("id");
-      if (claim.error || !claim.data?.length) {
-        results.push({ ...base, outcome: "claim_skipped", error: claim.error?.message ?? "already claimed" });
-        continue;
-      }
-
-      try {
-        const r = await platform.publish(article, { draft });
-        await db
-          .from("syndication_ledger")
-          .update({
-            status: "published",
-            remote_id: r.remoteId,
-            remote_url: r.remoteUrl,
-            updated_at: new Date().toISOString(),
-          })
-          .eq("platform", platform.id)
-          .eq("slug", p.slug);
-        results.push({ ...base, outcome: draft ? "drafted" : "published", url: r.remoteUrl });
-      } catch (e) {
-        const message = (e as Error).message.slice(0, 1000);
-        console.error(`[syndicate] ${platform.id}/${p.slug} failed:`, message);
-        await db
-          .from("syndication_ledger")
-          .update({ status: "failed", error: message, updated_at: new Date().toISOString() })
-          .eq("platform", platform.id)
-          .eq("slug", p.slug);
-        results.push({ ...base, outcome: "failed", error: message });
+            .update({ status: "failed", error: message, updated_at: new Date().toISOString() })
+            .eq("platform", platform.id)
+            .eq("slug", slugKey);
+          results.push({ ...base, outcome: "failed", error: message });
+        }
       }
     }
   }
@@ -293,8 +395,9 @@ export async function GET(req: NextRequest) {
       dry,
       draft,
       window: { since: new Date(since).toISOString(), fullDelayDays: delayDays, perRun },
-      enabled: enabled.map((p) => ({ platform: p.id, mode: p.mode })),
+      enabled,
       disabled,
+      sourceErrors,
       results,
       stuckPending: stuck,
     },
