@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { isSupabaseConfigured, createBrowserClient } from "@/lib/db/client";
+import { checkEmail } from "@/lib/email-check";
 
 /* -------------------------------------------------------------------------- */
 /*  Types                                                                     */
@@ -198,7 +199,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const signUp = useCallback(
-    async (email: string, password: string): Promise<{ error?: string }> => {
+    async (rawEmail: string, password: string): Promise<{ error?: string }> => {
+      // Every sign-up path (page + prompt modal) comes through here, so a
+      // mistyped address like "name@gmail.com.com" is stopped before it
+      // becomes an account. The caller shows the message inline.
+      const check = checkEmail(rawEmail);
+      if (!check.ok) return { error: check.error };
+      const email = check.email;
+
       if (demoMode) {
         const demoUser: AuthUser = {
           id: "demo-" + email,
