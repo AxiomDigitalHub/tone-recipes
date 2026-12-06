@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { Music, Zap, Clock } from "lucide-react";
 import SetlistMapper from "@/components/set-packs/SetlistMapper";
 import SetPackAccess from "@/components/set-packs/SetPackAccess";
-import { ContactEmailText } from "@/components/ui/ContactEmail";
 import ChainStrip from "@/app/_pages/ChainStrip";
 import type { PreviewBlockData } from "@/components/v3/preview-helpers";
 
@@ -127,16 +126,11 @@ const PRODUCT_JSON_LD = {
     availability: "https://schema.org/InStock",
     url: "https://faderandknob.com/set-packs/worship",
     seller: { "@type": "Organization", name: "Fader & Knob" },
-    // Refund window matches the on-page copy ("30-day refund if it
-    // doesn't work for your rig").
+    // Matches the on-page copy: all sales are final.
     hasMerchantReturnPolicy: {
       "@type": "MerchantReturnPolicy",
       applicableCountry: "US",
-      returnPolicyCategory:
-        "https://schema.org/MerchantReturnFiniteReturnWindow",
-      merchantReturnDays: 30,
-      returnMethod: "https://schema.org/ReturnByMail",
-      returnFees: "https://schema.org/FreeReturn",
+      returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
     },
   },
 };
@@ -279,8 +273,7 @@ export default function WorshipSetPackPage() {
           </div>
           <p className="fk-caption">
             Compatible with Line 6 Helix and HX Stomp on recent firmware.
-            30-day refund if it doesn&apos;t work for your rig. Just email{" "}
-            <ContactEmailText />.
+            All sales are final.
           </p>
         </div>
       </section>
