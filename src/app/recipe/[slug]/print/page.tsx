@@ -15,6 +15,7 @@ import { Wordmark } from "@/components/brand/Logo";
 import ChainStrip from "@/app/_pages/ChainStrip";
 import { getCanonicalParams } from "@/lib/parameters/canonical";
 import { lookupParam } from "@/lib/parameters/registry";
+import { gateDecayMs, isGateBlock } from "@/lib/gear/recipe-gear";
 import { platformLabel } from "@/lib/constants";
 import type { Metadata } from "next";
 import type { Platform, PlatformTranslation } from "@/types/recipe";
@@ -165,10 +166,19 @@ function PlatformSpecTable({ blocks }: { blocks: PreviewBlockData[] }) {
                   <>
                     <td className="print-spec-set">{ln.control}</td>
                     <td className="print-spec-val">
-                      {String(b.values[ln.control])}
-                      {b.ranges?.[ln.control]?.unit ? (
-                        <span className="u"> {b.ranges?.[ln.control]?.unit}</span>
-                      ) : null}
+                      {isGateBlock(b) && /^decay$/i.test(ln.control) ? (
+                        <>
+                          {String(Math.round(gateDecayMs(b.values[ln.control])))}
+                          <span className="u"> ms</span>
+                        </>
+                      ) : (
+                        <>
+                          {String(b.values[ln.control])}
+                          {b.ranges?.[ln.control]?.unit ? (
+                            <span className="u"> {b.ranges?.[ln.control]?.unit}</span>
+                          ) : null}
+                        </>
+                      )}
                     </td>
                   </>
                 )}

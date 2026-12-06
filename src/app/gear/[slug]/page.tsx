@@ -33,7 +33,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const g = getGearBySlug(slug);
   if (!g) {
-    return { title: "Preview | Fader & Knob", robots: { index: false, follow: false } };
+    return { title: "Preview", robots: { index: false, follow: false } };
   }
   // Brand comes from the root layout's title template; don't repeat it.
   const fullTitle = `${g.name}: recipes and modeler equivalents`;

@@ -401,7 +401,7 @@ export const artists: Artist[] = [
   {
     name: "Kim Thayil",
     slug: "kim-thayil",
-    bio: "Soundgarden's lead guitarist and a cornerstone of the Seattle sound. Thayil built 'Superunknown''s heavy, droning lead voice on a Guild S-100 through blended Marshall and Mesa/Boogie amps, favoring drop tunings and a dark, modal sensibility that set Soundgarden apart from their grunge peers. On 'Black Hole Sun' he handled the leads while Chris Cornell tracked the watery rotary-speaker rhythm.",
+    bio: "Soundgarden's lead guitarist and a cornerstone of the Seattle sound. Thayil built Superunknown's heavy, droning lead voice on a Guild S-100 through blended Marshall and Mesa/Boogie amps, favoring drop tunings and a dark, modal sensibility that set Soundgarden apart from their grunge peers. On 'Black Hole Sun' he handled the leads while Chris Cornell tracked the watery rotary-speaker rhythm.",
     genres: ["grunge", "alternative-metal", "rock"],
     image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/2c/a2/84/2ca284fb-2ec8-6a6e-e739-bb019b594c5a/00602557233278.rgb.jpg/600x600bb.jpg",
   },
