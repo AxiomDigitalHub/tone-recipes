@@ -31,7 +31,7 @@ export async function generateMetadata({
   const writer = getWriter(slug);
   if (!writer) {
     return {
-      title: "Writer not found | Fader & Knob",
+      title: "Writer not found",
       robots: { index: false, follow: false },
     };
   }
@@ -43,11 +43,16 @@ export async function generateMetadata({
     ? fitTitle([`${writer.title}: ${writer.beat}`, writer.title])
     : writer.name;
   const ogTitle = writer.beat ? `${writer.title}: ${writer.beat} (AI Writer)` : writer.name;
+  // Cut at a word, not mid-word, so the snippet doesn't end on "cl".
+  const description =
+    writer.bio.length <= 160
+      ? writer.bio
+      : `${writer.bio.slice(0, 157).replace(/\s+\S*$/, "").replace(/[,;:]$/, "")}...`;
   return {
     title,
-    description: writer.bio.slice(0, 160),
+    description,
     alternates: { canonical: `/writers/${slug}` },
-    openGraph: { title: ogTitle, description: writer.bio.slice(0, 160), type: "profile" },
+    openGraph: { title: ogTitle, description, type: "profile" },
   };
 }
 

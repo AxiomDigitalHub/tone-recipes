@@ -2,7 +2,7 @@
 title: "Goodbye, Old Friend: Line 6 Monkey and License Manager Are Gone"
 seo_title: "Line 6 Monkey and License Manager Are Gone"
 date: "2026-04-10"
-category: "news"
+category: "industry"
 slug: "line6-monkey-license-manager-retired"
 excerpt: "Today Line 6 officially shut down the servers behind Monkey and License Manager — two pieces of software that were, for a lot of us, the gateway into the modern era of digital guitar."
 source_url: "https://line6.com/support/announcement/120-line-6-monkey-and-line-6-license-manager-retiring-on-april-10th-2026/"
