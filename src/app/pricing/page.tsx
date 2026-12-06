@@ -156,7 +156,7 @@ const FAQ = [
   },
   {
     q: "Can I cancel any time?",
-    a: "Yes, from your dashboard, without emailing us. You keep your paid features until the period you paid for ends, then your account goes back to Free. We don't refund unused time.",
+    a: "Yes, from your dashboard. Your plan runs to the end of the period you paid for. All sales are final.",
   },
   {
     q: "Why are Set Packs a one-time price?",
@@ -165,13 +165,6 @@ const FAQ = [
   {
     q: "Will there be more Set Packs?",
     a: "Yes. Classic Rock, 90s and Alternative, and Blues are next. Buy them one at a time for $19 each, or get every pack with Pro.",
-  },
-  {
-    q: "What about the old 2026 Tone Pass and Pro plans?",
-    // {EMAIL} is substituted for <ContactEmailText/> at render. A raw
-    // address in this string gets rewritten by Cloudflare into a link to
-    // its 404ing /cdn-cgi/l/email-protection endpoint.
-    a: "Those plans are retired and are separate from the current Pass and Pro. If you subscribed then, you keep full access and billing has stopped. Email {EMAIL} if you want a prorated refund on the time left.",
   },
 ];
 
