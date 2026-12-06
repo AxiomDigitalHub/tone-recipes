@@ -1,6 +1,6 @@
 # Recipe Audit Report
 
-**Date:** 2026-12-02
+**Date:** 2026-12-06
 **Recipes:** 280
 **Clean (no errors, no warns):** 280
 **Warn-only:** 0

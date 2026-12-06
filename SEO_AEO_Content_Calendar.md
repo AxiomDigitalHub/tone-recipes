@@ -9408,3 +9408,56 @@ exists per `model-map.ts`, but the post now uses Essex A30):
 | AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
 | BC1 | helix-footswitch-min-max-two-parameters-one-switch | One Footswitch, Two Changes: Helix Controller Min/Max vs Snapshots | "helix footswitch control two parameters," "helix min max footswitch," "helix snapshot vs stomp" | Sean Nakamura | 4 — Modeler Masterclass | **Surfaced by BB1 (debt #64).** When does a section change belong on a stomp with min/max values instead of a snapshot? **Gate 7 guard:** Helix 3.x manual text on Controller Assign min/max, the rule that a parameter can't be both snapshot- and controller-controlled (confirm wording), what happens to a controller value on snapshot recall; HX Stomp and QC equivalents from their manuals. Worked example table. No listening claims. |
 | BC2 | living-hope-phil-wickham-guitar-tone-helix | Living Hope Guitar Tone on the Line 6 Helix (Phil Wickham) | "living hope guitar tone," "living hope helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster | **Surfaced by BA1:** MultiTracks 72 already seen (songbpm 143). Fetch the full map, lead sheet chords and versions; derive a song-specific hook not in the used templates list (now also: turnaround-stomp). Rig-free unless an A/B source turns up. |
+
+## Monthly AI-Visibility Spot Check — 2026-12-06
+
+> Per `docs/AI_SEARCH_PLAYBOOK.md` §8, run from the weekly recipe audit on the
+> first Sunday. Same 5 queries as 2026-11-01 and 2026-09-06 (like-for-like).
+
+### 1. Target-query citation check (5 queries, live web-search API)
+
+| # | Query | F&K cited? | vs. Nov | Notes |
+|---|-------|-----------|---------|-------|
+| 1 | john mayer clean tone helix settings | **No** | = | bluguitar (×3 locales), line6.com threads, guitarchalk (×4), musicstrive, guitarworld, reverb, tone3000, Neural DSP. Same commodity shape. |
+| 2 | tube screamer settings blues | **No** | = | guitarchalk now 10 of 17 results (was 7 of 17), plus myguitarlair, guitarworld, guitartricks, ploutone, reverb, Guitar Center. Consolidating further onto one domain. |
+| 3 | worship guitar tone Line 6 Helix settings | **No** | = | 10 praisecharts.com patch pages, 4 worshiptutorials, 2 Sweetwater. Still a storefront catalog. |
+| 4 | HX Stomp worship ambient delay reverb settings | **No** | = | MultiTracks (×2), reverb, modelrec, helixhelp, worshiponline, line6.com, Line 6 manual PDF, MusicRadar, PMT. |
+| 5 | Big Muff settings guide best tones | **No** | = | guitarchalk, reverb (×2), Guitar Pro, Equipboard, ehx.com, Thomann, Guitar World, TalkBass, Guitar Center, Sweetwater, MusicRadar. |
+
+**Citation rate: 0/5 (Nov 0/5, Sep 2/5, Aug 2/5).** Second consecutive zero.
+
+**Caveat on method (unchanged):** the web-search tool returns a ranked link
+list plus a synthesized summary, not Google's AI Overview, so "AI Overview
+present?" is not observable here. Retrieval-ranking proxy only.
+
+### 2. Crawler reachability at the edge — PASS
+
+```
+curl -sI https://faderandknob.com/robots.txt  →  HTTP/2 200
+no x-vercel-mitigated header; cf-nel present (Cloudflare)
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /   (disallows unchanged: /admin /dashboard /saved /api/ /invite/ /login /signup /dev/ + ?sort= variants)
+```
+
+Homepage returns 200 to GPTBot, OAI-SearchBot, ClaudeBot and PerplexityBot
+UAs. The three previously-cited pages (`/blog/tube-screamer-settings-guide`,
+`/blog/big-muff-settings-guide`, `/blog/hillsong-guitar-tone-helix`) return
+200 to a Googlebot UA. Not a technical regression.
+
+### 3. AI crawler hit counts — UNAVAILABLE (debt now 4 months old)
+
+Site is on the DO droplet behind Cloudflare; the Vercel-MCP log path has
+nothing to read and no Caddy/Cloudflare replacement exists. With citations
+at 0/5 for two months running, this is the measurement that would separate
+"not retrieved" from "retrieved but not chosen".
+
+### 4. AI referral traffic — SKIPPED
+
+No GA4 API route; interactive auth only.
+
+### 5. Regressions — FLAGGED
+
+0/5 holds for a second month. Q2 is consolidating onto guitarchalk.com
+(per-pedal settings pages at scale); Q3 remains a praisecharts patch catalog.
+Crawl and indexability verified healthy. No strategy changes made from this
+audit run; flagged for the content side.
