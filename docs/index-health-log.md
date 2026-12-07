@@ -436,3 +436,18 @@ Source: a GSC Page indexing export ("All known pages", data through 11-15) and G
 A second scheduled run fired a day after the 11-29 entry above. Its results match 11-29 exactly: sitemap **1,105**, homepage and lincoln-brewster `200`, Google `site:` still **2 of 5** worship posts (hillsong and elevation in; lincoln-brewster, bethel-music, phil-wickham out). Nothing changed, so no full entry.
 
 - **New side finding:** the Bethel tone is credited to **Paul Hislop** on `/guides/worship-guitar` (`src/app/guides/worship-guitar/page.tsx:79`) but to **David Hislop** on `/artist/david-hislop` and in `helix-worship-snapshots-sunday-morning`. A Google search summary repeated both names, so the mismatch is reaching search. Fix it against the worship attribution convention (Grade A/B). Not fixed here because it's outside the pulse's scope.
+
+## 2026-12-07
+
+- **Sitemap:** reachable (`200`), **1,121** `<loc>` URLs, **+16** vs 1,105 on 11-29. No drop. Ten consecutive reads have grown or held.
+- **HTTP:** homepage `200`, `/blog/lincoln-brewster-tone-helix` `200`, `/sitemap.xml` `200`. No non-200s.
+- **`site:` spot-checks** (`extended` mode; bare `site:faderandknob.com` skipped as before):
+  - `lincoln brewster tone helix`: ✅ **`/blog/lincoln-brewster-tone-helix` was #1.** This is the first time its own URL has appeared in this log; every earlier read showed only its title on the `/blog` index.
+  - `hillsong guitar tone helix`: ✅ `/blog/hillsong-guitar-tone-helix` #1 (18th confirmation).
+  - `bethel music guitar tone helix`: `/artist/david-hislop`, worship guide, `/blog` index, hillsong, what-a-beautiful-name, helix-worship-snapshots, worship-pedalboard-guide, a news post. **No bethel-music-guitar-tone-helix URL** (11th identical read).
+  - `elevation worship phil wickham guitar tone helix`: ✅ `/blog/elevation-worship-guitar-tone-helix` #2 (11th confirmation). The Phil Wickham article appears only as a title on the `/blog` index. **No phil-wickham URL.**
+- **5 worship posts indexed? 3 of 5 (up from 2).** Indexed: hillsong, elevation, **lincoln-brewster (new)**. Not indexed: bethel-music, phil-wickham.
+- **⚠️ PARTIAL ALERT:** 2 of 5 worship posts are still absent from Google **164 days** after the 2026-06-26 submission.
+- **Search-summary note:** the Bethel query's summary again surfaced the **Paul vs David Hislop** mismatch flagged on 11-30, so it is still live on the site.
+- **Bing AI citation log: ⚠️ BLOCKED.** Chrome was redirected to the signed-out `/webmasters/about` page. Week of 12-07 skipped; see docs/BING_AI_CITATIONS.md.
+- **Verdict:** the site is healthy: sitemap 1,121 (+16), all `200`. Lincoln Brewster is the first worship post to move into Google since this log began, after nine reads at 2/5. Bethel and Phil Wickham are still out, though Bing AI cites both. In GSC, check whether they sit in "Crawled – currently not indexed", request indexing, and get inbound links to them. Coverage is limited by **authority (0 backlinks)**, not page count.
