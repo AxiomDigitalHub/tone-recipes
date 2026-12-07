@@ -1,0 +1,173 @@
+{
+  "_note": "Test queue for the blog and news routines. One test hands out versions per channel at a time; every other rule comes from the playbook. Baseline on 2026-12-07 (scripts/content-lab/run.ts baseline): blog median reading grade 7.9, first paragraph 80 words, title 48 characters. The routine may add tests with `propose`; those live in docs/content-lab/state.json.",
+  "rules": {
+    "runDays": 7,
+    "maxRunDays": 21,
+    "minPostsPerArm": 4,
+    "maxPostsPerArm": 10,
+    "offsetDays": 3,
+    "windowDays": 14,
+    "gscLagDays": 3,
+    "minLift": 0.2,
+    "maxP": 0.1,
+    "minImpressionsForCtr": 50
+  },
+  "defaults": {
+    "blog": {
+      "reading_grade": {
+        "value": "as now (about grade 8)",
+        "instruction": "Write the way the blog reads today. No grade target."
+      },
+      "opening": {
+        "value": "story first",
+        "instruction": "Open the way the blog does today: set up the song or the problem, then get to the answer."
+      },
+      "title_form": {
+        "value": "descriptive",
+        "instruction": "seo_title names the song or gear and the platform, like \"King of Kings Guitar Tone on the Helix (Hillsong)\"."
+      },
+      "keyword_target": {
+        "value": "content calendar",
+        "instruction": "Target the keyword the content calendar gives for the post."
+      }
+    },
+    "news": {
+      "headline_length": {
+        "value": "full",
+        "instruction": "seo_title as the news routine writes it today."
+      },
+      "takeaway_block": {
+        "value": "none",
+        "instruction": "No extra block. Write the story the way the news routine does today."
+      }
+    }
+  },
+  "queue": [
+    {
+      "id": "blog-title-question-vs-descriptive",
+      "channel": "blog",
+      "variable": "title_form",
+      "kind": "existing",
+      "metric": "ctr",
+      "arms": {
+        "A": {
+          "value": "descriptive",
+          "instruction": "Leave the post as it is. It is the comparison group."
+        },
+        "B": {
+          "value": "question",
+          "instruction": "Rewrite only seo_title as the question people search, under 60 characters, like \"What Delay Does King of Kings Use on Helix?\". Change nothing else. Pick posts with 100+ Google impressions in the last 28 days and a click rate under 2%."
+        }
+      },
+      "hypothesis": "A title phrased as the searcher's question gets more clicks from the same impressions. This runs on live posts, so it reads fastest.",
+      "source": "Search Console 2026-11-28 to 12-04: about 11,000 impressions a day at a 1.5% click rate; position near 8 means many pages show but don't get clicked.",
+      "proposedBy": "routine",
+      "proposedAt": "2026-12-07"
+    },
+    {
+      "id": "blog-answer-first-opening",
+      "channel": "blog",
+      "variable": "opening",
+      "kind": "new",
+      "metric": "question_impressions_per_day",
+      "arms": {
+        "A": {
+          "value": "story first",
+          "instruction": "Open the way the blog does today."
+        },
+        "B": {
+          "value": "answer first",
+          "instruction": "The first paragraph answers the main search question in 40 to 60 words, with the key numbers (key, BPM, amp, delay time). The story comes after. Phrase two or more H2s as the questions people ask."
+        }
+      },
+      "hypothesis": "AI answers and featured snippets quote a short, direct answer near the top. Posts that lead with one should show up for more question searches.",
+      "source": "Baseline: blog first paragraph median 80 words. Google and Bing guidance on answer-style content; see docs/content-lab/research/2026-12.md.",
+      "proposedBy": "routine",
+      "proposedAt": "2026-12-07"
+    },
+    {
+      "id": "blog-grade-6-vs-8",
+      "channel": "blog",
+      "variable": "reading_grade",
+      "kind": "new",
+      "metric": "engaged_seconds_per_view",
+      "arms": {
+        "A": {
+          "value": "as now (about grade 8)",
+          "instruction": "Write the way the blog reads today. No grade target."
+        },
+        "B": {
+          "value": "grade 6",
+          "instruction": "Aim for reading grade 6 or lower: short sentences, one idea each, everyday words. Keep every gear name, number and setting. Run `check` and revise until grade is 6.5 or under."
+        }
+      },
+      "hypothesis": "Guitarists read these with a guitar in hand. Simpler sentences should keep them on the page longer.",
+      "source": "Baseline: blog median Flesch-Kincaid grade 7.9 (465 posts, 2026-12-07).",
+      "proposedBy": "routine",
+      "proposedAt": "2026-12-07"
+    },
+    {
+      "id": "blog-long-tail-vs-calendar-keyword",
+      "channel": "blog",
+      "variable": "keyword_target",
+      "kind": "new",
+      "metric": "clicks_per_day",
+      "arms": {
+        "A": {
+          "value": "content calendar",
+          "instruction": "Target the keyword the content calendar gives for the post."
+        },
+        "B": {
+          "value": "long-tail question",
+          "instruction": "Before writing, swap the calendar keyword for a longer, more specific question on the same topic (4+ words, low competition in Semrush or OpenSEO keyword research). Put it in seo_title, the first paragraph and one H2. Note the keyword in the commit message."
+        }
+      },
+      "hypothesis": "A young site ranks sooner for narrow questions than for broad terms, so long-tail posts should earn clicks sooner.",
+      "source": "Search Console average position about 8 site-wide; most clicks come from song-specific searches.",
+      "proposedBy": "routine",
+      "proposedAt": "2026-12-07"
+    },
+    {
+      "id": "news-short-seo-title",
+      "channel": "news",
+      "variable": "headline_length",
+      "kind": "new",
+      "metric": "ctr",
+      "arms": {
+        "A": {
+          "value": "full",
+          "instruction": "seo_title as the news routine writes it today."
+        },
+        "B": {
+          "value": "short",
+          "instruction": "seo_title under 55 characters: product name first, then the one fact people care about (price or the headline feature)."
+        }
+      },
+      "hypothesis": "Long news titles get cut off in Google. A short one with the product name first should get more clicks.",
+      "source": "Baseline: news title median 50 characters, but many run past 60 and the on-page titles run far longer.",
+      "proposedBy": "routine",
+      "proposedAt": "2026-12-07"
+    },
+    {
+      "id": "news-what-it-means-block",
+      "channel": "news",
+      "variable": "takeaway_block",
+      "kind": "new",
+      "metric": "question_impressions_per_day",
+      "arms": {
+        "A": {
+          "value": "none",
+          "instruction": "No extra block."
+        },
+        "B": {
+          "value": "what it means",
+          "instruction": "Right after the facts list, add an H2 \"What does this mean for my tone?\" with a 40 to 60 word direct answer."
+        }
+      },
+      "hypothesis": "A plain answer block should pick up question searches and AI answers about the product.",
+      "source": "Same answer-first idea as blog-answer-first-opening, on news posts.",
+      "proposedBy": "routine",
+      "proposedAt": "2026-12-07"
+    }
+  ]
+}
