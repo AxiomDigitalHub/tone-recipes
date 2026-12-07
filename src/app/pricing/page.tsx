@@ -148,7 +148,7 @@ function CompareCell({ value }: { value: Cell }) {
 const FAQ = [
   {
     q: "Pass or Pro?",
-    a: "Start with Pass if you mostly want unlimited downloads. Pick Pro if you'd buy Set Packs: each one is $19 on its own and Pro costs $30 a year more than Pass, so it pays off at two packs, and you get every later pack while you're subscribed.",
+    a: "Start with Pass if you mostly want unlimited downloads. Pick Pro if you want the Set Packs included while you're subscribed, plus the commercial-use license.",
   },
   {
     q: "Is there a free trial?",
@@ -161,10 +161,6 @@ const FAQ = [
   {
     q: "Why are Set Packs a one-time price?",
     a: "A Set Pack covers one kind of gig with a single preset, eight snapshots and 30 songs mapped to them. You'll use it for years, so you pay for it once. Pro includes every pack while you're subscribed.",
-  },
-  {
-    q: "Will there be more Set Packs?",
-    a: "Yes. Classic Rock, 90s and Alternative, and Blues are next. Buy them one at a time for $19 each, or get every pack with Pro.",
   },
 ];
 
@@ -231,29 +227,6 @@ export default function PricingPage() {
               <p className="fk-body fk-muted">
                 On Pro, every Set Pack is included while you&apos;re subscribed.
               </p>
-              <ul className="fk-pricing-next">
-                <li>
-                  <Thumb pattern="wave" color="amber" frame="tilt" gear={[{ kind: "head" }]} gearHeight={46} ratio="1 / 1" radius="r-md" />
-                  <div>
-                    <span className="fk-pricing-next-name">Classic Rock</span>
-                    <span className="fk-caption">Coming next</span>
-                  </div>
-                </li>
-                <li>
-                  <Thumb pattern="stripes" color="lilac" frame="close" gear={[{ kind: "fuzz" }]} gearHeight={58} ratio="1 / 1" radius="r-md" />
-                  <div>
-                    <span className="fk-pricing-next-name">90s and Alternative</span>
-                    <span className="fk-caption">Coming next</span>
-                  </div>
-                </li>
-                <li>
-                  <Thumb pattern="dots" color="blue" frame="tiltR" gear={[{ kind: "drive" }]} gearHeight={58} ratio="1 / 1" radius="r-md" />
-                  <div>
-                    <span className="fk-pricing-next-name">Blues</span>
-                    <span className="fk-caption">Coming next</span>
-                  </div>
-                </li>
-              </ul>
             </div>
 
             <article className="fk-packcard r-lg">

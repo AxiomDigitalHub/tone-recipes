@@ -148,8 +148,8 @@ export default function PlanCards() {
             <p className="fk-plan-sub">{proSub}</p>
           </div>
           <p className="fk-plan-blurb">
-            Everything in Pass, plus every Set Pack while you&apos;re subscribed. Packs are $19
-            each, so Pro pays for itself once you&apos;d buy two in a year.
+            Everything in Pass, plus every Set Pack while you&apos;re subscribed and a
+            commercial-use license.
           </p>
           <Features items={PRO_FEATURES} />
           <CheckoutButton tier="pro" interval={interval} label="Start Pro" className="fk-plan-checkout" />
