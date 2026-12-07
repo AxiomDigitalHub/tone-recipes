@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import SetPackInterestForm from "@/components/set-packs/SetPackInterestForm";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/set-packs" },
   title: "Set Packs: Genre Presets for Your Whole Setlist",
   description:
-    "One preset with 8 snapshots that covers your entire gig. Worship, Classic Rock, 90s, Blues, and more. Each includes a Setlist Mapper.",
+    "One Helix preset with 8 snapshots that covers your whole worship set, with a Setlist Mapper for every song.",
 };
 
 const packs = [
@@ -15,24 +14,6 @@ const packs = [
     name: "Worship",
     description: "AC30 + Klon + delays + shimmer. 8 snapshots from clean ambient to rock crunch.",
     status: "available" as const,
-  },
-  {
-    slug: "classic-rock",
-    name: "Classic Rock",
-    description: "JCM800 foundation. Hotel California to Welcome to the Jungle in one preset.",
-    status: "coming-soon" as const,
-  },
-  {
-    slug: "90s-alternative",
-    name: "90s / Alternative",
-    description: "Nirvana, Pearl Jam, RHCP, Smashing Pumpkins: grunge and alt-rock staples.",
-    status: "coming-soon" as const,
-  },
-  {
-    slug: "blues",
-    name: "Blues",
-    description: "Fender Deluxe base. SRV to Clapton to Mayer. Clean-to-crunch gain staging.",
-    status: "coming-soon" as const,
   },
 ];
 
@@ -57,23 +38,14 @@ export default function SetPacksPage() {
           >
             <div className="flex items-start justify-between gap-3">
               <h2 className="text-lg font-bold text-[var(--ink)]">{pack.name}</h2>
-              {pack.status === "coming-soon" && (
-                <span className="shrink-0 rounded-full border border-[var(--ink)]/20 px-2.5 py-0.5 text-xs text-[var(--ink-muted)]">
-                  Coming soon
-                </span>
-              )}
             </div>
             <p className="mt-2 text-sm text-[var(--ink-muted)]">{pack.description}</p>
-            {pack.status === "available" ? (
-              <Link
+            <Link
                 href={`/set-packs/${pack.slug}`}
                 className="mt-4 inline-block rounded-full bg-[var(--ink)] px-5 py-2.5 text-sm font-semibold text-[var(--paper)] transition-opacity hover:opacity-90"
               >
                 View the set pack
               </Link>
-            ) : (
-              <SetPackInterestForm packSlug={pack.slug} packName={pack.name} />
-            )}
           </div>
         ))}
       </div>

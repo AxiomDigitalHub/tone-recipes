@@ -144,7 +144,6 @@ type SortKey =
   | "oldest"
   | "song-az"
   | "artist-az"
-  | "blocks-desc"
   | "song-year";
 
 const SORT_OPTIONS: { key: SortKey; label: string }[] = [
@@ -153,7 +152,6 @@ const SORT_OPTIONS: { key: SortKey; label: string }[] = [
   { key: "song-year", label: "Song year" },
   { key: "song-az", label: "Song A to Z" },
   { key: "artist-az", label: "Artist A to Z" },
-  { key: "blocks-desc", label: "Most blocks" },
 ];
 
 const DECADES = [2010, 2000, 1990, 1980, 1970, 1960];
@@ -237,10 +235,6 @@ export default async function PreviewBrowse({
         return (a.song?.title ?? a.r.title).localeCompare(b.song?.title ?? b.r.title);
       case "artist-az":
         return (a.artist?.name ?? "").localeCompare(b.artist?.name ?? "");
-      case "blocks-desc":
-        return (
-          (b.r.signal_chain?.length ?? 0) - (a.r.signal_chain?.length ?? 0)
-        );
       case "newest":
       default:
         return (b.r.created_at ?? "").localeCompare(a.r.created_at ?? "");

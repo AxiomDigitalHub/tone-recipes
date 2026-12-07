@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title="Privacy policy" updated="May 1, 2026">
+    <LegalShell title="Privacy policy" updated="December 7, 2026">
       <p>
         Fader &amp; Knob takes your privacy seriously. This page explains
         what we collect, why, and what we do with it.
@@ -49,8 +49,8 @@ export default function PrivacyPage() {
 
       <h2>Cookies</h2>
       <p>
-        We set a session cookie when you sign in. We use first-party
-        analytics cookies for Microsoft Clarity and Google Analytics. You
+        We set a session cookie when you sign in. Microsoft Clarity and
+        Google Analytics set their own analytics cookies. You
         can reject these from your browser settings; the site still works.
       </p>
 
@@ -62,12 +62,6 @@ export default function PrivacyPage() {
         with any privacy questions.
       </p>
 
-      <p>
-        <em>
-          This is a preview / placeholder. Final policy will be reviewed
-          by counsel before launch.
-        </em>
-      </p>
     </LegalShell>
   );
 }
