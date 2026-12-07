@@ -9,12 +9,8 @@ import {
   verifyRendered,
 } from "../scripts/social/gate";
 import { composeCaption, composeSlides } from "../scripts/social/render/compose";
-import type { Copy, Critic, Fact, FactSheet, Format, LedgerRow, MetricRow, SlideSpec } from "../scripts/social/types";
+import type { Copy, Critic, Fact, FactSheet, SlideSpec } from "../scripts/social/types";
 import { ctaFor } from "../scripts/social/factsheet";
-import { assignArm, evaluate, resolveSlot, reviewExperiments, type ExperimentsConfig, type Rules, type Sample, type Test, type Variants } from "../scripts/social/experiments";
-import fs from "fs";
-import os from "os";
-import path from "path";
 
 function fact(id: string, kind: Fact["kind"], display: string, extra: Partial<Fact> = {}): Fact {
   return { id, kind, display, numbers: numberTokens(display).map((t) => t.norm), sourcePath: `test.${id}`, ...extra };
@@ -323,88 +319,4 @@ describe("experiment variants", () => {
   });
 });
 
-describe("experiment loop", () => {
-  const test: Test = { id: "t1", variable: "cta", arms: { A: "save", B: "send" } };
-  const rules: Rules = { minPostsPerArm: 6, maxPostsPerArm: 12, minReachPerArm: 300, matureDays: 7, minLift: 0.2, maxP: 0.1 };
-  const base: Variants = { cta: "format", hook: "alternate", post_time: "11:30", caption_length: "long", hashtags: "5" };
-  const row = (i: number, format: Format, arm: "A" | "B"): LedgerRow => ({
-    fkKey: `k${i}`, slotId: `2026-12-0${i}-${format}`, date: "2026-12-01", platform: "instagram", format, entityKey: `e${i}`, sourceSlug: `s${i}`, hookStyle: "H1", experiment: `t1:${arm}`, state: "published", at: `2026-12-01T00:00:0${i}Z`,
-  });
-
-  it("balances versions within a format, then overall", () => {
-    const ledger = [row(1, "knob_card", "A"), row(2, "knob_card", "A"), row(3, "new_tone", "B")];
-    expect(assignArm(test, "knob_card", ledger, [])).toBe("B");
-    expect(assignArm(test, "fix_it", ledger, [])).toBe("B");
-    expect(assignArm(test, "new_tone", [row(3, "new_tone", "B")], [])).toBe("A");
-  });
-
-  it("reads the version from the planned row even when later rows drop it", () => {
-    const planned = row(1, "knob_card", "A");
-    const published = { ...planned, experiment: undefined, state: "published" as const };
-    expect(assignArm(test, "knob_card", [{ ...planned, state: "planned" }, published], [])).toBe("B");
-  });
-
-  it("plans the running test's version and the post time per slot", () => {
-    const tt: Test = { id: "t2", variable: "post_time", arms: { A: "11:30", B: "18:00" } };
-    const v1 = resolveSlot({ test: tt, base }, "knob_card", [], []);
-    expect(v1.experiment?.arm).toBe("A");
-    expect(v1.variants.post_time).toBe("11:30");
-    const prior = { slotId: "x", date: "2026-12-01", weekday: "mon", format: "knob_card" as Format, requestedFormat: "knob_card" as Format, item: null, hookStyle: "H1" as const, scheduledFor: "", experiment: v1.experiment };
-    expect(resolveSlot({ test: tt, base }, "knob_card", [], [prior]).variants.post_time).toBe("18:00");
-    expect(resolveSlot({ test: null, base }, "knob_card", [], []).experiment).toBeUndefined();
-  });
-
-  const samples = (a: [number, number][], b: [number, number][]): Sample[] => [
-    ...a.map(([sv, r]) => ({ arm: "A" as const, saves: sv, shares: 0, reach: r })),
-    ...b.map(([sv, r]) => ({ arm: "B" as const, saves: sv, shares: 0, reach: r })),
-  ];
-
-  it("keeps collecting until both versions have enough posts and reach", () => {
-    const v = evaluate(test, samples([[5, 100], [5, 100]], [[9, 100]]), rules);
-    expect(v.status).toBe("running");
-    expect(v.summary).toMatch(/Still collecting/);
-  });
-
-  it("names a clear winner", () => {
-    const a = Array.from({ length: 6 }, (_, i): [number, number] => [2 + (i % 2), 100]);
-    const b = Array.from({ length: 6 }, (_, i): [number, number] => [8 + (i % 2), 100]);
-    const v = evaluate(test, samples(a, b), rules);
-    expect(v.status).toBe("winner");
-    expect(v.winner).toBe("B");
-    expect(v.p!).toBeLessThanOrEqual(0.1);
-  });
-
-  it("calls no real difference at the cap", () => {
-    const a = Array.from({ length: 12 }, (_, i): [number, number] => [4 + (i % 3), 100]);
-    const b = Array.from({ length: 12 }, (_, i): [number, number] => [4 + ((i + 1) % 3), 100]);
-    expect(evaluate(test, samples(a, b), rules).status).toBe("no_difference");
-  });
-
-  it("does not crown a small lead", () => {
-    const a = Array.from({ length: 6 }, (_, i): [number, number] => [5 + (i % 3), 100]);
-    const b = Array.from({ length: 6 }, (_, i): [number, number] => [6 + (i % 3), 100]);
-    expect(evaluate(test, samples(a, b), rules).status).toBe("running");
-  });
-
-  it("records a winner in the state file and moves to the next test", () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fk-exp-"));
-    const stateFile = path.join(dir, "state.json");
-    const cfg: ExperimentsConfig = { rules, defaults: base, queue: [test, { id: "t2", variable: "hook", arms: { A: "H1", B: "H2" } }] };
-    const ledger: LedgerRow[] = [];
-    const metrics: MetricRow[] = [];
-    for (let i = 0; i < 12; i++) {
-      const arm = i % 2 ? "B" : "A";
-      ledger.push({ ...row(i, "knob_card", arm), fkKey: `m${i}` });
-      metrics.push({ pulledAt: "", zernioPostId: `z${i}`, fkKey: `m${i}`, platform: "instagram", format: "knob_card", hookStyle: "H1", publishedAt: "2026-11-01T18:00:00Z", syncStatus: "synced", reach: 100, impressions: 0, views: 0, saves: arm === "B" ? 8 + (i % 3) : 2 + (i % 3), shares: 0, likes: 0, comments: 0, profileViews: 0, follows: null });
-    }
-    // A post younger than matureDays is ignored.
-    metrics.push({ ...metrics[0], zernioPostId: "young", publishedAt: "2026-11-28T18:00:00Z" });
-    const lines = reviewExperiments("2026-11-30", ledger, metrics, cfg, stateFile);
-    expect(lines[0]).toMatch(/B \(send\) wins/);
-    const st = JSON.parse(fs.readFileSync(stateFile, "utf-8"));
-    expect(st.champions.cta).toBe("send");
-    expect(st.finished[0].id).toBe("t1");
-    expect(lines.join(" ")).toMatch(/Next test from this week's plan: t2/);
-    fs.rmSync(dir, { recursive: true, force: true });
-  });
-});
+// The experiment loop's tests live in tests/social-experiments.test.ts.
