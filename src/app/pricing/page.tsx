@@ -75,7 +75,7 @@ const PRICING_JSON_LD = [
   ),
   subscriptionProduct(
     "Fader & Knob Pro",
-    "Everything in Pass, plus every Set Pack included while subscribed, and a commercial-use license.",
+    "Everything in Pass, plus every Set Pack included while subscribed.",
     "79.00",
     "7.99",
   ),
@@ -124,7 +124,6 @@ const COMPARE: [string, Cell, Cell, Cell][] = [
   ["Recipe PDFs", "10 a month", "Unlimited", "Unlimited"],
   ["Saved recipes", "Unlimited", "Unlimited", "Unlimited"],
   ["Set Packs", "$19 each", "$19 each", "Included"],
-  ["Commercial-use license", false, false, true],
 ];
 
 function CompareCell({ value }: { value: Cell }) {
@@ -148,7 +147,7 @@ function CompareCell({ value }: { value: Cell }) {
 const FAQ = [
   {
     q: "Pass or Pro?",
-    a: "Start with Pass if you mostly want unlimited downloads. Pick Pro if you want the Set Packs included while you're subscribed, plus the commercial-use license.",
+    a: "Start with Pass if you mostly want unlimited downloads. Pick Pro if you want the Set Packs included while you're subscribed.",
   },
   {
     q: "Is there a free trial?",
