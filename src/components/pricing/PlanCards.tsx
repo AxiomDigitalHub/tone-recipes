@@ -39,7 +39,6 @@ const PASS_FEATURES = [
 const PRO_FEATURES = [
   "Everything in Pass",
   "Every Set Pack while subscribed",
-  "Commercial-use license",
 ];
 
 function Features({ items }: { items: string[] }) {
@@ -148,8 +147,7 @@ export default function PlanCards() {
             <p className="fk-plan-sub">{proSub}</p>
           </div>
           <p className="fk-plan-blurb">
-            Everything in Pass, plus every Set Pack while you&apos;re subscribed and a
-            commercial-use license.
+            Everything in Pass, plus every Set Pack while you&apos;re subscribed.
           </p>
           <Features items={PRO_FEATURES} />
           <CheckoutButton tier="pro" interval={interval} label="Start Pro" className="fk-plan-checkout" />

@@ -26,10 +26,8 @@ export default function TermsPage() {
 
       <h2>Tone recipes &amp; presets</h2>
       <p>
-        Recipes and presets are for personal use. Don&apos;t republish them
-        as your own work, package them into a competing product, or sell
-        them. Use them for your gigs, your sessions, and your bedroom
-        practice. That&apos;s what they&apos;re for.
+        Use the recipes and presets you get here however you like: gigs,
+        sessions, recordings, paid work. Just don&apos;t resell them.
       </p>
 
       <h2>Subscriptions</h2>
