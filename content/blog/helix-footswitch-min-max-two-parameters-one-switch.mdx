@@ -1,0 +1,164 @@
+---
+title: 'One Footswitch, Two Changes: Helix Controller Min/Max vs Snapshots'
+seo_title: 'Helix Footswitch Min/Max vs Snapshots: Which to Use'
+description: >-
+  When a change belongs on a Helix footswitch with min/max values instead of a
+  snapshot, how the two interact, and the Snapshot Control setting that decides
+  it.
+date: '2026-12-08'
+author_slug: sean-nakamura
+category: modeler-masterclass
+tags:
+  - helix
+  - hx-stomp
+  - snapshots
+  - footswitch
+  - controller-assign
+  - quad-cortex
+  - preset-design
+  - worship
+image: /images/blog/helix-footswitch-min-max-two-parameters-one-switch.jpg
+image_alt: >-
+  A slim black effects unit with a row of metal knobs on a dark wooden desk,
+  one footswitch ring at the end glowing green, and a black cable running out
+  of frame against a white wall
+takeaways:
+  - >-
+    On a Helix, one Stomp-mode footswitch can toggle several parameters between
+    a Min Value and a Max Value at once, and can bypass up to eight blocks at
+    the same time.
+  - >-
+    Controller-assigned parameters are not separate from snapshots. Line 6's
+    3.80 manual says snapshots are also assigned by default whenever you assign
+    a parameter to a footswitch, so each snapshot remembers where that parameter
+    was.
+  - >-
+    The Snapshot Control option on page 2 of Controller Assign (page 3 on HX
+    Stomp) turns that off, which makes the footswitch the only thing that moves
+    the parameter.
+  - >-
+    Use a snapshot for a section's whole sound and a min/max footswitch for a
+    short, repeating change on top of it, such as a turnaround boost.
+  - >-
+    Each Helix preset allows 64 controller assignments, and parameters
+    controlled by snapshots count toward that limit.
+faq:
+  - q: Can one Helix footswitch control two parameters at once?
+    a: >-
+      Yes. Assign each parameter to the same footswitch in Controller Assign and
+      set its Min Value and Max Value with Knobs 4 and 5. The switch then moves
+      all of them together, and the scribble strip shows MULTIPLE with the
+      number of assignments.
+  - q: Do snapshots override footswitch assignments on the Helix?
+    a: >-
+      By default, yes. When you assign a parameter to a footswitch, Helix also
+      assigns it to snapshots, so changing snapshot recalls the value that
+      snapshot last held. Turn Snapshot Control off for that assignment if you
+      want only the footswitch to change it.
+  - q: How many controller assignments can a Helix preset have?
+    a: >-
+      64 per preset, and parameters controlled by snapshots count toward that
+      total. A footswitch can also bypass up to eight blocks at once.
+  - q: What does Snapshot Edits Recall vs Discard do?
+    a: >-
+      It is a global preference. Recall, the default, keeps any changes you made
+      in a snapshot when you leave it and come back. Discard returns each
+      snapshot to how the preset was last saved every time you select it.
+  - q: >-
+      Can the Quad Cortex toggle a parameter between two values from a
+      footswitch?
+    a: >-
+      The Quad Cortex 4.1.1 manual describes scenes for storing parameter values
+      and stomp footswitches for block bypass, with several blocks per
+      footswitch, but no footswitch min/max toggle for a single parameter. Build
+      the change as a scene, or drive it from an external MIDI controller.
+---
+
+The Helix gives you two ways to change a sound with one press. A snapshot recalls a stored state of the whole preset. A Stomp-mode footswitch with controller assignments moves specific parameters between two values you choose. They look like competing systems, and most preset advice picks one: everything on snapshots, or everything on stomps. The useful question is narrower. Which changes belong on which, and what happens when a footswitch-controlled parameter meets a snapshot change?
+
+Here is the decision table first. The rest of the post explains it, using Line 6's Helix 3.80 and HX Stomp 3.80 owner's manuals.
+
+| The change | Put it on | Why |
+|---|---|---|
+| A section's whole sound (verse to chorus) | Snapshot | Many blocks and parameters change together, and you stay there |
+| A short addition that comes back often (a turnaround, a fill, a solo lift) | Stomp footswitch with min/max | One press in, one press out, on top of whatever snapshot you're in |
+| One parameter you ride continuously (wah, volume, delay mix) | Expression pedal assignment | Continuous, not two-state |
+| A change you want the footswitch alone to own | Footswitch with Snapshot Control off | Snapshot changes stop moving it |
+| A change that must reset at every section | Footswitch with Snapshot Control on (default) | Each snapshot recalls its own stored value |
+
+## What a Min/Max Footswitch Does
+
+In Controller Assign, you pick a parameter, choose a footswitch as its controller, and set the range with Knob 4 (Min Value) and Knob 5 (Max Value). Pressing the switch moves the parameter between the two. The manual's tip for reversing it is the obvious one: swap min and max.
+
+Two details matter for preset design:
+
+1. **One switch can hold several parameters.** Assign a second parameter to the same footswitch and both move on the same press. The scribble strip changes to "MULTIPLE" with a count. The manual even suggests using this to treat a switch as an A/B amp channel switcher, by assigning several Amp+Cab parameters to it.
+2. **Switch type is per footswitch, not per assignment.** Momentary holds the Max value only while your foot is down; Latching toggles on each press. Every parameter on that switch behaves the same way.
+
+The manual also warns that a new assignment's Min and Max "will be pretty extreme" by default. Set both values by hand before you trust the switch on a gig. The defaults are a full sweep of the parameter.
+
+A footswitch can also toggle block bypass, up to eight blocks at once, and you can mix bypass and parameter assignments on the same switch. A turnaround switch that turns a boost on and raises a delay's mix from 16% to 24% is one block bypass plus one parameter assignment.
+
+## What a Snapshot Stores
+
+Helix Floor and LT have eight snapshots per preset; HX Stomp has three. According to the 3.80 manual, each snapshot stores:
+
+- the bypass state of every block except the Looper,
+- the values of any parameters assigned to controllers,
+- Command Center message states (CC Toggle, CV Toggle, Ext Amp),
+- the tempo, but only if Tempo Select is set to Per Snapshot (the default is Per Preset).
+
+That second item is where the two systems meet.
+
+## The Interaction Nobody Draws on the Diagram
+
+I expected to find a rule that a parameter is either snapshot-controlled or footswitch-controlled, one or the other, the way a block can only sit on one DSP path. The manual says the opposite. When you assign a parameter to a footswitch, "Snapshots are also assigned by default." Every snapshot then stores where that parameter was the last time you were in it.
+
+Here's what that means in practice. Say snapshot 1 is your verse, and you press the turnaround switch, which raises the delay mix to 24%. Now change to snapshot 2. Helix recalls snapshot 2's stored delay mix, perhaps 16%. Go back to snapshot 1 and, with the global Snapshot Edits preference on its default of Recall, you may come back to 24%, because the manual counts a controller move inside a snapshot as a snapshot edit. With Snapshot Edits set to Discard, every snapshot returns to its saved state when you select it.
+
+That default is helpful when you want sections to reset: change snapshot and the boost and delay mix fall back to whatever the new section was saved with, which saves a press at the start of every verse. It can also catch you out. The manual's own warning is that snapshots "make it easy for multiple blocks assigned to the same footswitch to end up in unexpected states." Its example is a switch set to turn a delay on while turning a reverb off. If one snapshot stores both on, the next press turns both off instead of swapping them.
+
+The fix is the **Snapshot Control** option on page 2 of the Controller Assign parameters (page 3 on HX Stomp). Turn it off for an assignment and snapshots stop storing that parameter. Only the footswitch moves it. For a block's on/off state, the equivalent setting is **Snapshot Bypass**: set it to Off and snapshots no longer change that block's bypass.
+
+What the manual does not state is whether a footswitch's LED, when the switch holds only parameter assignments and no block, follows the snapshot. It says the LED reflects "the color and bypass state of its most recently selected block or item." Check it on your unit before you rely on the light to tell you which value you're on.
+
+## A Worked Example: the Turnaround Switch
+
+A turnaround in a worship song is a few bars of instrumental between sections, and some songs have one after nearly every verse and chorus. The sound is usually the current section's sound plus a little level and more delay. That is a footswitch job on top of a snapshot.
+
+| Step | Setting | Result |
+|---|---|---|
+| 1 | Assign footswitch 5 to the boost block's bypass | Press turns the boost on |
+| 2 | Assign the same switch to Delay Mix, Min 16%, Max 24% | Same press raises the delay |
+| 3 | Switch Type: Latching | Press on, press off |
+| 4 | Save each snapshot with the boost off and the switch at Min | Every snapshot starts without the turnaround sound |
+| 5 | Leave Snapshot Control on (default) | Changing snapshot resets the delay mix to 16% |
+| 6 | Label the switch "TURN" | Easy to find on a dark stage |
+
+Step 5 is the decision. With Snapshot Control on, the new section always starts clean, and you never have to remember to turn the turnaround off. With it off, the delay mix stays where the switch left it across snapshot changes. That is right for a change you want to hold through several sections, and wrong for a turnaround. The [King of Kings preset](/blog/king-of-kings-hillsong-guitar-tone-helix) uses this layout: two snapshots and one turnaround switch for six turnarounds.
+
+## Budget the Assignments
+
+Each preset allows 64 controller assignments, and the manual says parameters controlled by snapshots count toward that number. A 65th gives a "Too many controller assignments!" message. Every parameter you vary between snapshots uses one, so a preset with eight snapshots that each change gain, three mixes and two EQ bands has already used a good share before you add any footswitch.
+
+Two ways to stay under it:
+
+1. Use block bypass instead of parameter changes where you can. Bypass states are stored in every snapshot without counting as parameter assignments.
+2. Don't assign parameters to snapshots "just in case." Assign only the parameters that actually differ between sections.
+
+## HX Stomp, Quad Cortex and Pedalboards
+
+**HX Stomp:** the rules are the same as on the Helix Floor (Min/Max, Momentary/Latching, snapshots assigned by default) and Snapshot Control is on page 3. With three snapshots and few footswitches, a min/max switch matters more here. One switch that adds a boost and raises the delay is effectively a fourth sound you can call up from any snapshot. Footswitch mode is chosen with PAGE: Stomp, Scroll, Preset or Snapshot.
+
+**Quad Cortex:** Neural DSP's 4.1.1 manual describes scenes, which store parameter values and block states, and stomp mode, where a footswitch toggles block bypass and "a single footswitch can be assigned to multiple device blocks." Hybrid mode lets the top and bottom rows of footswitches use different modes in the same preset. We found no footswitch min/max toggle for a single parameter in that manual. On the QC, build the turnaround as a stomp switch that turns on a boost and a second delay block with a higher mix, or as its own scene. The Scene Bypass Behavior setting decides whether stomp presses inside a scene get saved into it. Its default is "Always overwrite bypass state."
+
+**Pedalboard:** the analog version of a min/max switch is a pedal with two stored states, such as a delay with a footswitchable preset, or a loop switcher whose preset mode recalls several loops at once. Individual loop toggles work like stomps, and loop-switcher presets work like snapshots.
+
+## What to Check Before Sunday
+
+1. Set Min and Max by hand on every new assignment. The defaults are extreme.
+2. Decide per assignment whether snapshots should reset it (Snapshot Control on) or leave it alone (off).
+3. Check Global Settings, Preferences, Snapshot Edits. Recall and Discard change what you get back when you return to a snapshot.
+4. Change snapshots with each footswitch on, then off, and confirm every block ends up where you expect, especially on switches that hold more than one block.
+
+For tempo on snapshots, see [Helix tap tempo](/blog/helix-tap-tempo-pitch-accurate-vs-transparent) and [MIDI clock from Playback](/blog/helix-midi-clock-playback-click-worship). For section layouts in a full service, see [Helix worship snapshots](/blog/helix-worship-snapshots-sunday-morning).

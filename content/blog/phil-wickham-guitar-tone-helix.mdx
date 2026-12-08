@@ -1,10 +1,11 @@
 ---
 title: How to Get the Phil Wickham Guitar Tone on the Line 6 Helix
 description: >-
-  Build the Phil Wickham anthem-worship guitar sound on the Helix — bright clean
-  chime, a cutting anthem lead, and dotted-eighth delays with controlled reverb,
-  with exact blocks and snapshots.
+  The Phil Wickham anthem-worship guitar sound on the Helix: a chiming AC30-style
+  clean, a mid-forward lead, and dotted-eighth delays set to his songs' real
+  tempos.
 date: '2026-06-23'
+updated: '2026-12-08'
 author: Nathan Cross
 author_slug: nathan-cross
 category: tone-recipes
@@ -19,7 +20,7 @@ tags:
   - reverb
   - signal-chain
   - snapshots
-readingTime: 8
+readingTime: 7
 image: /images/blog/phil-wickham-guitar-tone-helix.jpg
 image_alt: >-
   A Line 6 Helix preset for the Phil Wickham anthemic worship guitar tone — a
@@ -27,106 +28,119 @@ image_alt: >-
   and a controlled reverb, across clean, anthem, and lead snapshots
 takeaways:
   - >-
-    Phil Wickham's records sit in modern anthem-worship territory — bright,
-    confident cleans for the verses and a cutting, melodic lead for the big
-    hooks, less ambient-washy than Bethel and less rock-aggressive than
-    Brewster.
+    Phil Wickham's songs sit in modern anthem worship: a bright clean under the
+    verses and a cutting, melodic lead for the hooks, with less ambient wash
+    than a Bethel-style pad sound.
   - >-
-    The clean is a bright Vox-style chime; the lead lift is a mid-forward drive
-    stack, not a wall of gain — the hook needs to cut and be hummable.
+    On the Helix, the Essex A30 (the AC30 top-boost model) near the edge of
+    breakup covers the clean, and a low-gain Scream 808 in front of it gives
+    the lead enough mid-push to cut.
   - >-
-    Dotted-eighth delay drives the signature melodic guitar lines on songs like
-    Living Hope, Great Things, and Battle Belongs.
+    His best-known songs are slow. Living Hope is 72 BPM and Battle Belongs is
+    81 BPM on MultiTracks, so the dotted eighths are 625 ms and 556 ms, not
+    the 375 ms a 120 BPM rule of thumb gives.
   - >-
-    Reverb stays controlled. These are anthems built to be sung, so the space
-    supports the hook rather than burying it.
+    Album credits are the only documented source for who played what. On the
+    Living Hope album, Casey Moore is credited on guitars for the title track
+    and Taylor Johnson on electric guitar for other tracks.
   - >-
-    Dynamics and snapshots carry the song's build from intimate verse to full
-    anthem chorus without changing patches.
+    Three snapshots (Clean, Anthem, Lead) cover most of his songs, and the same
+    layout fits an HX Stomp.
 faq:
   - q: 'What is the Phil Wickham guitar tone, in one line?'
     a: >-
-      Modern anthem worship — a bright, confident clean for verses and a
-      cutting, melodic lead for the choruses, with dotted-eighth delay driving
-      the signature hooks. On the Helix, a bright Vox-style clean amp with a
-      mid-forward lead drive stack covers it.
+      A bright, chiming clean for verses and a mid-forward, melodic lead for
+      the hooks, with a dotted-eighth delay synced to the song. On the Helix,
+      an Essex A30 near breakup plus a low-gain Scream 808 for leads covers it.
   - q: What delay setting drives songs like Living Hope and Battle Belongs?
     a: >-
-      A dotted-eighth delay. Calculate it as (60000 / BPM) × 0.75 — about 375 ms
-      at 120 BPM — with low-to-moderate feedback and a modest mix so the
-      rhythmic repeats define the melodic line without washing it out.
+      A dotted eighth synced to each song's tempo. Living Hope is 72 BPM on
+      MultiTracks, so the dotted eighth is 625 ms. Battle Belongs is 81 BPM,
+      so it is 556 ms. Set the delay as a note value and follow the click.
   - q: How is this different from the Bethel or Hillsong tone?
     a: >-
-      It is less ambient. Bethel leans pad-forward with heavy swells and
-      shimmer; Hillsong sits in chimey mid-ambience. The Wickham anthem sound
-      keeps the reverb and delay more controlled so the big hook cuts and the
-      congregation can lock onto it — closer to a pop-anthem lead than an
-      atmospheric bed.
+      It is less ambient. The Wickham sound keeps reverb and delay mixes lower
+      so the hook stays in front and the congregation can follow it, closer to
+      a pop-anthem lead than a pad.
   - q: What guitar should I use?
     a: >-
-      A bright, articulate guitar. Wickham's players favor a Fender Jazzmaster,
-      Duesenberg, and Filter'Tron-equipped Gretsch; a Strat or Telecaster works
-      too. The tone is about chime and cut, so avoid dark humbuckers unless you
-      roll up the treble to compensate.
+      A bright, articulate one: single coils or low-output humbuckers. The
+      tone depends on chime and cut, so if you play darker humbuckers, raise
+      the amp's Treble a step or lower its Cut.
   - q: Who plays electric guitar for Phil Wickham?
     a: >-
-      Taylor Johnson is Phil Wickham's longtime touring electric guitarist, and
-      session guitarist Casey Moore played on several records, including the
-      "Living Hope" title track. Both build the same tone — a chiming British
-      amp (Matchless or Morgan), an octave-up shimmer from an EHX Micro POG, and
-      a dotted-eighth Strymon Timeline delay.
+      Wikipedia's per-track credits for the Living Hope album, adapted from
+      AllMusic, list Casey Moore on guitars for the title track and Taylor
+      Johnson on electric guitar for tracks 1, 5, 7, 10 and 13. We found no
+      first-party source naming their amps or pedals.
 ---
 
+> **Correction (December 8, 2026):** an earlier version of this guide named an "Essex A30 TB" amp model, which doesn't exist on the Helix (the Essex A30 is the top-boost AC30), gave knob values on a 0–1 scale instead of the Helix's 0–10, listed a guitar rig for Wickham's players as documented when we can't find a source for it, and based its delay times on 120 BPM. All four are fixed below.
+
 > **Start Here: The Wickham Anthem Tone in Five Blocks:**
-> 1. Amp: **Matchstick** (Matchless) or **Essex A30 TB** (Vox), bright, edge-of-breakup
-> 2. Drive: **Minotaur** (Klon-style), low gain, always on — the RC Booster stand-in
-> 3. Octave/Lead: **Pitch Wham/Harmony** octave-up shimmer (POG-style) + **Scream 808** for leads
-> 4. Delay: **Vintage Digital** (dotted eighth) — the melodic-hook engine
-> 5. Reverb: **Plate** / **Searchlights**, controlled mix
+> 1. Amp: **Essex A30** (Vox AC30 top boost), near the edge of breakup. **Matchstick Ch1** (Matchless) is a close alternative.
+> 2. Boost: **Minotaur** (Klon-style), low gain, on for the anthem and lead sounds
+> 3. Lead: **Scream 808** at low drive for mid-push, plus an optional **Simple Pitch** an octave up
+> 4. Delay: **Adriatic Delay** or **Vintage Digital**, dotted eighth synced to the song
+> 5. Reverb: **Plate**, controlled mix
 
 ---
 
 ## The Anthem-Worship Lead
 
-Phil Wickham's songs — "Living Hope," "Great Things," "Battle Belongs," "This Is Amazing Grace" — sit in **modern anthem-worship** territory: bright, confident cleans under the verses and a **cutting, melodic lead** carrying the big hooks. It is less ambient than Bethel and less rock-forward than Lincoln Brewster — the guitar's job is to be *hummable* and to lift the chorus.
+Phil Wickham's songs — "Living Hope," "Great Things," "Battle Belongs," "This Is Amazing Grace" — sit in **modern anthem-worship** territory: bright, confident cleans under the verses and a **cutting, melodic lead** carrying the hooks. It is less ambient than Bethel and less rock-forward than Lincoln Brewster. The guitar's job is to be *hummable* and to lift the chorus.
 
-On the [Helix](/platforms/helix), this is one snapshot-driven preset, built here from empty and portable across Helix Floor, LT, HX Stomp, and Native.
+On the [Helix](/platforms/helix), this is one snapshot-driven preset, portable across Helix Floor, LT, HX Stomp and Native.
 
-The guitar work behind Wickham is well-documented: **Taylor Johnson** is his longtime touring electric player, and several records (including the *Living Hope* title track) were cut by session guitarist **Casey Moore**. Both work from the same palette — a chiming British amp (**Matchless HC-30** or **Morgan AC20**), an EHX Micro POG for octave-up shimmer, a Strymon Timeline / Line 6 DL4 for dotted-eighth delay, and a clean boost (Xotic RC Booster). That maps cleanly onto the Helix blocks below.
+## Who Played on the Records
 
-I run this lead on songs like "Living Hope," and the hook is the whole point live — with the mid-push and the dotted-eighth delay it stays hummable and cuts over a full band, so the congregation locks onto the melody instead of it disappearing into the mix.
+The documented part is short. Wikipedia's per-track personnel for the 2018 *Living Hope* album, adapted from AllMusic, credits **Casey Moore** with guitars on track 2, the title track, and **Taylor Johnson**, Wickham's longtime electric player, on tracks 1, 5, 7, 10 and 13. Ed Cash produced the title track and played acoustic guitar on it. None of these sources names a guitar, amp or pedal, so the blocks below are chosen for the sound of the songs, not copied from anyone's rig.
 
 ## The Clean: Bright British Chime
 
-Wickham's players run **Matchless HC-30** and **Morgan AC20** amps — chiming, British-voiced, with great clarity. On the Helix, use the **Matchstick** (Matchless) model, or the **Essex A30 TB** (Vox AC30) as a close alternative. Keep it bright and at edge-of-breakup, with the **Minotaur** (Klon-style, standing in for the Xotic RC Booster) on at low drive across the cleans for body. Their guitars run bright too — Jazzmaster, Duesenberg, and Filter'Tron Gretsch.
+Start with the **Essex A30**, the Helix model of a top-boost AC30. Keep it just under breakup so soft strumming stays clean and digging in adds a little grit.
 
 | Block | Setting | Role |
 |---|---|---|
-| Matchstick / Essex A30 TB | Drive ~0.40, Bass ~0.30, Mids ~0.50, Treble ~0.60 | Bright clean chime |
-| Minotaur | Drive ~0.20, output up | Always-on body/sustain (RC Booster stand-in) |
-| Octave-up (POG-style) | Octave +1, Mix ~15% | The Micro POG shimmer on big moments |
+| Essex A30 | Drive 4.5, Bass 5, Treble 6, Cut 5, Sag 6, Ch Vol to taste | Bright chime at the edge of breakup |
+| 2x12 Blue Bell | Low Cut 100 Hz, High Cut 8 kHz | Keeps open strings clear of the bass |
+| Minotaur | Gain about a quarter, output above unity | Body and sustain for the anthem sound |
+| Simple Pitch (optional) | Up one octave (+12), Mix about 15% | A high shimmer on big moments |
+
+The Cut control on the Essex A30 works backwards from a Presence knob: turning it up makes the amp darker. If you'd rather try the **Matchstick Ch1** (Matchless), start it with the same aim, clean under a light touch, and match its level to the Essex so the snapshots stay even.
 
 ## The Lead: Mid-Forward Cut
 
-For the anthem hook, stack a **Scream 808** (Tube Screamer) — Drive low (~0.15), Tone ~0.55, Level high — for a mid-push that makes the line cut. Optionally add a **Parametric EQ** bump around 1 kHz for extra lead presence. The goal is *cut*, not saturation; the hook has to be clear over a full band and a singing room.
+For the hook, add a **Scream 808** (Tube Screamer) in front of the amp: Drive about 1.5, Tone about 5.5, Level high. It pushes the mids so the line comes through without adding much gain. For more presence, add a **Parametric EQ** with a small boost around 1 kHz. The goal is *cut*, not saturation; the melody has to be heard over a full band and a room that's singing.
 
-## Time and Space: Controlled
+## Delay Times for His Songs
 
-- **Vintage Digital** delay — dotted eighth (375 ms at 120 BPM), Feedback ~25%, Mix ~20%. This drives the melodic hooks.
-- **Plate** or **Searchlights** reverb — Mix ~15–20%, low cut 120 Hz. Kept controlled so the hook stays forward.
+Most of Wickham's best-known songs are slow, so a dotted eighth is much longer than the familiar 120 BPM example.
+
+| Song | BPM (MultiTracks) | Dotted 1/8 | 1/4 |
+|---|---|---|---|
+| Living Hope (Eb) | 72 | 625 ms | 833 ms |
+| Battle Belongs | 81 | 556 ms | 741 ms |
+
+Set the delay to a note value (1/8 dotted) instead of milliseconds, and let the preset tempo or the click set the time. Feedback about 25% and Mix about 18% keep the repeats audible without blurring the line. If a BPM site gives Living Hope as 143 or 144, it has counted double time; see our [double-time BPM](/blog/double-time-bpm-68-vs-136-worship-tempo-sync) comparison. For the full Living Hope arrangement, with its late chorus and doubled verse 3, see the [Living Hope Helix guide](/blog/living-hope-phil-wickham-guitar-tone-helix).
+
+**Reverb:** a **Plate** with Mix 15–20% and Low Cut at 120 Hz. Keep it controlled so the hook stays in front.
 
 ## Snapshot Layout
 
-1. **Clean** — amp + Minotaur, delay/reverb low. Intimate verses.
-2. **Anthem** — fuller delay and reverb, driven rhythm. Big choruses.
-3. **Lead** — Scream 808 + mid-EQ, dotted-eighth delay up. The hook.
-4. **Build** (optional) — between anthem and lead for pre-chorus lifts.
+1. **Clean:** Essex A30 alone, delay and reverb low. Verses.
+2. **Anthem:** Minotaur on, delay mix up a step. Choruses.
+3. **Lead:** Minotaur and Scream 808 on, optional octave, delay up, output +1 to +2 dB. The hook.
 
-Set the Lead snapshot +1 to +2 dB so the hook lifts musically.
+If a song needs a fourth sound, such as a breakdown, add a snapshot with the drive down and more reverb.
 
 ## On an HX Stomp
 
-Keep Amp · Minotaur · Scream 808 · Vintage Digital · Plate across three snapshots — Clean, Anthem, Lead — folding the mid-EQ into the amp mids and the Tube Screamer tone.
+Use three snapshots (Clean, Anthem, Lead) with Essex A30, Minotaur, Scream 808, delay and Plate. Leave out the Parametric EQ and the octave if you're short on DSP, and use the amp's Treble and the Scream 808's Tone to get the lead to cut. If you need a fourth sound, put it on a footswitch that changes two parameters at once; our [min/max footswitch guide](/blog/helix-footswitch-min-max-two-parameters-one-switch) explains how.
+
+## On a Pedalboard
+
+An AC30-style amp or amp-in-a-box near breakup, a Klon-style boost, a Tube Screamer-style overdrive at low gain for leads, and a delay with tap tempo or MIDI sync. Set the delay to a dotted eighth and tap it to the click.
 
 ---
 

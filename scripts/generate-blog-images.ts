@@ -182,6 +182,10 @@ const SUBJECT_OVERRIDES: Record<string, string> = {
     "the body of a plain electric guitar leaning against a plain matte black floor multi-effects unit with blank footswitches on a dim church stage floor, a blank sheet of paper taped to the floor beside it, soft blue stage light, headstock out of frame, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
   "reference-ir-cab-lab-power-amp-correction-after-capture":
     "a plain unbranded guitar speaker cabinet with a dynamic microphone on a short stand in front of the grille, a small plain metal box with two jacks cabled to it, and a laptop on a desk whose screen shows only an abstract smooth curve on a dark grid, desk lamp light, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
+  "helix-footswitch-min-max-two-parameters-one-switch":
+    "close-up of a plain matte black floor multi-effects unit with a row of blank round footswitches on a dark wooden desk, one footswitch ring glowing soft green, a plain black cable running out of frame, shallow depth of field, smooth unmarked surfaces, no screen, no logos, no text, no numbers, no lettering",
+  "living-hope-phil-wickham-guitar-tone-helix":
+    "the body of a plain natural-finish electric guitar with a plain capo near the nut leaning against a plain black floor multi-effects unit with blank footswitches on a wooden church stage, soft early morning window light, headstock out of frame, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
   "how-great-is-our-god-chris-tomlin-guitar-tone-helix":
     "the body of a plain electric guitar on a stand, headstock out of frame, beside a plain black floor multi-effects unit with five blank footswitches on a carpeted church stage, empty chairs blurred behind, soft morning window light, no logos, no text, no numbers, no lettering",
   "capture-cab-ir-room-mic-export-length":

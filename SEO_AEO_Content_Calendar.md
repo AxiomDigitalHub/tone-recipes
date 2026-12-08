@@ -9461,3 +9461,127 @@ No GA4 API route; interactive auth only.
 (per-pedal settings pages at scale); Q3 remains a praisecharts patch catalog.
 Crawl and indexability verified healthy. No strategy changes made from this
 audit run; flagged for the content side.
+
+---
+
+## Daily Run — 2026-12-08 (2 new posts + 1 refresh/factual correction)
+
+### Posts published: helix-footswitch-min-max-two-parameters-one-switch, living-hope-phil-wickham-guitar-tone-helix
+
+**Velocity:** `persona-velocity.ts` reported **4 posts in 7 days** (fk-staff 1,
+Nathan 1, Dev 1, Sean 1). BC1 → Sean (1 → 2). BC2 → Nathan (1 → 2). Bars
+checked, quoted: Sean's "Vintage gear history/collecting / 'Tone is in the
+fingers' philosophical pieces / Live gigging logistics": a preset-architecture
+question (framed as controller/snapshot design, not gig logistics), clear.
+Nathan's "Metal or high-gain / Budget/punk rig guides / Vintage gear
+collecting": a slow worship song, clear. Collision checks: no footswitch,
+min-max or living-hope slug existed; `phil-wickham-guitar-tone-helix` is the
+artist hub (refreshed as R1, now links down to BC2). AT3 still deferred.
+
+**Gate 7 guards met** (research by sub-agents; fetched this run):
+- **BC1:** Helix 3.80 Owner's Manual Rev G (A, PDF, "covers … 3.80 (and
+  later)"): Knob 4 Min / Knob 5 Max; swap to reverse; Momentary vs Latching
+  "determined per footswitch, not per assignment"; "MULTIPLE (X)"; "up to …
+  eight blocks" per switch; 64 controller assignments per preset "including
+  parameters controlled by Snapshots", error text; defaults "pretty extreme";
+  8 snapshots; snapshot contents (bypass except Looper, controller-assigned
+  values, Command Center states, tempo only if Per Snapshot); **"Snapshots are
+  also assigned by default"** + Snapshot Control option (page 2); Snapshot
+  Bypass Off; warning about multiple blocks in "unexpected states"; Snapshot
+  Edits Recall (default)/Discard; LED reflects "most recently selected block
+  or item". HX Stomp 3.80 manual (A): 3 snapshots, PAGE → Stomp/Scroll/
+  Preset/Snapshot, same rules, Snapshot Control on page 3. QC manual 4.1.1
+  (A): scenes, multi-block stomp switches, Hybrid mode rows, Scene Bypass
+  Behavior options; **no single-parameter footswitch min/max found**.
+  **Queue brief corrected:** it assumed an either/or rule ("a parameter can't
+  be both snapshot- and controller-controlled"); the manual says they combine
+  by default — that is the post's **Gate 5** moment. **Not claimed:** whether
+  a parameter-only switch's LED follows snapshots (post tells reader to
+  check); a per-switch parameter limit (none documented). No listening claims.
+- **BC2:** MultiTracks (A): Wickham *Living Hope* Eb/72/4/4/5:23, map Intro,
+  V1, Pre 1, Interlude, V2, Pre 2, C, C, Breakdown, V3, V3, Tag, Vamp, C, C,
+  Tag, Tag, Ending; Bethel *Victory* Db/72/4:56; Wohrle single A/72/6:44;
+  *PEACE, Vol. II* C/66/6:17 (no guitar stems); *Singalong 4* D/72/6:18;
+  Bethel pages "tempo variations". PraiseCharts (A): Eb, 4/4, "Med Slow",
+  CCLI 7106807, © 2017, sells a Helix patch. Essential Worship chart (A,
+  publisher): E/72; numbered progressions; **no separate bridge, no key or
+  meter change**. Wikipedia per-track credits "adapted from AllMusic" (B):
+  Casey Moore guitars tracks 2 & 8, Ed Cash producer/acoustic; Taylor Johnson
+  electric on 1, 5, 7, 10, 13; AllMusic shows album level. Single 30 Mar 2018
+  (Good Friday). **Non-commodity hook (new template — not tap, drone,
+  75-vs-148, version-drift, model-ceiling, capo-map, harmonic-rhythm,
+  snapshot-ladder, double-time or turnaround-stomp): "repeat-as-build"** —
+  verse 3 is sung twice over the verse chords; first pass in the breakdown
+  snapshot, second in the chorus snapshot. **Gate 5:** expected the
+  Hallelujah section to be a bridge with its own chords; the publisher's
+  chart makes it the chorus. Timing estimates ("close to two minutes in")
+  removed in self-audit and replaced with section counts. Rig-free.
+
+### SERP analysis
+
+| Post | Target query | Top results (standard search) | Gap our post fills | AI Overview? F&K cited? |
+|---|---|---|---|---|
+| helix-footswitch-min-max-two-parameters-one-switch | "helix footswitch control two parameters min max snapshot" | Reddit r/Line6Helix thread, helixhelp.com Controller Assign, Line 6 forum "min and max … get scrambled … when switching snapshots", Facebook group post, helixhelp WordPress tip, Helix Stadium manual | Nobody connects min/max to snapshot behaviour; the forum thread *is* the problem. Ours: decision table, Snapshot Control on/off rule, Recall/Discard, 64-assignment budget, HX Stomp + QC + loop-switcher equivalents. | Not observable: search tool returns organic links only. |
+| living-hope-phil-wickham-guitar-tone-helix | "living hope phil wickham guitar tone helix patch" | WorshipTutorials paid presets, Joey Cobra paid patches, PraiseCharts Helix patch, **F&K phil-wickham hub (#4)**, MultiTracks patches page, PraiseCharts SATB patch pack | Only paid patches. Ours: five-version key/BPM/capo table, map, publisher chords in numbers + D shapes, V3-twice build, per-track credits. | Not observable. |
+| phil-wickham-guitar-tone-helix (R1) | "phil wickham guitar tone helix" | **F&K (#1)**, WorshipTutorials presets, Joey Cobra bundle, YouTube playthrough, helixguitar.com preset | We hold #1 with a page that had a nonexistent model and a test claim — now fixed. | Not observable. |
+
+### Refreshes
+
+| # | Slug | What changed | Why |
+|---|---|---|---|
+| R1 | phil-wickham-guitar-tone-helix | **Factual correction + rewrite.** (1) "Essex A30 TB" (nonexistent — `amp-families.ts` note) → **Essex A30** with Drive/Bass/Treble/Cut/Sag; Matchstick → **Matchstick Ch1**. (2) Knob values 0–1 → **0–10 display scale**. (3) **Unsourced rig removed:** "well-documented … Matchless HC-30 / Morgan AC20 / Micro POG / Timeline / RC Booster" and Jazzmaster/Duesenberg/Gretsch guitar claim — replaced with Wikipedia/AllMusic per-track credits (Moore track 2; T. Johnson 1, 5, 7, 10, 13) and "no source names gear". (4) **Removed a human-testing claim** ("I run this lead on songs like Living Hope…"). (5) 120 BPM / 375 ms example → song table (Living Hope 72 → 625 ms; Battle Belongs 81 → 556 ms, MultiTracks via 12-01 log). (6) "Pitch Wham/Harmony" (a Whammy model) → Simple Pitch +12. (7) Snapshots trimmed to three; pedalboard section (Gate 10); HX Stomp links BC1; visible correction note; takeaways/FAQ rewritten. `updated: 2026-12-08`. Byline kept (Nathan). | #1-ranked page carrying a nonexistent model, a human-testing claim and an unsourced rig. |
+
+Also: Living Hope row added to the song table in `worship-guitar-tone-helix`
+("Four of nine" → "Four of ten"). No `updated:` bump.
+
+**Gates (self-audit):**
+- **BC1** (Sean): self-references 1 ("I expected to find a rule…"); signature
+  phrases 0; Gate 6 clean ("transparent" only inside a link slug); Gate 10:
+  Helix, HX Stomp, QC, loop switcher/pedalboard.
+- **BC2** (Nathan): self-references 1 ("I expected the Hallelujah section to
+  be a bridge"); signature phrases 0; Gate 6 clean; no lyrics quoted; Gate
+  10: Helix, HX Stomp, QC, pedalboard. Removed in self-audit: timing
+  estimates, "most worship songs reach the chorus within a minute", "only
+  instrumental moment" (intro is instrumental too).
+- **R1** (Nathan): self-references 0.
+- `validate-mdx.mts --changed --strict`: clean.
+
+**Image pipeline note:** overrides added for BC1 and BC2 (Flux 2 Pro, one
+render each, ≈ $0.12). BC1 rendered a slim black unit with six metal knobs and
+one green-lit switch on a dark desk against a white wall (gibberish badge, no
+real brand). BC2 rendered a natural-finish guitar with a capo beside a small
+black floor unit on a sunlit floor with a pew (small gibberish markings).
+`image_alt` rewritten to match both.
+
+**Refresh debt carried forward** (items 1–18, 20–22, 24–30, 33–35, 37–40,
+42–46, 49–57, 59–61, 63–66 unchanged; **#64 partly answered** — BC1 documents
+the snapshot/controller interaction; King of Kings' "check in rehearsal"
+wording can now cite Snapshot Control and be tightened):
+67. **NEW: parameter-only footswitch LED vs snapshots** — the Helix manual
+    doesn't say whether the LED follows a snapshot when the switch holds no
+    block. BC1 hedges. Confirm on hardware or a Line 6 source.
+68. **NEW: Battle Belongs key** not re-fetched this run; R1 shows its BPM only
+    (81 from the 12-01 log). Fetch the MultiTracks page before adding a key.
+69. **NEW: `phil-wickham-guitar-tone-helix` CTA** still points at
+    `/guides/worship-guitar` with a TODO comment — repoint when a matching
+    recipe ships.
+70. **NEW: Casey Moore recipe** (`src/lib/data/index.ts` ~38909) says "Per the
+    album personnel, the title track … was played by session guitarist Casey
+    Moore" and then describes an effects-first tone as fact. Credit is
+    sourced; the gear/tone description is not. Same class as #63.
+
+### 2 New Topic Ideas (genuinely distinct questions, not keyword variants — per Gate 7 / Playbook §6)
+
+> Drained 2 (BC1, BC2), AT3 still deferred, added 2 — **queue now at 3.**
+> Bylines are best-fit proposals; the executing run re-checks velocity **and
+> quotes the never-assign bar it checked**, and verifies no colliding slug.
+>
+> **Rejected as re-slices:** (a) "Helix Snapshot Edits Recall vs Discard" —
+> BC1 section; (b) "HX Stomp fourth snapshot trick" — BC1 + BC2 HX Stomp
+> sections; (c) "Living Hope Bethel version Helix" — BC2 versions table.
+
+| # | Slug | Title | Target queries | Writer | Pillar | AEO / non-commodity hook |
+|---|---|---|---|---|---|---|
+| AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
+| BD1 | helix-ext-amp-channel-switching-snapshots-command-center | Switching a Real Amp's Channels From Helix Snapshots | "helix ext amp channel switching," "helix command center snapshot amp channel," "4 cable method channel switching snapshot" | Sean Nakamura | 4 — Modeler Masterclass | **Surfaced by BC1:** snapshots store Command Center states (CC Toggle, CV Toggle, Ext Amp); a forum report says Snapshot Control off doesn't apply to Ext Amp. **Gate 7 guard:** Helix 3.80 manual Ext Amp / Command Center text, tip/ring polarity and which amps it supports, HX Stomp equivalent, QC or loop-switcher equivalent; verify the Ext Amp/Snapshot Control claim from a Line 6 source or state it as unverified. No listening claims. |
+| BD2 | battle-belongs-phil-wickham-guitar-tone-helix | Battle Belongs Guitar Tone on the Line 6 Helix (Phil Wickham) | "battle belongs guitar tone," "battle belongs helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster | **Surfaced by R1:** 81 BPM already seen (songbpm 162). Fetch key, full map, publisher chords, versions; derive a song-specific hook not in the used templates list (now also: repeat-as-build). Rig-free unless an A/B source turns up. |
