@@ -1,0 +1,71 @@
+{
+  "subject": "Sunday Setlist — December 13: Joy Sunday, one song at two tempos",
+  "preheader": "Third Sunday of Advent: five songs with the delay time for each, and the one charted at both 64 and 128 BPM.",
+  "headline": "Joy Sunday, and the song with two tempos",
+  "sundayDate": "December 13",
+  "open": "Third Sunday of Advent, the pink candle, the one about joy. If you already have your list, check it against these five. If not, they're a safe start. One of them is charted at two tempos, and both numbers are useful.",
+  "intro": "Two of these sit at the top of PraiseCharts' 2026 lists, both updated November 30. The other three are staples. Same rig as always: an AC30-style amp (Essex A30 on Helix), a Klon-style boost left on, one delay, one plate. Tempos run from 64 to 128 BPM, plus one 6/8 song.",
+  "songs": [
+    {
+      "title": "Repeat The Sounding Joy",
+      "artist": "Charity Gayle",
+      "featured": true,
+      "key": "Db",
+      "bpm": 113,
+      "delayMs": 398,
+      "tone": "The Joy Sunday song, No. 4 on PraiseCharts' Christmas list. The master is in Db at 113 BPM, so the dotted eighth is 398 ms. Run 3 repeats at about 20% and let them answer the vocal on the title line. Verses on snapshot 1 (Clean), choruses on 2 (Drive), and save 3 (Drive+) for the last chorus. Keep the plate decay near 2 s so the tails clear at this tempo.",
+      "links": [
+        { "label": "Helix snapshots for Sunday morning", "url": "/blog/helix-worship-snapshots-sunday-morning" },
+        { "label": "Delay time by BPM", "url": "/blog/delay-time-bpm-calculator" }
+      ]
+    },
+    {
+      "title": "O Come, O Come Emmanuel",
+      "artist": "Chris Tomlin",
+      "key": "C#m",
+      "bpm": 90,
+      "delayMs": 500,
+      "tone": "The perennial Advent staple. Tomlin's live master is in C#m at 90 BPM, so the dotted eighth is a round 500 ms. Swell the verses on snapshot 5 (Clean Ambi) with 3 repeats at 25%, then step to 6 (Ambi Drive) when the room hits 'Rejoice, rejoice'.",
+      "links": [
+        { "label": "Volume swell technique", "url": "/blog/volume-swell-technique" }
+      ]
+    },
+    {
+      "title": "Jesus Be The Name",
+      "artist": "Elevation Worship / Tiffany Hudson",
+      "key": "Db",
+      "bpm": 64,
+      "tone": "First on PraiseCharts' Top 100 Worship Songs of 2026. Charts list it at 64 and at 128 BPM, and you need both. Use 703 ms (dotted eighth at 64) on snapshot 5 (Clean Ambi) for the open intro, then 352 ms (at 128) on snapshot 2 (Drive) once the drums come in. If your tap tempo and your chart disagree, the snare check in the first link settles it.",
+      "links": [
+        { "label": "Why a BPM site says 136 when your chart says 68", "url": "/blog/double-time-bpm-68-vs-136-worship-tempo-sync" },
+        { "label": "Elevation Worship guitar tone on Helix", "url": "/blog/elevation-worship-guitar-tone-helix" }
+      ]
+    },
+    {
+      "title": "Build My Life",
+      "artist": "Housefires / Pat Barrett",
+      "key": "G",
+      "bpm": 70,
+      "delayMs": 643,
+      "tone": "Perennial staple. The Passion version is in G at 70 BPM (643 ms); Pat Barrett's is in Ab at 72 (625 ms). Pick the one your band learned, set 2 repeats at about 22%, and keep the verses on snapshot 1 (Clean). Snapshot 2 (Drive) for the chorus, and only the last tag earns 3 (Drive+).",
+      "links": [
+        { "label": "Build My Life guitar tone on Helix", "url": "/blog/build-my-life-housefires-guitar-tone-helix" }
+      ]
+    },
+    {
+      "title": "Firm Foundation (He Won't)",
+      "artist": "Cody Carnes",
+      "key": "Bb",
+      "bpm": 75,
+      "tone": "Perennial staple, and the 6/8 song this week. The single is in Bb at 75 BPM in 6/8, so skip the dotted eighth and set a straight eighth: 400 ms, mix around 12%. If your chart says 148, it's the same tempo counted in eighths, so store 75. Pull the plate decay to about 1.6 s so the chorus doesn't blur. Snapshot 2 (Drive) for the verses, 6 (Ambi Drive) once the room is singing.",
+      "links": [
+        { "label": "Firm Foundation guitar tone on Helix", "url": "/blog/firm-foundation-cody-carnes-guitar-tone-helix" }
+      ]
+    }
+  ],
+  "fact": {
+    "value": "703 / 352 ms",
+    "text": "The two dotted-eighth settings for Jesus Be The Name: one at 64 BPM for the open intro, one at 128 once the band comes in. Same song, both right."
+  },
+  "outro": "What are you playing on December 20 and Christmas Eve, and in what key? Hit reply. The songs that keep coming up get full recipes next. Everything else is at faderandknob.com/guides/worship-guitar, and the Worship Set Pack is there if you'd rather load presets than build them."
+}
