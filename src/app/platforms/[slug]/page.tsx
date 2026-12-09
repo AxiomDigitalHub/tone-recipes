@@ -431,7 +431,7 @@ export default async function PreviewPlatformDetail({
               const artist = song ? getArtistBySlug(song.artist_slug) : undefined;
               return (
                 <li key={r.slug}>
-                  <Link href={`/recipe/${r.slug}?platform=${slug}`} className="has-thumb">
+                  <Link href={`/recipe/${r.slug}#platform=${slug}`} className="has-thumb">
                     <span className="fk-thumb r-md fkp-hub-cover" aria-hidden="true">
                       {song?.album_art_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
