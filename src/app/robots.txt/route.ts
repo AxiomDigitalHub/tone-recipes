@@ -33,6 +33,15 @@ Disallow: /dev/
 # fortnightly. Blocking costs nothing that could have ranked.
 Disallow: /*?*sort=
 
+# /compare state. Every ?a=, ?b= and ?platform= combination canonicals to
+# /compare, so none can be indexed, but the picker links to all of them:
+# 12 recipes x 12 recipes x 7 platforms is over 1,000 crawlable URLs. In the
+# 2026-12-03 GSC export they were 852 of the 1,000 sampled "Alternate page
+# with proper canonical tag" URLs (2,838 total, up from 1,570 in September).
+# /compare itself stays crawlable; "$"-less prefix match only hits the
+# query-string forms.
+Disallow: /compare?
+
 Sitemap: ${SITE_URL}/sitemap.xml
 `;
 

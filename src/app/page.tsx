@@ -114,7 +114,7 @@ export default function HomePage() {
             {featured && showcase.length > 0 && (
               <div className="fk-home-hero-side">
                 <Link
-                  href={`/recipe/${featured.slug}${heroPlatform === "helix" ? "" : `?platform=${heroPlatform}`}`}
+                  href={`/recipe/${featured.slug}${heroPlatform === "helix" ? "" : `#platform=${heroPlatform}`}`}
                   className="fk-panel fk-home-card"
                 >
                   <div className="fk-home-card-head">
