@@ -1,8 +1,8 @@
 # Recipe Audit Report
 
-**Date:** 2026-12-06
-**Recipes:** 280
-**Clean (no errors, no warns):** 280
+**Date:** 2026-12-09
+**Recipes:** 285
+**Clean (no errors, no warns):** 285
 **Warn-only:** 0
 **With errors:** 0
 
@@ -16,8 +16,8 @@
 
 | Rule | Severity | Recipes failing | Description |
 | --- | --- | --- | --- |
-| `settings-outside-unverified-range` | info | 280 / 280 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
-| `katana-kemper-multidrive-default-off` | info | 31 / 280 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
+| `settings-outside-unverified-range` | info | 285 / 285 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
+| `katana-kemper-multidrive-default-off` | info | 31 / 285 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
 
 ---
 
@@ -152,6 +152,12 @@ Passes every rule.
 ### `brian-may-bohemian-rhapsody` — ✓ clean
 
 *Brian May's Bohemian Rhapsody Guitar Tone*
+
+Passes every rule.
+
+### `buchanan-sweet-dreams-lead` — ✓ clean
+
+*Roy Buchanan's Sweet Dreams Lead Tone*
 
 Passes every rule.
 
@@ -335,6 +341,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `cuomo-say-it-aint-so-chorus` — ✓ clean
+
+*Weezer's Say It Ain't So Chorus Tone*
+
+Passes every rule.
+
 ### `dave-murray-wrathchild-riff` — ✓ clean
 
 *Dave Murray's Wrathchild Riff Tone*
@@ -365,6 +377,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `delonge-whats-my-age-again-riff` — ✓ clean
+
+*Tom DeLonge's What's My Age Again? Riff Tone*
+
+Passes every rule.
+
 ### `delson-crawling-clean-to-heavy` — ✓ clean
 
 *Brad Delson's Crawling Clean-to-Heavy Dynamic Tone*
@@ -386,6 +404,12 @@ Passes every rule.
 ### `delson-papercut-rhythm` — ✓ clean
 
 *Papercut Rhythm Tone*
+
+Passes every rule.
+
+### `demartini-round-and-round-solo` — ✓ clean
+
+*Warren DeMartini's Round and Round Solo Tone*
 
 Passes every rule.
 
@@ -1424,6 +1448,12 @@ Passes every rule.
 ### `santana-smooth-lead` — ✓ clean
 
 *Santana's Smooth Lead Tone*
+
+Passes every rule.
+
+### `santiago-here-comes-your-man-riff` — ✓ clean
+
+*Joey Santiago's Here Comes Your Man Riff Tone*
 
 Passes every rule.
 

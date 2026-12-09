@@ -377,14 +377,14 @@ backlog id and is referenced by the Done table; it is an identity, not a rank.
 | 309 | — | Rooster (intro/leads) | Alice in Chains | Jerry Cantrell | Dirt (1992) | G&L Rampage "Blue Dress" (Duncan JB) → Bogner-modded Marshall/Rockman-blend rhythm, EHX Small Stone phaser + flanger over intro | done |
 | 556 | 390 | China Cat Sunflower (lead) | Grateful Dead | Jerry Garcia | Europe '72 (1972) | "Alligator" 1957 Strat + Alembic Stratoblaster → Fender Twin Reverb, bell-clear single-coil runs | done |
 | 604 | 390 | Still Got the Blues (title / slow) | Gary Moore | Gary Moore | Still Got the Blues (1990) | 1959 Les Paul "Stripe" neck pickup → Marshall JTM45 + 1960B, Marshall Guv'nor boost | done |
-| 610 | 390 | Sweet Dreams (Roy Buchanan / slow) | Roy Buchanan | Roy Buchanan | Roy Buchanan (1972) | 1953 Telecaster → Fender Vibrolux, clean, pinch-harmonic squeals, no pedals | queued |
-| 652 | 390 | You Give Love a Bad Name (solo) | Bon Jovi | Richie Sambora | Slippery When Wet (1986) | Kramer (DiMarzio PAFs) → 100W Marshall + Mesa Recto, doubled | queued |
-| 665 | 390 | Round and Round (solo) | Ratt | Warren DeMartini | Out of the Cellar (1984) | Charvel super-Strat (Floyd) → Marshall Super Lead, Fender Super Champ blend | queued |
-| 785 | 390 | Stranglehold (lead) | Ted Nugent | Ted Nugent | Ted Nugent (1975) | '60s Gibson Byrdland (hollowbody) → Fender Twin Reverb into Dual Showman 2x15, feedback | queued |
-| 910 | 390 | Monster (lead/riff) | Skillet | Ben Kasica | Awake (2009) | PRS Custom 22 → Mesa Boogie Dual Rectifier + Marshall 1987X, tube-screamer drive, tight gate | queued |
-| 925 | 390 | What's My Age Again? (riff) | Blink-182 | Tom DeLonge | Enema of the State (1999) | Strat/Les Paul w/ Duncan Invader → Mesa Boogie + Marshall JCM900 dual-amp dirty mids | queued |
-| 998 | 390 | Here Comes Your Man (jangle) | Pixies | Joey Santiago | Doolittle (1989) | Gibson ES-345 (clean) → Fender Vibrolux Reverb, surf-tinged clean lead | queued |
-| 258 | 320 | Say It Ain't So (clean→crunch) | Weezer | Rivers Cuomo | Weezer (Blue Album) (1994) | Cuomo's Strat → Mesa/Marshall, clean verse to crunchy chorus | queued |
+| 610 | 390 | Sweet Dreams (Roy Buchanan / slow) | Roy Buchanan | Roy Buchanan | Roy Buchanan (1972) | SHIPPED 2026-12-09 as buchanan-sweet-dreams-lead. Stock 1953 Tele 'Nancy' (bridge) → Fender Vibrolux Reverb 2x10 wide open (his 1976 Guitar Player quote; era-level, not session-specific); no pedals, swells/wah sounds from guitar knobs. Record Plant East, Siegel/Yakus | done |
+| 652 | 390 | You Give Love a Bad Name (solo) | Bon Jovi | Richie Sambora | Slippery When Wet (1986) | SKIPPED 2026-12-09. Studio rig NOT documented: no Sambora/Fairbairn/Bob Rock source names the Slippery When Wet amp, guitar for this track or effects; Kramer Baretta is tour-level (Bon Jovi archive); DiMarzio PAF claim is an unsourced forum post; Mesa Rectifier is anachronistic (c.1989-91). Lead: 1986-87 GW/GP Sambora interviews | needs-research |
+| 665 | 390 | Round and Round (solo) | Ratt | Warren DeMartini | Out of the Cellar (1984) | SHIPPED 2026-12-09 as demartini-round-and-round-solo. Charvel 'Bomber'/'Bloody Skull' → Marshall Super Lead + Fender Super Champ (Guitar Player); solo tones = Super Champ into one 200W EV in an Orange 4x12, close-miked (WoodyTone 2010). No pedals; tuning undocumented | done |
+| 785 | 390 | Stranglehold (lead) | Ted Nugent | Ted Nugent | Ted Nugent (1975) | SKIPPED 2026-12-09. 1975 amp NOT documented: Twin Reverb + Bell 15RV is Nugent's own Cat Scratch Fever (1977) account; Super Twins/Dual Showman 2x15 is the live rig. Byrdland for the solo rests on uncited Wikipedia. Documented: Sound Pit Atlanta, Werman built delay/tape-slap 'duet' echoes in the mix. Lead: 1975-76 Guitar Player interview or sleeve scan | needs-research |
+| 910 | 390 | Monster (lead/riff) | Skillet | Ben Kasica | Awake (2009) | SKIPPED 2026-12-09. Studio rig NOT documented: Kasica is the only credited guitarist, but no source names Awake session guitars/amps (Dual Rectifier/Les Paul claims are unsourced Guitar Chalk; PRS/Vox/Recto sightings are live). Marshall 1987X, TS and gate have no source. Lead: Plotnikoff/Benson session interview | needs-research |
+| 925 | 390 | What's My Age Again? (riff) | Blink-182 | Tom DeLonge | Enema of the State (1999) | SHIPPED 2026-12-09 as delonge-whats-my-age-again-riff. Album-level Enema rig, same as delonge-all-the-small-things-riff: humbucker Strat → Mesa Triple Rectifier + reported JCM900, R-121 reported (Equipboard); no song-specific session source; Invader is the 1999 signature model | done |
+| 998 | 390 | Here Comes Your Man (jangle) | Pixies | Joey Santiago | Doolittle (1989) | SHIPPED 2026-12-09 as santiago-here-comes-your-man-riff. CORRECTION: Telecaster doubled with a Rickenbacker 12-string (Santiago, Guitar Player) → his Marshall, model undocumented, no pedals; Norton: Marshalls/Peaveys, SM57/414. ES-345 + Vibrolux was his 2014 live rig (Reverb) | done |
+| 258 | 320 | Say It Ain't So (clean→crunch) | Weezer | Rivers Cuomo | Weezer (Blue Album) (1994) | SHIPPED 2026-12-09 as cuomo-say-it-aint-so-chorus. CORRECTION: no Strat (Warmoth swapped out by Ocasek). Clean part on Ocasek's red Jaguar (Chris Shaw via Weezerpedia; Twin unconfirmed); crunch = Ocasek's Les Paul Jr/Special → Mesa Mark I into 1968 Marshall 4x12 at low volume; no pedals; Eb tuning (Guitar.com, album-level) | done |
 | 332 | 320 | Serve the Servants (riff) | Nirvana | Kurt Cobain | In Utero (1993) | Fender Mustang → Tech 21 SansAmp distortion into half-broken Fender Quad Reverb | queued |
 | 360 | 320 | The Thing That Should Not Be (rhythm) | Metallica | James Hetfield | Master of Puppets (1986) | Jackson KV1, down-tuned → Mesa Mark IIC+ slaved into modded Marshall JCM800; thick detuned crunch | queued |
 | 362 | 320 | Welcome Home (Sanitarium) (clean intro) | Metallica | Kirk Hammett / James Hetfield | Master of Puppets (1986) | Explorer → Roland JC-120 for cleans, Mark IIC+ for leads | queued |
@@ -1286,6 +1286,11 @@ successful run.)
 | 2026-12-02 | slayer-angel-of-death-rhythm | 372 |
 | 2026-12-02 | garcia-china-cat-sunflower-lead | 556 |
 | 2026-12-02 | moore-still-got-the-blues-lead | 604 |
+| 2026-12-09 | buchanan-sweet-dreams-lead | 610 |
+| 2026-12-09 | demartini-round-and-round-solo | 665 |
+| 2026-12-09 | delonge-whats-my-age-again-riff | 925 |
+| 2026-12-09 | santiago-here-comes-your-man-riff | 998 |
+| 2026-12-09 | cuomo-say-it-aint-so-chorus | 258 |
 
 
 ### Corrections applied this run (2026-08-12)
