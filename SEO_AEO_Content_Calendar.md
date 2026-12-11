@@ -9585,3 +9585,131 @@ wording can now cite Snapshot Control and be tightened):
 | AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
 | BD1 | helix-ext-amp-channel-switching-snapshots-command-center | Switching a Real Amp's Channels From Helix Snapshots | "helix ext amp channel switching," "helix command center snapshot amp channel," "4 cable method channel switching snapshot" | Sean Nakamura | 4 — Modeler Masterclass | **Surfaced by BC1:** snapshots store Command Center states (CC Toggle, CV Toggle, Ext Amp); a forum report says Snapshot Control off doesn't apply to Ext Amp. **Gate 7 guard:** Helix 3.80 manual Ext Amp / Command Center text, tip/ring polarity and which amps it supports, HX Stomp equivalent, QC or loop-switcher equivalent; verify the Ext Amp/Snapshot Control claim from a Line 6 source or state it as unverified. No listening claims. |
 | BD2 | battle-belongs-phil-wickham-guitar-tone-helix | Battle Belongs Guitar Tone on the Line 6 Helix (Phil Wickham) | "battle belongs guitar tone," "battle belongs helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster | **Surfaced by R1:** 81 BPM already seen (songbpm 162). Fetch key, full map, publisher chords, versions; derive a song-specific hook not in the used templates list (now also: repeat-as-build). Rig-free unless an A/B source turns up. |
+
+---
+
+## Daily Run — 2026-12-11 (2 new posts + 1 refresh/factual correction)
+
+### Posts published: helix-ext-amp-channel-switching-snapshots-command-center, battle-belongs-phil-wickham-guitar-tone-helix
+
+**Velocity:** `persona-velocity.ts` reported **4 posts in 7 days** (Nathan 2,
+Sean 1, Dev 1). BD1 → Sean (1 → 2). BD2 → Nathan (2 → 3, now at cap — next
+worship song goes to fk-staff or waits a week). Bars checked, quoted: Sean's
+"Vintage gear history/collecting / 'Tone is in the fingers' philosophical
+pieces / Live gigging logistics": framed as Command Center/snapshot design
+(the closing checklist was retitled from "Before the Gig"), clear. Nathan's
+"Metal or high-gain / Budget/punk rig guides / Vintage gear collecting": a
+worship song, clear. Collision checks: no ext-amp, command-center or
+battle-belongs slug existed. AT3 still deferred.
+
+**Gate 7 guards met** (research by sub-agents; fetched this run):
+- **BD1:** Helix Floor, LT, Rack, HX Stomp, HX Stomp XL and HX Effects 3.80
+  owner's manuals (A, PDFs downloaded and text-searched; quotes spot-checked
+  in the extracted text this run): EXT AMP 1/2 "1=tip, 2=ring"; Select 1
+  (tip-to-sleeve)/2 (ring-to-sleeve)/both, plus "None" on Instant; Type
+  Latching (default)/Momentary; preset-load behaviour for Instant vs
+  footswitch; snapshots store dim/lit state of Ext Amp; "Ext Amp Instant
+  messages are automatically transmitted when a Snapshot is recalled";
+  short-to-sleeve damage warning; compatibility caveat. LT: shared EXP PEDAL
+  2/EXT AMP jack chosen in Global Settings > Preferences; Snapshot Edits
+  covers Command Center. **HX Stomp manual: "Ext Amp" 0 occurrences; XL: 1
+  stray mention, no command.** Stadium online manual (A): "By default,
+  snapshot control of command parameters is disabled"; Instant 1–16; Control
+  jacks set to Ext Amp. Katana Mk II manual (A): tip CH1/CH2, ring Bank A/B,
+  latch only. Hot Rod Deluxe Rev A manual (A): one jack, Normal/Drive + More
+  Drive, "any good quality patch cord". DSL manual (A): 2-way footswitch,
+  tip/ring unstated. QC: forum only (C), stated as unconfirmed. 4CM hum:
+  Line 6 forum (C), stated as user reports. Latest hardware firmware 3.80
+  (line6.com, A). **Queue brief corrected:** it assumed HX Stomp's EXP jacks
+  could be set to Ext Amp — that's the post's **Gate 5** moment. No listening
+  claims.
+- **BD2:** MultiTracks (A): Db/81/4/4/4:42, map Intro, V1, V2, C, Vamp, V3,
+  V4, C, Vamp, B, B, B, Vamp, C, Tag, Outro, Ending; **nine Electric Guitar
+  stems**; Acoustic Sessions B/78/5:36; Bethel *PEACE, Vol. II* Bb/66/6:21
+  (bridge once). PraiseCharts (A): Db, 4/4, "Med Fast", CCLI 7148126, © 2020,
+  Wickham/Brian Johnson, preview header 81, sells Helix patch. Essential
+  Worship chart (A): numbers per section; bridge = chorus chords reordered,
+  ×3; last chorus ends 5 → 6m7, tag resolves; no key/meter change.
+  Wikipedia (B): single 4 Sep 2020, producer Jonathan Smith; **Hot Christian
+  Songs peak No. 2 (queue/brief assumed No. 1)**, Christian Airplay No. 1
+  (10 Apr 2021); no personnel. songbpm (C) 162 / half-time 81. **Non-commodity
+  hook (new template — not tap, drone, 75-vs-148, version-drift,
+  model-ceiling, capo-map, harmonic-rhythm, snapshot-ladder, double-time,
+  turnaround-stomp or repeat-as-build): "unresolved-last-chorus"** — the
+  ending snapshot goes on the tag, not the last chorus, because the chorus
+  ends on 6m7. **Gate 5:** expected the bridge to bring new chords; the
+  publisher's chart reorders the chorus's four. Not claimed: RIAA status
+  (Wikipedia contradicts itself gold vs platinum), any guitarist or rig.
+
+### SERP analysis
+
+| Post | Target query | Top results (standard search) | Gap our post fills | AI Overview? F&K cited? |
+|---|---|---|---|---|
+| helix-ext-amp-channel-switching-snapshots-command-center | "helix ext amp channel switching snapshot" | Reddit r/Line6Helix (HX Effects), YouTube 4CM channel-switching video, **Line 6 forum thread: Ext Amp "breaks" after a hand toggle then snapshot change**, helixhelp Snapshots page, Facebook Stadium group (Mark V), Line 6 "Did You Know" video | No text page covers which units have the jack, Instant vs footswitch, Snapshot Edits (the forum thread's likely cause), Stadium's flipped default, or HX Stomp's lack of the jack. Ours has all five plus amp-manual examples. | Not observable: search tool returns organic links only. |
+| battle-belongs-phil-wickham-guitar-tone-helix | "battle belongs phil wickham guitar tone helix patch" | WorshipTutorials presets, Joey Cobra HX Stomp patch, WorshipTutorials YouTube cover, YouTube patch video, Sunday Shred patch, PraiseCharts HX Stomp patch | Only paid patches/videos. Ours: three-version key/BPM/capo table, map, publisher chords in numbers + C shapes, three-pass bridge plan, the 6m7 ending. | Not observable. |
+| hillsong-guitar-tone-helix (R1) | "hillsong guitar tone helix" | WorshipTutorials Hillsong presets, Alex Strabala preset, YouTube Hillsong riffs, WorshipTutorials Hosanna patch, Signal Theory presets, Line 6 forum (HD500) | All paid presets. F&K not in the top 6 for this phrasing. Ours (after fix): real model names, dated rig facts, 68 BPM delay table linking both Hillsong song guides. | Not observable. |
+
+### Refreshes
+
+| # | Slug | What changed | Why |
+|---|---|---|---|
+| R1 | hillsong-guitar-tone-helix | **Factual correction + rewrite.** (1) "Essex A15 TB / Essex A30 TB" (nonexistent — `amp-families.ts` note) → **Essex A30** (doc-verified Drive/Bass/Treble/Cut/Sag grid) with Essex A15 as the AC15 option, its controls stated as unconfirmed (debt #56). (2) Knob values 0–1 → **0–10**. (3) **Unsourced rig removed:** Jackson Audio Bloom as "never off" (no source) gone; Prism, Penguin and AC15 facts now carry dates (same sources as the 11-27 WABN R1): AC15 since 2004 (his MultiTracks text), Prism announced Dec 2016, Penguin Aug 2022; *Let There Be Light* album-level credits. (4) **Removed a human-testing claim** ("I keep a version of this on my Sunday board…"). (5) 120 BPM / 375 ms example → song table: King of Kings and WABN both D/68 → 662 ms (new Gate 5: one setting covers both; 120-BPM example is 287 ms short). (6) Snapshots cut to three; turnaround footswitch link (BC1); HX Stomp, QC, pedalboard sections (Gate 10); visible correction note; takeaways/FAQ rewritten (new FAQ: "Is there an Essex A30 TB?"). `updated: 2026-12-11`. Byline kept (Nathan). | Hub for the cluster's two Hillsong songs still carried a nonexistent model, the wrong knob scale, a test claim and a wrong-tempo example (same class as the 12-08 Wickham hub R1). |
+
+Also (no `updated:` bumps): Battle Belongs row added to the song table in
+`worship-guitar-tone-helix` ("Four of ten" → "Four of eleven"; the four are
+the 6/8 songs); `phil-wickham-guitar-tone-helix` delay table now shows Db and
+links BD2; `helix-footswitch-min-max-two-parameters-one-switch` links BD1
+from its snapshot-contents list. Image prompt overrides added for BD1/BD2.
+
+**Gates (self-audit):**
+- **BD1** (Sean): self-references 1 ("I expected the HX Stomp to manage
+  this…"); signature phrases 0; Gate 6 clean; Gate 10: Helix Floor/LT/Rack,
+  HX Effects, HX Stomp/XL, Stadium, QC, MIDI switcher. Softened in
+  self-audit: Hot Rod Deluxe conductor inference ("suggests"), opener
+  de-gigged.
+- **BD2** (Nathan): self-references 1 ("I expected the bridge…"); signature
+  phrases 0; Gate 6 clean; no lyrics quoted; Gate 10: Helix, HX Stomp, QC,
+  pedalboard. Softened: "the lift on the record comes from layered parts" →
+  "suggests" (inferred from stem count, not heard).
+- **R1** (Nathan): self-references 1 (the delay expectation); first-person
+  testing removed; one "transparent" replaced with a negative-space
+  description.
+- `validate-mdx.mts --changed --strict`: 6 files clean.
+
+**Image pipeline note:** Flux 2 Pro, ≈ $0.18 (three renders). BD1 rendered a
+desk scene (combo amp, lamp, mug, plant, acoustic foam) rather than a stage
+head; amp badge gibberish. BD2's first render had a legible drum-maker logo
+on a kick drum → prompt changed (no drum kit) and re-rendered; final has a
+sunburst single-cut with illegible headstock script. `image_alt` rewritten to
+match both.
+
+**Refresh debt carried forward** (items 1–18, 20–22, 24–30, 33–35, 37–40,
+42–46, 49–57, 59–61, 63–70 unchanged; **#56 partly** — Hillsong hub now
+states the Essex A15 grid is unconfirmed rather than guessing it):
+71. **NEW: Hot Rod Deluxe footswitch wiring** — Rev A manual implies two
+    functions over a mono cord; BD1 tells readers to ask Fender. Confirm
+    (and check the HRD IV manual) before naming it as compatible or not.
+72. **NEW: Stadium Control A–D Ext Amp** naming was read from the online
+    manual with one inference (C/D = XL only). Confirm on the Stadium XL page.
+73. **NEW: Line 6 forum thread 66162** (Ext Amp "breaks" after a hand toggle
+    then snapshot change) is likely Snapshot Edits = Recall; BD1 explains the
+    setting but doesn't cite the thread. Verify and add one line if it holds.
+74. **NEW: `hillsong-guitar-tone-helix` image_alt** describes a preset, not
+    the picture; view the image and rewrite on next touch.
+
+### 2 New Topic Ideas (genuinely distinct questions, not keyword variants — per Gate 7 / Playbook §6)
+
+> Drained 2 (BD1, BD2), AT3 still deferred, added 2 — **queue now at 3.**
+> Bylines are best-fit proposals; the executing run re-checks velocity **and
+> quotes the never-assign bar it checked**, and verifies no colliding slug.
+> **Nathan is at 3/7d as of today.**
+>
+> **Rejected as re-slices:** (a) "Helix Stadium snapshot control of Command
+> Center" — BD1 section; (b) "HX Stomp amp channel switching MIDI" — BD1
+> section; (c) "Battle Belongs acoustic version tone" — BD2 versions table.
+
+| # | Slug | Title | Target queries | Writer | Pillar | AEO / non-commodity hook |
+|---|---|---|---|---|---|---|
+| AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
+| BE1 | latching-vs-momentary-amp-footswitch-jack-modeler | Latching or Momentary? What Your Amp's Footswitch Jack Expects From a Modeler | "latching vs momentary footswitch amp," "katana footswitch helix," "amp footswitch jack trs tip ring" | Jess Kowalski | 4 — Modeler Masterclass | **Surfaced by BD1:** Katana Mk II is latch-only by manual; Helix Instant commands offer no Momentary. **Gate 7 guard:** 5–6 amp manuals (A) stating latch vs momentary and tip/ring functions (Katana, Fender, Marshall, Orange, Peavey, Mesa); which modelers/switchers can pulse; no wiring advice beyond what manuals state. No listening claims. |
+| BE2 | graves-into-gardens-elevation-worship-guitar-tone-helix | Graves Into Gardens Guitar Tone on the Line 6 Helix (Elevation Worship) | "graves into gardens guitar tone," "graves into gardens helix patch" | fk-staff (Nathan at cap until ~12-15) | 3 — Worship cluster | Fetch MultiTracks map/key/BPM, publisher chords, versions (Brandon Lake solo?), per-track credits; derive a song-specific hook not in the used templates list (now also: unresolved-last-chorus). Rig-free unless an A/B source turns up. |
