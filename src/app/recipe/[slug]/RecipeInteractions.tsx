@@ -5,6 +5,7 @@ import StarRating from "@/components/community/StarRating";
 import CommentSection from "@/components/community/CommentSection";
 import { getRatingStats, getUserRating, rateRecipe } from "@/lib/db/ratings";
 import { useAuth } from "@/lib/auth/auth-context";
+import { createBrowserClient } from "@/lib/db/client";
 import { useRecentlyViewedStore } from "@/lib/stores/recently-viewed-store";
 import type { RatingStats } from "@/types/community";
 
@@ -31,6 +32,7 @@ export default function RecipeInteractions({
   initialStats,
 }: RecipeInteractionsProps) {
   const { user, loading: authLoading } = useAuth();
+  const userId = user?.id;
   const recordView = useRecentlyViewedStore((s) => s.record);
   const [stats, setStats] = useState<RatingStats>(initialStats ?? EMPTY_STATS);
   const [userRating, setUserRating] = useState<number | null>(null);
@@ -41,12 +43,13 @@ export default function RecipeInteractions({
     if (recipeSlug) recordView(recipeSlug);
   }, [recipeSlug, recordView]);
 
-  // Count this page view on our side (aggregate only: slug + day). Waits
-  // for auth to settle so admins and moderators aren't counted, and uses
+  // Count this page view on our side (aggregate only: slug + day). Uses
   // sessionStorage so a refresh in the same tab session doesn't count twice.
+  // Signed-in visitors send their token so the SERVER can leave admins and
+  // moderators out: the role isn't reliable here, because the profile row
+  // loads after `loading` flips false and reads "free" until it lands.
   useEffect(() => {
     if (!recipeSlug || authLoading) return;
-    if (user?.role === "admin" || user?.role === "super_admin" || user?.isModerator) return;
     const key = `fk-viewed:${recipeSlug}`;
     try {
       if (sessionStorage.getItem(key)) return;
@@ -54,13 +57,26 @@ export default function RecipeInteractions({
     } catch {
       // Storage blocked (private mode): the server's rate limit still dedupes.
     }
-    fetch("/api/recipe-views", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ slug: recipeSlug }),
-      keepalive: true,
-    }).catch(() => {});
-  }, [recipeSlug, authLoading, user?.role, user?.isModerator]);
+    void (async () => {
+      const headers: Record<string, string> = { "content-type": "application/json" };
+      if (userId) {
+        try {
+          const { data } = await createBrowserClient().auth.getSession();
+          if (data.session?.access_token) {
+            headers.Authorization = `Bearer ${data.session.access_token}`;
+          }
+        } catch {
+          // No token: counted as an anonymous view.
+        }
+      }
+      fetch("/api/recipe-views", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ slug: recipeSlug }),
+        keepalive: true,
+      }).catch(() => {});
+    })();
+  }, [recipeSlug, authLoading, userId]);
 
   const loadRatings = useCallback(async () => {
     try {
