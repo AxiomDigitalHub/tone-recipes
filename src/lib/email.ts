@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { unsubscribeUrl } from "@/lib/unsubscribe-token";
+import { renderWeeklyEmail, type SetlistSong, type WeeklyFact, type WeeklyNewsItem } from "@/lib/email-weekly";
 
 // Lazy init: only create the Resend client when the API key exists.
 // Callers should check before calling email functions, but we also
@@ -411,44 +412,30 @@ export async function sendToneOfTheWeek(opts: {
   }
 }
 
-export interface SetlistSong {
-  title: string;
-  artist: string;
-  /** 2-3 sentence tone note: amp/snapshot guidance for this song. */
-  tone: string;
-  /** Site links for this song (recipe page, guide, blog post). */
-  links: { label: string; url: string }[];
-}
+export type { SetlistSong, WeeklyNewsItem } from "@/lib/email-weekly";
 
 /**
- * "Sunday Setlist": Tuesday email mapping this week's most-played worship
- * songs to F&K tones. Same Resend batch pattern as sendToneOfTheWeek.
+ * The weekly email: the week's news, then the songs for Sunday. Goes to
+ * every newsletter subscriber on Tuesdays. The layout lives in
+ * src/lib/email-weekly.ts; this only batches and sends. (The name is kept
+ * from when the email was the worship-only "Sunday Setlist".)
  */
 export async function sendSundaySetlist(opts: {
   to: string[];
   subject: string;
+  headline?: string;
+  preheader?: string;
+  open?: string;
+  takeaway?: string;
+  fact?: WeeklyFact;
   intro: string;
   sundayDate: string; // e.g. "June 14"
   songs: SetlistSong[];
+  news?: WeeklyNewsItem[];
   outro?: string;
 }) {
-  const { to, subject, intro, sundayDate, songs, outro } = opts;
-
-  const songBlocks = songs
-    .map(
-      (s) => `
-        <div style="border-top: 1px solid ${EMAIL.line}; padding: 20px 0;">
-          ${eh3(esc(s.title), " font-size: 17px; margin-bottom: 2px;")}
-          <p style="margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: ${EMAIL.ink3};">${esc(s.artist)}</p>
-          ${ep(esc(s.tone), " margin-bottom: 10px;")}
-          ${s.links
-            .map((l) =>
-              ea(`https://faderandknob.com${l.url}`, `${esc(l.label)} &rarr;`, " font-size: 14px; margin-right: 16px;"),
-            )
-            .join("")}
-        </div>`,
-    )
-    .join("");
+  const { to, subject, ...content } = opts;
+  const issueDate = new Date();
 
   try {
     const batches = [];
@@ -464,22 +451,14 @@ export async function sendSundaySetlist(opts: {
           replyTo: REPLY_TO,
           headers: unsubscribeHeaders(email),
           subject,
-          html: emailShell({
-            title: "Sunday setlist",
-            subtitle: `Tones for ${esc(sundayDate)} &middot; by Fader &amp; Knob`,
-            body: `
-              ${ep(esc(intro))}
-              ${songBlocks}
-              ${outro ? etile(ep(esc(outro), " margin: 0;")) : ""}`,
-            footer: newsletterFooter(email),
-          }),
+          html: renderWeeklyEmail(content, { unsubscribeUrl: unsubscribeUrl(email), issueDate }),
         })),
       );
     }
 
     return { success: true, sent: to.length };
   } catch (error) {
-    console.error("Failed to send Sunday Setlist:", error);
+    console.error("Failed to send the weekly email:", error);
     return { success: false, error };
   }
 }

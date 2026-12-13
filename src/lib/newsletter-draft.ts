@@ -19,12 +19,29 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { SetlistSong } from "./email";
+import type { WeeklyFact } from "./email-weekly";
 
 export interface SetlistDraft {
   subject: string;
+  /** Title at the top of the email. Optional. */
+  headline?: string;
+  /** Inbox preview text: the plain sentence behind a playful subject. */
+  preheader?: string;
+  /** Two or three opening sentences. Blank lines split paragraphs. */
+  open?: string;
+  /** What the lead news story means for the reader's rig. */
+  takeaway?: string;
+  /** Closing number of the week. */
+  fact?: WeeklyFact;
   sundayDate: string;
   intro: string;
   songs: SetlistSong[];
+  /**
+   * News story slugs (content/news/<slug>.md) to run, in order, lead first.
+   * Optional: without it the email takes the newest stories of the week.
+   * An empty array means no news section.
+   */
+  news?: string[];
   outro?: string;
 }
 
@@ -85,6 +102,26 @@ export function validateDraft(raw: unknown): string[] {
         errors.push(`${label} link must be a site-relative URL: ${l?.url}`);
       }
       if (!l?.label?.trim()) errors.push(`${label} has a link with no label`);
+    }
+    if (s.bpm !== undefined && !(typeof s.bpm === "number" && s.bpm > 0)) {
+      errors.push(`${label} bpm must be a positive number`);
+    }
+    if (s.delayMs !== undefined && !(typeof s.delayMs === "number" && s.delayMs > 0)) {
+      errors.push(`${label} delayMs must be a positive number`);
+    }
+  }
+
+  for (const k of ["headline", "preheader", "open", "takeaway"] as const) {
+    if (d[k] !== undefined && typeof d[k] !== "string") errors.push(`${k} must be text`);
+  }
+  if (d.fact !== undefined && !(d.fact?.value?.trim?.() && d.fact?.text?.trim?.())) {
+    errors.push("fact needs a value and a text");
+  }
+  if (d.songs.filter((s) => s?.featured).length > 1) errors.push("only one song can be featured");
+
+  if (d.news !== undefined) {
+    if (!Array.isArray(d.news) || d.news.some((n) => typeof n !== "string" || !/^[a-z0-9-]+$/.test(n))) {
+      errors.push("news must be a list of news story slugs");
     }
   }
 
