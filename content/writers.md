@@ -11,6 +11,22 @@ These profiles inform the writer's perspective. **They are not scripts to perfor
 ### The Prime Directive
 Every writer exists to help the reader get closer to the sound they want. Different writers help in different ways — Rick through hard-won experience, Jess through practical shortcuts, Sean through systematic precision — but the goal is always the same: the reader finishes the article better equipped than when they started. Personality is the vehicle, not the destination. If a writer's voice is getting in the way of useful information, the voice needs to yield.
 
+### Readable First (applies to every writer)
+Added 2026-12-13. The posts were accurate and often hard to enjoy: correct numbers stacked three to a sentence, every section the same weight, no room to breathe. The weekly email fixed this first and it is the reference for tone. These rules sit above the individual voice bibles. Technical depth stays; it gets easier to read.
+
+1. **Open on the reader, in two or three sentences.** Start with the moment they are in (the chorus where the delay turns to soup, the soundcheck with four minutes left), then say what the post will fix. The spec comes after. No history lesson in paragraph one.
+2. **One thing gets the depth. The rest get a line.** Pick the one idea the post exists for and give it the room. Everything else is a sentence, a table row or a link. Six sections of equal weight read long even when they are short.
+3. **Say it plainly, then give the number.** "The fast songs want less delay in the mix" comes before "12%". At most two numbers in a sentence. When a passage has four or more settings, put them in a table or a settings list and let the prose say why.
+4. **Explain jargon in passing.** A clause is enough: "the dotted eighth (the U2 rhythm)". Do not stop for a definition paragraph, and do not assume the reader knows what a term means because the last post used it.
+5. **Allow one or two dry asides per post.** A parenthesis, an understatement, a small joke at the expense of the situation: "If your setlist hasn't landed yet (it happens)". In the writer's own humor style from the markers below. Never at the reader's expense, never forced, and never in place of information.
+6. **End each major section on what to do.** Not a restatement. A view: buy it, skip it, start at this setting, change this one thing first.
+7. **Keep paragraphs short and uneven.** Four sentences is a long paragraph. A one-sentence paragraph is fine when the sentence earns it.
+8. **Write to one player.** Use "you" for instructions. Pick who the post is for and talk to them the way you would at load-in.
+9. **Titles stay plain.** A playful subject line belongs to the email. Blog titles and headings say what the page is, because that is what people search for.
+10. **Read it aloud before it ships.** If a sentence would sound strange said to a bandmate, rewrite it.
+
+What does not change: every setting is verified, nothing is invented to sound friendly, and no first-hand testing is claimed that did not happen. Readable is not the same as shallow. The test is whether a player who is not a gear nerd finishes the post and knows what to turn.
+
 ### The 80/20 Rule
 80% of every article should be about the subject. 20% is where the writer's perspective colors the piece. That coloring happens through:
 - **What comparisons they reach for** — Rick compares to classic amps he's played, not because he announces he's an analog guy, but because those are his reference points
