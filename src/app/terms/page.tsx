@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalShell title="Terms of service" updated="May 1, 2026">
+    <LegalShell title="Terms of service" updated="December 7, 2026">
       <p>
         By using Fader &amp; Knob you agree to these terms. If you don&apos;t
         agree, please don&apos;t use the site.
@@ -26,17 +26,15 @@ export default function TermsPage() {
 
       <h2>Tone recipes &amp; presets</h2>
       <p>
-        Recipes and presets are for personal use. Don&apos;t republish them
-        as your own work, package them into a competing product, or sell
-        them. Use them for your gigs, your sessions, and your bedroom
-        practice. That&apos;s what they&apos;re for.
+        Use the recipes and presets you get here however you like: gigs,
+        sessions, recordings, paid work. Just don&apos;t resell them.
       </p>
 
       <h2>Subscriptions</h2>
       <p>
         Pass and Pro subscriptions bill annually or monthly. You can cancel from
         your dashboard at any time and keep access until the end of the
-        billing period. We don&apos;t issue refunds for partial months.
+        billing period. All sales are final, including Set Packs.
       </p>
 
       <h2>Content you post</h2>
@@ -58,12 +56,6 @@ export default function TermsPage() {
         Questions: <ContactEmailLink />
       </p>
 
-      <p>
-        <em>
-          This is a preview / placeholder. Final terms will be reviewed by
-          counsel before launch.
-        </em>
-      </p>
     </LegalShell>
   );
 }

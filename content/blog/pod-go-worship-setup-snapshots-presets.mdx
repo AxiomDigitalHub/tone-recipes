@@ -6,6 +6,7 @@ description: >-
   map exactly onto a worship set. Here is one preset that covers your whole
   Sunday, block by block.
 date: '2026-07-17'
+updated: '2026-12-01'
 author: Fader & Knob Staff
 author_slug: fk-staff
 category: modeler-masterclass
@@ -80,7 +81,7 @@ image_alt: >-
 
 > **Start Here: The POD Go Worship Chain**
 > - **Fixed blocks (already there):** Wah · **Volume Pedal** (your swells) · **Preset EQ** (your high cut) · FX Loop
-> - **Amp:** Essex A30 Fawn Brt, the AC30 chime
+> - **Amp:** Essex A30, the AC30 Top Boost chime
 > - **Cab:** 2x12 Blue Bell (bright) or 4x12 Greenback 25 (warm)
 > - **Your four free blocks:** Deluxe Comp → Minotaur (boost) → dotted-eighth Delay → Shimmer/Hall Reverb
 > - **Snapshots:** Clean · Pad · Drive · Lead
@@ -118,16 +119,18 @@ This is one preset that covers a typical modern-worship set. Build it once and i
 
 ### Amp and Cab
 
-Use the **Essex A30 Fawn Brt** (the AC30 Top Boost model) as the worship default. For a bright, chiming set (the [Way Maker](/blog/way-maker-guitar-tone-helix) and [Holy Forever](/blog/holy-forever-guitar-tone-helix) end of the spectrum) pair it with the **2x12 Blue Bell** cab. For darker, wash-forward tones (the Goodness of God end) swap to the **4x12 Greenback 25**. That one cab swap moves the whole voicing, which is [the entire Blue-versus-Greenback argument](/blog/alnico-blue-vs-greenback-ac30-worship).
+Use the **Essex A30** (the AC30 Top Boost model) as the worship default. Earlier versions of this guide called it "Essex A30 Fawn Brt". No model has that name: Essex A30 is the Top Boost model, and the A30 Fawn models are separate amps. For a bright, chiming set (the [Way Maker](/blog/way-maker-guitar-tone-helix) and [Holy Forever](/blog/holy-forever-guitar-tone-helix) end of the spectrum) pair it with the **2x12 Blue Bell** cab. For darker, wash-forward tones (the Goodness of God end) swap to the **4x12 Greenback 25**. That one cab swap moves the whole voicing, which is [the entire Blue-versus-Greenback argument](/blog/alnico-blue-vs-greenback-ac30-worship).
 
-<SettingsGrid title="Amp" subtitle="Essex A30 Fawn Brt">
+<SettingsGrid title="Amp" subtitle="Essex A30">
   <Knob name="Drive" value={4.5} />
-  <Knob name="Bass" value={4.5} />
-  <Knob name="Mid" value={5.5} />
+  <Knob name="Bass" value={5} />
   <Knob name="Treble" value={6} />
-  <Knob name="Presence" value={5} />
-  <Knob name="Sag" value={4.5} />
+  <Knob name="Cut" value={6} />
+  <Knob name="Ch Vol" value={7.5} />
+  <Knob name="Sag" value={6} />
 </SettingsGrid>
+
+The Essex A30 has no Mid knob. Its tone controls are Bass, Treble and Cut, as on an AC30 Top Boost, so if the chime gets too bright, move Cut before you touch the Preset EQ below.
 
 ### The Preset EQ Is Your Insurance
 

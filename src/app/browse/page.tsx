@@ -40,7 +40,7 @@ import { Search } from "lucide-react";
  * - Page 2+ is noindex,follow. It used to stay indexable as a crawl path
  *   to deep recipes; the sitemap now lists every recipe, so the deep pages
  *   only add near-duplicate listings. follow keeps their links crawled.
- * - 2+ facets (era, genre, platform, artist) is noindex,follow: combined
+ * - 2+ facets (era, genre, platform, artist, tag) is noindex,follow: combined
  *   filters are thin slices nobody searches for.
  * - A platform-only view whose platform covers every recipe (today:
  *   ?platform=helix) lists the same recipes as /browse, so it canonicals
@@ -60,6 +60,8 @@ type BrowseSearchParams = {
   platform?: string;
   genre?: string;
   artist?: string;
+  /** Recipe tag (clean, fuzz, high-gain, ...). Linked from blog CTAs. */
+  tag?: string;
   sort?: string;
   page?: string;
   /** Free-text search: song, artist, band, album. */
@@ -101,6 +103,7 @@ export async function generateMetadata({
     parts.push(platformLabel(sp.platform));
   }
   if (sp.artist) parts.push(titleCaseSlug(sp.artist));
+  if (sp.tag) parts.push(titleCaseSlug(sp.tag));
 
   // A search result page is a view, not a landing page: it canonicals to
   // the facet URL (q is left out above) and stays out of the index.
@@ -144,7 +147,6 @@ type SortKey =
   | "oldest"
   | "song-az"
   | "artist-az"
-  | "blocks-desc"
   | "song-year";
 
 const SORT_OPTIONS: { key: SortKey; label: string }[] = [
@@ -153,7 +155,6 @@ const SORT_OPTIONS: { key: SortKey; label: string }[] = [
   { key: "song-year", label: "Song year" },
   { key: "song-az", label: "Song A to Z" },
   { key: "artist-az", label: "Artist A to Z" },
-  { key: "blocks-desc", label: "Most blocks" },
 ];
 
 const DECADES = [2010, 2000, 1990, 1980, 1970, 1960];
@@ -168,6 +169,7 @@ export default async function PreviewBrowse({
   const platformFilter = sp.platform;
   const genreFilter = sp.genre;
   const artistFilter = sp.artist;
+  const tagFilter = sp.tag;
   const sort: SortKey = (SORT_OPTIONS.find((s) => s.key === sp.sort)?.key) ?? "newest";
   const requestedPage = parsePageParam(sp.page);
   const q = (sp.q ?? "").trim().slice(0, 80);
@@ -213,6 +215,12 @@ export default async function PreviewBrowse({
       return s?.artist_slug === artistFilter;
     });
   }
+  // ?tag= had no handler: 37 blog CTAs ("Browse fuzz recipes") linked to
+  // /browse?tag=fuzz and landed on the unfiltered archive, and Google filed
+  // each tag URL as a duplicate of /browse.
+  if (tagFilter) {
+    filtered = filtered.filter((r) => r.tags?.includes(tagFilter));
+  }
 
   // Sort. Resolve song/artist ONCE per recipe before sorting — the old
   // comparator did the lookups inside sort(), i.e. O(n log n) times per
@@ -237,10 +245,6 @@ export default async function PreviewBrowse({
         return (a.song?.title ?? a.r.title).localeCompare(b.song?.title ?? b.r.title);
       case "artist-az":
         return (a.artist?.name ?? "").localeCompare(b.artist?.name ?? "");
-      case "blocks-desc":
-        return (
-          (b.r.signal_chain?.length ?? 0) - (a.r.signal_chain?.length ?? 0)
-        );
       case "newest":
       default:
         return (b.r.created_at ?? "").localeCompare(a.r.created_at ?? "");
@@ -299,20 +303,21 @@ export default async function PreviewBrowse({
   // to move within the current result set instead.
   const buildHref = (next: Partial<BrowseSearchParams>) => {
     // Key order here MUST match the canonical builder in generateMetadata
-    // (era, genre, platform, artist, then page). It used to emit platform
+    // (era, genre, platform, artist, tag, then page). It used to emit platform
     // before genre, so every link carrying both facets pointed at a URL
     // whose own canonical was a different string — Google filed all 11
     // two-facet combinations it had found under "Alternate page with
     // proper canonical tag" purely because of the key order.
     const changesResultSet =
       "era" in next || "genre" in next || "platform" in next ||
-      "artist" in next || "sort" in next || "q" in next;
+      "artist" in next || "tag" in next || "sort" in next || "q" in next;
     const nextPage = next.page ?? (changesResultSet ? undefined : (page > 1 ? String(page) : undefined));
     const merged: Record<string, string | undefined> = {
       era,
       genre: genreFilter,
       platform: platformFilter,
       artist: artistFilter,
+      tag: tagFilter,
       sort: sort === "newest" ? undefined : sort,
       q: q || undefined,
       ...next,
@@ -326,7 +331,7 @@ export default async function PreviewBrowse({
     return s ? `/browse?${s}` : `/browse`;
   };
 
-  const hasFilters = Boolean(era || platformFilter || genreFilter || artistFilter || q);
+  const hasFilters = Boolean(era || platformFilter || genreFilter || artistFilter || tagFilter || q);
   const genreLabel = (g: string) => {
     const t = g.replace(/-/g, " ");
     return t.charAt(0).toUpperCase() + t.slice(1);
@@ -376,6 +381,7 @@ export default async function PreviewBrowse({
           {genreFilter && <input type="hidden" name="genre" value={genreFilter} />}
           {platformFilter && <input type="hidden" name="platform" value={platformFilter} />}
           {artistFilter && <input type="hidden" name="artist" value={artistFilter} />}
+          {tagFilter && <input type="hidden" name="tag" value={tagFilter} />}
           <button type="submit">Search</button>
         </form>
       </section>

@@ -9,7 +9,8 @@
  *     balances A and B, within each format too, so a format mix can't fake a
  *     winner. Everything else uses its current winner.
  *  3. The ledger and the Zernio tags record which version each post got.
- *  4. The Monday `digest` scores both versions with the KPI we already use:
+ *  4. Every day (`run.ts daily`, and the Monday `digest`) scores both
+ *     versions with the KPI we already use:
  *     (saves + shares) per 1,000 reach, counting only posts at least
  *     `matureDays` old. A version wins when it has enough posts and reach, beats
  *     the other by at least `minLift`, and a shuffle test says luck is an
@@ -17,6 +18,12 @@
  *     the test ends as "no real difference" and the default stays.
  *  5. The winner is saved to docs/social-queue/v2/experiments-state.json
  *     (runtime state, gitignored) and the next test in the queue starts.
+ *  6. Time box (Daniel, 2026-12-07: "run an experiment ... over the next
+ *     week"): a test is not called before `runDays`, and one with no clear
+ *     winner by `maxRunDays` ends as "no real difference".
+ *  7. When the queue runs out, the routine researches and adds its own test
+ *     with `run.ts propose` (stored in the state file, with a hypothesis and
+ *     a source). Only variables the renderer supports can be proposed.
  */
 import fs from "fs";
 import path from "path";
@@ -44,6 +51,9 @@ export interface Test {
   variable: Variable;
   arms: Record<Arm, string>;
   why?: string;
+  /** Research or data behind a routine-proposed test. */
+  source?: string;
+  proposedAt?: string;
 }
 
 export interface Rules {
@@ -53,6 +63,10 @@ export interface Rules {
   matureDays: number;
   minLift: number;
   maxP: number;
+  /** Don't call a test before it has run this many days. */
+  runDays?: number;
+  /** End a test with no clear winner after this many days. */
+  maxRunDays?: number;
 }
 
 export interface ExperimentsConfig {
@@ -74,6 +88,10 @@ export interface Finished {
 export interface ExperimentsState {
   champions: Partial<Variants>;
   finished: Finished[];
+  /** The test now running and the day it started. */
+  running?: { id: string; startedAt: string };
+  /** Tests the routine added after the queue ran out. */
+  proposed?: Test[];
 }
 
 export const EXPERIMENTS_FILE = path.join(SOCIAL_DIR, "experiments.json");
@@ -96,7 +114,34 @@ export function loadExperimentState(file = EXPERIMENTS_STATE_FILE): ExperimentsS
 
 export function activeTest(cfg: ExperimentsConfig, state: ExperimentsState): Test | null {
   const done = new Set(state.finished.map((f) => f.id));
-  return cfg.queue.find((t) => !done.has(t.id)) ?? null;
+  return [...cfg.queue, ...(state.proposed ?? [])].find((t) => !done.has(t.id)) ?? null;
+}
+
+/** Values the renderer can actually produce, per variable. */
+export const SUPPORTED: Record<Variable, (v: string) => boolean> = {
+  cta: (v) => ["format", "save", "send"].includes(v),
+  hook: (v) => ["alternate", "H1", "H2"].includes(v),
+  post_time: (v) => /^([01]\d|2[0-3]):[0-5]\d$/.test(v),
+  caption_length: (v) => v in CAPTION_MAX_WORDS,
+  hashtags: (v) => /^[0-5]$/.test(v),
+};
+
+/** Problems with a routine-proposed test; empty means it can be queued. */
+export function validateProposal(t: Partial<Test>, cfg: ExperimentsConfig, state: ExperimentsState): string[] {
+  const errs: string[] = [];
+  if (!t.id || !/^[a-z0-9-]+$/.test(t.id)) errs.push("id: lowercase letters, numbers and dashes");
+  if (t.id && [...cfg.queue, ...(state.proposed ?? [])].some((x) => x.id === t.id)) errs.push(`id ${t.id} already used`);
+  const check = t.variable && (SUPPORTED as Record<string, (v: string) => boolean>)[t.variable];
+  if (!check) errs.push(`variable: one of ${Object.keys(SUPPORTED).join(", ")}. A new kind of change needs code first; write it in the log as an idea for Daniel.`);
+  for (const arm of ["A", "B"] as Arm[]) {
+    const v = t.arms?.[arm];
+    if (!v) errs.push(`arms.${arm} is required`);
+    else if (check && !check(v)) errs.push(`arms.${arm}: "${v}" isn't a value the renderer supports for ${t.variable}`);
+  }
+  if (t.arms?.A && t.arms.A === t.arms.B) errs.push("arms A and B must differ");
+  if (!t.why || t.why.length < 20) errs.push("why: say what you expect and why");
+  if (!t.source) errs.push("source: the research or data behind it");
+  return errs;
 }
 
 /** Defaults overlaid with every winner so far. */
@@ -225,7 +270,7 @@ export interface Verdict {
 
 const f1 = (x: number | null) => (x === null ? "n/a" : x.toFixed(1));
 
-export function evaluate(test: Test, samples: Sample[], rules: Rules): Verdict {
+export function evaluate(test: Test, samples: Sample[], rules: Rules, daysRunning?: number): Verdict {
   const by = (arm: Arm) => samples.filter((s) => s.arm === arm);
   const n = { A: by("A").length, B: by("B").length };
   const reach = { A: by("A").reduce((t, s) => t + s.reach, 0), B: by("B").reduce((t, s) => t + s.reach, 0) };
@@ -233,7 +278,13 @@ export function evaluate(test: Test, samples: Sample[], rules: Rules): Verdict {
   const label = (arm: Arm) => `${arm} (${test.arms[arm]})`;
   const line = `${label("A")} ${f1(sc.A)} on ${n.A} posts · ${label("B")} ${f1(sc.B)} on ${n.B} posts`;
   const base = { n, reach, score: sc };
+  const tooEarly = daysRunning !== undefined && rules.runDays !== undefined && daysRunning < rules.runDays;
+  const timeUp = daysRunning !== undefined && rules.maxRunDays !== undefined && daysRunning >= rules.maxRunDays;
+  if (tooEarly) {
+    return { ...base, status: "running", lift: null, p: null, summary: `${line}. Day ${daysRunning} of at least ${rules.runDays}; not calling it yet.` };
+  }
   if (n.A < rules.minPostsPerArm || n.B < rules.minPostsPerArm || reach.A < rules.minReachPerArm || reach.B < rules.minReachPerArm) {
+    if (timeUp) return { ...base, status: "no_difference", lift: null, p: null, summary: `${line}. Out of time after ${daysRunning} days without enough posts or reach to call it; keeping the default.` };
     return { ...base, status: "running", lift: null, p: null, summary: `${line}. Still collecting: needs ${rules.minPostsPerArm} posts and ${rules.minReachPerArm} reach per version.` };
   }
   const leader: Arm = (sc.A ?? 0) >= (sc.B ?? 0) ? "A" : "B";
@@ -246,10 +297,21 @@ export function evaluate(test: Test, samples: Sample[], rules: Rules): Verdict {
   if (lift >= rules.minLift && p <= rules.maxP) {
     return { ...base, status: "winner", winner: leader, lift, p, summary: `${line}. ${label(leader)} wins: ${pct} better, chance it's luck about ${p.toFixed(2)}.` };
   }
-  if (n.A >= rules.maxPostsPerArm && n.B >= rules.maxPostsPerArm) {
-    return { ...base, status: "no_difference", lift, p, summary: `${line}. No real difference after ${rules.maxPostsPerArm} posts each; keeping the default.` };
+  if ((n.A >= rules.maxPostsPerArm && n.B >= rules.maxPostsPerArm) || timeUp) {
+    return { ...base, status: "no_difference", lift, p, summary: `${line}. No real difference after ${timeUp ? `${daysRunning} days` : `${rules.maxPostsPerArm} posts each`}; keeping the default.` };
   }
   return { ...base, status: "running", lift, p, summary: `${line}. ${label(leader)} leads by ${pct}, but not clearly yet (luck chance ${p.toFixed(2)}).` };
+}
+
+export function daysSince(from: string, to: string): number {
+  return Math.round((Date.parse(`${to}T12:00:00Z`) - Date.parse(`${from}T12:00:00Z`)) / 86_400_000);
+}
+
+/** Append one day's lines to the plain-language experiment log in the state dir. */
+export function appendDailyLog(today: string, lines: string[], file = path.join(STATE_DIR, "experiments-log.md")): void {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  if (!fs.existsSync(file)) fs.writeFileSync(file, "# Social experiment log\n\nOne entry per daily run.\n");
+  fs.appendFileSync(file, `\n## ${today}\n\n${lines.map((l) => `- ${l}`).join("\n")}\n`);
 }
 
 /** Instagram samples for one test: matured posts with reach, tagged with their version. */
@@ -275,9 +337,20 @@ export function reviewExperiments(today: string, ledger: LedgerRow[], metrics: M
   const state = loadExperimentState(stateFile);
   const lines: string[] = [];
   const test = activeTest(cfg, state);
+  const save = () => {
+    fs.mkdirSync(path.dirname(stateFile), { recursive: true });
+    writeJson(stateFile, state);
+  };
   if (test) {
-    const v = evaluate(test, samplesFor(test, ledger, metrics, today, cfg.rules), cfg.rules);
-    lines.push(`Running: ${test.id} (${test.variable}). ${v.summary}`);
+    let running = state.running;
+    if (!running || running.id !== test.id) {
+      running = { id: test.id, startedAt: today };
+      state.running = running;
+      save();
+    }
+    const days = daysSince(running.startedAt, today);
+    const v = evaluate(test, samplesFor(test, ledger, metrics, today, cfg.rules), cfg.rules, days);
+    lines.push(`Running: ${test.id} (${test.variable}), day ${days}. ${v.summary}`);
     if (v.status !== "running") {
       const fin: Finished = { id: test.id, variable: test.variable, decidedAt: today, result: v.status, summary: v.summary };
       if (v.status === "winner" && v.winner) {
@@ -286,16 +359,37 @@ export function reviewExperiments(today: string, ledger: LedgerRow[], metrics: M
         state.champions[test.variable] = fin.value;
       }
       state.finished.push(fin);
-      fs.mkdirSync(path.dirname(stateFile), { recursive: true });
-      writeJson(stateFile, state);
       const next = activeTest(cfg, state);
-      lines.push(`Decided. ${next ? `Next test from this week's plan: ${next.id}.` : "The test queue is empty; add new tests to scripts/social/experiments.json."}`);
+      state.running = next ? { id: next.id, startedAt: today } : undefined;
+      save();
+      lines.push(`Decided. ${next ? `Next test starts today: ${next.id}.` : "The test queue is empty. Research best practices and add the next test with `run.ts propose`."}`);
     }
   } else {
-    lines.push("No test running: the queue in scripts/social/experiments.json is empty.");
+    lines.push("No test running: the queue is empty. Research best practices and add the next test with `run.ts propose`.");
   }
   const base = baseVariants(cfg, state);
   lines.push(`Current settings: CTA ${base.cta}, hook ${base.hook}, post time ${base.post_time}, caption ${base.caption_length}, hashtags ${base.hashtags}.`);
   for (const f of state.finished.slice(-3)) lines.push(`Past: ${f.id} (${f.decidedAt}): ${f.result === "winner" ? `kept ${f.value}` : "no real difference"}.`);
   return lines;
+}
+
+/**
+ * Plain lines on how recent Instagram posts are doing, for the daily log.
+ * Numbers for a post a day old are early; the test only scores posts after
+ * `matureDays`.
+ */
+export function recentPostLines(today: string, metrics: MetricRow[], days = 7): string[] {
+  const end = Date.parse(`${today}T00:00:00Z`);
+  const start = end - days * 86_400_000;
+  const recent = metrics
+    .filter((m) => m.platform === "instagram" && m.publishedAt && Date.parse(m.publishedAt) >= start && Date.parse(m.publishedAt) < end)
+    .sort((a, b) => (a.publishedAt ?? "").localeCompare(b.publishedAt ?? ""));
+  if (!recent.length) return [`No Instagram posts with numbers in the last ${days} days.`];
+  const lines = recent.map((m) => {
+    const s = score(m.saves, m.shares, m.reach);
+    return `${(m.publishedAt ?? "").slice(0, 10)} ${m.format ?? "?"}${m.fkKey ? "" : " (not in ledger)"}: reach ${m.reach}, saves ${m.saves}, shares ${m.shares}, likes ${m.likes}, comments ${m.comments}, score ${s === null ? "n/a" : s.toFixed(1)}`;
+  });
+  const tot = recent.reduce((t, m) => ({ reach: t.reach + m.reach, saves: t.saves + m.saves, shares: t.shares + m.shares }), { reach: 0, saves: 0, shares: 0 });
+  const s = score(tot.saves, tot.shares, tot.reach);
+  return [`Last ${days} days: ${recent.length} posts, reach ${tot.reach}, score ${s === null ? "n/a" : s.toFixed(1)} (saves + shares per 1,000 reach).`, ...lines];
 }

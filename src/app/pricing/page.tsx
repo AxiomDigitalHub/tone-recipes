@@ -75,7 +75,7 @@ const PRICING_JSON_LD = [
   ),
   subscriptionProduct(
     "Fader & Knob Pro",
-    "Everything in Pass, plus every Set Pack included while subscribed, and a commercial-use license.",
+    "Everything in Pass, plus every Set Pack included while subscribed.",
     "79.00",
     "7.99",
   ),
@@ -124,7 +124,6 @@ const COMPARE: [string, Cell, Cell, Cell][] = [
   ["Recipe PDFs", "10 a month", "Unlimited", "Unlimited"],
   ["Saved recipes", "Unlimited", "Unlimited", "Unlimited"],
   ["Set Packs", "$19 each", "$19 each", "Included"],
-  ["Commercial-use license", false, false, true],
 ];
 
 function CompareCell({ value }: { value: Cell }) {
@@ -148,7 +147,7 @@ function CompareCell({ value }: { value: Cell }) {
 const FAQ = [
   {
     q: "Pass or Pro?",
-    a: "Start with Pass if you mostly want unlimited downloads. Pick Pro if you'd buy Set Packs: each one is $19 on its own and Pro costs $30 a year more than Pass, so it pays off at two packs, and you get every later pack while you're subscribed.",
+    a: "Start with Pass if you mostly want unlimited downloads. Pick Pro if you want the Set Packs included while you're subscribed.",
   },
   {
     q: "Is there a free trial?",
@@ -156,22 +155,11 @@ const FAQ = [
   },
   {
     q: "Can I cancel any time?",
-    a: "Yes, from your dashboard, without emailing us. You keep your paid features until the period you paid for ends, then your account goes back to Free. We don't refund unused time.",
+    a: "Yes, from your dashboard. Your plan runs to the end of the period you paid for. All sales are final.",
   },
   {
     q: "Why are Set Packs a one-time price?",
     a: "A Set Pack covers one kind of gig with a single preset, eight snapshots and 30 songs mapped to them. You'll use it for years, so you pay for it once. Pro includes every pack while you're subscribed.",
-  },
-  {
-    q: "Will there be more Set Packs?",
-    a: "Yes. Classic Rock, 90s and Alternative, and Blues are next. Buy them one at a time for $19 each, or get every pack with Pro.",
-  },
-  {
-    q: "What about the old 2026 Tone Pass and Pro plans?",
-    // {EMAIL} is substituted for <ContactEmailText/> at render. A raw
-    // address in this string gets rewritten by Cloudflare into a link to
-    // its 404ing /cdn-cgi/l/email-protection endpoint.
-    a: "Those plans are retired and are separate from the current Pass and Pro. If you subscribed then, you keep full access and billing has stopped. Email {EMAIL} if you want a prorated refund on the time left.",
   },
 ];
 
@@ -238,29 +226,6 @@ export default function PricingPage() {
               <p className="fk-body fk-muted">
                 On Pro, every Set Pack is included while you&apos;re subscribed.
               </p>
-              <ul className="fk-pricing-next">
-                <li>
-                  <Thumb pattern="wave" color="amber" frame="tilt" gear={[{ kind: "head" }]} gearHeight={46} ratio="1 / 1" radius="r-md" />
-                  <div>
-                    <span className="fk-pricing-next-name">Classic Rock</span>
-                    <span className="fk-caption">Coming next</span>
-                  </div>
-                </li>
-                <li>
-                  <Thumb pattern="stripes" color="lilac" frame="close" gear={[{ kind: "fuzz" }]} gearHeight={58} ratio="1 / 1" radius="r-md" />
-                  <div>
-                    <span className="fk-pricing-next-name">90s and Alternative</span>
-                    <span className="fk-caption">Coming next</span>
-                  </div>
-                </li>
-                <li>
-                  <Thumb pattern="dots" color="blue" frame="tiltR" gear={[{ kind: "drive" }]} gearHeight={58} ratio="1 / 1" radius="r-md" />
-                  <div>
-                    <span className="fk-pricing-next-name">Blues</span>
-                    <span className="fk-caption">Coming next</span>
-                  </div>
-                </li>
-              </ul>
             </div>
 
             <article className="fk-packcard r-lg">

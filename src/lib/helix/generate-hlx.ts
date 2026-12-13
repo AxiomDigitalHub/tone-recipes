@@ -178,7 +178,12 @@ function buildBlockEntry(
       entry[paramKey] = value;
       continue;
     }
-    const scaledValue = scaleParamValue(key, value);
+    let scaledValue = scaleParamValue(key, value);
+    // Gate Decay is seconds in the .hlx (0.01 to 1), but some recipes store
+    // it in milliseconds (Decay: 20). Without this, 20 ms went out as 20 s.
+    if (paramKey === "Decay" && modelId.startsWith("HD2_Gate") && scaledValue > 1) {
+      scaledValue = scaledValue / 1000;
+    }
     if (BOOLEAN_PARAMS.has(paramKey)) {
       entry[paramKey] = scaledValue >= 0.5;
     } else {
