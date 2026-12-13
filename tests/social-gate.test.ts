@@ -11,6 +11,9 @@ import {
 import { composeCaption, composeSlides } from "../scripts/social/render/compose";
 import type { Copy, Critic, Fact, FactSheet, SlideSpec } from "../scripts/social/types";
 import { ctaFor } from "../scripts/social/factsheet";
+import { checkNoCopy } from "../scripts/social/gate";
+import { WHAT_WE_DO } from "../scripts/social/render/compose";
+import { classify, ownWinners, pickSwipe, rankInbox, rankReddit, sharedRun, swipeBlock, type SwipeFile } from "../scripts/social/swipe";
 
 function fact(id: string, kind: Fact["kind"], display: string, extra: Partial<Fact> = {}): Fact {
   return { id, kind, display, numbers: numberTokens(display).map((t) => t.norm), sourcePath: `test.${id}`, ...extra };
@@ -320,3 +323,75 @@ describe("experiment variants", () => {
 });
 
 // The experiment loop's tests live in tests/social-experiments.test.ts.
+
+describe("swipe file (Daniel, 2026-12-13)", () => {
+  const child = (id: string, title: string, score: number, num_comments = 0) => ({ data: { id, title, score, num_comments, permalink: `/r/x/${id}`, created_utc: 1_765_000_000 } });
+
+  it("classifies the common winning shapes", () => {
+    expect(classify("Klon vs Timmy, which one for worship?")).toBe("versus");
+    expect(classify("5 mistakes I made on my first Helix patch")).toBe("list");
+    expect(classify("Why does my HX Stomp sound thin live?")).toBe("problem");
+    expect(classify("NGD! Finally got my Strat")).toBe("before_after");
+    expect(classify("NGD: Telecaster Deluxe")).toBe("gear_reveal");
+    expect(classify("The Tube Screamer is overrated")).toBe("contrarian");
+    expect(classify("My settings for Oceans on the Katana")).toBe("settings_share");
+  });
+
+  it("ranks reddit posts against their own sub's median, not raw score", () => {
+    const r = rankReddit("Helix", [child("a", "a", 10), child("b", "b", 10), child("c", "c", 50)]);
+    expect(r.find((e) => e.id === "reddit-c")!.outlier).toBe(5);
+    expect(r[0].url).toBe("https://www.reddit.com/r/x/a");
+  });
+
+  it("ranks inbox posts against follower count when known", () => {
+    const [e] = rankInbox([{ source: "instagram", url: "https://instagram.com/p/x", text: "Stop scooping your mids", likes: 300, followers: 1000 }]);
+    expect(e.outlier).toBe(10);
+    expect(e.pattern).toBe("contrarian");
+  });
+
+  it("picks a shape that fits the format and doesn't reuse a pick", () => {
+    const file: SwipeFile = {
+      schema: "fk.swipe.v1", weekStart: "2026-12-14", builtAt: "", notes: [], patternCounts: {},
+      entries: [
+        { id: "1", source: "s", url: "u", text: "Klon vs Timmy", pattern: "versus", engagement: 1, outlier: 9, foundAt: "" },
+        { id: "2", source: "s", url: "u", text: "Why does my rig sound thin?", pattern: "problem", engagement: 1, outlier: 4, foundAt: "" },
+      ],
+    };
+    expect(pickSwipe(file, "fix_it", new Set())!.id).toBe("2");
+    expect(pickSwipe(file, "fix_it", new Set(["2"]))!.id).toBe("1");
+    expect(pickSwipe(null, "fix_it", new Set())).toBeNull();
+    expect(swipeBlock(file.entries[0])).toContain("9x");
+  });
+
+  it("D8 blocks copy that lifts five words from the source", () => {
+    const src = "Why does my HX Stomp sound so thin at church";
+    expect(checkNoCopy(copy({ caption_line1: "My HX Stomp sound so thin at church too" }), src).pass).toBe(false);
+    expect(checkNoCopy(copy(), src).pass).toBe(true);
+    expect(checkNoCopy(copy(), undefined).pass).toBe(true);
+    expect(sharedRun("a b c d", "a b c d")).toBeNull();
+  });
+
+  it("every post says what Fader & Knob does, on the caption and the last slide", () => {
+    const s = sheet();
+    const c = copy();
+    expect(composeCaption(s, c)).toContain(WHAT_WE_DO);
+    const slides = composeSlides(s, c);
+    expect(slides[slides.length - 1].lines.map((l) => l.text)).toContain(WHAT_WE_DO);
+    expect(runGate(s, c, critic(), [], { fixItAllowlist: [] }).pass).toBe(true);
+  });
+
+  it("surfaces our own best posts by saves+shares per 1k reach", () => {
+    const led = [
+      { fkKey: "k1", hook: "Weak hook", format: "knob_card" },
+      { fkKey: "k2", hook: "Strong hook", format: "fix_it" },
+    ] as never;
+    const m = [
+      { fkKey: "k1", reach: 500, saves: 1, shares: 0 },
+      { fkKey: "k2", reach: 500, saves: 10, shares: 5 },
+      { fkKey: "k2x", reach: 50, saves: 50, shares: 0 },
+    ] as never;
+    const w = ownWinners(led, m);
+    expect(w.map((x) => x.hook)).toEqual(["Strong hook", "Weak hook"]);
+    expect(w[0].score).toBe(30);
+  });
+});

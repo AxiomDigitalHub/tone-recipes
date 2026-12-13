@@ -49,3 +49,12 @@ Three agents debated the rebuild of the autoposter: Mara Quinn (Marketing Lead),
 - **Site bug fixed while building New Tone.** `variantFor()` in `src/components/v3/recipe-to-blocks.ts` matched "mic" inside "Dynamics", so 94 noise-gate and dynamics blocks drew as Cab·Mic tiles on live recipe pages. The fix is in the working tree and not deployed yet.
 - **Image fetch 403.** Zernio's validator got a 403 fetching faderandknob.com images, which is the likely cause of v1's failed and duplicate publishes. v2 uploads its media to Zernio instead.
 - **Kinky Boost data conflict.** On `hislop-goodness-of-god`, the Kinky Boost notes say "DEFAULT-OFF" but the block is enabled.
+
+## Swipe file: emulate what's winning (2026-12-13)
+Daniel asked the routine to find and emulate the best-performing guitar posts in our niche, adapted to our product, and to fix the fact that strangers don't know what we do.
+- `run.ts swipe` builds `docs/social-queue/v2/swipe/<monday>.json`. Sources: Reddit top-of-week in the worship, modeler and pedal subs, plus posts the routine finds by web search (Instagram, TikTok, YouTube) logged in `swipe/inbox.jsonl` with their visible counts.
+- Ranking is by outlier ratio: how many times its own community's normal a post did (Reddit: against the sub's weekly median; Instagram/TikTok: against 3% of followers). Only 2x or better makes the file, so a small worship account can beat a big gear account.
+- Each post is tagged with a shape (contrarian, versus, list, before/after, problem, settings share, gear reveal, question). `plan` gives each slot the best unused post whose shape fits its format, and adds our own top posts by saves+shares per 1k reach. Both go into `copy-request.md`.
+- The copy borrows the shape only. Gate check D8 blocks any five-word run copied from the source post.
+- Every caption and every closing slide now carries one code-written line saying what Fader & Knob is (`WHAT_WE_DO` in `render/compose.ts`). The hook still leads with the reader's song, gear or problem, never our name.
+- Code: `scripts/social/swipe.ts`. Tests: the "swipe file" block in `tests/social-gate.test.ts`.

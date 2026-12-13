@@ -5,6 +5,7 @@
  */
 import { composeCaption, composeSlides } from "./render/compose";
 import { keyMentions, numberTokens, tokenLicensed, type NumToken } from "./tokens";
+import { sharedRun } from "./swipe";
 import type { Check, Copy, Critic, Fact, FactSheet, GateReport, LedgerRow, SlideSpec, TextItem } from "./types";
 
 export const BANNED_PATTERNS: RegExp[] = [
@@ -235,6 +236,18 @@ export function checkAttribution(fs: FactSheet, slides: SlideSpec[], caption: st
   return { id: "D6", pass: !!ok, detail: ok ? undefined : "attribution line missing from caption or closing slide" };
 }
 
+// ── D8 no copying ───────────────────────────────────────────────────────────
+/** The swipe pick lends its shape, never its words: no five-word run from the source post. */
+export function checkNoCopy(copy: Copy, swipeText?: string): Check {
+  if (!swipeText) return { id: "D8", pass: true };
+  const errs: string[] = [];
+  for (const { name, text } of llmFields(copy)) {
+    const run = sharedRun(text, swipeText);
+    if (run) errs.push(`${name} reuses "${run}" from the swipe source`);
+  }
+  return { id: "D8", pass: errs.length === 0, detail: errs.join("; ") || undefined };
+}
+
 // ── D7 source policy ────────────────────────────────────────────────────────
 export function checkSource(fs: FactSheet, fixItAllowlist: string[], excluded?: string): Check {
   if (excluded) return { id: "D7", pass: false, detail: `source excluded: ${excluded}` };
@@ -247,7 +260,7 @@ export function runGate(
   copy: Copy,
   critic: Critic | null,
   _ledger: LedgerRow[],
-  opts: { fixItAllowlist: string[]; excluded?: string },
+  opts: { fixItAllowlist: string[]; excluded?: string; swipeText?: string },
 ): GateReport {
   const blocking: Check[] = [];
   const advisory: Check[] = [];
@@ -265,6 +278,7 @@ export function runGate(
       checkHygiene(fs, copy),
       checkAttribution(fs, slides, caption),
       checkSource(fs, opts.fixItAllowlist, opts.excluded),
+      checkNoCopy(copy, opts.swipeText),
     );
   }
   if (critic && critic.schema === "fk.critic.v1") {

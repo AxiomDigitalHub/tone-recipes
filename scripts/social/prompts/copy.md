@@ -10,14 +10,25 @@ never heard of us. Slide 1 must make sense to them with no caption, and must ans
 six visitor questions (what do I set it to / does it work on my gear / X or Y / sound like the
 record by Sunday / why does my rig sound wrong / what's new).
 
-WRITE {{copyPath}} — exactly this JSON, nothing around it:
+WHAT IS WINNING RIGHT NOW (use it, don't copy it):
+{{swipeBlock}}
+
+OUR OWN BEST POSTS SO FAR (saves + shares per 1k reach). Write closer to these than to our weak ones:
+{{ownWinners}}
+
+THE READER DOESN'T KNOW US. Code adds one line to the caption and the last slide that says what
+Fader & Knob is. Your job is the hook: it must work for someone who has never heard of us, so
+lead with their song, their gear or their problem, never with our name.
+
+WRITE {{copyPath}}: exactly this JSON, nothing around it:
 { "schema": "fk.copy.v1", "slotId": "{{slotId}}", "hook_style": "{{hookStyle}}",
   "slide1_headline": "<=12 words. ONE claim, one sentence, then stop",
   "slide1_fact_ids": ["1 to 3 fact ids that back the headline. They are NOT printed on the cover; the settings slides carry them"],
   "caption_line1": "<=110 chars; must differ from every recentLine1s entry",
   "caption_body": "<={{captionMaxWords}} words, 1-2 sentences of practical use (how to adapt it to their band/room)",
   "block_notes": [{ "blockId": "b07", "line": "<=14 words, condensed from that block's notes" }],
-  "cited_facts": [{ "fact_id": "f07", "text": "the display string exactly as you used it" }] }
+  "cited_facts": [{ "fact_id": "f07", "text": "the display string exactly as you used it" }],
+  "emulates": { "swipeId": "<from the swipe pick, or omit if there is none>", "pattern": "<its shape>" } }
 block_notes is optional and only used for recipe-based Sunday Sound posts.
 
 THE COVER (slide 1) is the headline and a picture of the gear, nothing else.
@@ -43,6 +54,8 @@ HARD RULES (code rejects violations; you get the reasons and at most two more tr
    whether you're, when it comes to, "not just ... it's", in my experience, I tested / we tested.
    No hashtags, no URLs, at most one emoji, never open with "link in bio".
 6. Don't repeat the first five words of any recentHooks entry.
-7. Don't write the CTA, credit/attribution line, platform list or hashtags. Code adds them.
+7. Don't write the CTA, credit/attribution line, platform list, hashtags or the "what Fader & Knob
+   is" line. Code adds them.
+8. Never reuse five words in a row from the swipe pick's text (gate D8).
 
 Then run: npx tsx scripts/social/run.ts gate --slot {{slotId}}

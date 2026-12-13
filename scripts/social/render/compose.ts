@@ -169,11 +169,18 @@ export function otherPlatformsLine(fs: FactSheet): string {
   return fs.display.otherPlatforms.length ? `Also written for ${fs.display.otherPlatforms.join(", ")}.` : "";
 }
 
+/**
+ * Most people who see a post have never heard of us (Daniel, 2026-12-13). Every post says what
+ * Fader & Knob is, in code, so the LLM can't drift or overclaim. Mirrors the site's meta description.
+ */
+export const WHAT_WE_DO = "Fader & Knob writes out the exact settings to get a song's guitar sound on Helix, Quad Cortex, Katana or the amp you already own.";
+
 function closeSlide(fs: FactSheet): Omit<SlideSpec, "index" | "total" | "footer" | "altText"> {
   const lines: TextItem[] = [];
   if (fs.attribution.line) lines.push(t(fs.attribution.line));
   const other = otherPlatformsLine(fs);
   if (other) lines.push(t(other));
+  lines.push(t(WHAT_WE_DO));
   lines.push(t("Full settings: link in profile."));
   return { kind: "close", kicker: t(/^send\b/i.test(fs.cta) ? "Pass it on" : "Save it"), title: t(fs.cta), lines };
 }
@@ -372,7 +379,7 @@ export function composePin(fs: FactSheet, copy: Copy): SlideSpec {
 
 export function composeCaption(fs: FactSheet, copy: Copy): string {
   const parts = [copy.caption_line1.trim(), copy.caption_body.trim()];
-  const tail: string[] = [];
+  const tail: string[] = [WHAT_WE_DO];
   if (fs.attribution.line) tail.push(fs.attribution.line);
   tail.push(fs.cta);
   const other = otherPlatformsLine(fs);
