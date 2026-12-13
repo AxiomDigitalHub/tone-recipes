@@ -27,6 +27,8 @@ Added 2026-12-13. The posts were accurate and often hard to enjoy: correct numbe
 
 11. **Just write it.** No lines about who or what wrote the piece, how it was made, or that it was written by AI. No promises about what a person will do ("a human reads every reply", "we personally check"). Say the useful thing and stop.
 
+12. **Talk like a player, not a sound engineer.** Guitar players say "dotted eighth", "tap it in", "a touch of slapback", "roll the tone back", "about noon". They do not talk in milliseconds, hertz or decibels. Keep the prose in player language and put the exact figures (ms, Hz, dB, percentages) in the settings table or data line, where the reader who wants to type them in can find them. One figure in a sentence is fine when it is the point of the sentence. A paragraph of them reads like a spec sheet.
+
 What does not change: every setting is verified, nothing is invented to sound friendly, and no first-hand testing is claimed that did not happen. Readable is not the same as shallow. The test is whether a player who is not a gear nerd finishes the post and knows what to turn.
 
 ### The 80/20 Rule

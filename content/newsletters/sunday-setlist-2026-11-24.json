@@ -1,6 +1,6 @@
 {
   "subject": "O come, all ye dotted eighths",
-  "preheader": "Advent starts Sunday: six songs with the delay time for each, plus Kemper's Profiler as a €249 plugin.",
+  "preheader": "Advent starts Sunday: six songs with the delay setting for each, plus Kemper's Profiler as a €249 plugin.",
   "headline": "Kemper is a plugin now, and Advent starts Sunday",
   "sundayDate": "November 29",
   "open": "This Sunday is the first Sunday of Advent, which means the carols are back, along with every key you haven't played since last December. If your setlist hasn't landed yet (it happens), the six songs below are safe bets.\n\nFirst, the news. People have asked Kemper to put the Profiler in a laptop for more than a decade, and it's finally in a laptop.",
@@ -48,7 +48,7 @@
     {
       "title": "Joy to the World (Joyful, Joyful)",
       "artist": "Phil Wickham",
-      "tone": "The fastest one in the set. At 304 ms the repeats crowd every strum, so drop the mix to 12% with 2 repeats, or go to a straight quarter note (405 ms) if it fights the drummer. Snapshot 2 (Drive) from the top, 3 (Drive+) for 'Joyful, joyful'.",
+      "tone": "The fastest one in the set. At this tempo the repeats crowd every strum, so drop the mix to 12% with 2 repeats, or switch the delay to straight quarter notes if it fights the drummer. Snapshot 2 (Drive) from the top, 3 (Drive+) for 'Joyful, joyful'.",
       "links": [
         {
           "label": "Dotted-eighth delay without tap tempo",
@@ -116,8 +116,8 @@
     }
   ],
   "fact": {
-    "value": "358 ms",
-    "text": "The gap between the shortest and longest dotted eighth in this set, 304 and 662 ms. One delay time won't cover a carol service, so save one per song or keep a foot near the tap."
+    "value": "148 BPM",
+    "text": "Joy to the World, the fastest song in the set and more than twice the tempo of What a Beautiful Name. Tap the tempo in before every song, because one delay setting won't cover a carol service."
   },
   "outro": "Which carols is your church playing this Advent, and in what key? Hit reply. The ones that keep showing up get recipes next."
 }

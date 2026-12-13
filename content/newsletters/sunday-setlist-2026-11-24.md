@@ -1,6 +1,6 @@
 # O come, all ye dotted eighths
 
-Preview text: Advent starts Sunday: six songs with the delay time for each, plus Kemper's Profiler as a €249 plugin.
+Preview text: Advent starts Sunday: six songs with the delay setting for each, plus Kemper's Profiler as a €249 plugin.
 
 **For Sunday November 29, 2026** · draft written 2026-11-24, rebuilt on the one-story shape 2026-11-30
 
@@ -22,7 +22,7 @@ Four of these six come from the top of PraiseCharts' Christmas and Advent lists,
 
 Key Db · 148 BPM · dotted eighth 304 ms
 
-The fastest one in the set. At 304 ms the repeats crowd every strum, so drop the mix to 12% with 2 repeats, or go to a straight quarter note (405 ms) if it fights the drummer. Snapshot 2 (Drive) from the top, 3 (Drive+) for 'Joyful, joyful'.
+The fastest one in the set. At this tempo the repeats crowd every strum, so drop the mix to 12% with 2 repeats, or switch the delay to straight quarter notes if it fights the drummer. Snapshot 2 (Drive) from the top, 3 (Drive+) for 'Joyful, joyful'.
 
 - [Dotted-eighth delay without tap tempo](https://faderandknob.com/blog/dotted-eighth-delay-no-tap-tempo)
 - [Why your delay sounds muddy](https://faderandknob.com/blog/why-delay-sounds-muddy)
@@ -76,8 +76,8 @@ Same delay time as Holy Forever, so one tap covers both. Use snapshot 6 (Ambi Dr
 - https://faderandknob.com/news/mooer-future-flex-209-battery-modeler-stereo-speakers-nam-a2
 - https://faderandknob.com/news/harley-benton-fly-stomp-battery-multi-effects-guitar-bass
 
-## Number of the week: 358 ms
+## Number of the week: 148 BPM
 
-The gap between the shortest and longest dotted eighth in this set, 304 and 662 ms. One delay time won't cover a carol service, so save one per song or keep a foot near the tap.
+Joy to the World, the fastest song in the set and more than twice the tempo of What a Beautiful Name. Tap the tempo in before every song, because one delay setting won't cover a carol service.
 
 Which carols is your church playing this Advent, and in what key? Hit reply. The ones that keep showing up get recipes next.
