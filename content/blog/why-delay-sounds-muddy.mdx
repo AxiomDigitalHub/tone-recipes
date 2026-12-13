@@ -76,71 +76,77 @@ image: "/images/blog/why-delay-sounds-muddy.jpg"
 image_alt: "A delay pedal on a pedalboard with the tone and feedback controls in focus, cables running off frame toward an amp"
 ---
 
+The verse sounds fine. Then the chorus comes in, you dig in on the low strings, and by the third repeat there's a fog sitting under everything you play. Nobody can say the guitar is too loud. The room just feels crowded.
+
+That fog is almost always bass in the repeats, and one setting clears most of it. The rest of this post is the short list of other things to check, roughly in the order they're worth checking.
+
 ## What Actually Makes Delay Sound Muddy
 
-Muddy delay is almost always a low-frequency problem. The repeats are carrying the same full-range signal as your dry guitar (bass, lower mids, all of it). Every time they echo back, that low-end piles on top of itself. By the second or third repeat, the low frequencies have stacked into a slow-moving cloud that sits under every new note you play.
+Your delay repeats carry the same full-range signal as your dry guitar, bass and lower mids included. Every echo lays that low end on top of the last one. By the second or third repeat it has stacked into a slow cloud under every new note.
 
-The single most effective fix: **add a high-pass filter (low-cut) to the delay signal only.** This removes the low frequencies from the repeats while leaving your dry signal completely intact. Your fundamentals stay full and clear. The echoes become lighter, and they stop carrying a second copy of your low end around behind you. They occupy space in the upper frequencies without competing with the foundation of your tone.
+So the fix is to take the bass out of the repeats and nowhere else: **add a high-pass filter (a low cut) to the delay signal only.** Your dry note stays full. The echoes get lighter and stop carrying a second copy of your low end around behind you.
 
-Most modern delay pedals include a **tone or filter control** that does exactly this. If yours doesn't, you can achieve the same thing by routing the delay through an EQ block or using a modeler's delay block advanced parameters.
+Start the filter around **150–200 Hz**.
 
-Set the high-pass somewhere around **150–200 Hz** to start. The repeats will sit further back in the mix, the way a voice sounds different at the back of a church than at the front; still present, still heard, but not competing for the same space.
+Most modern delay pedals have a tone or filter control that does this. If yours doesn't, put an EQ after the delay, or use the advanced parameters on a modeler's delay block. The repeats will sit further back, the way a voice sounds at the back of a church compared with the front: still heard, no longer competing for the same space.
 
 ---
 
 ## Why the Low-End Stacks (And Why It Keeps Getting Worse)
 
-Think of a delay repeat as a photocopy of your original signal. The first copy sounds almost like the original. The second copy is slightly darker and quieter. The third is darker still. That natural degradation (the way each repeat loses a little clarity) is what makes a delay sound like an echo in a room rather than a copy machine. But the low frequencies degrade much more slowly than the high frequencies.
+Think of each repeat as a photocopy of the one before. Every copy comes out a little darker and a little quieter, which is what makes a delay sound like an echo in a room. But the two ends of the signal don't fade at the same speed.
 
-High-end content fades quickly in a repeating signal. Low-end content lingers. That's why muddy delay feels so heavy: the treble of each repeat is dying off naturally, but the bass is holding on. The resulting tone has no air, no space between the notes. It's not that there's too much delay; it's that the *wrong part* of the delay is sustaining.
+The treble dies off quickly. The bass lingers. So you end up with repeats that have no air left and plenty of weight, and the tone has no space between the notes. You don't have too much delay. The wrong part of the delay is sustaining.
 
-This is especially noticeable when playing below the 7th fret on the low strings. The fundamental frequencies of those notes (the low E's 82 Hz, the A string's 110 Hz) are exactly the content that turns repeats into mud.
+It's worst below the 7th fret on the low strings. The fundamentals there (82 Hz for the low E, 110 Hz for the A string) are exactly what turns repeats into mud.
 
 ## What About the Tone/Filter Control Already on Your Pedal?
 
-Many delay pedals include a **Tone** knob or a **Filter** control, and it's often one of the least-touched parameters on the board. That's a missed opportunity.
+It's one of the least-touched knobs on most boards, and it may not do what you need.
 
-On an analog-style delay (or an analog-voiced digital delay), the Tone control typically cuts high frequencies from the repeats, intentionally simulating the natural degradation of old tape or bucket-brigade circuits. Useful when you want the repeats to fade into the background instead of answering you back, but it doesn't solve the mud problem.
+On an analog-style delay, Tone usually cuts **highs** from the repeats, to imitate old tape or bucket-brigade circuits. That helps the repeats fade into the background. It does nothing for mud.
 
-What you actually want is the *opposite*: cut the **low end** from the repeats while letting the highs breathe. Some pedals call this a "low cut," "high-pass," or simply have a more sophisticated two-band EQ on the repeats. If your pedal only has a single Tone knob that rolls off highs, you'll need to address the low-end externally: with an EQ block after the delay or through the effects loop routing.
+You want the opposite: cut the **low end** and let the highs breathe. Pedals call this "low cut" or "high-pass", or give you a two-band EQ on the repeats. If all you have is a single Tone knob, fix the low end outside the pedal with an EQ after the delay.
 
-The [effects loop on your amp](/blog/effects-loop-explained) is worth understanding here. Running delay in the effects loop (rather than before the preamp) already reduces some mud by keeping delay out of the gain stage. But it doesn't solve the low-end stacking problem on its own.
+Running delay in your amp's [effects loop](/blog/effects-loop-explained) helps a little too, because it keeps the delay out of the gain stage. It won't stop the low end stacking on its own.
 
 ---
 
 ## Pre-Delay Changes Everything
 
-Here's one most players don't expect: adding just a few milliseconds of **pre-delay** (the gap between when you play a note and when the first repeat occurs) can dramatically clean up a muddy delay mix even before touching the filter settings.
+This one surprises people: a few milliseconds of **pre-delay** (the gap between your note and the first repeat) can clean up a muddy delay before you touch a filter.
 
-Try this tonight. Set your pre-delay to about **15–25 ms.** You'll notice the repeats suddenly sound less like they're stepping on your playing and more like they're answering it. The short gap creates a perceptual separation between the dry signal and the echo. Your ear hears them as distinct events rather than a single blurred mass.
+Try **15–25 ms** tonight. The repeats stop stepping on your playing and start answering it.
 
-This works for the same reason that reverb pre-delay separates a vocal from its room: the brain needs a moment to register the initial transient before it can hear what follows as distinct. Without that gap, the repeat and the note blur together. With even 20 ms of pre-delay, the original note asserts itself first, and the repeat follows behind it like a second verse: same melody, different space.
+It works for the same reason reverb pre-delay separates a vocal from its room. Your ear needs a moment to register the attack of a note before it can hear what follows as a separate event. Give it 20 ms and the note speaks first, with the repeat behind it like a second verse: same melody, different space.
 
 ## Other Settings That Add Mud
 
+Three more knobs, each a quick check.
+
 ### Is Feedback Too High?
 
-Feedback (or Repeats) controls how many times the delay echoes. More repeats means more opportunities for low-end to accumulate. If you're using high feedback settings (above about 2 o'clock), you're stacking copies of the full-frequency signal every time the echo cycles back through.
+More repeats means more chances for low end to pile up. Above about 2 o'clock you're stacking full-range copies every time the echo cycles.
 
-For most playing contexts, keeping feedback around **9–11 o'clock** (2–4 repeats) is where you can still count the repeats. The goal is clarity between them, not a continuous wash.
+Keep it around **9–11 o'clock** (2–4 repeats). If you can still count the repeats, you're in the right place.
 
 ### Is the Mix Level Too Loud?
 
-When the wet signal (the repeats) is as loud as the dry signal, the mix becomes fifty-fifty: equal parts what you played and what the delay is playing back. That balance works in a studio solo where the delay *is* the texture. In a full-band context, it makes the guitar sound like it's playing alongside itself.
+When the repeats are as loud as the dry note, the guitar sounds like it's playing alongside itself. That works for a studio solo where the delay is the texture. In a full band it doesn't.
 
-Start with the mix around **8–9 o'clock** (about 20–30% wet). The repeats should support the dry note, not equal it. You should be able to turn off the delay mid-song without noticing a volume difference, only a depth difference.
+Start around **8–9 o'clock** (about 20–30% wet). The test: turn the delay off mid-song. You should hear less depth, not less volume.
 
 ### Is Modulation Adding Low-End Blur?
 
-Chorus or vibrato modulation on delay repeats is one of the most beautiful sounds in the instrument's vocabulary. The Edge's SDD-3000 used subtle modulation on its repeats as part of its signature shimmer. But modulation adds movement to the repeats, and that movement can spread low-frequency content around in a way that reads as mud.
+Modulated repeats are one of the loveliest sounds a guitar makes. The Edge's SDD-3000 used a little of it for shimmer. But that movement also spreads low-frequency content around, and it reads as mud.
 
-If your delay has a **Mod** section, try dialing it back before touching the filter. A depth around **8–10 o'clock** is usually enough to add organic feel without thickening the low end. Rate doesn't contribute to mud as much as depth does.
+Pull the **Mod** depth back to **8–10 o'clock** before you reach for the filter. Rate matters much less than depth.
 
 ---
 
 ## Recommended Starting Settings
 
-These are starting points for a clean, supportive delay tone in a full-band or worship context. Adjust from here based on your tempo and room.
+Starting points for a clean, supportive delay in a full-band or worship setting. Adjust for your tempo and room.
 
 | Parameter | Starting Point | Notes |
 |---|---|---|
@@ -156,21 +162,21 @@ These are starting points for a clean, supportive delay tone in a full-band or w
 
 ## How the Signal Chain Position Affects Mud
 
-Where delay sits in your signal chain matters more than most players realize. Running delay into a dirty amp (or after an overdrive that's currently engaged) means the amp is re-amplifying and distorting the repeats, adding harmonic content and low-end that compounds the mud. The [signal chain order guide](/blog/signal-chain-order-guide) covers this in more detail, but the short version is: delay generally belongs after gain stages, not before them.
+Delay into a dirty amp, or before an overdrive that's switched on, means the gain stage distorts the repeats along with the note. That adds harmonics and low end, and the mud compounds.
 
-There's a reason The Edge runs delay *into* a clean-to-slightly-dirty amp. The amp isn't processing the delay; it's just amplifying a signal that already contains the repeats. The delay does its work before the output stage. That keeps the repeats tonally separate from the distortion.
+The short version: delay belongs after your gain stages. The [signal chain order guide](/blog/signal-chain-order-guide) has the long version.
 
----
+The Edge is the famous example of doing it the other way and getting away with it. He runs delay *into* a clean-to-slightly-dirty amp, so the amp is only amplifying a signal that already contains the repeats. Keep the amp that clean and the repeats stay separate from the distortion.
 
 ---
 
 ## The Filter Frequency Should Follow the Part
 
-The 150 to 200 Hz starting point above is a genuinely useful default, and it is also where a lot of players stop, which is why the fix sometimes fails to fix anything.
+Here is where the 150 to 200 Hz default stops working, and it's the part of this post most worth your time.
 
-That number assumes the mud is being made by low fundamentals. On a part played on the low E and A strings, it is. But think about what a typical ambient or worship part actually looks like: triads on the top three strings, a sustained figure around the seventh or ninth fret, a melody on the B and high E. The lowest fundamental in that part might be 250 Hz. A low cut at 150 Hz is filtering a region where the repeats have almost nothing to remove, and the mud you are hearing is sitting untouched above it.
+That number assumes the mud comes from low fundamentals. On a part played on the low E and A strings, it does. Now think about a typical ambient or worship part: triads on the top three strings, a sustained figure around the seventh or ninth fret, a melody on the B and high E. The lowest fundamental in that part might be 250 Hz. A low cut at 150 Hz is filtering a region where the repeats have almost nothing to remove, and the mud you're hearing sits untouched above it.
 
-The rule is simpler than it sounds: **put the low cut just under the lowest fundamental in the part**, not under the lowest note on the guitar.
+The rule: **put the low cut just under the lowest fundamental in the part**, not under the lowest note on the guitar.
 
 | Where the part lives | Lowest fundamental, roughly | Start the low cut around |
 |---|---|---|
@@ -180,27 +186,31 @@ The rule is simpler than it sounds: **put the low cut just under the lowest fund
 | High voicings above the 7th fret | 250 to 400 Hz | 300 to 350 Hz |
 | Single-note melody, top two strings | 300 Hz and up | 350 to 400 Hz |
 
-Two things to say about the bottom rows, because they look aggressive. First, filtering a repeat at 350 Hz sounds drastic written down and almost invisible in the room — you are not removing anything the part contained, only the low-mid smear the repeats were adding underneath it. Second, that smear is exactly the frequency range a congregation's or an audience's ear uses to hear vocal clarity, which is why an ambient guitar part with an unfiltered delay can make a room feel crowded without anyone being able to say the guitar is loud.
+The bottom rows look aggressive. Two things about that.
 
-If your delay's filter is a single knob without a frequency readout, sweep it while someone else plays a sustained chord and stop where the repeats stop feeling like they are underneath the note and start feeling like they are behind it.
+Filtering a repeat at 350 Hz sounds drastic written down and is almost invisible in the room. You aren't removing anything the part contained, only the low-mid smear the repeats were adding underneath it.
+
+And that smear lives in the range a congregation's ear uses to hear vocal clarity. It's why an ambient guitar part with an unfiltered delay can make a room feel crowded without anyone being able to say the guitar is loud.
+
+No frequency readout on your filter? Have someone else play a sustained chord while you sweep the knob. Stop where the repeats stop feeling like they're underneath the note and start feeling like they're behind it.
 
 ---
 
 ## When the Mud Is a Second Guitarist
 
-Everything above assumes one delay in the room. If there are two guitarists and both of you run delay, there is a failure mode that no filter setting touches, and it is worth ruling out before you spend another rehearsal adjusting parameters.
+Everything above assumes one delay in the room. With two guitarists both running delay, there's a failure no filter setting touches. Rule it out before you spend another rehearsal turning knobs.
 
-Both players set a dotted eighth. Both sync to the same tempo. Each part sounds correct alone. Played together, one player's repeats land in the gaps between the other's, and what comes out is a continuous stream of sixteenth-note echo with no identifiable source. Filter it and you get a brighter version of the same wash. The information the ear needs is not missing from the frequency range; it is missing from the arrangement.
+Both players set a dotted eighth. Both sync to the same tempo. Each part sounds right alone. Together, one player's repeats land in the gaps between the other's, and what comes out is a continuous stream of sixteenth-note echo with no identifiable source. Filter it and you get a brighter version of the same wash. Nothing is missing from the frequency range. It's missing from the arrangement.
 
-The fix is to give the two delays different jobs:
+Give the two delays different jobs:
 
 - One player carries the rhythmic delay. Dotted eighth or quarter, short feedback, low mix.
-- The other player carries sustain instead — long reverb, slow modulation, and either no delay or a delay at a different subdivision with a much lower mix.
+- The other carries sustain: long reverb, slow modulation, and either no delay or a delay at a different subdivision with a much lower mix.
 - Neither of you doubles the other's subdivision at the other's tempo. That is the specific collision.
 
-There is a version of this that involves one guitarist, too. If you have a delay *and* a long reverb both running with full low end, they compound the same way. High-pass both, and high-pass the reverb harder than the delay — reverb tails hold low frequencies longer than repeats do because there is no discrete decay to hide behind.
+One guitarist can do this to themselves, too. A delay *and* a long reverb, both with full low end, compound the same way. High-pass both, and high-pass the reverb harder. Reverb tails hold low frequencies longer than repeats do, because there's no discrete decay to hide behind.
 
-The full breakdown of splitting parts between two players is in [two guitarists, one frequency range](/blog/two-guitar-arrangement-register-split). The short version, for the purposes of this article: if the room got muddy the week a second guitarist joined, start there and not here.
+The full breakdown of splitting parts between two players is in [two guitarists, one frequency range](/blog/two-guitar-arrangement-register-split). If the room got muddy the week a second guitarist joined, start there and not here.
 
 <SaveThisTone
   title="Pick a tone to chase"
