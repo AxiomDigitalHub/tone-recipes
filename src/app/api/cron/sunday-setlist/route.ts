@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { songs, getRecipesBySongSlug, getArtistBySlug } from "@/lib/data";
 import { sendSundaySetlist, type SetlistSong } from "@/lib/email";
-import { findDraftForSunday, nextSundayLabel } from "@/lib/newsletter-draft";
+import { findDraftForSunday, nextSundayLabel, type SetlistDraft } from "@/lib/newsletter-draft";
+import { newsForIssue } from "@/lib/newsletter-news";
 
 /**
  * GET /api/cron/sunday-setlist
@@ -114,6 +115,10 @@ export async function GET(req: NextRequest) {
   let subject: string;
   let intro: string;
   let outro: string | undefined;
+  let headline: string | undefined;
+  let newsSlugs: string[] | undefined;
+  /** Draft-only parts: preview text, opening lines, takeaway, number of the week. */
+  let extras: Pick<SetlistDraft, "preheader" | "open" | "takeaway" | "fact"> = {};
   let setlistSongs: SetlistSong[];
   /** Recipe/song slugs for the event log — empty for draft-sourced sends. */
   let songSlugs: string[] = [];
@@ -126,6 +131,9 @@ export async function GET(req: NextRequest) {
     subject = draft.subject;
     intro = draft.intro;
     outro = draft.outro;
+    headline = draft.headline;
+    newsSlugs = draft.news;
+    extras = { preheader: draft.preheader, open: draft.open, takeaway: draft.takeaway, fact: draft.fact };
     setlistSongs = draft.songs;
     console.log(`[sunday-setlist] using draft ${file} (${draft.songs.length} songs)`);
   } else {
@@ -169,10 +177,22 @@ export async function GET(req: NextRequest) {
     });
   }
 
+  // ---- News: the draft's picks, else the newest stories of the week ----
+  // A news problem must never stop the send; the email reads fine without it.
+  let news: ReturnType<typeof newsForIssue> = [];
+  try {
+    news = newsForIssue(now, newsSlugs);
+  } catch (err) {
+    console.error("[sunday-setlist] news lookup failed, sending without news:", err);
+  }
+
   // ---- Send ----
   const result = await sendSundaySetlist({
     to,
     subject,
+    headline,
+    ...extras,
+    news,
     intro,
     sundayDate,
     songs: setlistSongs,
@@ -193,6 +213,7 @@ export async function GET(req: NextRequest) {
         source,
         songs: songSlugs,
         titles: setlistSongs.map((s) => s.title),
+        news: news.map((n) => n.url),
         sunday_date: sundayDate,
       },
     } as never);
@@ -207,6 +228,7 @@ export async function GET(req: NextRequest) {
     test: isTest,
     source,
     songs: setlistSongs.map((s) => s.title),
+    news: news.map((n) => n.headline),
     sundayDate,
   });
 }

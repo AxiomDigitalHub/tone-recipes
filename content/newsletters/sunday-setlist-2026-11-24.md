@@ -1,49 +1,83 @@
-# Sunday Setlist — November 29: Advent starts, delay from 304 to 662 ms
+# O come, all ye dotted eighths
 
-**For Sunday November 29, 2026** · draft written 2026-11-24
+Preview text: Advent starts Sunday: six songs with the delay time for each, plus Kemper's Profiler as a €249 plugin.
 
-You got the setlist Tuesday. Here's what to do with it by Sunday. November 29 is the first Sunday of Advent, and four of the six picks below come from the top of PraiseCharts' Top 100 Christmas Worship Songs of 2026 and its Top Songs for Advent list. The other two are perennial staples that PraiseCharts also lists among modern songs that work at Christmas. Last week nothing was over 78 BPM. This week the set runs from 68 to 148 BPM, so the dotted eighth moves from 662 ms down to 304 ms, and the fast songs need different delay settings from the slow ones, not only a different time. Same rig as always: an AC30-style amp (Essex A30 on Helix), a Klon-style boost that stays on, one delay, one plate.
+**For Sunday November 29, 2026** · draft written 2026-11-24, rebuilt on the one-story shape 2026-11-30
 
-## 1. Angels (Glory to God) — Phil Wickham
+## Kemper is a plugin now, and Advent starts Sunday
 
-Near the top of PraiseCharts' Christmas list this year. MultiTracks lists the original master in A at 118 BPM, so the dotted eighth is 381 ms (3 repeats, mix 22%). At this tempo the delay can carry a picked eighth-note line, so play the verses on snapshot 1 (Clean) with single notes and let the repeats fill the gaps. Go to snapshot 2 (Drive) for the choruses and snapshot 3 (Drive+) for the last one. Pull the plate decay back to about 2 s so the tail clears before the next bar.
+This Sunday is the first Sunday of Advent, which means the carols are back, along with every key you haven't played since last December. If your setlist hasn't landed yet (it happens), the six songs below are safe bets.
 
-- [Phil Wickham guitar tone on Helix](https://faderandknob.com/blog/phil-wickham-guitar-tone-helix)
-- [Delay time by BPM calculator](https://faderandknob.com/blog/delay-time-bpm-calculator)
+First, the news. People have asked Kemper to put the Profiler in a laptop for more than a decade, and it's finally in a laptop.
 
-## 2. Holy Forever (Christmas) — Chris Tomlin
+### What it means for your rig (lead story: Kemper Profiler Native)
 
-Also near the top of the Christmas list. MultiTracks and Worship Together both list the Christmas recording in B at 72 BPM. The standard version is in Db at the same 72 BPM, so the dotted eighth is still 625 ms and only the key has moved. If you saved a Holy Forever preset this autumn, reuse it as is (2 repeats, mix 20%). Verses on snapshot 1 (Clean), snapshot 5 (Clean Ambi) for the 'holy, holy, holy' lines, and snapshot 3 (Drive+) once the full band lands.
+If you own a Profiler and record at home, this is the easy case: the owner discount can bring it to roughly €99, and you can change the rig at the mix instead of reamping in real time. If you don't own one, you'd pay €199 to €249 for a player that can't make its own captures, in a market where NAM is free. Pro Tools users should wait, because there's no AAX version yet. The trial is 10 days, so pick your two or three amps before you start the clock.
 
-- [Holy Forever guitar tone on Helix](https://faderandknob.com/blog/holy-forever-guitar-tone-helix)
+## Sunday's set, November 29
 
-## 3. Joy to the World (Joyful, Joyful) — Phil Wickham
+Four of these six come from the top of PraiseCharts' Christmas and Advent lists, and two are staples that fit the season. Tempos run from 68 to 148 BPM, so the fast ones want less delay in the mix, not only a shorter time.
 
-On both the Christmas list and the Advent list, and the fastest song in the set. MultiTracks lists the original master in Db at 148 BPM, so the dotted eighth is 304 ms. At that length the repeats sit close behind every strum, so drop the mix to 12% with 2 repeats, or switch the delay to a straight quarter note (405 ms) if the dotted pattern fights the drummer. Play it on snapshot 2 (Drive) from the first verse, with the Klon-style gain around 11 o'clock, and move to snapshot 3 (Drive+) for the 'Joyful, joyful' section.
+### Joy to the World (Joyful, Joyful), Phil Wickham (featured)
+
+Key Db · 148 BPM · dotted eighth 304 ms
+
+The fastest one in the set. At 304 ms the repeats crowd every strum, so drop the mix to 12% with 2 repeats, or go to a straight quarter note (405 ms) if it fights the drummer. Snapshot 2 (Drive) from the top, 3 (Drive+) for 'Joyful, joyful'.
 
 - [Dotted-eighth delay without tap tempo](https://faderandknob.com/blog/dotted-eighth-delay-no-tap-tempo)
 - [Why your delay sounds muddy](https://faderandknob.com/blog/why-delay-sounds-muddy)
 
-## 4. O Come All Ye Faithful (His Name Shall Be) — Passion / Melodie Malone
+### Angels (Glory to God), Phil Wickham
 
-First on PraiseCharts' Top Songs for Advent list. MultiTracks lists the original master in Eb at 76 BPM, so the dotted eighth is 592 ms (2 repeats, mix 18%). The congregation knows the carol, so keep the verses on snapshot 5 (Clean Ambi) with swells and leave the melody to the voices. Move to snapshot 6 (Ambi Drive) for the 'His name shall be' section and snapshot 3 (Drive+) for the last chorus.
+Key A · 118 BPM · dotted eighth 381 ms
+
+Quick enough for the delay to carry a picked eighth-note line: 3 repeats, mix 22%.
+
+- [Phil Wickham guitar tone on Helix](https://faderandknob.com/blog/phil-wickham-guitar-tone-helix)
+- [Delay time by BPM calculator](https://faderandknob.com/blog/delay-time-bpm-calculator)
+
+### Holy Forever (Christmas), Chris Tomlin
+
+Key B · 72 BPM · dotted eighth 625 ms
+
+Same 72 BPM as the standard version, only in B instead of Db, so a preset you already have still works.
+
+- [Holy Forever guitar tone on Helix](https://faderandknob.com/blog/holy-forever-guitar-tone-helix)
+
+### O Come All Ye Faithful (His Name Shall Be), Passion / Melodie Malone
+
+Key Eb · 76 BPM · dotted eighth 592 ms
+
+Everyone knows the carol, so stay out of the way: swells on snapshot 5 (Clean Ambi), 2 repeats at 18% mix.
 
 - [Helix snapshots for Sunday morning](https://faderandknob.com/blog/helix-worship-snapshots-sunday-morning)
 - [Volume swell technique](https://faderandknob.com/blog/volume-swell-technique)
 
-## 5. What a Beautiful Name — Hillsong Worship
+### What a Beautiful Name, Hillsong Worship
 
-A perennial staple that PraiseCharts lists among modern songs that work at Christmas. D at 68 BPM, so the dotted eighth is 662 ms (2 repeats, mix 20%). Play the verses on snapshot 1 (Clean) and the chorus on snapshot 5 (Clean Ambi). Save snapshot 3 (Drive+) for the bridge ('Death could not hold You'), which is the only real peak in the song.
+Key D · 68 BPM · dotted eighth 662 ms
+
+Hold snapshot 3 (Drive+) for the bridge. It's the only real peak in the song.
 
 - [Full recipe: Hendroff's What a Beautiful Name tone](https://faderandknob.com/recipe/hendroff-what-a-beautiful-name)
 - [Hillsong guitar tone on Helix](https://faderandknob.com/blog/hillsong-guitar-tone-helix)
 
-## 6. Living Hope — Phil Wickham
+### Living Hope, Phil Wickham
 
-The other perennial staple on that list. Eb at 72 BPM, so the dotted eighth is 625 ms, the same delay time as Holy Forever (Christmas). One tap covers both songs (2 repeats, mix 22%). Play the verses on snapshot 5 (Clean Ambi) with swells. At 'Hallelujah, praise the One who set me free', move to snapshot 6 (Ambi Drive) rather than snapshot 3 (Drive+), so the gain comes up while the space stays.
+Key Eb · 72 BPM · dotted eighth 625 ms
+
+Same delay time as Holy Forever, so one tap covers both. Use snapshot 6 (Ambi Drive) for the 'Hallelujah' lift so the space stays.
 
 - [Full recipe: Casey Moore's Living Hope tone](https://faderandknob.com/recipe/moore-living-hope)
 
----
+## What else is new
 
-Six songs, one preset. Your dotted-eighth times this week are 304, 381, 592, 625 (twice) and 662 ms. The two fast songs want a lower mix and a shorter plate than the four slow ones, so if you only change one thing between songs, change the delay mix: 12% at 148 BPM, about 20% at 68 to 76. Next week is the second Sunday of Advent, and the email stays with Christmas songs through December. Everything else is at faderandknob.com/guides/worship-guitar, and the Worship Set Pack is there if you'd rather load presets than build them. One question for you: which carols is your church playing this Advent, and in what key? Reply with the list. I read every reply, and the songs that keep showing up get recipes next.
+- https://faderandknob.com/news/tone3000-daisy-diy-pedal-kit-78-nam-a2-lite-150-solder-joints
+- https://faderandknob.com/news/mooer-future-flex-209-battery-modeler-stereo-speakers-nam-a2
+- https://faderandknob.com/news/harley-benton-fly-stomp-battery-multi-effects-guitar-bass
+
+## Number of the week: 358 ms
+
+The gap between the shortest and longest dotted eighth in this set, 304 and 662 ms. One delay time won't cover a carol service, so save one per song or keep a foot near the tap.
+
+Which carols is your church playing this Advent, and in what key? Hit reply. The ones that keep showing up get recipes next.

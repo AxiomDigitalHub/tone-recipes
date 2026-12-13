@@ -18,6 +18,7 @@
  * Flags:
  *   --file=<path>     Draft JSON (required)
  *   --test=<email>    Send only to this address
+ *   --preview=<path>  Write the rendered HTML to this file and stop. Needs no env.
  *   --dry-run         Print plan + recipient count, don't send
  *   --yes             Skip interactive confirmation
  *
@@ -28,10 +29,12 @@
  *   npx tsx scripts/send-sunday-setlist.ts --file=content/newsletters/sunday-setlist-2026-06-16.json --test=you@example.com
  */
 
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { createInterface } from "node:readline/promises";
 import { sendSundaySetlist } from "../src/lib/email";
+import { renderWeeklyEmail } from "../src/lib/email-weekly";
+import { newsForIssue } from "../src/lib/newsletter-news";
 import {
   validateDraft as validateDraftShape,
   nextSundayLabel,
@@ -41,6 +44,7 @@ import {
 interface Args {
   file?: string;
   test?: string;
+  preview?: string;
   dryRun: boolean;
   yes: boolean;
 }
@@ -52,6 +56,7 @@ function parseArgs(): Args {
     else if (a === "--yes") out.yes = true;
     else if (a.startsWith("--file=")) out.file = a.slice(7);
     else if (a.startsWith("--test=")) out.test = a.slice(7);
+    else if (a.startsWith("--preview=")) out.preview = a.slice(10);
   }
   return out;
 }
@@ -101,11 +106,21 @@ async function main() {
   const args = parseArgs();
   if (!args.file) fail("--file=<draft.json> required");
 
+  const draft = validateDraft(JSON.parse(readFileSync(args.file, "utf8")));
+  const news = newsForIssue(new Date(), draft.news);
+
+  if (args.preview) {
+    writeFileSync(
+      args.preview,
+      renderWeeklyEmail({ ...draft, news }, { unsubscribeUrl: "#", issueDate: new Date() }),
+    );
+    console.log(`Preview written to ${args.preview} (${news.length} news stories)`);
+    return;
+  }
+
   if (!process.env.RESEND_API_KEY) fail("RESEND_API_KEY not set");
   if (!process.env.NEWSLETTER_UNSUBSCRIBE_SECRET)
     fail("NEWSLETTER_UNSUBSCRIBE_SECRET not set — needed for unsubscribe links");
-
-  const draft = validateDraft(JSON.parse(readFileSync(args.file, "utf8")));
 
   // The cron route matches a draft by `sundayDate` against the upcoming
   // Sunday. A mismatch is the one error that costs nothing locally and
@@ -132,6 +147,7 @@ async function main() {
   console.log("─────────────────────");
   console.log(`Subject:      ${draft.subject}`);
   console.log(`Songs:        ${draft.songs.map((s) => s.title).join(" · ")}`);
+  console.log(`News:         ${news.map((n) => n.headline).join(" · ") || "(none)"}`);
   console.log(`Recipients:   ${recipients.length}`);
   console.log("");
 
@@ -154,6 +170,12 @@ async function main() {
   const result = await sendSundaySetlist({
     to: recipients,
     subject: draft.subject,
+    headline: draft.headline,
+    preheader: draft.preheader,
+    open: draft.open,
+    takeaway: draft.takeaway,
+    fact: draft.fact,
+    news,
     intro: draft.intro,
     sundayDate: draft.sundayDate,
     songs: draft.songs,
