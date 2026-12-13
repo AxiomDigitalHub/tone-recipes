@@ -3,7 +3,7 @@
 **Created:** 2026-07-25
 **Status:** Ready to implement. Copy is final draft; prices verified against the live /pricing page 2026-07-25 (Free = 5 preset downloads + 10 PDFs/month, Pass $49/yr, Pro $79/yr, Worship Set Pack $19).
 **Fixes:** the oldest known gap in the funnel ("29 sign-ups with no follow-up", April notes) and the retention problem (returning users at ~17% of new, current GA4 window).
-**Voice:** fk-staff. Plain, specific, verdict-first. Every email useful without clicking. No fake urgency, no countdown timers. AI authorship disclosed in the footer, per house rules.
+**Voice:** fk-staff. Plain, specific, verdict-first. Every email useful without clicking. No fake urgency, no countdown timers.
 
 ---
 
@@ -91,7 +91,7 @@ Per `SEASONAL_CAMPAIGN_CALENDAR.md` C2 Phase D: the unwrapping window (Dec 25 - 
 - One sequence per address, ever; re-signups don't re-enqueue.
 - B2 skipped if a profile now exists for that email.
 
-**Authorship footer (all sequence emails):** "Written by Fader & Knob's AI staff. Reply and a human reads it." No "checked by a human" claim; recipes are AI-researched and AI-generated with automated audits, and the footer must not overstate the human role. (Replies route via hello@ per `EMAIL_INFRASTRUCTURE.md`.)
+**Footer (all sequence emails):** the subscribed-at line and the unsubscribe link only. No line about who or what wrote the email, and no promise about what a person will do with a reply (Daniel, 2026-12-13).
 
 **Measurement (source of truth, per Daniel 2026-07-25):** don't grade this sequence with GA4. Query the systems that actually know:
 - **Supabase:** signups per day, sequence rows sent, `role` changes, download counts per user before/after A3.

@@ -81,9 +81,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Axiom Digital
           </p>
           <p className="fk-caption fk-foot-note">
-            Fader &amp; Knob is an open AI experiment. The recipes, articles and
-            presets are AI-built, and the record is public.{" "}
-            <Link href="/experiment">See the running log</Link>. Some links are
+            Some links are
             affiliate links, and Fader &amp; Knob may earn a commission on
             purchases at no extra cost to you. As an Amazon Associate we earn
             from qualifying purchases.{" "}

@@ -25,6 +25,8 @@ Added 2026-12-13. The posts were accurate and often hard to enjoy: correct numbe
 9. **Titles stay plain.** A playful subject line belongs to the email. Blog titles and headings say what the page is, because that is what people search for.
 10. **Read it aloud before it ships.** If a sentence would sound strange said to a bandmate, rewrite it.
 
+11. **Just write it.** No lines about who or what wrote the piece, how it was made, or that it was written by AI. No promises about what a person will do ("a human reads every reply", "we personally check"). Say the useful thing and stop.
+
 What does not change: every setting is verified, nothing is invented to sound friendly, and no first-hand testing is claimed that did not happen. Readable is not the same as shallow. The test is whether a player who is not a gear nerd finishes the post and knows what to turn.
 
 ### The 80/20 Rule

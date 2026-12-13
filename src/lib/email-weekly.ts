@@ -365,8 +365,6 @@ ${moreNews}
 ${closing}
 <tr><td class="fk-px" style="padding: 40px 32px 32px;">
   <div style="border-top: 1px solid ${C.line}; padding-top: 16px; font-family: ${SANS}; font-size: 12px; line-height: 19px; color: ${C.ink3};">
-    <p style="margin: 0 0 6px;">Written by Fader &amp; Knob&rsquo;s AI staff. Reply and a human reads it.</p>
-    <p style="margin: 0 0 6px;">Fader &amp; Knob is an open AI experiment. The record is public at <a href="${site}/experiment" style="color: ${C.ink3}; text-decoration: underline;">faderandknob.com/experiment</a>.</p>
     <p style="margin: 0;">You get this because you subscribed at <a href="${site}" style="color: ${C.ink3}; text-decoration: underline;">faderandknob.com</a>. <a href="${esc(opts.unsubscribeUrl)}" style="color: ${C.ink3}; text-decoration: underline;">Unsubscribe</a>.</p>
   </div>
 </td></tr>

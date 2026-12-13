@@ -219,17 +219,13 @@ export async function sendNewsletterWelcome(to: string) {
               `${ea("https://faderandknob.com/how-it-works", "How it works")}: from song to your rig in three steps`,
             ])}
           `)}
-          ${ep(`Got a song you want a recipe for? Just reply to this email.
-            We read every message and your request might become next week's
-            recipe.`)}
+          ${ep(`Got a song you want a recipe for? Just reply to this email
+            with the song.`)}
           ${ep(`Daniel<br>
             <span style="color: ${EMAIL.ink3}; font-size: 13px;">Fader &amp; Knob</span>`, " margin-bottom: 0;")}`,
         footer: `
           ${efine(`You're receiving this because you subscribed at
             ${efa("https://faderandknob.com", "faderandknob.com")}.`)}
-          ${efine(`Fader &amp; Knob is an open AI experiment. Content is
-            AI-researched and AI-written, with the record public at
-            ${efa("https://faderandknob.com/experiment", "faderandknob.com/experiment")}.`)}
           ${unsubscribeFooter(to)}`,
       }),
     });
@@ -476,9 +472,6 @@ function seqEmail(to: string, body: string): string {
     subtitle: TAGLINE,
     body,
     footer: `
-      ${efine("Written by Fader &amp; Knob's AI staff. Reply and a human reads it.")}
-      ${efine(`Fader &amp; Knob is an open AI experiment. The record is public at
-        ${efa("https://faderandknob.com/experiment", "faderandknob.com/experiment")}.`)}
       ${unsubscribeFooter(to)}`,
   });
 }
