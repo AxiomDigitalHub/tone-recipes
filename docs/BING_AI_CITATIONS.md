@@ -401,3 +401,7 @@ Pages 6–15: boss-katana-hidden-settings 965 · signal-chain-order-guide 840 ·
 ### 2026-11-30: duplicate run (addendum, no new read)
 
 A second scheduled run re-read the dashboard one day after the 11-29 entry. The window has shifted one day, to **08-30 → 11-28**: **59.7K** citations, **86** avg cited pages, **481** pages, **103** queries. The top 5 pages, top-25 queries, shares and worship list all match 11-29 within a few citations (FRFR 1.4K vs 1.3K; `frfr speaker` 217 · 53.71% vs 207 · 56.71%). The one new day, **11-28, shows 343** (possibly partial). With it the 11-22→28 week averages **557/day**, which extends the decline: 677 → 584 → 557. The next on-cadence read is due around 12-06.
+
+### 2026-12-07: SKIPPED (blocked, no data)
+
+The scheduled pulse opened the dashboard in Claude-in-Chrome. Bing redirected it to the signed-out marketing page (`/webmasters/about?…&from=aiperformance`), so there was no Microsoft session and nothing was captured. The last read is still **11-29** (plus the 11-30 addendum), and the on-cadence read due about 12-06 is missed. That leaves two blocked weeks out of the last three (11-23, 12-07). Note for the next read: Google indexed `/blog/lincoln-brewster-tone-helix` this week. Its Bing citations were flat at 17 on 11-16 and 11-29, so check whether Google indexing moves its Bing number.

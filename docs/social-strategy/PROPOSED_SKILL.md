@@ -1,6 +1,6 @@
 ---
 name: faderandknob-social-autopost
-description: Fader & Knob social v2. Mondays — digest, then plan/write/critique/gate/render/schedule the week's 5 carousels. Other days — reconcile + metrics only.
+description: Fader & Knob social v2. Every day — pull numbers, score the running A/B test, log it, research and propose the next test when one ends. Mondays — digest, then plan/write/critique/gate/render/schedule the week's carousels.
 ---
 
 <!--
@@ -19,21 +19,34 @@ Working dir: /Users/daniellivengood/Documents/Claude/tone-recipes
 0. If `scripts/social/run.ts` is missing, STOP and report "social v2 not present". Never run
    `scripts/social-post.ts` from this task (that is the retired v1 poster).
 1. `export $(grep -E '^ZERNIO_API_KEY=' .env.local | xargs)`
-2. Every day:
+2. Every day (the experiment loop, Daniel 2026-12-07):
    - `npx tsx scripts/social/run.ts reconcile`
-   - `npx tsx scripts/social/run.ts metrics`
+   - `npx tsx scripts/social/run.ts daily`
+     This pulls the numbers, lists how the last 7 days of posts did, scores the running test
+     and writes it all to docs/social-queue/v2/experiments-log.md. A test is not called before
+     day 7 (`runDays`); at day 21 (`maxRunDays`) with no clear winner it ends and the default
+     stays. When a version wins it becomes the default and the next test starts that day.
    - `npx tsx scripts/social/run.ts status`
+   - If the daily output says a test was decided, or that the queue is empty, do the research
+     step (3a2) today, whatever the day.
 3. Mondays only (the timezone in scripts/social/config.json), in this order:
    a. `npx tsx scripts/social/run.ts digest`
       The digest also scores the running A/B test (scripts/social/experiments.json) and, when
       one version clearly wins, makes it the default and starts the next test. `plan` then
       gives each slot its version automatically. Do not change a slot's version by hand.
-   a2. First Monday of the month only: research. Use web search to look for changes in the
-      last 30 days to how Instagram ranks posts, its limits (hashtags, carousel length) and its
-      AI label rules. Prefer Instagram's own posts and Adam Mosseri. Write a short dated note
-      with source links to docs/social-queue/v2/research/<date>.md. Compare it with
-      docs/social-strategy/BEST_PRACTICES_2026-11.md and list in the report any finding that
-      should change a test or a rule. Do not edit experiments.json, config or code; Daniel does.
+   a2. Research (first Monday of the month, and any day a test ends or the queue is empty).
+      Use web search (Firecrawl when available) to look for changes in the last 30 days to how
+      Instagram ranks posts, its limits (hashtags, carousel length), what drives saves and
+      sends, and its AI label rules. Prefer Instagram's own posts, Adam Mosseri, and large
+      studies (Buffer, Hootsuite, Later). Write a short dated note with source links to
+      docs/social-queue/v2/research/<date>.md. Compare it with
+      docs/social-strategy/BEST_PRACTICES_2026-11.md and with what the log shows.
+      When the queue is empty, turn the strongest finding into ONE new test: write it as JSON
+      ({"id","variable","arms":{"A","B"},"why","source"}) and run
+      `npx tsx scripts/social/run.ts propose --file <file>`. Only cta, hook, post_time,
+      caption_length and hashtags can be tested without new code; the command refuses others.
+      Put any idea that needs new code (a new format, a new slide) in the report for Daniel.
+      Do not edit experiments.json, config or code.
    b. `npx tsx scripts/social/run.ts plan --week`
       (On a Monday this plans the current week. If a plan already exists, leave it.)
    c. For EACH slot directory the plan printed (docs/social-queue/v2/weeks/<monday>/<slotId>/):
@@ -54,7 +67,8 @@ Working dir: /Users/daniellivengood/Documents/Claude/tone-recipes
       The script refuses to post unless config.profileReady is true, and posts go to
       Zernio `pending_approval` while config.approvalMode is true (weeks 1–2). Both refusals
       are expected, not errors. Posts are scheduled for each slot's day at config.postTime.
-4. Report: the digest headline lines, the digest's Experiments lines (which test is running,
+4. Report: today's `daily` lines (yesterday's numbers and the running test), any test you
+   proposed and why, the digest headline lines (Mondays), the digest's Experiments lines (which test is running,
    the score so far, any winner), each slot's state (scheduled / pending_approval /
    gate_failed / skipped + reason), the contact-sheet path
    (docs/social-queue/v2/weeks/<monday>/contact-sheet.jpg), and everything under

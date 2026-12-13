@@ -87,6 +87,7 @@ export default async function ComparePage({
               <Link
                 key={p.id}
                 href={buildHref({ platform: p.id })}
+                rel="nofollow"
                 className="fk-chip"
                 aria-current={platform === p.id ? "page" : undefined}
               >
@@ -203,7 +204,7 @@ function CompareColumn({
             );
             return (
               <li key={r.slug}>
-                <Link href={href} className="fkp-row">
+                <Link href={href} rel="nofollow" className="fkp-row">
                   <span className="fkp-row-main">
                     <span className="fk-rowcard-title">{s?.title ?? r.title}</span>
                     <span className="fk-caption">{ar?.name ?? "Unknown"}</span>
@@ -238,7 +239,7 @@ function CompareColumn({
     <div className="fk-tile fkp-compare-col">
       <div className="fkp-compare-colhead is-row">
         <p className="fk-caption">{label}</p>
-        <Link href={swapHref} className="fk-link fk-body-sm">
+        <Link href={swapHref} rel="nofollow" className="fk-link fk-body-sm">
           Swap recipe
         </Link>
       </div>

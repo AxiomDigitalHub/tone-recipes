@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { getRecipeBySlug } from "@/lib/data";
 import { isBotUserAgent } from "@/lib/recipe-views";
+import { isAdminRequest } from "@/lib/auth/request-user";
 
 /**
  * POST /api/recipe-views  { slug }
@@ -28,6 +29,12 @@ export async function POST(req: NextRequest) {
     // Only count slugs that are real recipes, so the table can't be filled
     // with junk keys.
     if (!slug || slug.length > 200 || !getRecipeBySlug(slug)) return NO_CONTENT();
+
+    // Signed-in visitors send their token; admins and moderators are left
+    // out here, where the role is read from the database.
+    if (req.headers.get("authorization") && (await isAdminRequest(req))) {
+      return NO_CONTENT();
+    }
 
     const ip = getClientIp(req);
     // One count per visitor per recipe per half hour, and a ceiling on how

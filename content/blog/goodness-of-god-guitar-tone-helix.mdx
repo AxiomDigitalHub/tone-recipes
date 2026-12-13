@@ -1,10 +1,11 @@
 ---
 title: Goodness of God Guitar Tone on the Line 6 Helix (Bethel)
+seo_title: Goodness of God Guitar Tone on the Helix (Bethel)
 description: >-
-  Build the Goodness of God (Bethel) electric tone on the Helix — a
-  Greenback-voiced AC30, a dark dotted-eighth delay, a big shimmer-plate wash,
-  and a verse-to-bridge snapshot layout.
+  Goodness of God on the Helix: 63 BPM in Ab, delay times that fit a slow 4/4,
+  and snapshots mapped to the bridge, interlude and vamp in the Bethel recording.
 date: '2026-07-10'
+updated: '2026-12-04'
 author: Nathan Cross
 author_slug: nathan-cross
 category: tone-recipes
@@ -15,7 +16,7 @@ tags:
   - goodness-of-god
   - ambient-worship
   - volume-swell
-  - shimmer-reverb
+  - dotted-eighth-delay
   - snapshots
 readingTime: 9
 image: /images/blog/goodness-of-god-guitar-tone-helix.jpg
@@ -24,143 +25,134 @@ image_alt: >-
   visualized as soft light spreading across a dark room
 takeaways:
   - >-
-    The Goodness of God electric is a reverb-first tone. The shimmer-plate wash
-    is the featured instrument, and the guitar exists to feed it — build the
-    space first and the notes second.
+    MultiTracks lists Bethel Music's Goodness of God from Victory in Ab at 63
+    BPM in 4/4, and CeCe Winans' version at the same key and tempo. Earlier
+    versions of this guide said 82 BPM, which was wrong.
   - >-
-    The amp voice is a Greenback-loaded AC30, warmer and woollier than the
-    stock chimey AC30. On the Helix that is the A30 Fawn Brt into a 4x12
-    Greenback 25 cab with the high cut around 7 kHz.
+    At 63 BPM a dotted eighth is 714 ms and a quarter note is 952 ms. A delay
+    set to 549 ms, the 82 BPM value, lands off the grid on every repeat.
   - >-
-    The recording sits in Ab at 82 BPM, so the dotted-eighth delay lands at
-    roughly 549 ms. Keep the repeats dark (high cut near 5.5 kHz) so they blur
-    into the reverb instead of ticking over the pad.
+    The Bethel map runs Bridge, Bridge, Interlude, Chorus, Vamp, Chorus, Tag.
+    The biggest guitar moment is the interlude after the bridges, so the lead
+    snapshot belongs there and on the vamp, not on the bridge.
   - >-
-    There is no Klon-style boost in this tone. The verses are completely clean
-    volume-swell pads; the lift comes from Supro-style and mid-push drives
-    stacked into the amp for the bridge and final choruses.
+    At this tempo the dotted-eighth repeat is long enough to sound like a
+    separate echo under strummed chords. Switch to a straight eighth (476 ms)
+    for the strummed choruses and keep the dotted eighth for swells.
   - >-
-    Four snapshots cover the whole song — Pad for the verses, Clean for the
-    first chorus, Drive for the second, and Lead for the bridge peak — with
-    trails on so the wash carries across every change.
+    The album credits five electric guitarists with no per-song breakdown, and
+    no source documents the gear on this track, so this preset is a fitting
+    sound on a Helix rather than a copy of a known rig.
 faq:
-  - q: What amp gives the Goodness of God guitar tone on the Helix?
+  - q: What key and BPM is Goodness of God?
     a: >-
-      A Greenback-voiced AC30. The tone behind the Bethel recording is a UK Vox
-      AC30 loaded with Celestion Greenbacks instead of the stock Alnico Blues,
-      which makes it warmer and more midrange-forward than a classic jangly
-      AC30. On the Helix, use the A30 Fawn Brt amp into a 4x12 Greenback 25 cab
-      with the high cut around 7 kHz — pick the Greenback cab deliberately, or
-      the tone turns thin and brittle under the reverb.
-  - q: What delay and reverb settings does Goodness of God use?
+      MultiTracks lists the Bethel Music recording from Victory in Ab at 63 BPM
+      in 4/4, 5:03 long, and CeCe Winans' recording in Ab at 63 BPM as well.
+      PraiseCharts agrees on Ab and 4/4 and labels the tempo "Slow." BPM sites
+      that show 126 are counting the same song twice as fast.
+  - q: What delay time should I use for Goodness of God?
     a: >-
-      A dotted-eighth delay locked to 82 BPM — about 549 ms — with the repeats
-      filtered dark (high cut near 5.5 kHz, feedback around 35, mix around
-      28%), feeding a large shimmer-plate reverb such as the Helix Plateaux at
-      roughly 42% mix with the decay around 8. The reverb runs hotter than most
-      guides recommend, and that is correct here: the wash is the featured
-      instrument on this song.
-  - q: Is there a Klon or overdrive on the Goodness of God tone?
+      Set the delay as a synced note value at 63 BPM. A dotted eighth is 714 ms,
+      a straight eighth is 476 ms and a quarter is 952 ms. MultiTracks notes
+      that the recording has tempo variations, so follow the click over MIDI
+      clock instead of typing a fixed millisecond value.
+  - q: Who played electric guitar on Goodness of God?
     a: >-
-      No Klon. The verses are entirely clean volume-swell pads. The grit
-      arrives late in the song from two stacked drives — a Supro-style breakup
-      voice and a mid-pushing overdrive (on the Helix, Kinky Boost and Teemah)
-      — that push the AC30 for the bridge build and final choruses. If your
-      verses have hair on them, you have a drive on that should be off.
-  - q: What key and tempo is Goodness of God?
+      The album Victory credits five electric guitarists at album level: Ed
+      Cash, Scott Cash, David Hislop, Jonathan Lee and Michael Pope. No
+      published source says which of them played on this song or what gear
+      they used.
+  - q: What amp should I use for Goodness of God on the Helix?
     a: >-
-      The Bethel recording from Victory (2019) sits in Ab at about 82 BPM. The
-      tempo is what sets the delay: a dotted eighth at 82 BPM is (60000 / 82) ×
-      0.75, which is roughly 549 ms. If your team plays it in a different key,
-      nothing changes; if you play it at a different tempo, recalculate the
-      delay time or tap it in against the click.
+      A lightly driven AC30-style model works well for a reverb-heavy part,
+      because the amp stays clean under swells and grows grainy when you strum
+      harder. On the Helix that is the Essex A30. Pair it with the 4x12
+      Greenback 25 cab for a darker top end under a lot of reverb.
   - q: Can I get this tone on an HX Stomp?
     a: >-
-      Yes — collapse the chain to six blocks. Keep Volume Pedal, Deluxe Comp,
-      one drive (the Kinky Boost), the A30 Fawn Brt with a Greenback cab, the
-      Adriatic Delay, and the Plateaux reverb, and run three snapshots: Pad,
-      Clean, and Lead. You lose the two-stage drive lift, so set the single
-      drive hot enough to carry the final chorus on its own.
+      Yes. Keep Volume Pedal, Deluxe Comp, one drive, the Essex A30 with its
+      cab, a delay and a reverb, and use three snapshots: Pad for verses and
+      the tag, Chorus for the choruses and bridges, and Lead for the interlude
+      and vamp.
 ---
 
-> **Start Here: The Goodness of God Tone in Five Blocks:**
-> 1. Amp: **A30 Fawn Brt** into a **4x12 Greenback 25** cab (the warm, woolly AC30)
-> 2. Compressor: **Deluxe Comp**, always on (evens the swells)
-> 3. Drives: **Kinky Boost** + **Teemah**, off until the bridge and final choruses
-> 4. Delay: **Adriatic Delay**, dotted eighth at 82 BPM (≈549 ms), repeats kept dark
-> 5. Reverb: **Plateaux**, big shimmer-plate wash at ~42% mix (the featured instrument)
+> **Correction (December 2026):** Earlier versions of this guide gave the tempo as 82 BPM and a dotted-eighth delay of 549 ms. MultiTracks and PraiseCharts list the Bethel recording at 63 BPM in 4/4, and every delay time below has been recalculated. We also removed a rig attribution to David Hislop that no source supports, and re-laid the snapshots onto the published song map.
 
----
+*Goodness of God* is slow enough that the guitar tone has a lot of room to fill, and that is where most presets for it go wrong. At 63 BPM a bar of 4/4 lasts almost four seconds. A delay set for a faster tempo drifts against the band on every repeat, and a reverb that sounds right at a medium tempo turns into fog. Get the tempo right first, then build the wash around it.
 
-## Start With the Reverb, Because That Is What the Song Is
+| Recording | Key | BPM | Meter | Length | Dotted 1/8 | 1/8 | 1/4 |
+|---|---|---|---|---|---|---|---|
+| Bethel Music feat. Jenn Johnson, *Victory* | Ab | 63 | 4/4 | 5:03 | 714 ms | 476 ms | 952 ms |
+| CeCe Winans, *Believe For It* | Ab | 63 | 4/4 | 5:02 | 714 ms | 476 ms | 952 ms |
 
-The electric part on Bethel's recording of Goodness of God is best heard as a reverb with a guitar feeding it, rather than a guitar part with reverb on it. The wash is the featured instrument, and everything upstream exists to give it something warm to hold. That reframing changes how you build the patch: dial the guitar first and add reverb last and you will get the notes right and the atmosphere wrong. Decide what the space should feel like, then feed it.
+Keys, tempos and lengths are from MultiTracks. PraiseCharts lists the original in Ab, 4/4, CCLI 7117726, © 2018, and calls the tempo "Slow" without a number. The song was written by Ed Cash, Jason Ingram, Brian Johnson, Jenn Johnson and Ben Fielding. MultiTracks adds a note that the Bethel recording "includes tempo variations," so a fixed millisecond value will drift even at the right BPM. If a BPM site tells you 126, it has counted the song in double time; [double-time BPM](/blog/double-time-bpm-68-vs-136-worship-tempo-sync) explains why that happens to so many songs in this tempo range.
 
-The sound sits squarely in the [Bethel ambient lineage](/blog/bethel-music-guitar-tone-helix). The recording's electric atmosphere is built on a Gretsch-into-AC30 rig with a Strymon-style delay-and-shimmer setup, credited to Bethel's Victory-era guitarist David Hislop. This walkthrough builds that sound from an empty [Helix](/platforms/helix) preset, mapped to the sections of the song. Every block name is exact and ports to Helix Floor, LT, HX Stomp, and Native.
+For Ab on guitar, capo the first fret and play G shapes, or capo the fourth and play E shapes if you want the part to sit higher than the acoustic.
 
-The pad snapshot is the part that earns its keep. It has to hold the room alone under prayer before the band comes back in, and a picked chord there sounds like an interruption where a swelled one sounds like the room breathing.
+## What the Song Map Asks For
 
-## The Amp: A Greenback AC30, Warmer Than You Expect
+MultiTracks maps the Bethel recording like this: Intro, Verse 1, Chorus, Verse 2, Chorus, Bridge, Bridge, Interlude, Chorus, Vamp, Chorus, Tag, Ending. CeCe Winans' map is almost the same, with a Breakdown where Bethel has the Interlude and two tags at the end.
 
-AC30 usually means chime. This one does not. The amp voice behind this tone is an AC30 loaded with **Celestion Greenbacks** instead of the stock Alnico Blues, and that swaps the whole character. Greenbacks roll off the top and push the midrange forward, so the amp is woollier and more compressed. That warmth is why the tone survives under this much reverb; a bright AC30 into a big shimmer turns to ice.
+I expected the bridge to be the peak, because the bridge is usually where a slow worship song gets its biggest moment. The map puts the peak later. The bridge plays twice, then the band goes straight into an interlude, then a chorus, then a vamp, then one more chorus. The bridges build toward something, and the something is the interlude, the one section with no vocal line where the guitar can carry the melody.
 
-On the Helix, that is the **A30 Fawn Brt** amp into the **4x12 Greenback 25** cab:
+That changes where the lead snapshot goes. If you hit it on the first bridge, you have nowhere to go for the interlude and the vamp, which are the last two minutes of the song.
 
-| Parameter | Setting | Why |
+## The Helix Preset
+
+Set the preset tempo to 63, or let the click drive it over [MIDI clock](/blog/helix-midi-clock-playback-click-worship) so it follows the tempo changes MultiTracks mentions. Set the delay by note value, not milliseconds, so snapshots can change it.
+
+| Block | Settings | Why |
 |---|---|---|
-| Drive | 5.0 | Blooms with the drives, stays clean for the verse pads. |
-| Bass | 5.0 | Full but not boomy under the swells. |
-| Mid | 6.0 | The Greenback midrange is the identity; keep it forward. |
-| Treble | 6.0 | Warmth with definition, not jangle. |
-| Presence | 5.0 | Moderate; the cab's high cut does the taming. |
-| Sag | 6.0 | Up a touch for the compressed, blooming feel. |
+| **Volume Pedal** | First in the chain, EXP 1 | Swells for the intro, verses and tag |
+| **Deluxe Comp** | Threshold −30 dB, Ratio 4:1, Mix 60% | Evens the swells so each chord blooms at the same level |
+| **Kinky Boost** | Gain 4, Level 6 | The first step of grit, from the second chorus |
+| **Teemah** | Gain 4.5, Tone 6, Level 6 | Stacked on top for the interlude and vamp |
+| **Essex A30** | Drive 4, Bass 5, Treble 5.5, Cut 6, Sag 6, Ch Vol to taste | Clean under a light touch, grainy when strummed |
+| **4x12 Greenback 25** | Low Cut 100 Hz, High Cut 7 kHz | A darker top than the stock AC30 cab, so the reverb doesn't turn icy |
+| **Adriatic Delay** | Time 1/8 dotted, Feedback 30%, Mix 20%, High Cut 5.5 kHz | 714 ms at 63 BPM, repeats filtered so they blur into the reverb |
+| **Plateaux** | Decay 6, Pre-delay 20 ms, Low Cut 150 Hz, Mix 35% | The pad under the verses |
 
-On the cab, set the low cut around 100 Hz and the **high cut at 7 kHz**. That roll-off is the Greenback voice. If the patch sounds thin, the first thing to check is whether you left a stock AC30 cab loaded. To hear the opposite decision on the same amp, the chime-cab siblings [Way Maker](/blog/way-maker-guitar-tone-helix) and [What a Beautiful Name](/blog/what-a-beautiful-name-guitar-tone-helix) run the bright Alnico-Blue cab, and [why that one speaker choice moves the tone this far](/blog/alnico-blue-vs-greenback-ac30-worship) is worth a read before you commit.
+The Essex A30 is the Helix model of a top-boost AC30. Its Cut control works backwards from a Presence knob: higher is darker. If the top end bites in your in-ears, raise Cut before touching Treble.
 
-## Time and Space: A Dark Delay Feeding a Big Wash
+The Greenback cab is a choice, not a fact about the record. Nothing published says what amp or speaker was used on this track, and the album's personnel list credits electric guitar to five players at album level: Ed Cash, Scott Cash, David Hislop, Jonathan Lee and Michael Pope. The cab is here because a darker speaker holds up better under this much reverb. If you prefer a brighter AC30, [the speaker comparison](/blog/alnico-blue-vs-greenback-ac30-worship) shows what the swap does.
 
-The recording runs at **82 BPM in Ab**, and the delay is a dotted eighth locked to it. The math is the standard worship formula, `(60000 / BPM) × 0.75`, which at 82 BPM lands at **≈549 ms** on an **Adriatic Delay** block: Feedback 35, Mix 28%, and the important part, **high cut down near 5.5 kHz**. Dark repeats stop sounding like a delay and start sounding like more reverb; they blur into the tail and the two become one wide bed instead of a slap over the pad. [One BPM, one grid](/blog/one-tempo-grid-predelay-dotted-eighth-delay) covers the timing logic if you want to go deeper.
+## Long Repeats at a Slow Tempo
 
-Then the reverb: **Plateaux**, decay around 8.0, pre-delay 15 ms, low cut 150 Hz, and **Mix at 42%**. That mix looks wrong on paper; most tone guides say keep reverb under 30% so the guitar stays defined. Defined is not the goal here. The reverb is the instrument, so it gets to be loud, and the low cut and high cut are what keep a mix that hot from collapsing into mud. The filtering logic is the same one covered in [stacking reverbs](/blog/stacking-reverbs-guide).
+At 63 BPM a dotted-eighth repeat arrives 714 ms after the note. Under swells that works the way it always does: each repeat fills the gap before the next chord fades in. Under strumming it starts to sound like a second guitarist playing slightly late, because the repeat is long enough to read as its own event instead of motion.
 
-## The Drives Stay Off Until the End
+So the delay changes note value with the snapshots. Dotted eighth for swells and picked lines, straight eighth (476 ms) for strummed choruses. The straight eighth lands on the strums you are already playing and thickens them instead of adding a second rhythm.
 
-In the verses there is no distortion at all, and **no Klon-style boost anywhere in this tone**. The lift comes from two stacked drives that stay off for most of the song:
+The reverb follows the same logic. A 6-second decay is fine under a verse where one chord rings for a whole bar. Under strummed choruses, cut the mix rather than the decay, so the space stays the same size but sits further back. The filters do the rest; [stacking reverbs](/blog/stacking-reverbs-guide) covers why the low cut matters when the mix is high.
 
-1. **Kinky Boost**: a Supro-style amp-breakup voice. Gain 4, Tone 5.5, Level 6.
-2. **Teemah**: a mid-pushing overdrive to stack on top. Gain 4.5, Tone 6, Level 6.
+## Five Snapshots on the Song Map
 
-The first comes on as the band fills out in the back half; both together push the AC30 into a thick, mid-forward grit that lets a melodic line sing over a full band at the bridge peak. Keep the **Deluxe Comp** (Threshold −32, Ratio 4, Mix 65%) always on ahead of them so the swells bloom evenly whether the drives are on or off.
-
-## Verse, Chorus, Bridge: The Snapshot Layout
-
-Goodness of God is a slow build: restrained verses, a chorus that opens up, and a long repeating bridge that grows until the final chorus lands. That arc maps onto four snapshots:
-
-| Snapshot | Song moment | Drives | Delay mix | Reverb mix |
+| Snapshot | Sections | Drives | Delay | Reverb mix |
 |---|---|---|---|---|
-| 1: Pad | Intro, verses, tag/outro | Off | 20% | 42% |
-| 2: Clean | Chorus 1 | Off | 28% | 35% |
-| 3: Drive | Chorus 2, early bridge passes | Kinky Boost on | 28% | 30% |
-| 4: Lead | Bridge peak, final chorus | Kinky Boost + Teemah | 30% | 30% |
+| 1: Pad | Intro, Verse 1, Tag, Ending | Off | 1/8 dotted, 20% | 35% |
+| 2: Chorus | Chorus 1, Verse 2, Chorus 2 | Off | 1/8 dotted, 18% | 28% |
+| 3: Bridge | Bridge (both passes) | Kinky Boost | 1/8, 16% | 24% |
+| 4: Lead | Interlude, Vamp | Kinky Boost + Teemah | 1/8 dotted, 22% | 22% |
+| 5: Wide | Chorus 3, Chorus 4 | Kinky Boost | 1/8, 16% | 24% |
 
-- **Snapshot 1: Pad.** Volume-swell territory: drives off, reverb at its hottest, delay tucked low so it thickens instead of ticking. This is the intro, both verses, and the quiet tag at the end.
-- **Snapshot 2: Clean.** The first chorus opens up but stays clean: picked and lightly strummed, delay mix up so the dotted eighth adds motion, reverb pulled back a step because the band is now filling the space the wash was covering.
-- **Snapshot 3: Drive.** Second chorus and the first passes of the bridge. The Kinky Boost pushes the AC30 to edge-of-breakup so strummed parts have hair without turning into a rock tone.
-- **Snapshot 4: Lead.** The bridge peak and final chorus. Both drives on, delay mix up a touch, and the reverb goes *down* as the song gets bigger. A long shimmer smears a melodic line into mush; the moment reads as huge because the band is huge, and the medium wash keeps the lead from sounding dry.
+- **Pad.** Swells only, one per chord. The intro and the tag use the same snapshot, so the song ends where it started.
+- **Chorus.** Picked two-note shapes on the middle strings. Verse 2 stays here rather than going back to swells, because by then the room has already sung a chorus.
+- **Bridge.** The first drive comes on and the delay moves to a straight eighth for strumming. Play the first pass lightly and dig in on the second; the snapshot stays the same and your hands make the climb.
+- **Lead.** Both drives, delay back to a dotted eighth with a little more mix, reverb at its lowest. This is the interlude melody and the vamp. A line carried by the guitar needs the repeats, and it needs less wash so the notes don't smear.
+- **Wide.** The two choruses around the vamp. Strum with one drive, straight-eighth delay. Snapshot 5 differs from 3 only in that it comes after the peak, so if you're short on footswitches, reuse snapshot 3.
 
-Turn **trails on** so the reverb and delay tails carry across every snapshot change. The wash should never audibly cut.
+Turn trails on for the delay and reverb so tails carry across every change.
 
-## The Volume Swell Is Half the Part
+## Other Platforms
 
-Everything above is the sound; this is what makes it a *part*. Put a **Volume Pedal** block first in the chain on EXP 1. Heel back, pluck the chord, roll the toe forward so the note fades in with no pick attack. Swelling *into* the comp, amp, delay, and reverb means the whole wash blooms with the note instead of arriving pre-formed. A picked chord into 42% reverb sounds cluttered; a swelled one sounds like a pad a keys player would envy. If the technique is new, [volume swells 101](/blog/volume-swell-technique) breaks down the timing, though what teaches it is reps.
+- **HX Stomp:** three snapshots. Pad (intro, verses, tag), Chorus (choruses and bridges, with Kinky Boost added by its footswitch for the bridges), Lead (interlude and vamp). Drop the Teemah and set the Kinky Boost hot enough to carry the interlude alone.
+- **Quad Cortex:** an AC30 capture or model set barely clean, a low-gain drive in front, a filtered analog-style delay and a plate. Put the delay's note value under scene control so the bridge and closing choruses can switch to eighths.
+- **Pedalboard:** volume pedal, a light drive, a delay with a subdivision switch and a reverb. Tap or MIDI-sync the delay to 63, flip the subdivision from dotted eighth to eighth for the bridge, and back for the interlude. If your delay has no subdivision switch, leave it on dotted eighth and turn the mix down for the strummed sections instead.
 
-## On an HX Stomp
+## Before Rehearsal
 
-Collapse to six blocks: Volume Pedal · Deluxe Comp · Kinky Boost · A30 Fawn Brt (with the Greenback cab) · Adriatic Delay · Plateaux, across three snapshots: Pad, Clean, Lead. You lose the two-stage drive lift, so set the single drive hot enough to carry the final chorus on its own, and let the volume pedal handle the in-between dynamics.
+Check which version your team is learning. Bethel's has an interlude after the bridge; CeCe Winans' has a breakdown in the same spot, which usually means the band drops out rather than builds. If yours is the breakdown version, hold snapshot 4 for the vamp and use snapshot 1 for the breakdown.
 
-If you want this layout as part of a whole-service preset rather than a per-song patch, the [four-snapshot Sunday morning system](/blog/helix-worship-snapshots-sunday-morning) is the same architecture generalized. This song lives almost entirely in its Pad and Lead snapshots.
-
----
+If you want this layout inside a whole-service preset instead of a per-song patch, the [four-snapshot Sunday layout](/blog/helix-worship-snapshots-sunday-morning) is the same idea generalized, and the [worship Helix hub](/blog/worship-guitar-tone-helix) lists the tempo and delay for every song in the series.
 
 <SaveThisTone
   title="Play Goodness of God with the Worship Set Pack"

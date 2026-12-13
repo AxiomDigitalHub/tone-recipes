@@ -1,0 +1,163 @@
+---
+title: Switching a Real Amp's Channels From Helix Snapshots
+seo_title: 'Helix Ext Amp Channel Switching With Snapshots: Setup Guide'
+description: >-
+  How Helix's Ext Amp jack switches a tube amp's channels from snapshots: tip
+  and ring, Instant vs footswitch commands, which Line 6 units have the jack,
+  and what HX Stomp users do instead.
+date: '2026-12-11'
+author_slug: sean-nakamura
+category: modeler-masterclass
+tags:
+  - helix
+  - hx-stomp
+  - hx-effects
+  - helix-stadium
+  - snapshots
+  - command-center
+  - 4-cable-method
+  - amp-switching
+image: /images/blog/helix-ext-amp-channel-switching-snapshots-command-center.jpg
+image_alt: >-
+  A black floor unit with three footswitches cabled to a small black combo amp on a white desk, with a desk lamp, a mug, a plant and acoustic foam on the wall behind
+takeaways:
+  - >-
+    Helix Floor's EXT AMP 1/2 jack is one TRS output with two switching
+    circuits, tip-to-sleeve and ring-to-sleeve, set from a Command Center Ext
+    Amp command.
+  - >-
+    Snapshots recall the dim or lit state of Ext Amp footswitch commands, and
+    Ext Amp Instant commands are sent automatically when a snapshot is recalled,
+    so an amp channel can change with the snapshot without using a footswitch.
+  - >-
+    The HX Stomp 3.80 manual has no Ext Amp option at all; its EXP/FS jack is an
+    input. HX Stomp users switch amp channels over MIDI, with a MIDI-capable amp
+    or a MIDI switcher.
+  - >-
+    Helix LT has one shared EXP 2/EXT AMP jack, chosen in Global Settings, so
+    using it for amp switching costs the second expression pedal input.
+  - >-
+    Line 6 warns that EXT AMP must connect only to amps with short-to-sleeve
+    footswitch inputs; anything else risks damaging the amp and the Helix.
+faq:
+  - q: Can the Helix switch my amp's channels with snapshots?
+    a: >-
+      Yes, if the amp has a short-to-sleeve footswitch jack. Put an Ext Amp
+      command on an Instant slot or a footswitch in Command Center. Instant Ext
+      Amp messages are sent when a snapshot is recalled, and snapshots store the
+      dim or lit state of footswitch Ext Amp commands.
+  - q: What do tip and ring do on the Helix EXT AMP jack?
+    a: >-
+      They are two separate switches. Select 1 shorts tip to sleeve, Select 2
+      shorts ring to sleeve, and you can choose both. On a two-function amp
+      jack, that usually means channel on one conductor and a second function,
+      such as reverb or a boost, on the other; check your amp's manual for which
+      is which.
+  - q: Does the HX Stomp have an Ext Amp output?
+    a: >-
+      No. The HX Stomp and HX Stomp XL 3.80 manuals offer no Ext Amp command;
+      their EXP/FS jacks are inputs. To switch amp channels from an HX Stomp,
+      send MIDI to a MIDI-capable amp or to a MIDI-controlled switcher.
+  - q: Do I need a TRS cable for Helix amp switching?
+    a: >-
+      Use a TRS cable for dual operation, tip and ring both. A mono cable only
+      carries the tip circuit, which is enough for an amp with a single
+      channel-switch function.
+  - q: Will Ext Amp switching work with any amp?
+    a: >-
+      No. Line 6 says it has been tested with many amps but does not guarantee
+      compatibility, and it must only be used with short-to-sleeve footswitch
+      inputs. Amps whose footswitch jack carries two functions on one conductor,
+      or that need a momentary pulse, may not switch as expected.
+---
+
+If your rig still includes a real amp and the Helix sits in front of it (or around it, in the [4-cable method](/blog/where-to-put-noise-gate-4-cable-method)), the obvious next step is to let a snapshot change the amp's channel at the same time as it changes your effects. The Helix can do that with no MIDI at all: a TRS cable from the EXT AMP jack into the amp's footswitch input, and a Command Center command that snapshots recall. The details are in four places in the manual, and one of them changes depending on which Line 6 unit you own.
+
+## Which Line 6 Units Can Switch an Amp Directly
+
+From the 3.80 owner's manuals (the current hardware firmware as of December 2026) and the Helix Stadium online manual:
+
+| Unit | Amp-switching output | Notes |
+|---|---|---|
+| **Helix Floor** | EXT AMP 1/2, dedicated TRS jack | "1=tip, 2=ring"; separate CV/Expression Out jack |
+| **Helix Rack** | EXT AMP 1/2 | Listed alongside CV/Expression Out |
+| **Helix LT** | EXP PEDAL 2/EXT AMP, shared | Chosen in Global Settings > Preferences; using it costs EXP 2 |
+| **HX Effects** | Two PEDAL/EXT AMP jacks | Each is an expression input or a dual amp control output |
+| **HX Stomp / HX Stomp XL** | None | EXP/FS jacks are inputs only; use MIDI |
+| **Helix Stadium** | Control A/B (C/D on XL), set to Ext Amp | Set in Global Settings > Switches/Pedals; Select is Tip, Ring or both |
+
+I expected the HX Stomp to manage this through its EXP/FS jack, which is a TRS jack sitting right there on the back panel. The HX Stomp 3.80 manual doesn't contain the phrase "Ext Amp" anywhere. That jack can be an expression input or extra footswitch inputs, and that's it. The XL's manual mentions Ext Amp once, in the snapshot section, in a sentence that reads as carried over from the Helix manual; its Command Center offers no Ext Amp command. On a Stomp, amp switching means MIDI.
+
+## Step 1: Check the Amp's Footswitch Jack
+
+Line 6's warning is direct: connect EXT AMP only to amps with **"short-to-sleeve" footswitch inputs**, because any other kind of input "could cause permanent damage" to the amp and the Helix. If the amp's manual doesn't say, Line 6 tells you to contact the manufacturer. It also says switching has been tested with many amps but isn't guaranteed, and that the amp's jack circuitry may stop it working as expected.
+
+Three examples from manufacturer manuals show the range:
+
+| Amp | Footswitch jack | What that means for Helix |
+|---|---|---|
+| **Boss Katana Mk II** | TRS: tip switches CH1/CH2, ring switches Bank A/B; latch-type footswitches only | Two circuits map cleanly to Select 1 and 2. Leave Type on Latching; Boss says momentary footswitches can't be used. |
+| **Fender Hot Rod Deluxe** (original Rev A manual) | One jack selects Normal/Drive and "More Drive"; the manual says any good patch cord works | Two functions over an ordinary patch cord suggests they don't sit on separate tip and ring conductors. Don't assume Select 1 and 2 map to the two functions; ask Fender before connecting. |
+| **Marshall DSL40CR** | Supplied 2-way footswitch for channel and FX loop | The manual doesn't say which function is on tip and which on ring. Test one at a time, at low volume. |
+
+## Step 2: Choose Instant or Footswitch
+
+The Ext Amp command can live in two places in Command Center, and they behave differently.
+
+| | Instant command (Instant 1–6) | Footswitch command |
+|---|---|---|
+| Takes a footswitch | No | Yes |
+| On preset load | Makes the connection set by Select | Connects if the switch was saved lit; no connection if dim |
+| On snapshot recall | Sent automatically | Switch recalls its saved dim or lit state |
+| Select options | 1 (tip), 2 (ring), both, or None | 1, 2 or both |
+| Type | — | Latching (default) or Momentary |
+
+For channel switching from snapshots, the **Instant** command is the cleaner design. The manual's own tip suggests it for anyone who doesn't want to "waste a stomp footswitch" on amp channels, and the "None" option means each snapshot can make a different connection, or none. The footswitch version is the one to use when you also want to change the channel by hand without changing snapshot.
+
+## Step 3: Build It Per Snapshot
+
+For a two-channel amp with reverb on the second conductor:
+
+1. Connect a TRS cable from EXT AMP 1/2 (Floor) to the amp's footswitch jack. On an LT, first set the shared jack to amp control in Global Settings > Preferences.
+2. Open Command Center, choose Instant 1, set the command to Ext Amp.
+3. In snapshot 1 (Clean), set Select to **None**: no short, so the amp sits on its default channel.
+4. In snapshot 2 (Drive), set Select to **1**: tip shorted, channel switched.
+5. In snapshot 3 (Drive + reverb), set Select to **both**.
+6. Save. Then change snapshots and watch the amp, not the Helix.
+
+Which state of a channel is "default" depends on the amp; on some, a short selects the clean channel instead. Swap your snapshot assignments to match.
+
+## Snapshot Edits Apply to Commands Too
+
+Global Settings > Preferences > Snapshot Edits covers Command Center changes along with block bypass, parameter values and tempo. With the default, **Recall**, pressing an Ext Amp footswitch by hand during a song changes what that snapshot recalls next time. Set it to **Discard** if you want each snapshot to come back the way you saved it. Our [footswitch min/max guide](/blog/helix-footswitch-min-max-two-parameters-one-switch) covers the same setting for parameter changes.
+
+The Helix's Snapshot Bypass option (the "Snapshot Block Bypass" setting under ACTION) applies to processing blocks. The manual describes no equivalent opt-out for Command Center messages, so on Helix Floor, LT and Rack, an Ext Amp message follows the snapshot.
+
+## Helix Stadium Turns It Around
+
+Stadium's Command Center works the other way by default. Its online manual says snapshot control of command parameters is **disabled by default**; you turn it on per parameter (press and turn the knob, or use the Snapshot Ctrl toggle). Stadium has Instant 1–16, each with a State (open or close) and a Wait setting, and the Control jacks have to be set to Ext Amp in Global Settings > Switches/Pedals first.
+
+So a preset that switched amp channels per snapshot on a Helix Floor needs those parameters turned on for snapshot control before it does the same on a Stadium. If the amp stops changing channel after a move to Stadium, check that setting first.
+
+## Without the Jack: MIDI
+
+For an HX Stomp, a Quad Cortex, or a Helix driving a MIDI-capable amp:
+
+- **CC Toggle** on a footswitch sends one CC value when dim and another when lit, and snapshots recall the dim or lit state.
+- **Instant MIDI CC** or **Bank/Prog** messages are sent on snapshot recall.
+- Instant commands have a **Wait Time** of up to 1000 ms for older MIDI gear that needs a gap between messages.
+- If the amp has no MIDI, a MIDI-controlled switcher turns those messages into short-to-sleeve contacts.
+
+We found no amp-switching output documented for the Quad Cortex. Users on Neural DSP's forum describe MIDI, sometimes through a MIDI-to-switch converter, as the way to change amp channels from scenes; we didn't confirm that against the QC manual.
+
+## Hum With the 4-Cable Method
+
+The switching cable adds one more ground connection between the Helix and the amp, on top of the four audio cables. Line 6 forum users report hum getting worse once the amp-switching cable goes in. One reported that an isolation transformer on the switching line stopped the Helix from switching the amp at all, which makes sense: the switch works by shorting tip or ring to sleeve, so it needs that connection. Sleeve-lifted adapters circulate on forums; Line 6 doesn't document them, and we wouldn't start there. Sort out the audio-path grounding of the 4-cable rig first (our [4-cable method gate guide](/blog/where-to-put-noise-gate-4-cable-method) covers the routing), then add the switching cable and listen for what changes.
+
+## Checklist Before You Rely On It
+
+1. Confirm short-to-sleeve inputs in the amp's manual or with its maker.
+2. Test Select 1, 2 and both one at a time, with the amp at low volume.
+3. Decide whether a short means clean or drive on your amp, and set each snapshot's Select to match.
+4. Set Snapshot Edits to Discard if you don't want hand changes stored.
+5. Load the preset fresh and step through every snapshot in order, then out of order; the amp channel should follow each one.
