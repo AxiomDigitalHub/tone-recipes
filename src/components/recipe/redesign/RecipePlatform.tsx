@@ -13,7 +13,7 @@ export type PlatformOption = { id: Platform; short: string; name: string };
  * doing so opts /recipe/[slug] into per-request rendering, which discards
  * its ISR config and puts a Supabase call on the hot path. The server
  * renders the default platform, which is what crawlers read, and this
- * swaps platforms in the browser. `?platform=` deep links are read from
+ * swaps platforms in the browser. `#platform=` deep links are read from
  * window.location in an effect, not via useSearchParams(), which would pull
  * the chain out of the server HTML.
  */
@@ -45,13 +45,23 @@ export function RecipePlatformProvider({
 
   useEffect(() => {
     const sync = () => {
-      const param = new URLSearchParams(window.location.search).get("platform");
+      // Deep links use the fragment (/recipe/x#platform=katana). Crawlers
+      // drop fragments, so internal links land on the canonical URL instead
+      // of minting one duplicate per platform. ?platform= is still read so
+      // links already shared keep working.
+      const param =
+        new URLSearchParams(window.location.hash.slice(1)).get("platform") ??
+        new URLSearchParams(window.location.search).get("platform");
       const match = platforms.find((p) => p.id === param)?.id;
       setPlatform(match ?? defaultPlatform);
     };
     sync();
     window.addEventListener("popstate", sync);
-    return () => window.removeEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("hashchange", sync);
+    };
   }, [platforms, defaultPlatform]);
 
   const select = useCallback(
@@ -59,8 +69,8 @@ export function RecipePlatformProvider({
       setPlatform(next);
       // Keep the URL shareable without a server round-trip.
       const url = new URL(window.location.href);
-      if (next === defaultPlatform) url.searchParams.delete("platform");
-      else url.searchParams.set("platform", next);
+      url.searchParams.delete("platform");
+      url.hash = next === defaultPlatform ? "" : `platform=${next}`;
       window.history.replaceState(null, "", url.toString());
     },
     [defaultPlatform],

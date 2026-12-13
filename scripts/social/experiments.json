@@ -1,12 +1,14 @@
 {
-  "_note": "Test queue for the social routine. One test runs at a time; every other variable uses its current winner. The Monday digest scores each test and picks a winner. Research behind the order: docs/social-strategy/BEST_PRACTICES_2026-11.md. The routine never edits this file; Daniel does.",
+  "_note": "Test queue for the social routine. One test runs at a time; every other variable uses its current winner. The daily run (run.ts daily) scores the running test; it is not called before runDays and ends with no winner at maxRunDays. Research behind the order: docs/social-strategy/BEST_PRACTICES_2026-11.md. The routine never edits this file; when the queue runs out it adds its own researched tests with run.ts propose (kept in the state file).",
   "rules": {
     "minPostsPerArm": 6,
     "maxPostsPerArm": 12,
     "minReachPerArm": 300,
     "matureDays": 7,
     "minLift": 0.2,
-    "maxP": 0.1
+    "maxP": 0.1,
+    "runDays": 7,
+    "maxRunDays": 21
   },
   "defaults": {
     "cta": "format",

@@ -5,12 +5,13 @@ export type BrowseFacets = {
   genre?: string;
   platform?: string;
   artist?: string;
+  tag?: string;
 };
 
 /**
  * Canonical URL and robots rule for a /browse view (SEO fix 5).
  *
- * - Canonical keeps era/genre/platform/artist in a fixed order, drops
+ * - Canonical keeps era/genre/platform/artist/tag in a fixed order, drops
  *   ?sort, and adds ?page only past page 1.
  * - A platform-only view whose platform covers every recipe lists the same
  *   recipes as /browse, so it canonicals to /browse. If that platform ever
@@ -28,8 +29,9 @@ export function browseIndexing(
   if (sp.genre) canon.set("genre", sp.genre);
   if (sp.platform) canon.set("platform", sp.platform);
   if (sp.artist) canon.set("artist", sp.artist);
+  if (sp.tag) canon.set("tag", sp.tag);
 
-  const facetCount = [sp.era, sp.genre, sp.platform, sp.artist].filter(Boolean).length;
+  const facetCount = [sp.era, sp.genre, sp.platform, sp.artist, sp.tag].filter(Boolean).length;
   const platformCoversAll =
     facetCount === 1 &&
     !!sp.platform &&

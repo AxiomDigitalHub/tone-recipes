@@ -1,0 +1,152 @@
+---
+title: >-
+  Fixing a Mic-Only Cab IR After the Fact: Reference IRs and Power-Amp
+  Correction
+seo_title: 'Reference IRs: Remove Power-Amp Color From a Cab IR'
+description: >-
+  A cab IR captured through a tube amp carries that amp's response. How a
+  reference IR removes it afterward, in Cab-Lab 4 or free in REW, and its
+  limits.
+date: '2026-12-04'
+author_slug: dev-okonkwo
+category: modeler-masterclass
+tags:
+  - impulse-response
+  - ir-capture
+  - cab-lab
+  - room-eq-wizard
+  - power-amp
+  - speaker-impedance
+  - helix
+  - quad-cortex
+image: /images/blog/reference-ir-cab-lab-power-amp-correction-after-capture.jpg
+image_alt: >-
+  A black guitar combo amp on a desk with a studio microphone in front of the
+  speaker, a small metal DI box cabled between them, and a laptop showing a
+  smooth frequency curve
+takeaways:
+  - >-
+    A reference IR is a measurement of the power amp alone, taken at its speaker
+    terminals with a speaker-level DI. Dividing a mic-only cab IR by it removes
+    the amp's frequency response from the cab IR after the capture is done.
+  - >-
+    Cab-Lab 4's Ref IR Batch tool does this to a whole folder of IRs. Its manual
+    names the Rupert Neve Designs RNDI as a DI for making reference IRs but does
+    not describe the processing or offer settings.
+  - >-
+    REW does the same thing free: import the old IR, measure the reference,
+    divide one by the other with Trace Arithmetic and export the result as a
+    WAV. Its regularisation and frequency-span options stop the division from
+    boosting noise where the amp had no output.
+  - >-
+    The reference has to come from the same amp, settings, speaker cable and
+    speaker as the original capture. Fractal measured a 2 to 3 dB mid scoop from
+    a 30-foot speaker cable alone and corrected it with a reference IR.
+  - >-
+    Don't use a speaker-emulated DI such as the Radial JDX for the reference.
+    Fractal's Axe-Fx III manual asks for a speaker-level DI with no cabinet
+    emulation.
+faq:
+  - q: What is a reference IR in Cab-Lab?
+    a: >-
+      An impulse response of just the power amp, captured at its speaker output
+      through a speaker-level-to-line-level DI. Cab-Lab 4's manual says a
+      reference IR "can be used to remove the coloration of a power amp used to
+      capture other IRs," and its Ref IR Batch tool applies one to every IR in a
+      folder.
+  - q: Can I remove the power amp from an IR I already captured?
+    a: >-
+      Yes, if you still have the same amp, settings, speaker cable and speaker.
+      Capture a reference IR from the amp's speaker terminals with the speaker
+      connected, then apply it in Cab-Lab's Ref IR Batch or divide the old IR by
+      it in REW. Without the original setup there is nothing exact to divide by,
+      and an EQ estimate is the best you can do.
+  - q: Do I need Cab-Lab to apply a reference IR?
+    a: >-
+      No. REW's Trace Arithmetic can divide one measurement by another, and if
+      both have impulse responses the result has one too, which REW can export
+      as a WAV file. REW is free and runs on Windows, macOS and Linux.
+  - q: Do IRs captured through a solid-state amp need a reference IR?
+    a: >-
+      They benefit from one. Fractal wrote in 2014 that "even so-called flat
+      power amps aren't all that flat" around the speaker's resonance and at
+      high frequencies. Commercial IR makers often capture through a neutral or
+      flat solid-state amp to keep that error small.
+  - q: Which DI should I use to capture a reference IR?
+    a: >-
+      A passive or active DI made for speaker-level signals with no cabinet
+      emulation, wired so the real speaker stays connected. Cab-Lab 4's manual
+      names the Rupert Neve Designs RNDI, and Fractal's Axe-Fx III manual names
+      its X-Load LB-2. The Radial JDX applies speaker emulation, so it is the
+      wrong tool for this.
+  - q: Why does a reference-corrected IR sound thinner in the low end?
+    a: >-
+      A tube amp's output rises at the speaker's resonance, and that bump was in
+      the old IR. Once it is divided out, the low end the amp model adds is the
+      only resonance left. Load the corrected IR after an amp model and judge it
+      there, not on its own.
+---
+
+A cab impulse response captured through a real amp is a picture of two things at once. There's the speaker, the cabinet, the microphone and the room, which is what you wanted, and there's the amp that drove the speaker, which you didn't. If you captured a folder of IRs through your tube amp last year, that amp's response is in every one of them. A reference IR is a way to take it back out after the fact.
+
+| You have | What to do | Tool |
+|---|---|---|
+| Mic-only IRs, same amp and cab still set up | Capture a reference IR and divide it out | Cab-Lab 4 Ref IR Batch, or REW Trace Arithmetic |
+| Mic-only IRs, amp or cab gone | No exact fix; EQ by ear after an amp model | Any EQ |
+| About to capture new IRs | Capture with Mic + DI instead | Axe-Fx III, or REW loopback |
+| Commercial IRs | Often captured through a neutral amp; check the maker's notes | Usually nothing |
+
+## What a Reference IR Is
+
+A reference IR is a measurement of the power amp on its own. You run the same sweep through the same amp at the same settings, and instead of recording the mic, you record the voltage at the amp's speaker terminals with a speaker-level DI.
+
+The logic is the same as a Mic + DI capture, just split across time. The mic-only IR is everything from the interface output to the mic: amp, then speaker, cab, mic and room. The reference IR is the first part on its own. Divide the first by the second and the amp cancels, leaving the speaker's response to a voltage. [What a speaker-level DI removes](/blog/speaker-level-di-cab-ir-capture-factor-out-power-amp) walks through why that division also takes out the amp's reaction to the speaker's impedance.
+
+Fractal's Axe-Fx III manual describes this directly in a note on mic-only captures. IRs made that way "will include any tonal coloration imparted by the power amp," and "Cab-Lab can remove this effect using a separate 'Reference IR' of just the power amp," then adds, reasonably, that if you have the DI at capture time "you might as well use 'Mic + DI'". A reference IR is the fix for captures you've already made.
+
+## Why the Amp Leaves a Shape Behind
+
+A guitar speaker's impedance isn't flat. It peaks at the speaker's resonance in the low end and rises again toward the top. A tube power amp has a relatively high output impedance, so the voltage it delivers follows that curve: more voltage at the resonance, more at the top. Rod Elliott's notes on amplifier output impedance put tube amps at anywhere from about half to double the nominal speaker impedance, where most speakers are designed for an amp with "near zero" output impedance. Fractal's Blocks Guide describes the same thing from the modeling side: low negative feedback gives a response that "follows speaker impedance curve," with bass and treble resonance emphasized.
+
+So a mic-only IR captured through a tube amp has a bump at the speaker's resonance that isn't the speaker's own response. It's the amp leaning on that frequency. Load that IR after an amp model that simulates its own power amp and speaker interaction, and the bump arrives twice. The low end feels like it's standing in a doorway: present, but too big for the space it's in.
+
+I expected the reference IR to matter only for tube amps, since the usual advice is to capture through a flat solid-state amp and skip the problem. Fractal's own research says otherwise. In a 2014 forum post from its company account, Fractal wrote that "even so-called 'flat' power amps aren't all that flat and usually suffer from significant frequency response errors around the resonant frequency of the speaker and at the high frequencies." In another post that month, Fractal described a 30-foot speaker cable producing a 2 to 3 dB mid scoop, captured "a reference IR off the speaker," and corrected it to flat. The amp isn't the only thing between the interface and the speaker. The cable is too, and the reference catches both.
+
+## In Cab-Lab 4
+
+Cab-Lab 4 has a Tools menu item called Ref IR Batch. The manual's description is short: the utility "applies reference IR processing to all of the IRs in a specified directory," and a reference IR "can be used to remove the coloration of a power amp used to capture other IRs." It names the Rupert Neve Designs RNDI as a DI for making your own.
+
+That's all the manual says. It doesn't describe the processing, and it lists no options for smoothing, frequency limits or phase. If you want to see what the correction is doing at each frequency, or control where it stops, use REW for the job, or at least to check Cab-Lab's result.
+
+## In REW, Free
+
+Room EQ Wizard (REW) has no reference-IR feature by name, but its Trace Arithmetic does the division, and its help is explicit about what comes out: "If both the chosen traces have impulse responses, the result will also have an impulse response."
+
+1. **Import the old IR.** Load your mic-only IR into REW as a measurement. Call it A. Its sample rate has to match the reference, or be an integer multiple of it.
+2. **Rebuild the original chain.** Same amp, same channel and settings, same speaker cable, same cab. Put a speaker-level DI between the amp's speaker output and the cab, with the cab connected through the DI's thru jack. The mic isn't needed this time.
+3. **Measure the reference.** Sweep through the amp at the level you captured at, recording the DI's line output. Use the same timing reference you used for the original capture if REW had one, so the two measurements share a starting point. Call this B.
+4. **Divide A by B in Trace Arithmetic.**
+5. **Set regularisation and a frequency span.** REW's help describes a regularisation parameter "defined as a percentage of the average level of the divisor," zero by default; "at 25% (the maximum setting) no gain is allowed." You can also confine the division to a frequency span, outside which it "reverts to the numerator, blended over a 1 octave span." Start with the span at 60 Hz to 12 kHz and regularisation around 5 percent.
+6. **Export.** REW exports impulse responses as WAV at 16-, 24- or 32-bit PCM or 32-bit float, as the measured IR or a minimum-phase version. The [export length guide](/blog/capture-cab-ir-room-mic-export-length) has the per-device numbers: 2,048 samples at 48 kHz for Helix, 1,024 for Quad Cortex, up to 500 ms for a Strymon Iridium.
+
+Steps 5 and 6 need a word of explanation. Dividing by a signal boosts the result wherever that signal is small. Below the amp's low-frequency roll-off and above its top end, B is close to nothing, and dividing by close to nothing turns hiss into a shelf of fake response. Regularisation and the frequency span are how you tell REW to leave those regions alone.
+
+REW also warns that division results are "typically not causal," meaning energy can land before the main peak. Look at the exported impulse before you trim it, and if a small pre-ring sits in front of the peak, keep a few samples of lead-in rather than cutting right at the peak.
+
+## What Has to Match
+
+The division only cancels what's in both measurements. Anything that changed between the original capture and the reference stays in the result, as an error. The list of things that have to match is longer than it looks:
+
+- **The amp and its settings.** Tone stack, presence, master, channel. A tube amp's response into a speaker shifts as you turn it up.
+- **The speaker cable.** Fractal's 2 to 3 dB scoop came from the cable alone.
+- **The speaker.** The amp's response depends on the impedance it sees, so the reference has to be taken with the same speaker connected. Fractal's wiring for Mic + DI keeps the real speaker on the DI's thru jack, and its 2014 reference was taken "off the speaker." A reactive load box standing in for the speaker gives you the amp's response into a simulated impedance, which isn't the curve the original capture saw.
+- **The level.** Sweep at the same volume, or close to it.
+- **The DI.** Fractal's manual asks for a DI "specifically designed to work with speaker level signals" with no "on-board cabinet emulation." The Radial JDX, a common speaker-level DI, applies speaker emulation by design, so it would put a speaker curve into a measurement that's supposed to contain none.
+
+If the amp has been sold or the cab rebuilt, there's no exact reference to take. The best you can do then is load the IR after an amp model and use a low shelf or a broad cut near the speaker's resonance, somewhere in the 70 to 120 Hz range on most guitar speakers, by ear. That's an estimate, not a correction.
+
+## How You'll Know It Worked
+
+The corrected IR will usually sound thinner on its own, with a smaller low-end bump and less top. That's expected: you've taken away the amp's emphasis. Judge it after an amp model, in a mix if you can, because that's where the doubled resonance showed up in the first place. If the corrected IR suddenly sits next to the bass instead of on top of it, the correction did its job.
+
+If you're about to capture new IRs rather than fix old ones, skip all of this and record the DI alongside the mic in one pass. Commercial libraries mostly take the other route: OwnHammer's documentation for one of its libraries says its captures "were driven by a neutral/reference power amplifier," and IR maker Colin Cartmell told Sound On Sound that he uses "a flat-response solid-state amplifier." For the hardware side of loads and DIs, see [reactive load box vs. attenuator](/blog/reactive-load-box-vs-attenuator), and for how IRs fit into a modeler chain generally, the [impulse response guide](/blog/impulse-response-ir-guide).

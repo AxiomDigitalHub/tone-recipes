@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { isAdminRequest } from "@/lib/auth/request-user";
+import { rankRecipeViews, type RecipeViewRow } from "@/lib/recipe-views";
 
 /**
  * GET /api/admin/growth
@@ -197,6 +198,33 @@ export async function GET(req: NextRequest) {
     downloads = null;
   }
 
+  // ── recipe page views (first-party, last 30d) ───────────────────────
+  // Daily per-recipe counts written by POST /api/recipe-views. Counting
+  // started the day migration 030 shipped, so early windows are partial.
+  let views: unknown = null;
+  try {
+    const sinceDay = new Date(thirtyDaysAgo).toISOString().slice(0, 10);
+    const weekDay = new Date(sevenDaysAgo).toISOString().slice(0, 10);
+    const { data, error } = await sb
+      .from("recipe_views")
+      .select("recipe_slug, day, views")
+      .gte("day", sinceDay)
+      .limit(20000);
+    if (error) throw error;
+    const rows = (data ?? []) as (RecipeViewRow & { day: string })[];
+    views = {
+      total30d: rows.reduce((n, r) => n + (r.views ?? 0), 0),
+      total7d: rows
+        .filter((r) => r.day > weekDay)
+        .reduce((n, r) => n + (r.views ?? 0), 0),
+      since: rows.length > 0 ? rows.map((r) => r.day).sort()[0] : null,
+      top: rankRecipeViews(rows, 40),
+    };
+  } catch (err) {
+    console.error("[growth] recipe_views read failed:", err);
+    views = null;
+  }
+
   // ── set packs (purchases + interest) ────────────────────────────────
   let set_packs: unknown = null;
   try {
@@ -293,6 +321,7 @@ export async function GET(req: NextRequest) {
     paid,
     newsletter,
     downloads,
+    views,
     set_packs,
     funnel,
   });

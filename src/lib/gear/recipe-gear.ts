@@ -119,13 +119,32 @@ export function controlDisplay(v: number, r?: Range): string {
   return unit === "%" ? `${num}%` : `${num} ${unit}`;
 }
 
+/**
+ * A noise gate's Decay is a short release time. Recipes store it two ways:
+ * seconds (0.3) or milliseconds (20). The registry's reverb unit ("s")
+ * printed the second kind as "20 s". Helix gates run 10 ms to 1 s.
+ */
+export function isGateBlock(b: PreviewBlockData): boolean {
+  const own = `${b.name} ${b.category ?? ""}`.toLowerCase();
+  return /gate|suppress/.test(own) && !/verb/.test(own);
+}
+
+export function gateDecayMs(v: number): number {
+  return v > 1 ? v : v * 1000;
+}
+
 /** Every numeric setting on a block, as dials in stored order. */
 export function dialsFor(block: PreviewBlockData): DialSpec[] {
+  const gate = isGateBlock(block);
   return block.controls
     .filter((key) => Number.isFinite(block.values[key]))
     .map((key) => {
       const v = block.values[key];
       const r = block.ranges?.[key];
+      if (gate && /^decay$/i.test(key)) {
+        const ms = gateDecayMs(v);
+        return { key, label: controlLabel(key), display: `${trim(ms, 0)} ms`, frac: clamp01(ms / 1000) };
+      }
       return { key, label: controlLabel(key), display: controlDisplay(v, r), frac: fracOf(key, v, r) };
     });
 }

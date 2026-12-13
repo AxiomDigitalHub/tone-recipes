@@ -6,6 +6,8 @@
  *   npx tsx scripts/social/run.ts render --week [--render-only]
  *   npx tsx scripts/social/run.ts publish --week [--dry-run] [--validate [--validate-media <url>]] [--live]
  *   npx tsx scripts/social/run.ts metrics | digest | status | reconcile | experiments
+ *   npx tsx scripts/social/run.ts daily [--no-pull]     (pull numbers, review the running test, write the log)
+ *   npx tsx scripts/social/run.ts propose --file <test.json>   (add a researched test when the queue is empty)
  *   (plan --no-experiments plans without the running test)
  *
  * SAFE BY DEFAULT: nothing is written to Zernio without --live, and --live still
@@ -27,7 +29,7 @@ import { loadSlot, publishSlot, reconcile, slotDirs } from "./publish";
 import { composeCaption, composePin, composeSlides } from "./render/compose";
 import { CAROUSEL, contactSheet, launch, PIN, renderSpecs } from "./render/render";
 import { addDays, mondayOnOrAfter, planWeek } from "./scheduler";
-import { activeTest, baseVariants, CAPTION_MAX_WORDS, loadExperiments, loadExperimentState, reviewExperiments } from "./experiments";
+import { activeTest, appendDailyLog, baseVariants, CAPTION_MAX_WORDS, EXPERIMENTS_STATE_FILE, loadExperiments, loadExperimentState, recentPostLines, reviewExperiments, validateProposal, type Test } from "./experiments";
 import { readMetrics } from "./metrics";
 import type { Copy, Critic, FactSheet, GateReport, SlotPlan } from "./types";
 
@@ -259,6 +261,46 @@ async function main() {
       } finally {
         fs.rmSync(tmp, { force: true });
       }
+      return;
+    }
+    case "daily": {
+      // Every day: pull numbers, score the running test (decides and moves on
+      // when it can), and log it. Writes only runtime state, never config.
+      const cfg = loadConfig();
+      const today = opt("date") ?? todayIn(cfg.timezone);
+      const lines: string[] = [];
+      if (flag("no-pull")) lines.push("Numbers not pulled (--no-pull).");
+      else if (!process.env.ZERNIO_API_KEY) lines.push("Numbers not pulled: ZERNIO_API_KEY is not set.");
+      else {
+        try {
+          const r = await pullMetrics();
+          lines.push(`Pulled ${r.rows.length} post rows from Zernio${r.note ? ` (${r.note})` : ""}.`);
+        } catch (e) {
+          lines.push(`Pulling numbers failed: ${e instanceof Error ? e.message : e}`);
+        }
+      }
+      const metrics = readMetrics();
+      lines.push(...recentPostLines(today, metrics));
+      lines.push(...reviewExperiments(today, readLedger(), metrics));
+      appendDailyLog(today, lines);
+      lines.forEach((l) => console.log("  " + l));
+      return;
+    }
+    case "propose": {
+      const file = opt("file");
+      if (!file) throw new Error("--file is required");
+      const t = readJson<Test>(file);
+      const cfg = loadExperiments();
+      const state = loadExperimentState();
+      const errs = validateProposal(t, cfg, state);
+      if (errs.length) {
+        errs.forEach((e) => console.error("  " + e));
+        process.exitCode = 1;
+        return;
+      }
+      state.proposed = [...(state.proposed ?? []), { ...t, proposedAt: todayIn(loadConfig().timezone) }];
+      writeJson(EXPERIMENTS_STATE_FILE, state);
+      console.log(`  queued ${t.id} (${t.variable}: ${t.arms.A} vs ${t.arms.B}).`);
       return;
     }
     case "metrics": {

@@ -1,8 +1,8 @@
 # Recipe Audit Report
 
-**Date:** 2026-11-29
-**Recipes:** 275
-**Clean (no errors, no warns):** 275
+**Date:** 2026-12-09
+**Recipes:** 285
+**Clean (no errors, no warns):** 285
 **Warn-only:** 0
 **With errors:** 0
 
@@ -16,8 +16,8 @@
 
 | Rule | Severity | Recipes failing | Description |
 | --- | --- | --- | --- |
-| `settings-outside-unverified-range` | info | 275 / 275 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
-| `katana-kemper-multidrive-default-off` | info | 31 / 275 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
+| `settings-outside-unverified-range` | info | 285 / 285 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
+| `katana-kemper-multidrive-default-off` | info | 31 / 285 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
 
 ---
 
@@ -152,6 +152,12 @@ Passes every rule.
 ### `brian-may-bohemian-rhapsody` — ✓ clean
 
 *Brian May's Bohemian Rhapsody Guitar Tone*
+
+Passes every rule.
+
+### `buchanan-sweet-dreams-lead` — ✓ clean
+
+*Roy Buchanan's Sweet Dreams Lead Tone*
 
 Passes every rule.
 
@@ -305,6 +311,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `corgan-mayonaise-guitar` — ✓ clean
+
+*Smashing Pumpkins' Mayonaise Guitar Tone*
+
+Passes every rule.
+
 ### `cronise-freya-riff` — ✓ clean
 
 *Freya Doom Riff*
@@ -326,6 +338,12 @@ Passes every rule.
 ### `cuomo-buddy-holly-riff` — ✓ clean
 
 *Weezer's Buddy Holly Crunch Riff Tone*
+
+Passes every rule.
+
+### `cuomo-say-it-aint-so-chorus` — ✓ clean
+
+*Weezer's Say It Ain't So Chorus Tone*
 
 Passes every rule.
 
@@ -359,6 +377,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `delonge-whats-my-age-again-riff` — ✓ clean
+
+*Tom DeLonge's What's My Age Again? Riff Tone*
+
+Passes every rule.
+
 ### `delson-crawling-clean-to-heavy` — ✓ clean
 
 *Brad Delson's Crawling Clean-to-Heavy Dynamic Tone*
@@ -380,6 +404,12 @@ Passes every rule.
 ### `delson-papercut-rhythm` — ✓ clean
 
 *Papercut Rhythm Tone*
+
+Passes every rule.
+
+### `demartini-round-and-round-solo` — ✓ clean
+
+*Warren DeMartini's Round and Round Solo Tone*
 
 Passes every rule.
 
@@ -512,6 +542,12 @@ Passes every rule.
 ### `gallagher-wonderwall-jangly-rhythm` — ✓ clean
 
 *Noel Gallagher's Wonderwall Jangly Rhythm Tone*
+
+Passes every rule.
+
+### `garcia-china-cat-sunflower-lead` — ✓ clean
+
+*Jerry Garcia's China Cat Sunflower Lead Tone (Europe '72)*
 
 Passes every rule.
 
@@ -1139,6 +1175,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `moore-still-got-the-blues-lead` — ✓ clean
+
+*Gary Moore's Still Got the Blues Lead Tone*
+
+Passes every rule.
+
 ### `moore-way-maker` — ✓ clean
 
 *Casey Moore's Way Maker Ambient Swell Tone*
@@ -1409,6 +1451,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `santiago-here-comes-your-man-riff` — ✓ clean
+
+*Joey Santiago's Here Comes Your Man Riff Tone*
+
+Passes every rule.
+
 ### `satriani-surfing-with-the-alien-lead` — ✓ clean
 
 *Satriani's Surfing with the Alien Lead Tone*
@@ -1466,6 +1514,12 @@ Passes every rule.
 ### `slash-welcome-to-jungle-aggressive-riff` — ✓ clean
 
 *Slash's Welcome to the Jungle Aggressive Riff Tone*
+
+Passes every rule.
+
+### `slayer-angel-of-death-rhythm` — ✓ clean
+
+*Slayer's Angel of Death Rhythm Tone*
 
 Passes every rule.
 
@@ -1568,6 +1622,12 @@ Passes every rule.
 ### `thayil-black-hole-sun-rotary-verse` — ✓ clean
 
 *Black Hole Sun's Watery Rotary Verse Tone*
+
+Passes every rule.
+
+### `thayil-outshined-riff` — ✓ clean
+
+*Soundgarden's Outshined Riff Tone*
 
 Passes every rule.
 
