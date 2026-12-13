@@ -84,7 +84,9 @@ faq:
       capture on a computer and import the WAV.
 ---
 
-A room-mic cab impulse response (IR) is the one kind of IR where the file you capture and the file your hardware can hold are furthest apart. The measurement runs for seconds. The slot in a Helix holds 42.7 milliseconds. So the question after the sweep finishes is which part of the capture you are going to keep, and Room EQ Wizard (REW) will not answer it for you. Its default export is built for room analysis, and loaded as-is it gives a modeler almost nothing.
+The sweep has finished and you have a room-mic capture of your cab that runs for seconds. The slot in a Helix holds 42.7 milliseconds. A room-mic cab impulse response (IR) is the one kind of IR where the file you capture and the file your hardware can hold are furthest apart.
+
+So the question is which part of the capture you keep, and Room EQ Wizard (REW) will not answer it for you. Its default export is built for room analysis. Loaded as-is, it gives a modeler almost nothing.
 
 Here is what to export for each device. The reasons follow.
 
@@ -99,19 +101,27 @@ Here is what to export for each device. The reasons follow.
 | Fractal Axe-Fx III | Built-in IR capture; FullRes up to 1.37 s in cab slots 3 and 4 | Use the unit's capture, or bring a WAV in through Cab-Lab 4 |
 | Convolution plugin in a DAW | Whatever you give it | The full windowed capture |
 
-Those figures come from each maker's own page or manual. Two notes on the table. The Quad Cortex manual does not state a required sample rate; 1,024 samples only comes to its stated 21 ms at 48 kHz, so that is the rate to use. And the Two Notes numbers are from the C.A.B. M and OPUS manuals; the C.A.B. M+ manual was not available to check, so confirm against yours.
+Those figures come from each maker's own page or manual.
+
+The Quad Cortex manual does not state a required sample rate. Its 1,024 samples only come to the stated 21 ms at 48 kHz, so that is the rate to use.
+
+The Two Notes numbers are from the C.A.B. M and OPUS manuals. The C.A.B. M+ manual was not available to check, so confirm against yours.
 
 ## The Default Export Puts the Peak One Second In
 
 I expected length to be the only decision here: capture long, then cut the end off to fit. The first problem is at the other end of the file.
 
-REW's help for its WAV export says that by default the peak of the exported response sits one second after the start. That is 48,000 samples of lead-in at 48 kHz. A Helix slot keeps 2,048 samples. Line 6 says an IR is shortened to that length and does not say from which end, but it hardly matters: a 2,048-sample window cannot hold both the start of that file and its peak.
+REW's help for its WAV export says that by default the peak of the exported response sits one second after the start. At 48 kHz that is 48,000 samples of lead-in. A Helix slot keeps 2,048 samples.
+
+Line 6 says an IR is shortened to that length and does not say from which end. It hardly matters. A 2,048-sample window cannot hold both the start of that file and its peak.
 
 Ticking the option to apply IR windows does not fix it by itself. With windows applied, REW starts the export at the first windowed sample, and its default left window is 125 ms wide. Now the peak is 6,000 samples in. Still outside the slot.
 
 The same file fails differently on a long-IR pedal. A default export runs well past 500 ms, and Strymon says Impulse Manager rejects files that miss its criteria. It does not trim them for you.
 
-REW has the two controls that solve this in the same export dialog: an option to place t=0 at a specific sample index, and an option to limit the export to a sample count. Those two numbers are the whole job.
+REW has the two controls that solve this, in the same export dialog. One places t=0 at a specific sample index. The other limits the export to a sample count.
+
+Those two numbers are the whole job.
 
 ## The Export Recipe
 
@@ -123,11 +133,13 @@ REW has the two controls that solve this in the same export dialog: an option to
 6. **Pick the bit depth the target asks for.** 24-bit PCM is accepted by everything in the table. Iridium accepts nothing else.
 7. **Check the file before loading it.** Open it in any audio editor. The spike should be within the first few dozen samples, and the file should end in silence.
 
-REW's default sweep is 256k samples, which its help says works well for most purposes. A longer sweep buys a lower noise floor; it does not change anything about the export.
+REW's default sweep is 256k samples, which its help says works well for most purposes. A longer sweep buys a lower noise floor. It does not change anything about the export.
 
 ## Flight Time Eats the Slot
 
-A room mic adds a second kind of lead-in, and this one is real: the time the sound takes to cross the room. If you measure with a loopback timing reference, REW removes the interface's delay and sets t=0 at the moment the signal left the computer. The direct sound then arrives late by the mic distance divided by the speed of sound.
+A room mic adds a second kind of lead-in, and this one is real: the time the sound takes to cross the room.
+
+If you measure with a loopback timing reference, REW removes the interface's delay and sets t=0 at the moment the signal left the computer. The direct sound then arrives late by the mic distance divided by the speed of sound.
 
 | Mic distance | Flight time | Samples at 48 kHz | Left in a 1,024 slot | Left in a 2,048 slot |
 |---|---|---|---|---|
@@ -139,22 +151,38 @@ A room mic adds a second kind of lead-in, and this one is real: the time the sou
 
 At 3 m, a Quad Cortex slot spends 41 percent of its length on silence. In a short slot, trim it: have REW set t=0 at the IR start, or place t=0 at the sample where the direct sound begins.
 
-The delay is not meaningless, though. If the room IR runs in a parallel path beside a close-mic IR, that 8.7 ms offset is part of what makes two mics sound like two distances. You can keep it without paying for it in samples. Trim the IR, then put a plain delay block set to 8.7 ms, with no feedback and 100 percent mix, on the room path. The delay block does the waiting and the slot holds only sound.
+The delay is not meaningless. If the room IR runs in a parallel path beside a close-mic IR, that 8.7 ms offset is part of what makes two mics sound like two distances.
 
-On a 500 ms device none of this is tight. 420 samples out of 24,000 is nothing... leave the flight time in the file if you like.
+You can keep it without paying for it in samples. Trim the IR, then put a plain delay block on the room path, set to 8.7 ms with no feedback and 100 percent mix. The delay block does the waiting and the slot holds only sound.
+
+On a 500 ms device none of this is tight. 420 samples out of 24,000 is nothing, so leave the flight time in the file if you like.
 
 ## What the Slot Actually Keeps
 
-The [long-IR post](/blog/long-ir-500ms-room-mic-capture-what-it-adds) has the arrival-time math. The short version: in an ordinary room the first floor, ceiling and wall reflections from a 3 m mic land inside about 21 ms, so even a short slot holds them once the flight time is trimmed. What a short slot cannot hold is the decay. Fractal's Blocks Guide puts a typical live room's reverb time at 500 to 700 ms, "well beyond the 20–40 ms afforded by typical IR processing."
+The [long-IR post](/blog/long-ir-500ms-room-mic-capture-what-it-adds) has the arrival-time math. The short version: in an ordinary room the first floor, ceiling and wall reflections from a 3 m mic land inside about 21 ms, so even a short slot holds them once the flight time is trimmed.
 
-So a room-mic capture in a Helix or Quad Cortex is a distance and early-reflection filter. Expect it to read as a mic pulled back, not as a room ringing. If the ring is what you captured the room for, the file belongs in an Iridium, an IR-200, a FullRes slot or a DAW. Two Notes sits between: its 200 ms mode holds a useful part of a small room's decay, at a cost the manual spells out as 44 slots at that length against 512 at 20 ms.
+What a short slot cannot hold is the decay. Fractal's Blocks Guide puts a typical live room's reverb time at 500 to 700 ms, "well beyond the 20–40 ms afforded by typical IR processing."
+
+So a room-mic capture in a Helix or Quad Cortex is a distance and early-reflection filter. Expect it to read as a mic pulled back. The room will not ring.
+
+If the ring is what you captured the room for, the file belongs in an Iridium, an IR-200, a FullRes slot or a DAW. Two Notes sits between. Its 200 ms mode holds a useful part of a small room's decay, at a cost the manual spells out: 44 slots at that length against 512 at 20 ms.
 
 ## The Amp in the Chain
 
-The sweep has to reach the speaker through a power amp, and that amp ends up in the IR. Fractal's Axe-Fx III manual is the clearest first-party statement on this. Its mic-only method "requires a flat, neutral, full-range power amp," typically a solid-state pro-audio amp and not a guitar amp, and it says IRs made that way include whatever coloration the power amp adds. Its second method records a speaker-level DI along with the mic and "factors out" the amp, so that a regular guitar amp can be used.
+The sweep has to reach the speaker through a power amp, and that amp ends up in the IR. Fractal's Axe-Fx III manual is the clearest first-party statement on this.
 
-With REW and one mic you are doing the mic-only method. A clean solid-state power amp is the honest choice. Keep the level moderate. An IR describes a linear system, and a speaker pushed into breakup during the sweep is not one.
+Its mic-only method "requires a flat, neutral, full-range power amp," typically a solid-state pro-audio amp and not a guitar amp, and it says IRs made that way include whatever coloration the power amp adds. Its second method records a speaker-level DI along with the mic and "factors out" the amp, so that a regular guitar amp can be used.
+
+With REW and one mic you are doing the mic-only method. A clean solid-state power amp is the honest choice.
+
+Keep the level moderate. An IR describes a linear system, and a speaker pushed into breakup during the sweep is not one.
 
 ## Before You Sweep
 
-Decide where the file is going first, because that sets the sample rate, the window and whether the room's decay is worth chasing at all. For a floor modeler, a mic 1 to 2 m back with the flight time trimmed gives the slot the most to work with. For a long-IR pedal or a DAW, put the mic where you would put it to record the room and keep everything. Either way, look at the exported file once before you load it. If the spike is not at the front, nothing after it will get through. The [IR guide](/blog/impulse-response-ir-guide) covers loading and blending, and the [REW walkthrough](/blog/rew-modeler-global-eq) covers the measurement setup this builds on.
+Decide where the file is going first. That sets the sample rate, the window, and whether the room's decay is worth chasing at all.
+
+For a floor modeler, a mic 1 to 2 m back with the flight time trimmed gives the slot the most to work with. For a long-IR pedal or a DAW, put the mic where you would put it to record the room and keep everything.
+
+Either way, look at the exported file before you load it. If the spike is not at the front, nothing after it will get through.
+
+The [IR guide](/blog/impulse-response-ir-guide) covers loading and blending, and the [REW walkthrough](/blog/rew-modeler-global-eq) covers the measurement setup this builds on.
