@@ -29,6 +29,15 @@ Added 2026-12-13. The posts were accurate and often hard to enjoy: correct numbe
 
 12. **Talk like a player, not a sound engineer.** Guitar players say "dotted eighth", "tap it in", "a touch of slapback", "roll the tone back", "about noon". They do not talk in milliseconds, hertz or decibels. Keep the prose in player language and put the exact figures (ms, Hz, dB, percentages) in the settings table or data line, where the reader who wants to type them in can find them. One figure in a sentence is fine when it is the point of the sentence. A paragraph of them reads like a spec sheet.
 
+13. **Use the jargon codex, and unpack by age.** `content/jargon-codex.json` (readable copy: `docs/JARGON_CODEX.md`) lists the insider words from the guitar forums, what each means, a ready-made clause to explain it, and how inside-baseball it is: tier 1 everyone knows, tier 2 a newer player may not, tier 3 forum-native. The writers do not all explain the same things, and that is the point:
+    - **The youngest (Dev, Sean, Viktor)** remember their reader may not know what "sag" is. They unpack every tier 2 and tier 3 term on first use, in one clause. Sean runs modeler terms bare and Viktor runs metal terms bare, because that is their reader's home turf. Sean and Dev always explain the old analog words.
+    - **The middle (Nathan, Margot, Jess)** run their home vocabulary bare (worship and Helix for Nathan, amp and pedal feel for Margot, pedals and gigging for Jess) and unpack the insider terms and anything from another crowd.
+    - **Elena** explains everything from tier 2 up, every time, with a comparison from outside music.
+    - **The oldest (Rick, Hank, Carl)** talk shop in the words they grew up with and do not stop for them. They explain the digital and online words, the way a visitor would. Carl mostly swaps the term for plain words.
+    - **Everyone** says which meaning they intend when a word changes by crowd (pad, patch, DI, breakdown, NOS; see the codex list).
+    - Unpack once, on first use, in the writer's own manner. Never a definition paragraph, never the same clause twice in a post.
+    - Check a draft with `npx tsx scripts/audit-jargon.ts content/blog/<slug>.mdx`. It lists the terms that writer owes the reader and the clause to use. It is a flag, not a gate: if the sentence already makes the meaning plain, leave it.
+
 What does not change: every setting is verified, nothing is invented to sound friendly, and no first-hand testing is claimed that did not happen. Readable is not the same as shallow. The test is whether a player who is not a gear nerd finishes the post and knows what to turn.
 
 ### The 80/20 Rule
