@@ -106,9 +106,6 @@ export default function HomePage() {
                   How it works
                 </Link>
               </div>
-              <p className="fk-body-sm">
-                The whole site is an open AI experiment. <Link href="/experiment">Watch it run</Link>.
-              </p>
             </div>
 
             {featured && showcase.length > 0 && (

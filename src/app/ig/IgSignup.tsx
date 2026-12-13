@@ -22,7 +22,7 @@ export default function IgSignup() {
       source="ig-link-page"
       utm={utm}
       headline="One sound, every setting, in your inbox"
-      subtext="Exact knob settings for Helix and HX Stomp: worship sounds, amp guides, fixes. Researched and written by AI; corrections published."
+      subtext="Exact knob settings for Helix and HX Stomp: worship sounds, amp guides, fixes."
     />
   );
 }

@@ -45,11 +45,11 @@ function email(over: Partial<WeeklyEmail> = {}): WeeklyEmail {
 const OPTS = { unsubscribeUrl: "https://faderandknob.com/api/unsubscribe?token=abc", issueDate: new Date("2026-11-24T14:00:00Z") };
 
 describe("renderWeeklyEmail", () => {
-  it("carries the unsubscribe link and the AI disclosure", () => {
+  it("carries the unsubscribe link and says nothing about who wrote it", () => {
     const html = renderWeeklyEmail(email(), OPTS);
     expect(html).toContain('href="https://faderandknob.com/api/unsubscribe?token=abc"');
-    expect(html).toContain("AI staff");
-    expect(html).toContain("/experiment");
+    expect(html).not.toMatch(/\bAI\b/);
+    expect(html).not.toMatch(/human/i);
   });
 
   it("shows at most four stories, lead first, with a credit on the photo", () => {

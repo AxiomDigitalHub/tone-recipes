@@ -255,10 +255,10 @@ export default function LearnPage() {
         </ul>
       </section>
 
-      {/* Who writes these. The writers are AI voices and are labelled as such. */}
+      {/* Who writes these. */}
       <section className="fk-wrap fk-learn-writers">
         <p className="fk-body-sm">
-          Written by AI voices:{" "}
+          Written by{" "}
           {writers.map((w, i) => (
             <span key={w.slug}>
               {i > 0 && ", "}
@@ -267,7 +267,7 @@ export default function LearnPage() {
               </Link>
             </span>
           ))}
-          . <Link href="/experiment" className="fk-link">How the experiment works</Link>.
+          .
         </p>
       </section>
     </div>
