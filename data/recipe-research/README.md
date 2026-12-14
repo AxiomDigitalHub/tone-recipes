@@ -69,6 +69,7 @@ The recording date is sacrosanct; the gear must match.
 | `brian-may-bohemian-rhapsody` | [brian-may-bohemian-rhapsody.md](brian-may-bohemian-rhapsody.md) | 2026-04-30 | Verified |
 | `dimebag-walk-groove-metal` | [dimebag-walk-groove-metal.md](dimebag-walk-groove-metal.md) | 2026-04-27 | Mostly Verified |
 | `evh-eruption-brown-sound` | [evh-eruption-brown-sound.md](evh-eruption-brown-sound.md) | 2026-04-27 | Mostly Verified |
+| `evh-humans-being-lead` | [evh-humans-being-lead.md](evh-humans-being-lead.md) | 2026-12-01 | Partially Verified |
 | `evh-panama-brown-sound` | [evh-panama-brown-sound.md](evh-panama-brown-sound.md) | 2026-04-30 | Verified |
 | `gilmour-comfortably-numb-solo` | [gilmour-comfortably-numb-solo.md](gilmour-comfortably-numb-solo.md) | 2026-04-27 | Mostly Verified |
 | `gilmour-shine-on-sustain` | [gilmour-shine-on-sustain.md](gilmour-shine-on-sustain.md) | 2026-04-30 | Mostly Verified |

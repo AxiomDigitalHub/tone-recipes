@@ -1,8 +1,8 @@
 # Recipe Audit Report
 
-**Date:** 2026-12-09
-**Recipes:** 285
-**Clean (no errors, no warns):** 285
+**Date:** 2026-12-13
+**Recipes:** 286
+**Clean (no errors, no warns):** 286
 **Warn-only:** 0
 **With errors:** 0
 
@@ -16,8 +16,8 @@
 
 | Rule | Severity | Recipes failing | Description |
 | --- | --- | --- | --- |
-| `settings-outside-unverified-range` | info | 285 / 285 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
-| `katana-kemper-multidrive-default-off` | info | 31 / 285 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
+| `settings-outside-unverified-range` | info | 286 / 286 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
+| `katana-kemper-multidrive-default-off` | info | 31 / 286 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
 
 ---
 
@@ -482,6 +482,12 @@ Passes every rule.
 ### `evh-eruption-brown-sound` — ✓ clean
 
 *Eddie Van Halen's Brown Sound (Eruption)*
+
+Passes every rule.
+
+### `evh-humans-being-lead` — ✓ clean
+
+*Van Halen's Humans Being Lead Guitar Tone*
 
 Passes every rule.
 

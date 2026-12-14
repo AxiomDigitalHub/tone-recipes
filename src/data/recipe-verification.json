@@ -2100,5 +2100,13 @@
     ],
     "droppedCount": 0,
     "substitutedCount": 9
+  },
+  "evh-humans-being-lead": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 8
   }
 }
