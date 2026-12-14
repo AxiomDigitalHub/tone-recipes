@@ -782,6 +782,23 @@
   width: auto;
   align-self: flex-start;
 }
+.fk-preview .fk-foot-social {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.fk-preview .fk-foot-social a {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--fk-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fk-preview .fk-foot-social a:hover { color: var(--fk-ink-2); }
 .fk-preview .fk-foot-cols {
   display: flex;
   flex-wrap: wrap;

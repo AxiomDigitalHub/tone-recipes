@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth/auth-context";
-import { isSupabaseConfigured } from "@/lib/db/client";
+import { createBrowserClient, isSupabaseConfigured } from "@/lib/db/client";
 import { getPendingReports, resolveReport } from "@/lib/db/reports";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { fetchAuthors } from "@/lib/db/authors";
@@ -31,6 +31,7 @@ import {
   type ToneRequest,
 } from "@/lib/db/tone-requests";
 import { createNotification } from "@/lib/db/notifications";
+import { toast } from "@/lib/stores/toast-store";
 
 /* -------------------------------------------------------------------------- */
 /*  Supabase client                                                           */
@@ -395,6 +396,41 @@ export default function ModerationPage() {
 
   /* ---- Tone request actions ---------------------------------------------- */
 
+  /**
+   * Email the requester that their tone is live. The server checks the
+   * request is Completed and the recipe slug is a live recipe, and reads
+   * the address itself. Best-effort: a failed email never rolls back the
+   * fulfilment, it only tells the moderator.
+   */
+  async function emailRequester(requestId: string) {
+    const NOT_SENT: Record<string, string> = {
+      recipe_not_live: "the recipe isn't live yet",
+      no_recipe_slug: "no recipe slug was given",
+      invalid_address: "their email address looks mistyped",
+      no_address: "there's no email address on the request",
+      no_key: "email isn't set up on this server",
+    };
+    try {
+      const {
+        data: { session },
+      } = await createBrowserClient().auth.getSession();
+      if (!session?.access_token) return;
+      const res = await fetch(`/api/tone-requests/${encodeURIComponent(requestId)}/notify`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${session.access_token}` },
+      });
+      const body = (await res.json().catch(() => ({}))) as { sent?: boolean; reason?: string };
+      if (body.sent) {
+        toast.success("Requester emailed: their tone is live.");
+      } else {
+        const why = NOT_SENT[body.reason ?? ""] ?? "the email didn't go through";
+        toast.error(`No email sent: ${why}.`);
+      }
+    } catch {
+      toast.error("No email sent: the email didn't go through.");
+    }
+  }
+
   async function handleToneRequestAction(
     requestId: string,
     status: "in_progress" | "completed" | "declined",
@@ -428,6 +464,7 @@ export default function ModerationPage() {
               link: slug ? `/recipe/${slug}` : "/dashboard/my-tones",
             }).catch(() => {});
           }
+          void emailRequester(requestId);
         }
       }
     } catch {
