@@ -405,3 +405,7 @@ A second scheduled run re-read the dashboard one day after the 11-29 entry. The 
 ### 2026-12-07: SKIPPED (blocked, no data)
 
 The scheduled pulse opened the dashboard in Claude-in-Chrome. Bing redirected it to the signed-out marketing page (`/webmasters/about?…&from=aiperformance`), so there was no Microsoft session and nothing was captured. The last read is still **11-29** (plus the 11-30 addendum), and the on-cadence read due about 12-06 is missed. That leaves two blocked weeks out of the last three (11-23, 12-07). Note for the next read: Google indexed `/blog/lincoln-brewster-tone-helix` this week. Its Bing citations were flat at 17 on 11-16 and 11-29, so check whether Google indexing moves its Bing number.
+
+### 2026-12-14: SKIPPED (blocked, no data)
+
+The scheduled pulse opened the dashboard in Claude-in-Chrome. Bing redirected it to the signed-out marketing page (`/webmasters/about?…&from=aiperformance`), so there was no Microsoft session and nothing was captured. This is the **second consecutive miss** (12-07, 12-14) and the third in the last four weeks (11-23, 12-07, 12-14). The last read is still **11-29** (plus the 11-30 addendum). The rolling 90-day window now starts around mid-September, so 08-30 to about 09-15 is gone. The open questions from 11-29 and 12-07 are still unanswered: is the daily-citation decline (677 → 584 → 557/day) continuing, did the FRFR `frfr speaker` 56.71% outlier hold, and did Google indexing Lincoln Brewster change its flat 17 Bing citations?

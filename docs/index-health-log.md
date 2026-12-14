@@ -451,3 +451,18 @@ A second scheduled run fired a day after the 11-29 entry above. Its results matc
 - **Search-summary note:** the Bethel query's summary again surfaced the **Paul vs David Hislop** mismatch flagged on 11-30, so it is still live on the site.
 - **Bing AI citation log: ⚠️ BLOCKED.** Chrome was redirected to the signed-out `/webmasters/about` page. Week of 12-07 skipped; see docs/BING_AI_CITATIONS.md.
 - **Verdict:** the site is healthy: sitemap 1,121 (+16), all `200`. Lincoln Brewster is the first worship post to move into Google since this log began, after nine reads at 2/5. Bethel and Phil Wickham are still out, though Bing AI cites both. In GSC, check whether they sit in "Crawled – currently not indexed", request indexing, and get inbound links to them. Coverage is limited by **authority (0 backlinks)**, not page count.
+
+## 2026-12-14
+
+- **Sitemap:** reachable (`200`), **1,139** `<loc>` URLs, **+18** vs 1,121 on 12-07. No drop. Eleven consecutive reads have grown or held.
+- **HTTP:** homepage `200`, `/blog/lincoln-brewster-tone-helix` `200`, `/sitemap.xml` `200`. No non-200s.
+- **`site:` spot-checks** (`extended` mode; bare `site:faderandknob.com` skipped as before):
+  - `lincoln brewster tone helix`: ✅ `/blog/lincoln-brewster-tone-helix` #1 (2nd confirmation; the 12-07 gain held).
+  - `hillsong guitar tone helix`: ✅ `/blog/hillsong-guitar-tone-helix` #1 (19th confirmation). The tool loosened the operator, so third-party preset pages leaked in.
+  - `bethel music guitar tone helix`: `/artist/david-hislop`, worship guide, `/blog` index, way-maker, worship-pedalboard-guide, what-a-beautiful-name, helix-worship-snapshots, a news post. **No bethel-music-guitar-tone-helix URL** (12th identical read).
+  - `elevation worship phil wickham guitar tone helix`: ✅ `/blog/elevation-worship-guitar-tone-helix` #2 (12th confirmation). **No phil-wickham URL.**
+- **5 worship posts indexed? 3 of 5 (unchanged from 12-07).** Indexed: hillsong, elevation, lincoln-brewster. Not indexed: bethel-music, phil-wickham.
+- **⚠️ PARTIAL ALERT:** 2 of 5 worship posts are still absent from Google **171 days** after the 2026-06-26 submission.
+- **Search-summary note:** the Bethel summary again credited the same tone to both **David** and **Paul** Hislop. That mismatch (flagged 11-30) is still live.
+- **Bing AI citation log: ⚠️ BLOCKED.** Chrome redirected to the signed-out `/webmasters/about` page. Week of 12-14 skipped; see docs/BING_AI_CITATIONS.md.
+- **Verdict:** the site is healthy: sitemap 1,139 (+18), all `200`. The Brewster gain held, and bethel-music and phil-wickham are the two left; Bing AI cites both. In GSC, check whether they sit in "Crawled – currently not indexed", request indexing, and get inbound links to them. Coverage is limited by **authority (0 backlinks)**, not page count.
