@@ -140,7 +140,7 @@ const PLATFORM_FAMILY: Record<
       { name: "Nano Cortex", note: "Capture-focused stompbox, smaller grid" },
     ],
     conventions: [
-      "Recipes load as .qcs scenes. Drag onto the Cortex Cloud or sideload via USB",
+      "Recipes download as a .json preset file that you import with the Cortex desktop app",
       "Captures referenced by a public Cortex Cloud handle when relevant",
       "Stereo grids used wherever the original tone is wet/dry/wet, labelled in the recipe notes",
     ],
