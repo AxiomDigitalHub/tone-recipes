@@ -155,7 +155,7 @@ const PLATFORM_FAMILY: Record<
       { name: "TONEX SE", note: "Software-only, runs as plugin or standalone" },
     ],
     conventions: [
-      "Recipes specify the Tone Model URL on the IK ToneNET community",
+      "Recipes tell you what to search for on ToneNET to find the right Tone Model",
       "Compressor + Tilt EQ wrapped around the Tone Model on every patch",
       "Reverb / delay run post in the modeling chain, not baked into the capture",
     ],
@@ -163,7 +163,7 @@ const PLATFORM_FAMILY: Record<
   fractal: {
     photoCaption: "Fractal Audio Axe-Fx III + FM family",
     intro:
-      "Fractal recipes use Cygnus amp models with the deep parameter set Fractal players expect, leaning on Cygnus 2.0 amps where available. You dial each one in by hand from the recipe's block settings.",
+      "Fractal recipes use Fractal's own amp, cab, and effect models. You build each one by hand from the block settings in the recipe.",
     models: [
       { name: "Axe-Fx III", note: "Studio-grade, the reference Fractal" },
       { name: "FM3 / FM9", note: "Floor units, scaled-down DSP" },
@@ -176,13 +176,13 @@ const PLATFORM_FAMILY: Record<
   kemper: {
     photoCaption: "Kemper Profiler: Stage, PowerHead, Rack",
     intro:
-      "The Kemper recipe is a Profile + the post stack: stomps in front, the Profile, post EQ and effects. Recipes link to the Rig Manager profile we used and the post chain runs as Kemper FX blocks.",
+      "The Kemper recipe is a Profile + the post stack: stomps in front, the Profile, post EQ and effects. Recipes tell you what to search for on Rig Exchange, and the post chain runs as Kemper FX blocks.",
     models: [
       { name: "Profiler Stage", note: "Floor unit, full I/O" },
       { name: "Profiler PowerHead / Rack", note: "Original head, optional power amp" },
     ],
     conventions: [
-      "Recipes link to a public Rig Exchange profile by author + name",
+      "Recipes name the amp to search for on Rig Exchange",
       "Stomps before the Profile use the A / B / C / D slots; effects after use X / MOD / DLY / REV",
       "Cab usually monitored on, IR-driven via the Profile",
     ],

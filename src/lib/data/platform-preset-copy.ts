@@ -40,7 +40,7 @@ export const PLATFORM_PRESET_COPY: Record<string, PlatformPresetCopy> = {
       `${n} Line 6 Helix presets built from the gear on famous recordings. Read every recipe free, then download the .hlx for HX Edit.`,
     h1: "Line 6 Helix presets",
     lead: (n) =>
-      `${n} Helix presets, each built from the gear on the original recording. Read the chain and settings free, then download the .hlx and load it in HX Edit.`,
+      `Hear a tone on a record, then load it on your Helix. ${n} presets, each matched to the amp, cab, and pedals on the session. Read the full chain free, then download the .hlx for HX Edit.`,
     faq: [
       { q: "Are these Helix presets free?", a: FREE_LINE },
       {
@@ -64,7 +64,7 @@ export const PLATFORM_PRESET_COPY: Record<string, PlatformPresetCopy> = {
       `${n} Neural DSP Quad Cortex presets built from the gear on famous recordings. Read every chain free, then download the preset file.`,
     h1: "Neural DSP Quad Cortex presets",
     lead: (n) =>
-      `${n} Quad Cortex presets, each built from the gear on the original recording. Read the chain and settings free, then download the preset.`,
+      `${n} Quad Cortex presets, each matched to the gear on the original session. Read the full chain free, then download the preset and load it on your Quad Cortex.`,
     faq: [
       { q: "Are these Quad Cortex presets free?", a: FREE_LINE },
       {
@@ -84,9 +84,9 @@ export const PLATFORM_PRESET_COPY: Record<string, PlatformPresetCopy> = {
       `${n} Boss Katana patches built from famous recordings. Read every recipe free, then download the .tsl for Boss Tone Studio.`,
     h1: "Boss Katana patches",
     lead: (n) =>
-      `${n} Katana patches, each built from the gear on the original recording. Read the amp type and settings free, then download the .tsl and load it with Boss Tone Studio.`,
+      `${n} Katana patches, each matched to the tone on the original recording. Read the amp type and settings free, then download the .tsl for Boss Tone Studio.`,
     faq: [
-      { q: "Are these Katana patches free?", a: FREE_LINE },
+      { q: "Are these Katana patches free?", a: FREE_LINE.replace("5 presets", "5 patches") },
       {
         q: "Which Katana amps can load them?",
         a: "Katana MkII and Gen 3 amps load the .tsl through Boss Tone Studio. A Gen 3 channel holds two variations, so a Gen 3 file moved to a MkII drops the second one.",
@@ -105,10 +105,10 @@ export const PLATFORM_PRESET_COPY: Record<string, PlatformPresetCopy> = {
   tonex: {
     title: (n) => `TONEX Settings for ${n} Song Tones`,
     description: (n) =>
-      `Settings for ${n} famous guitar tones on IK Multimedia TONEX. Each recipe names a Tone Model and the chain around it. Free to read.`,
+      `Settings for ${n} famous guitar tones on IK Multimedia TONEX. Each recipe says which Tone Model to find and sets the chain around it. Free to read.`,
     h1: "IK Multimedia TONEX tone settings",
     lead: (n) =>
-      `${n} song tones for TONEX. Each recipe pairs a Tone Model with a short chain of compressor, EQ, delay, and reverb, and every one is free to read.`,
+      `${n} song tones for TONEX, all free to read. Each recipe says which Tone Model to look for on ToneNET and sets the short chain around it: compressor, EQ, delay, and reverb.`,
     faq: [
       {
         q: "Can I download TONEX presets here?",
@@ -116,7 +116,7 @@ export const PLATFORM_PRESET_COPY: Record<string, PlatformPresetCopy> = {
       },
       {
         q: "Which Tone Models do the recipes use?",
-        a: "Each recipe names the Tone Model to use from ToneNET, IK's community library, plus the settings for the chain around it.",
+        a: "Each recipe tells you what to search for on ToneNET, IK's community library, so you can pick a Tone Model of the original amp or pedal. It also sets the chain around it.",
       },
     ],
   },
@@ -127,7 +127,7 @@ export const PLATFORM_PRESET_COPY: Record<string, PlatformPresetCopy> = {
       `Settings for ${n} famous guitar tones on Fractal Axe-Fx III, FM9, and FM3. Full amp, cab, and effect settings, free to read.`,
     h1: "Fractal Audio tone settings",
     lead: (n) =>
-      `${n} song tones for Fractal units. Each recipe maps the original recording to Fractal amp, cab, and effect blocks, and every one is free to read.`,
+      `${n} song tones for your Axe-Fx III, FM9, or FM3, all free to read. Each recipe lists the amp, cab, and effect blocks in signal order.`,
     faq: [
       {
         q: "Can I download Fractal presets here?",
@@ -143,10 +143,10 @@ export const PLATFORM_PRESET_COPY: Record<string, PlatformPresetCopy> = {
   kemper: {
     title: (n) => `Kemper Profiler Settings for ${n} Song Tones`,
     description: (n) =>
-      `Settings for ${n} famous guitar tones on the Kemper Profiler. Each recipe names a profile and the effects around it. Free to read.`,
+      `Settings for ${n} famous guitar tones on the Kemper Profiler. Each recipe says which profile to find and sets the effects around it. Free to read.`,
     h1: "Kemper Profiler tone settings",
     lead: (n) =>
-      `${n} song tones for the Kemper Profiler. Each recipe names a profile and the stomps and effects around it, and every one is free to read.`,
+      `${n} song tones for the Kemper Profiler, all free to read. Each recipe says which profile to find, then sets the stomps before it and the effects after it.`,
     faq: [
       {
         q: "Can I download Kemper rigs here?",
@@ -154,7 +154,7 @@ export const PLATFORM_PRESET_COPY: Record<string, PlatformPresetCopy> = {
       },
       {
         q: "Which profiles do the recipes use?",
-        a: "Each recipe links to a public profile on Rig Exchange by author and name, then sets the stomps before it and the effects after it.",
+        a: "Each recipe tells you what to search for on Rig Exchange, Kemper's free profile library, then sets the stomps before the profile and the effects after it.",
       },
     ],
   },
