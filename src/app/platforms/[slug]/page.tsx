@@ -17,6 +17,7 @@ import Thumb, { type ThumbProps } from "@/components/gear/Thumb";
 import GuideIndex, { type GuideRow } from "@/components/blog/GuideIndex";
 import { thumbFor, TOPICS } from "@/lib/gear/thumbs";
 import { platformJsonLdSet } from "@/lib/seo/jsonld";
+import { PLATFORM_PRESET_COPY } from "@/lib/data/platform-preset-copy";
 
 export function generateStaticParams() {
   return getAllPlatforms().map((p) => ({ slug: p.id }));
@@ -39,13 +40,18 @@ export async function generateMetadata({
   }
   const recipeCount = getRecipesForPlatform(slug as Platform).length;
   // Brand comes from the root layout's title template: don't repeat it.
-  const title = `${p.label}${p.manufacturer ? ` (${p.manufacturer})` : ""} Tone Recipes`;
-  const description = `${recipeCount} tone recipes for the ${p.label}. Full signal chains, exact block settings, and presets ready to import.`;
+  const copy = PLATFORM_PRESET_COPY[slug];
+  const title = copy
+    ? copy.title(recipeCount)
+    : `${p.label}${p.manufacturer ? ` (${p.manufacturer})` : ""} Tone Recipes`;
+  const description = copy
+    ? copy.description(recipeCount)
+    : `${recipeCount} tone recipes for the ${p.label}. Full signal chains and exact settings.`;
   return {
     title,
     description,
     alternates: { canonical: `/platforms/${slug}` },
-    keywords: [p.label, p.manufacturer, "tone recipe", "patch", "preset", "guitar tone"].filter(
+    keywords: [p.label, p.manufacturer, `${p.label} presets`, `${p.label} patches`, "tone recipe", "guitar tone"].filter(
       Boolean,
     ) as string[],
     openGraph: {
@@ -157,14 +163,13 @@ const PLATFORM_FAMILY: Record<
   fractal: {
     photoCaption: "Fractal Audio Axe-Fx III + FM family",
     intro:
-      "Fractal patches use Cygnus amp models with the deep parameter set Fractal players expect. Recipes here lean on Cygnus 2.0 amps where available; preset packs are zipped with the routing diagram.",
+      "Fractal recipes use Cygnus amp models with the deep parameter set Fractal players expect, leaning on Cygnus 2.0 amps where available. You dial each one in by hand from the recipe's block settings.",
     models: [
       { name: "Axe-Fx III", note: "Studio-grade, the reference Fractal" },
       { name: "FM3 / FM9", note: "Floor units, scaled-down DSP" },
     ],
     conventions: [
-      "Recipes load as .syx files. Axe-Edit III imports, no manual block placement",
-      "Block IDs match the recipe order; no need to renumber on import",
+      "Blocks are listed in signal order, so you can build the grid left to right",
       "Cab IRs sourced from the Factory 1 / Factory 2 banks for portability",
     ],
   },
@@ -245,6 +250,19 @@ export default async function PreviewPlatformDetail({
   const family = PLATFORM_FAMILY[slug];
   const others = getAllPlatforms().filter((p) => p.id !== slug);
   const { breadcrumb: platformBreadcrumb } = platformJsonLdSet(platform);
+  const copy = PLATFORM_PRESET_COPY[slug];
+  const faqJsonLd =
+    copy && copy.faq.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: copy.faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }
+      : null;
 
   // Every guide that names this platform in its title or tags.
   const posts = getBlogPostsForPlatform(slug);
@@ -334,6 +352,12 @@ export default async function PreviewPlatformDetail({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(platformBreadcrumb) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
 
       <section className="fk-wrap fk-learn-top">
         <div className="fk-learn-head">
@@ -344,8 +368,8 @@ export default async function PreviewPlatformDetail({
             <span aria-hidden="true">/</span>
             <span aria-current="page">{platform.label}</span>
           </nav>
-          <h1 className="fk-display">{platform.label}</h1>
-          <p className="fk-lead">{platform.tagline}</p>
+          <h1 className="fk-display">{copy?.h1 ?? platform.label}</h1>
+          <p className="fk-lead">{copy ? copy.lead(recipes.length) : platform.tagline}</p>
         </div>
         {tiles.length > 0 && (
           <div
@@ -493,6 +517,22 @@ export default async function PreviewPlatformDetail({
             <Link href="/set-packs/worship" className="fk-btn fk-btn-secondary">
               See the Worship Set Pack
             </Link>
+          </div>
+        </section>
+      )}
+
+      {copy && copy.faq.length > 0 && (
+        <section className="fk-wrap fk-learn-every" id="faq" aria-labelledby="faq-head">
+          <div className="fkp-prose">
+            <h2 id="faq-head" className="fk-t2">
+              {platform.label} questions
+            </h2>
+            {copy.faq.map((f) => (
+              <div key={f.q}>
+                <h3 className="fk-t3">{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
           </div>
         </section>
       )}
