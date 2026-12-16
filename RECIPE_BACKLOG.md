@@ -385,19 +385,19 @@ backlog id and is referenced by the Done table; it is an identity, not a rank.
 | 925 | 390 | What's My Age Again? (riff) | Blink-182 | Tom DeLonge | Enema of the State (1999) | SHIPPED 2026-12-09 as delonge-whats-my-age-again-riff. Album-level Enema rig, same as delonge-all-the-small-things-riff: humbucker Strat → Mesa Triple Rectifier + reported JCM900, R-121 reported (Equipboard); no song-specific session source; Invader is the 1999 signature model | done |
 | 998 | 390 | Here Comes Your Man (jangle) | Pixies | Joey Santiago | Doolittle (1989) | SHIPPED 2026-12-09 as santiago-here-comes-your-man-riff. CORRECTION: Telecaster doubled with a Rickenbacker 12-string (Santiago, Guitar Player) → his Marshall, model undocumented, no pedals; Norton: Marshalls/Peaveys, SM57/414. ES-345 + Vibrolux was his 2014 live rig (Reverb) | done |
 | 258 | 320 | Say It Ain't So (clean→crunch) | Weezer | Rivers Cuomo | Weezer (Blue Album) (1994) | SHIPPED 2026-12-09 as cuomo-say-it-aint-so-chorus. CORRECTION: no Strat (Warmoth swapped out by Ocasek). Clean part on Ocasek's red Jaguar (Chris Shaw via Weezerpedia; Twin unconfirmed); crunch = Ocasek's Les Paul Jr/Special → Mesa Mark I into 1968 Marshall 4x12 at low volume; no pedals; Eb tuning (Guitar.com, album-level) | done |
-| 332 | 320 | Serve the Servants (riff) | Nirvana | Kurt Cobain | In Utero (1993) | Fender Mustang → Tech 21 SansAmp distortion into half-broken Fender Quad Reverb | queued |
-| 360 | 320 | The Thing That Should Not Be (rhythm) | Metallica | James Hetfield | Master of Puppets (1986) | Jackson KV1, down-tuned → Mesa Mark IIC+ slaved into modded Marshall JCM800; thick detuned crunch | queued |
-| 362 | 320 | Welcome Home (Sanitarium) (clean intro) | Metallica | Kirk Hammett / James Hetfield | Master of Puppets (1986) | Explorer → Roland JC-120 for cleans, Mark IIC+ for leads | queued |
-| 424 | 320 | Gimme Three Steps (twin leads) | Lynyrd Skynyrd | Allen Collins & Gary Rossington | Pronounced (1973) | Collins Firebird + Rossington Les Paul → Marshall 1959T, JBL-loaded cabs, trading licks | queued |
-| 482 | 320 | La Bamba (rhythm) | Los Lobos | David Hidalgo / Cesar Rosas | La Bamba OST (1987) | Strat / Gibson ES-335 → Fender Deluxe Reverb, driving Tex-Mex strum | queued |
-| 532 | 320 | Float On (riff) | Modest Mouse | Isaac Brock | Good News for People Who Love Bad News (2004) | Fender-style → small combo, EHX Micro POG + chorus/delay, bright bouncing octave riff | queued |
-| 636 | 320 | Hold the Line (riff/solo) | Toto | Steve Lukather | Toto (1978) | Les Paul → Marshall, tight crunch, doubled | queued |
-| 713 | 320 | El Paso (lead fills) | Marty Robbins | Grady Martin | Gunfighter Ballads (1959) | Bigsby/Gibson nylon-string Spanish-style lead → Bradley Studio amp, gut-string flamenco-tinged country lead | queued |
+| 332 | 320 | Serve the Servants (riff) | Nirvana | Kurt Cobain | In Utero (1993) | SHIPPED 2026-12-16 as cobain-serve-the-servants-riff. CORRECTION: no Mustang evidence; Albini recalls a Univox Hi-Flier (Aaron Rash: Hi-Flier Phase II, stock pickups) + Veleno. Battered Fender Quad Reverb (own 4x12, worn tubes) + Tech 21 SansAmp confirmed album-level (Albini, MusicRadar). Single live take; pedal kicked on for loud section | done |
+| 360 | 320 | The Thing That Should Not Be (rhythm) | Metallica | James Hetfield | Master of Puppets (1986) | SHIPPED 2026-12-16 as hetfield-thing-that-should-not-be-rhythm. 1985 Jackson King V (Invaders, not EMG) → Mark IIC+ as preamp → 100W Marshall power amp (JCM800 vs 2203 disputed) → two 4x12s. Down-tuned (first time); D standard per transcriptions. 'Kill Bon Jovi' sticker is 1987, anachronistic in older Puppets recipes | done |
+| 362 | 320 | Welcome Home (Sanitarium) (clean intro) | Metallica | Kirk Hammett / James Hetfield | Master of Puppets (1986) | Clean-intro rig NOT documented. 2026-12-16: JC-120 for the cleans is backed only by Roland marketing copy and a pedal-retailer blog, no interview or Rasmussen account; player and guitar of the intro unnamed; 'Explorer' unsupported. Re-queue if the 1991 Guitar World 'Prime Cuts' text or a Rasmussen quote on the cleans surfaces | needs-research |
+| 424 | 320 | Gimme Three Steps (twin leads) | Lynyrd Skynyrd | Allen Collins & Gary Rossington | Pronounced (1973) | Studio amps NOT documented. 2026-12-16: Collins rhythm / Rossington leads confirmed (Guitar Player, liner credits; Ed King on bass). Firebird + '59 LP album-level (uDiscover). No source names Pronounced amps; Marshalls documented only for the later Sweet Home Alabama session (SOS); 1959T/JBL claims are Equipboard-grade and conflict. Re-queue if a Langford/Kooper amp account turns up | needs-research |
+| 482 | 320 | La Bamba (rhythm) | Los Lobos | David Hidalgo / Cesar Rosas | La Bamba OST (1987) | Amp NOT documented. 2026-12-16: solo is Cesar Rosas on a 1960 slab-board Strat (Vintage Guitar, Rosas). No source names any amp for the 1987 Record Plant/Mitchell Froom session; Deluxe Reverb is Hidalgo's modern rig; ES-335 unsupported. Re-queue if a Froom or Rosas account of the session amp surfaces | needs-research |
+| 532 | 320 | Float On (riff) | Modest Mouse | Isaac Brock | Good News for People Who Love Bad News (2004) | Amp/effects NOT documented. 2026-12-16: the strummed riff is Dann Gallucci (capo 6, Telecaster Deluxe), Brock plays the palm-muted melody (Guitar.com). Only 'Fender amps', no model; Micro POG postdates 2004 and no octave/chorus is documented. Re-queue if a Gallucci gear interview or the 2026 GQ piece names the amp | needs-research |
+| 636 | 320 | Hold the Line (riff/solo) | Toto | Steve Lukather | Toto (1978) | SHIPPED 2026-12-16 as lukather-hold-the-line-riff. CORRECTION: no Marshall. '71 Les Paul Deluxe main track ('58 Goldtop on solo, hedged) → Rivera-modded blackface Fender Deluxe Reverb, guitar on 10 (Guitar.com 2026 + Vintage Guitar 2000). Doubling is the solo's harmony punch-ins, not the riff | done |
+| 713 | 320 | El Paso (lead fills) | Marty Robbins | Grady Martin | Gunfighter Ballads (1959) | Guitar NOT documented. 2026-12-16: April 7 1959, Bradley studio, Martin + Jack Pruett confirmed. Nylon vs steel string is disputed (obits say gut; Harold Bradley via Steel Guitar Forum hearsay says Jim Glaser's borrowed steel-string); no make named; no amp (acoustic part). Bigsby/Gibson/amp claims unsupported | needs-research |
 | 817 | 320 | Pinball Wizard (intro) | The Who | Pete Townshend | Tommy (1969) | Gibson J-200 acoustic suspended-chord figure → into the band's Hiwatt/Sound City electric wall | queued |
-| 858 | 320 | Unchained (riff) | Van Halen | Eddie Van Halen | Fair Warning (1981) | Frankenstrat (loaded with flanger) → variac'd Marshall Super Lead, MXR Flanger | queued |
+| 858 | 320 | Unchained (riff) | Van Halen | Eddie Van Halen | Fair Warning (1981) | SHIPPED 2026-12-16 as evh-unchained-riff. MXR M-117 settings straight from EVH (GW 2015: knobs ~11 o'clock, regen full, toggled); drop D flat; Sunset Sound/Templeman/Landee. Variac'd '67-68 Super Lead era-level. Recording guitar undocumented (striped 'Unchained' Boogie Bodies is tour/video). 'Frankenstrat loaded with flanger' was garbled | done |
 | 927 | 320 | Fat Lip (riff) | Sum 41 | Dave Baksh | All Killer No Filler (2001) | PRS Singlecut → Marshall JCM2000 DSL, snotty bridge-pickup crunch | queued |
 | 988 | 320 | Psycho Killer (clean lines) | Talking Heads | David Byrne | Talking Heads: 77 (1977) | Sunburst Strat → Roland JC-120 clean, nervous palm-muted arpeggio | queued |
-| 991 | 320 | Just What I Needed (solo) | The Cars | Elliot Easton | The Cars (1978) | '77 Les Paul Standard → Fender Twin / Ampeg V4, Roland Chorus Ensemble + Morley Echo Volume | queued |
+| 991 | 320 | Just What I Needed (solo) | The Cars | Elliot Easton | The Cars (1978) | SHIPPED 2026-12-16 as easton-just-what-i-needed-solo. CORRECTION: Ampeg V-2 (not V4) into a Marshall cab; no Twin (Ocasek's, My Best Friend's Girl); NO pedals (Easton brought a Boss chorus + Morley, used neither). '77 LP Standard w/ Super Distortions. Chorus sound = Baker double-tracking with tape-speed shift; three-mic blend | done |
 | 265 | 260 | When You Were Young (anthem lead) | The Killers | Dave Keuning | Sam's Town (2006) | Keuning's Fender Strat → Fender amp, big delay-soaked lead, bright overdrive | queued |
 | 292 | 260 | Slide (open-tuning riff) | Goo Goo Dolls | Johnny Rzeznik | Dizzy Up the Girl (1998) | Rzeznik's guitar in alt tuning → bright jangle, capo'd open chords, mild crunch | queued |
 | 299 | 260 | Soul Meets Body (clean) | Death Cab for Cutie | Chris Walla | Plans (2005) | Walla's guitar → Fender, clean jangly picking, tape-delay shimmer | queued |
@@ -1291,6 +1291,11 @@ successful run.)
 | 2026-12-09 | delonge-whats-my-age-again-riff | 925 |
 | 2026-12-09 | santiago-here-comes-your-man-riff | 998 |
 | 2026-12-09 | cuomo-say-it-aint-so-chorus | 258 |
+| 2026-12-16 | cobain-serve-the-servants-riff | 332 |
+| 2026-12-16 | hetfield-thing-that-should-not-be-rhythm | 360 |
+| 2026-12-16 | lukather-hold-the-line-riff | 636 |
+| 2026-12-16 | evh-unchained-riff | 858 |
+| 2026-12-16 | easton-just-what-i-needed-solo | 991 |
 
 
 ### Corrections applied this run (2026-08-12)
@@ -1527,6 +1532,11 @@ existing Walsh / Keuning / Thayil / Corgan band-member recipes).
   Line tour.
 
 ### needs-research
+
+- **2026-12-16 run: #362, #424, #482, #532, #713 skipped; five shipped sketches were corrected.**
+  - Skips (details in each row): Welcome Home (Sanitarium) clean intro has only retailer/marketing JC-120 claims; Gimme Three Steps has no session amp source; La Bamba has no amp source (solo = Rosas, 1960 Strat); Float On has one gear source and no amp model (riff is Gallucci, not Brock); El Paso guitar type is disputed and unnamed.
+  - #817 Pinball Wizard, #927 Fat Lip and #988 Psycho Killer were not researched this run and stay queued at their rank; #858 and #991 were shipped ahead of them after five of the first eight entries failed the gate.
+  - Corrected sketches: Serve the Servants (Hi-Flier, not Mustang), Hold the Line (Deluxe Reverb, not Marshall), Just What I Needed (Ampeg V-2, no pedals), Unchained (flanger is a pedal; recording guitar undocumented).
 
 - **2026-12-02 run: #323, #349 skipped; five shipped sketches were wrong.**
   - **#323 Spoonman (Soundgarden, 1994)** — nothing song-specific exists in

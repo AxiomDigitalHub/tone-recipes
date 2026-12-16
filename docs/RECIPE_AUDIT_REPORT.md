@@ -1,8 +1,8 @@
 # Recipe Audit Report
 
-**Date:** 2026-12-13
-**Recipes:** 286
-**Clean (no errors, no warns):** 286
+**Date:** 2026-12-16
+**Recipes:** 291
+**Clean (no errors, no warns):** 291
 **Warn-only:** 0
 **With errors:** 0
 
@@ -16,8 +16,8 @@
 
 | Rule | Severity | Recipes failing | Description |
 | --- | --- | --- | --- |
-| `settings-outside-unverified-range` | info | 286 / 286 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
-| `katana-kemper-multidrive-default-off` | info | 31 / 286 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
+| `settings-outside-unverified-range` | info | 291 / 291 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
+| `katana-kemper-multidrive-default-off` | info | 31 / 291 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
 
 ---
 
@@ -287,6 +287,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `cobain-serve-the-servants-riff` — ✓ clean
+
+*Nirvana's Serve the Servants Riff Tone*
+
+Passes every rule.
+
 ### `cobain-teen-spirit-grunge` — ✓ clean
 
 *Cobain's Teen Spirit Grunge Tone*
@@ -461,6 +467,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `easton-just-what-i-needed-solo` — ✓ clean
+
+*The Cars' Just What I Needed Solo Tone*
+
+Passes every rule.
+
 ### `edge-where-the-streets-have-no-name` — ✓ clean
 
 *The Edge's Shimmering Delay Tone (Streets)*
@@ -494,6 +506,12 @@ Passes every rule.
 ### `evh-panama-brown-sound` — ✓ clean
 
 *Eddie Van Halen's Panama Brown Sound*
+
+Passes every rule.
+
+### `evh-unchained-riff` — ✓ clean
+
+*Van Halen's Unchained Flanged Riff Tone*
 
 Passes every rule.
 
@@ -752,6 +770,12 @@ Passes every rule.
 ### `hetfield-master-of-puppets-rhythm` — ✓ clean
 
 *Master of Puppets Rhythm Tone*
+
+Passes every rule.
+
+### `hetfield-thing-that-should-not-be-rhythm` — ✓ clean
+
+*Metallica's The Thing That Should Not Be Rhythm Tone*
 
 Passes every rule.
 
@@ -1058,6 +1082,12 @@ Passes every rule.
 ### `lowery-enemy-riff` — ✓ clean
 
 *Enemy Riff Tone*
+
+Passes every rule.
+
+### `lukather-hold-the-line-riff` — ✓ clean
+
+*Toto's Hold the Line Riff Tone*
 
 Passes every rule.
 

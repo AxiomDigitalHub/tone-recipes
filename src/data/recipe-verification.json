@@ -2108,5 +2108,41 @@
     ],
     "droppedCount": 0,
     "substitutedCount": 8
+  },
+  "cobain-serve-the-servants-riff": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 9
+  },
+  "hetfield-thing-that-should-not-be-rhythm": {
+    "level": "partial",
+    "completePlatforms": [],
+    "droppedCount": 1,
+    "substitutedCount": 8
+  },
+  "lukather-hold-the-line-riff": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 5
+  },
+  "evh-unchained-riff": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 8
+  },
+  "easton-just-what-i-needed-solo": {
+    "level": "partial",
+    "completePlatforms": [],
+    "droppedCount": 1,
+    "substitutedCount": 8
   }
 }
