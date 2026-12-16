@@ -8,6 +8,7 @@
  *   npx tsx scripts/social/run.ts metrics | digest | status | reconcile | experiments
  *   npx tsx scripts/social/run.ts daily [--no-pull]     (pull numbers, review the running test, write the log)
  *   npx tsx scripts/social/run.ts propose --file <test.json>   (add a researched test when the queue is empty)
+ *   npx tsx scripts/social/run.ts swipe [--offline]   (rank this week's winning niche posts; plan reads it)
  *   (plan --no-experiments plans without the running test)
  *
  * SAFE BY DEFAULT: nothing is written to Zernio without --live, and --live still
@@ -31,6 +32,7 @@ import { CAROUSEL, contactSheet, launch, PIN, renderSpecs } from "./render/rende
 import { addDays, mondayOnOrAfter, planWeek } from "./scheduler";
 import { activeTest, appendDailyLog, baseVariants, CAPTION_MAX_WORDS, EXPERIMENTS_STATE_FILE, loadExperiments, loadExperimentState, recentPostLines, reviewExperiments, validateProposal, type Test } from "./experiments";
 import { readMetrics } from "./metrics";
+import { buildSwipe, loadSwipe, ownWinners, ownWinnersBlock, pickSwipe, swipeBlock, type SwipeEntry } from "./swipe";
 import type { Copy, Critic, FactSheet, GateReport, SlotPlan } from "./types";
 
 loadEnvLocal();
@@ -91,6 +93,10 @@ async function cmdPlan() {
   const test = flag("no-experiments") ? null : activeTest(expCfg, expState);
   const plans = planWeek(weekStart, inv, ledger, cfg, loadSlotOverrides(), pins, { test, base: baseVariants(expCfg, expState) });
   writeJson(planFile, plans);
+  const swipe = loadSwipe(weekStart);
+  const winners = ownWinnersBlock(ownWinners([...latestByKey(ledger).values()], readMetrics()));
+  const taken = new Set<string>();
+  console.log(swipe ? `  swipe file: ${swipe.weekStart} (${swipe.entries.length} winning posts)` : "  swipe file: none in the last 14 days (run `run.ts swipe`)");
   console.log(`\n=== Plan for week of ${weekStart} (${inv.filter((i) => !i.excluded).length} eligible items) ===`);
   console.log(test ? `  test running: ${test.id} (${test.variable}: A=${test.arms.A}, B=${test.arms.B})` : "  no test running");
   for (const p of plans) {
@@ -105,6 +111,12 @@ async function cmdPlan() {
     const fsheet = buildFactSheet(p, ledger, cfg);
     writeJson(path.join(dir, "factsheet.json"), fsheet);
     writeJson(path.join(dir, "slot.json"), p);
+    const pick = pickSwipe(swipe, p.format, taken);
+    if (pick) {
+      taken.add(pick.id);
+      writeJson(path.join(dir, "swipe.json"), pick);
+      console.log(`      emulates ${pick.pattern} (${pick.outlier}x, ${pick.source})`);
+    }
     const vars = {
       factsheetPath: rel(path.join(dir, "factsheet.json")),
       copyPath: rel(path.join(dir, "copy.json")),
@@ -113,6 +125,8 @@ async function cmdPlan() {
       format: p.format,
       hookStyle: p.hookStyle,
       captionMaxWords: String(CAPTION_MAX_WORDS[p.variants?.caption_length ?? "long"] ?? 60),
+      swipeBlock: swipeBlock(pick),
+      ownWinners: winners,
     };
     fs.writeFileSync(path.join(dir, "copy-request.md"), fillTemplate("copy.md", vars));
     fs.writeFileSync(path.join(dir, "critic-request.md"), fillTemplate("critic.md", vars));
@@ -145,7 +159,8 @@ async function cmdGate(): Promise<number> {
       fails++;
       continue;
     }
-    const report = runGate(fsheet, copy, critic, readLedger(), { fixItAllowlist: cfg.fixItAllowlist, excluded: slot?.item?.excluded });
+    const swipePick = readOpt<SwipeEntry>(path.join(dir, "swipe.json"));
+    const report = runGate(fsheet, copy, critic, readLedger(), { fixItAllowlist: cfg.fixItAllowlist, excluded: slot?.item?.excluded, swipeText: swipePick?.text });
     if (altCopy) {
       writeJson(path.resolve(altCopy).replace(/\.json$/, ".gate.json"), report);
       console.log(`  ${report.pass ? "✓" : "✗"} ${fsheet.slotId} (alt copy ${altCopy})`);
@@ -284,6 +299,14 @@ async function main() {
       lines.push(...reviewExperiments(today, readLedger(), metrics));
       appendDailyLog(today, lines);
       lines.forEach((l) => console.log("  " + l));
+      return;
+    }
+    case "swipe": {
+      const weekStart = weekStartArg();
+      const sw = await buildSwipe(weekStart, { offline: flag("offline") });
+      sw.notes.forEach((n) => console.log("  " + n));
+      console.log(`  ${sw.entries.length} posts at 2x+ their community's normal. Shapes: ${Object.entries(sw.patternCounts).map(([k, v]) => `${k} ${v}`).join(", ") || "none"}`);
+      for (const e of sw.entries.slice(0, 8)) console.log(`    ${String(e.outlier).padStart(6)}x  ${e.pattern.padEnd(14)} ${e.source}  "${e.text.slice(0, 80)}"`);
       return;
     }
     case "propose": {
