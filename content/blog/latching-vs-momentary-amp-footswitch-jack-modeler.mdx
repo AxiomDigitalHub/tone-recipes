@@ -1,0 +1,148 @@
+---
+title: Latching or Momentary? What Your Amp's Footswitch Jack Expects From a Modeler
+seo_title: Latching vs Momentary Amp Footswitch Jacks for Modelers
+description: >-
+  What your amp's footswitch jack expects, from the manuals: which amps want
+  latching, which want momentary, which need a proprietary switch, and which
+  modelers can switch them.
+date: '2026-12-18'
+author_slug: jess-kowalski
+category: modeler-masterclass
+tags:
+  - amp-switching
+  - footswitch
+  - latching
+  - momentary
+  - helix
+  - hx-stomp
+  - quad-cortex
+  - boss-katana
+  - midi
+image: /images/blog/latching-vs-momentary-amp-footswitch-jack-modeler.jpg
+image_alt: >-
+  The back panel of a black combo amp with a single footswitch jack, and a two-button footswitch with its coiled cable on a white floor below
+takeaways:
+  - >-
+    A latching input reads whether the switch is open or closed and holds the
+    channel there; a momentary input waits for a short press and flips. Send the
+    wrong kind and the amp either switches back when you let go or ignores you.
+  - >-
+    Boss and Roland are the only manuals we checked that say it outright: Katana
+    MkII, Katana Gen 3, Blues Cube Hot and JC-40 take latch-type footswitches
+    only, and "momentary-type footswitches (e.g., FS-5U) cannot be used."
+  - >-
+    Plenty of amps never take a generic switch at all. The Mesa Mark Five:35
+    uses a 5-pin DIN jack, the Peavey 6505 II a special 3-button unit, and the
+    Hughes & Kettner TriAmp MK II a multi-pin port that switches channels "via
+    momentary contact."
+  - >-
+    Helix Floor, LT and Rack can send latching or momentary from a footswitch
+    Ext Amp command. Instant commands, which fire on snapshot changes, only set
+    a state. HX Stomp, Quad Cortex and FM3 have no amp-switching output at all.
+  - >-
+    The Boss ES-8 is the one box here that does both on purpose: its CTL jacks
+    have a LAT (latch) mode and a PLS mode that sends a 100 ms pulse when you
+    change patches.
+faq:
+  - q: What's the difference between a latching and a momentary footswitch?
+    a: >-
+      A latching switch stays closed after you press it and opens on the next
+      press. A momentary switch is closed only while your foot is on it. Amps
+      that read latching switches look at the state; amps that read momentary
+      switches look for a press.
+  - q: Can I use a momentary footswitch on a Boss Katana?
+    a: >-
+      No. Boss's Katana MkII and Gen 3 manuals say the GA-FC jack takes
+      latch-type footswitches only and that momentary types such as the FS-5U
+      can't be used. An FS-6 or FS-7 works if you set its mode to latch.
+  - q: Does my amp's footswitch jack want latching or momentary?
+    a: >-
+      Check the manual first. If it names a footswitch model, look that model
+      up. Most passive one- and two-button amp footswitches are latching, but
+      many manuals never say, and some amps use a proprietary multi-pin
+      footswitch that no generic switch or modeler can drive.
+  - q: Can the HX Stomp switch my amp's channels?
+    a: >-
+      Not directly. The HX Stomp's EXP/FS jack is an input for pedals and
+      switches only, and its 3.80 manual has no Ext Amp command. Send MIDI from
+      the Stomp to a switcher with relay outputs, or to the amp if it takes
+      MIDI.
+  - q: Do I need a TRS cable for a two-button amp footswitch?
+    a: >-
+      Usually yes, if one jack handles two functions: tip carries one function
+      and ring the other. Boss says to always use a stereo cable without
+      resistors. Fender's Hot Rod Deluxe IV manual adds that unshielded speaker
+      cable works better than instrument cable for its footswitch.
+---
+
+Your modeler can switch your amp's channels, and the amp doesn't care how fancy the modeler is. It cares about one thing: whether the contact on its footswitch jack is **held** or **pulsed**. Get that wrong and the channel either flips back the moment you lift your foot, or does nothing at all. Here's what the manuals actually say, amp by amp, and which modelers can send what.
+
+| Amp (manual checked) | Jack | What it wants | Tip / ring |
+|---|---|---|---|
+| **Boss Katana MkII** (50 EX, 100, 100/212, Head, Artist) | GA-FC, stereo | Latch only; FS-5U momentary "cannot be used" | Tip CH1/CH2, ring Bank A/B |
+| **Boss Katana Gen 3** | GA-FC, stereo | Latch only | Tip CH1/CH2, ring Solo |
+| **Roland Blues Cube Hot** | FOOT SW | Latch only | Tip Boost, ring Tone |
+| **Orange Rockerverb 50 MKIII** | Three separate jacks (Channel, Reverb, Attenuator) | "Latching footswitch" on each | One function per jack |
+| **Mesa Badlander 50** | Mono 1/4″ | Included switch; type not stated | Tip only |
+| **Fender Hot Rod Deluxe IV** | 1/4″, 2-button unit | Type not stated | Not stated |
+| **Marshall DSL40CR / DSL100HR** | 1/4″, supplied switch | Type not stated | Not stated |
+| **Vox AC30C2 / AC15C** | VFS2A footswitch | Type not stated | Not stated |
+| **Mesa Mark Five:35** | 5-pin DIN | Mesa footswitch only | n/a |
+| **Peavey 6505 II** | Remote jack | "Special 3-button unit with LED indicators" | n/a |
+| **Hughes & Kettner TriAmp MK II** | Multi-pin Stageboard port | Channels "via momentary contact" | n/a |
+
+## Latching vs Momentary, in One Paragraph
+
+A **latching** switch stays closed after you stomp it and opens on the next stomp, like a light switch. A **momentary** switch is closed only while your foot is down, like a doorbell. An amp with a latching-style input reads the *state*: shorted to sleeve means channel 2, open means channel 1. An amp with a momentary-style input waits for a *press* and toggles. Feed a held contact to an input that wants presses and only the stomp that closes the contact counts, so expect it to change on every second stomp at best. Feed presses to an input that reads state and you get channel 2 for exactly as long as your foot is on the switch. Neither is dangerous on its own. Both are useless.
+
+## What the Manuals Actually Say
+
+I expected latching vs momentary to be the whole question. It isn't, because most manuals never answer it. Of the eleven amps above, only the Boss/Roland amps, the Orange and the Hughes & Kettner state the switch type in writing. Everyone else names the footswitch that ships in the box and leaves it there.
+
+And three of them make the question irrelevant. The Mesa Mark Five:35 takes its footswitch on a **5-pin DIN** jack. The Peavey 6505 II wants its own **3-button unit with LEDs**. The TriAmp MK II's channel switching runs over a multi-pin port, and *that* manual is the one place we found the word "momentary" in writing. No modeler's 1/4″ switching output plugs into any of those. If your amp is one of them, skip to the MIDI section.
+
+So the real order of questions is:
+
+1. **Is it a plain 1/4″ jack at all?** If it's DIN or multi-pin, you need MIDI or the maker's own switcher.
+2. **Mono or stereo?** A two-function jack (Katana, Blues Cube Hot) puts one function on tip and one on ring, so you need a TRS cable. Boss also says to use cables "that do not contain resistors."
+3. **Latching or momentary?** If the manual doesn't say, look up the footswitch it ships with. If you still can't find it, ask the manufacturer before you plug anything in.
+
+Two weird details worth knowing. On the Rockerverb MKIII, the channel footswitch only works when the front-panel selector is on the dirty channel. On the Hot Rod Deluxe IV, plugging in a footswitch disables the front channel button, and Fender says unshielded speaker cable is better than instrument cable for the footswitch run. Not the cable you'd grab first.
+
+## What Each Modeler Can Send
+
+| Unit | Amp-switching output | Latching | Momentary |
+|---|---|---|---|
+| **Helix Floor / Rack** | EXT AMP 1/2 (TRS, tip and ring) | Yes, default | Yes, footswitch commands only |
+| **Helix LT** | EXP 2/EXT AMP (shared jack) | Yes | Yes, footswitch commands only |
+| **HX Stomp / Stomp XL** | None | — | — |
+| **Quad Cortex** | None (EXP jacks are inputs) | — | — |
+| **Fractal FM3** | None | — | — |
+| **Boss ES-8** | CTL 1/2 to 5/6 (tip and ring) | LAT mode | PLS mode, 100 ms pulse on patch change |
+| **Morningstar MC6 Pro** | Relay ports (Omniports can't switch amps) | Toggle | Tap (pulse) |
+
+On the **Helix**, the Command Center Ext Amp command has a Type setting of **Latching** (the default) or **Momentary**, but only when it's assigned to a footswitch. **Instant** commands, the ones that fire automatically when you change snapshots, just set tip, ring, both or neither to shorted. That's latching behavior. So if you want snapshots to change your amp's channel, your amp needs a latching-style input. A Katana or a Rockerverb is fine. An amp that wants pulses isn't, at least not from snapshots. Our [Helix Ext Amp guide](/blog/helix-ext-amp-channel-switching-snapshots-command-center) walks through the snapshot setup step by step.
+
+Line 6's warning applies to every amp in this post: connect EXT AMP only to amps with "short-to-sleeve" footswitch inputs, because anything else "could cause permanent damage" to the amp and the Helix.
+
+The **HX Stomp**, **Quad Cortex** and **FM3** have no amp-switching output in their manuals, full stop. The Stomp's TRS jack on the back is an input for expression pedals and extra footswitches. Same story on the QC. Don't try to make an input jack drive an amp.
+
+## No Output? Use MIDI and a Relay
+
+This is the fix for the HX Stomp, the Quad Cortex, the FM3, and any amp with a proprietary footswitch:
+
+- **Modeler → MIDI → switcher with relays → amp.** The Boss ES-8 and the Morningstar MC6 Pro both have relay-style outputs that take MIDI in. The modeler sends a CC or program change per snapshot or scene, and the switcher closes the contact.
+- **Pick the mode to match the amp.** On the ES-8, LAT for latching amps (Katana, Rockerverb, Blues Cube) and PLS for amps that want a pulse. On the MC6 Pro, tip and ring can each be set normally open or normally closed, which helps when an amp's channels come out backwards.
+- **If the amp takes MIDI itself,** skip the relay and send MIDI straight to it. Check the amp's MIDI chart for which CC changes the channel.
+
+It's an extra box, yes. It's also the only way a Stomp or a QC changes your amp's channel without you reaching for the amp's own footswitch.
+
+## Before You Plug In
+
+1. Read the footswitch section of your amp's manual. Note the jack type, whether it's mono or stereo, and the footswitch model it names.
+2. If it's DIN or multi-pin, go straight to MIDI.
+3. If it's 1/4″, use a TRS cable without resistors for two-function jacks, a plain cable for one.
+4. Start on **Latching** at low volume, and test tip, ring and both one at a time.
+5. If the channel flips back when you lift your foot, the amp is reading state and you're sending a pulse: switch to Latching. If it only changes on every other stomp, the amp probably wants pulses and you're holding the contact.
+
+And if the manual names its footswitch and nothing else, the amp's own switch is the answer key. Press a button, lift your foot, and watch the amp: if it stays on the new channel, that switch is latching, and that's what your modeler should send.

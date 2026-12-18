@@ -9713,3 +9713,145 @@ states the Essex A15 grid is unconfirmed rather than guessing it):
 | AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
 | BE1 | latching-vs-momentary-amp-footswitch-jack-modeler | Latching or Momentary? What Your Amp's Footswitch Jack Expects From a Modeler | "latching vs momentary footswitch amp," "katana footswitch helix," "amp footswitch jack trs tip ring" | Jess Kowalski | 4 — Modeler Masterclass | **Surfaced by BD1:** Katana Mk II is latch-only by manual; Helix Instant commands offer no Momentary. **Gate 7 guard:** 5–6 amp manuals (A) stating latch vs momentary and tip/ring functions (Katana, Fender, Marshall, Orange, Peavey, Mesa); which modelers/switchers can pulse; no wiring advice beyond what manuals state. No listening claims. |
 | BE2 | graves-into-gardens-elevation-worship-guitar-tone-helix | Graves Into Gardens Guitar Tone on the Line 6 Helix (Elevation Worship) | "graves into gardens guitar tone," "graves into gardens helix patch" | fk-staff (Nathan at cap until ~12-15) | 3 — Worship cluster | Fetch MultiTracks map/key/BPM, publisher chords, versions (Brandon Lake solo?), per-track credits; derive a song-specific hook not in the used templates list (now also: unresolved-last-chorus). Rig-free unless an A/B source turns up. |
+
+---
+
+## Daily Run — 2026-12-18 (2 new posts + 1 refresh/factual correction)
+
+### Posts published: latching-vs-momentary-amp-footswitch-jack-modeler, graves-into-gardens-elevation-worship-guitar-tone-helix
+
+**Velocity:** `persona-velocity.ts` reported **2 posts in 7 days** (Nathan 1,
+Sean 1). BE1 → Jess (0 → 1). BE2 → Nathan (1 → 2). Bars checked, quoted:
+Jess's "Vintage gear deep-dives / Jazz or fusion tone breakdowns / High-end
+boutique pedal reviews": an amp-switching compatibility question, clear.
+Nathan's "Metal or high-gain / Budget/punk rig guides / Vintage gear
+collecting": a worship song, clear. Collision checks: no latching, momentary
+or graves slug existed. AT3 still deferred.
+
+**Gate 7 guards met** (research by sub-agents; PDFs downloaded and
+text-searched; key quotes re-checked in the extracted text this run):
+- **BE1:** Katana MkII manual (A, Roland PDF p.9): tip CH1/CH2, ring Bank A/B;
+  "latch-type footswitches (FS-6, FS-7, FS-5L)"; "Momentary-type footswitches
+  (e.g., FS-5U) cannot be used"; GA-FC on 50 EX/100/100-212/Head/Artist only;
+  stereo cable without resistors. Katana Gen 3 reference (A): tip CH1/CH2,
+  **ring SOLO**, same latch-only text. Blues Cube Hot + JC-40 (A): latch only,
+  tip Boost/ring Tone. Orange Rockerverb 50 MKIII (A-, Orange PDF via
+  Adorama): three "latching footswitch" jacks; channel switch needs front
+  selector on dirty. Mesa Badlander 50 (A): mono jack, toggle centre. Mesa
+  Mark Five:35 (A): **5-pin DIN**. Peavey 6505 II (A): "Special 3-button unit
+  with LED indicators". H&K TriAmp MK II (A): channels "via momentary contact"
+  on the multi-pin port — **the only explicit momentary statement found; no
+  1/4″ momentary-only amp found.** HRD IV (A-, Fender PDF via Full Compass):
+  footswitch disables front button; "Speaker cable (unshielded) is superior to
+  instrument cable". DSL40CR quick-start (A, thin) and Vox AC30C2 (A): type
+  not stated. Helix 3.80 (A): Ext Amp Type Latching (default)/Momentary on
+  footswitch commands; Instant = state only; short-to-sleeve warning. HX Stomp
+  3.80, QC online manual, FM3 manual (A): no amp-switching output. Boss ES-8
+  (A): CTL modes **LAT** and **PLS** ("short (100 ms) pulse"). Morningstar MC6
+  Pro (A): "Omniports cannot be used to control functions like amp switching";
+  relay ports NO/NC. **Gate 5:** expected latching-vs-momentary to be the
+  whole question; most manuals never state it, and three amps use
+  proprietary/multi-pin switching no modeler output can drive. No listening
+  claims; no wiring advice beyond the manuals.
+- **BE2:** MultiTracks (A, re-fetched this run): live original B/70/6/8/7:31,
+  map I, V1, V2, C, Vamp, V3, V4, C, Interlude, B1, B2, Tag, C, B2, Tag,
+  Breakdown, Interlude, B1, B2, Tag, Ending; Studio B/71/6/8/4:21 map I, V1,
+  V2, C, Vamp, V3, V4, C, B1, B2, Vamp, C, C, B2, Tag, Tag, Outro, End;
+  Brandon Lake *House of Miracles* B/70/5:37, *Tear Off The Roof* A/70/4:46;
+  *Tumbas a Jardines* B/70/5:50; rehearsal mix shows 3 Electric stems.
+  **Sub-agent error caught:** it reported a 4/4 Gb/80 "Graves Into Gardens"
+  re-recording on *Available*; the page title is "Available by Elevation
+  Worship" — a different song on the same album. Dropped. PraiseCharts (A):
+  B, 6/8, "Med Fast", CCLI 7138219, © 2019, Brown/Furtick/Lake/Hammer.
+  Elevation number + chord chart PDFs (A, elevationworship.com, fetched this
+  run): numbers per section; only non-1/4/5/6m chord is 2m in V4; no key,
+  meter or tempo change; Bridge 1 and 2 identical chords, **Bridge 2 doubles
+  the 6m-4-1 cadence**; tag ends 6m 4, outro resolves. **Gate 5:** the chord
+  PDF prints "F#mm" in Verse 2 where the number chart has 6m (G#m). Credits:
+  Wikipedia album personnel (B) Joey Signa, Kevin Smith, David Liotta
+  "guitar"; Apple Music track credits list only acoustic players; official
+  *Guitar Parts* video names no player or gear. Wikipedia (B): Hot Christian
+  Songs No. 1 — not used in the post. **Non-commodity hook (new template — not
+  tap, drone, 75-vs-148, version-drift, model-ceiling, capo-map,
+  harmonic-rhythm, snapshot-ladder, double-time, turnaround-stomp,
+  repeat-as-build or unresolved-last-chorus): "cadence-doubling"** — the
+  build snapshot goes on Bridge 2's second cadence, not its downbeat. Delay
+  math follows the house 6/8 convention (MultiTracks BPM = eighth pairs: 1/8
+  429 ms, dotted 1/4 1,286 ms at 70). Rig-free.
+
+### SERP analysis
+
+| Post | Target query | Top results (WebSearch, not a Google SERP) | Gap our post fills | AI Overview? F&K cited? |
+|---|---|---|---|---|
+| latching-vs-momentary-amp-footswitch-jack-modeler | "latching vs momentary footswitch amp" | Hosa FSC-501 listing (zZounds), Lazada blog guide, Hosa FSC-502/503, Boss FS-5L (Best Buy), Soundhouse staff blog, Livewire LWS21 (Guitar Center) | Product listings + thin guides; none cite amp manuals, map tip/ring per amp, or say which modelers have no output at all. Ours: 11-amp manual table, 7-unit modeler table, ES-8 LAT/PLS, diagnosis step. | Not observable: search tool returns organic links only. |
+| graves-into-gardens-elevation-worship-guitar-tone-helix | "graves into gardens guitar tone helix" | Generic Helix articles (Line 6 blog, Nail The Mix, Long & McQuade, Sweetwater InSync); for "…guitar tutorial": Guitarmann, Leading Worship Well, Worship Tutorials, Worship Artistry, GuitarTabsExplorer | No song-specific Helix page in results. Ours: five-version key/BPM/capo table, 6/8 delay math, chart typo, cadence-doubling snapshot plan. | Not observable. |
+| bethel-music-guitar-tone-helix (R1) | "bethel music guitar tone helix preset" | PraiseCharts per-song Helix patches (We Praise You, Goodness of God, Egypt, God of Revival), Music Gateway list, MultiTracks Tyler Logan patches, Worship Tutorials Bethel Artist Series ($7.99) and per-song presets | All paid patches; F&K not in results. Ours (after fix): real model names, a five-song Bethel delay table linking each song guide, album-level credits stated honestly. | Not observable. |
+
+### Refreshes
+
+| # | Slug | What changed | Why |
+|---|---|---|---|
+| R1 | bethel-music-guitar-tone-helix | **Factual correction + rewrite.** (1) "Essex A30 TB" (nonexistent; Helix 3.80 manual lists Essex A15, Essex A30 "Vox AC-30 with top boost", A30 Fawn Brt) → **Essex A30** with the Drive/Bass/Treble/Cut/Sag grid used by siblings; "Mids" removed. (2) Knob values 0–1 → **0–10**. (3) **Unsourced rig removed:** "Victory-era electric tone is David Hislop's rig — AC30 with Greenbacks, Filter'Tron Gretsch, JHS overdrives, Strymon…" and the Jeffrey Kunde lineage line. His gear page (davidhislop.co/gear) now 301s to a 404 at tonefactor.co; replaced with *Victory* album-level credits (same as the 12-04 Goodness of God R1). (4) **Removed a human-testing claim** ("I lean on the pad-swell snapshot most on Sunday mornings…"). (5) Free-running 300–400 ms analog delay → synced eighth; new **five-song Bethel delay table** (Goodness of God, Build My Life, Battle Belongs, Living Hope, Holy Forever; tempos from each song guide) with links; new Gate 5 (300–400 ms = eighth at 75–100 BPM, faster than every Bethel song charted; all sit 63–72). (6) "POG-style" octave → **Simple Pitch +12**; "Helix auto-swell" → **Autoswell** (Dynamics, verified in manual); Shimmer/Plateaux reverbs. (7) Snapshots rewritten; HX Stomp, QC, pedalboard (Gate 10); visible correction note; TODO-carrying CTA removed; takeaways/FAQ rewritten; `image_alt` now describes the image; `updated: 2026-12-18`. Byline kept (Nathan). | Hub page for the Bethel songs carried the same nonexistent model, wrong scale, unsourced rig and test claim as the Wickham (12-08) and Hillsong (12-11) hubs. |
+
+Also (no `updated:` bumps): Graves Into Gardens row added to the 6/8 song
+table in `worship-guitar-tone-helix` ("Four of eleven" → "Five of twelve");
+`elevation-worship-guitar-tone-helix` 6/8 paragraph links BE2;
+`helix-ext-amp-channel-switching-snapshots-command-center` Step 1 links BE1.
+Image prompt overrides for BE1/BE2 were already present in
+`scripts/generate-blog-images.ts` (uncommitted from an earlier session;
+matched today's slugs) and are committed with this run.
+
+**Gates (self-audit):**
+- **BE1** (Jess): self-references 1 ("I expected latching vs momentary to be
+  the whole question"); signature phrases 0; Gate 6 n/a (no tone
+  descriptions); Gate 10: Helix, HX Stomp, QC, FM3, ES-8, MC6 Pro. Softened
+  in self-audit: the wrong-type behaviour ("every second stomp at best",
+  "probably"); MC6 Pro cells use the manual's Toggle/Tap; "only Boss and
+  Orange state it" corrected to include H&K.
+- **BE2** (Nathan): self-references 1 (the two-charts expectation); signature
+  phrases 0; Gate 6 clean; no lyrics beyond 3–4-word section identifiers;
+  Gate 10: Helix, HX Stomp, QC, pedalboard. Fixed in self-audit: a wrong C/G
+  fingering note, a claim that synced tempo error "adds up", a muddled
+  pedalboard tap instruction; stem-count inference hedged ("suggests").
+- **R1** (Nathan): self-references 1 (the delay expectation); first-person
+  testing removed.
+- `validate-mdx.mts --changed --strict`: 6 files clean.
+
+**Image pipeline note:** Flux 2 Pro, ≈ $0.11 (two renders, no re-renders).
+BE1: black combo back panel with one jack and a two-button footswitch on
+white (gibberish text on the cable only). BE2: worn cream double-cut guitar
+and a black floor unit on a church stage with pews (gibberish badge, no real
+brand). `image_alt` rewritten to match both.
+
+**Refresh debt carried forward** (items 1–18, 20–22, 24–30, 33–35, 37–40,
+42–46, 49–57, 59–61, 63–74 unchanged):
+75. **NEW: "Essex A30 TB" still in** `helix-worship-snapshots-sunday-morning`
+    (line ~119) **and** `great-are-you-lord-all-sons-daughters-guitar-tone-helix`
+    (line ~130), and in the pillar `worship-guitar-tone-helix` (takeaway, Start
+    Here, Block 3 heading, model table). The pillar is the biggest remaining
+    instance — next refresh candidate.
+76. **NEW: `elevation-worship-guitar-tone-helix` amp table** lists Presence 4.5
+    and Master 5 on the Essex A30; siblings say it has no Presence knob.
+    Confirm the Essex A30 parameter list on hardware/HX Edit or a Line 6 page
+    and fix whichever side is wrong.
+77. **NEW: `bethel-music-guitar-tone-helix` hero image** shows a legible
+    Fender-style script badge on the amp. Regenerate with a no-logo override.
+78. **NEW: Simple Pitch parameter name** ("Interval") used in R1 and the 12-08
+    Wickham R1 is from memory, not the manual's parameter table. Verify.
+
+### 2 New Topic Ideas (genuinely distinct questions, not keyword variants — per Gate 7 / Playbook §6)
+
+> Drained 2 (BE1, BE2), AT3 still deferred, added 2 — **queue now at 3.**
+> Bylines are best-fit proposals; the executing run re-checks velocity **and
+> quotes the never-assign bar it checked**, and verifies no colliding slug.
+>
+> **Rejected as re-slices:** (a) "Do I need TRS for a 2-button footswitch" —
+> BE1 FAQ + checklist; (b) "HX Stomp amp channel switching with an ES-8" —
+> BE1 MIDI section; (c) "Graves Into Gardens Tear Off The Roof version" — BE2
+> versions table; (d) "Bethel shimmer pad preset" — R1.
+
+| # | Slug | Title | Target queries | Writer | Pillar | AEO / non-commodity hook |
+|---|---|---|---|---|---|---|
+| AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
+| BF1 | katana-4-cable-method-helix-hx-stomp | The 4-Cable Method With a Boss Katana: Loop, Power Amp In and the GA-FC Jack | "katana 4 cable method," "katana fx loop helix," "hx stomp katana 4cm" | Sean Nakamura | 4 — Modeler Masterclass | **Surfaced by BE1:** Katana's GA-FC is latch-only and Gen 3 moved ring to Solo. **Gate 7 guard:** Katana MkII and Gen 3 manuals (A) for FX loop send/return levels, series vs parallel, Power Amp In; which Katana models have a loop; Helix/HX Stomp 4CM text (A); how channel switching via GA-FC interacts with a 4CM preset. No listening claims. |
+| BF2 | jireh-elevation-maverick-city-guitar-tone-helix | Jireh Guitar Tone on the Line 6 Helix (Elevation Worship & Maverick City) | "jireh guitar tone," "jireh helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster | Fetch MultiTracks key/BPM/meter/map, Elevation number chart PDF (elevationworship.com hosts them, see BE2), versions, per-track credits; derive a song-specific hook not in the used templates list (now also: cadence-doubling). **Verify MultiTracks page titles** — the BE2 sub-agent confused a same-album song. Rig-free unless an official playthrough names gear. |

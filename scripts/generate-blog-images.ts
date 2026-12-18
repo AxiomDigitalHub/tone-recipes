@@ -186,6 +186,10 @@ const SUBJECT_OVERRIDES: Record<string, string> = {
     "a plain matte black floor multi-effects unit with blank footswitches connected by a single black cable to a plain unbranded black tube amplifier head with blank knobs sitting on a plain speaker cabinet, dim stage lighting, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
   "battle-belongs-phil-wickham-guitar-tone-helix":
     "the body of a plain sunburst electric guitar on a stand, headstock out of frame, beside a plain black floor multi-effects unit with four blank footswitches on a wooden church stage, colored stage lights and empty dark stage behind, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
+  "latching-vs-momentary-amp-footswitch-jack-modeler":
+    "close-up of the back panel of a plain black combo guitar amplifier with a single empty quarter-inch jack, a plain two-button floor footswitch on the stage floor below it with a coiled black cable not yet plugged in, dim club stage light, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
+  "graves-into-gardens-elevation-worship-guitar-tone-helix":
+    "the body of a plain cream-colored electric guitar on a stand, headstock out of frame, beside a plain black floor multi-effects unit with blank footswitches on a large dark arena-style church stage, a wide wash of white and soft green light in haze behind, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
   "helix-footswitch-min-max-two-parameters-one-switch":
     "close-up of a plain matte black floor multi-effects unit with a row of blank round footswitches on a dark wooden desk, one footswitch ring glowing soft green, a plain black cable running out of frame, shallow depth of field, smooth unmarked surfaces, no screen, no logos, no text, no numbers, no lettering",
   "living-hope-phil-wickham-guitar-tone-helix":
