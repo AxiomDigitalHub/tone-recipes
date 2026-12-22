@@ -1,6 +1,7 @@
 /**
  * Deterministic gate — Sasha's spec (02-social-manager.md §c) + 04 must-fixes.
- * Blocking: D0–D7, C1 (stranger), C2 (≠ none, Sasha #3), C5 (honest). Advisory: C3, C4.
+ * Blocking: D0–D7, D9 (caption voice), C1 (stranger), C2 (≠ none, Sasha #3), C5 (honest), C6 (caption).
+ * Advisory: C3, C4.
  * A non-independent critic forces requiresApproval for the slot (Mara #3).
  */
 import { composeCaption, composeSlides } from "./render/compose";
@@ -194,6 +195,21 @@ export function checkLengths(copy: Copy, caption: string, captionMaxWords = 60):
   return { id: "D3", pass: errs.length === 0, detail: errs.join("; ") || undefined };
 }
 
+// ── D9 caption voice ────────────────────────────────────────────────────────
+/**
+ * Line 1 is the reason a player would care, not a list of settings (Daniel, 2026-12-21: the
+ * captions are "kinda bad"; most opened with three or four numbers). At most one number in
+ * line 1, and it can't be the first word. The settings live on the slides.
+ */
+export function checkCaptionVoice(copy: Copy): Check {
+  const errs: string[] = [];
+  const line1 = copy.caption_line1 ?? "";
+  const nums = numberTokens(line1);
+  if (nums.length > 1) errs.push(`caption_line1 has ${nums.length} numbers; keep it to one and put the settings on the slides`);
+  if (/^\s*[-−]?\d/.test(line1)) errs.push("caption_line1 opens with a number; open with the song, the moment or the problem");
+  return { id: "D9", pass: errs.length === 0, detail: errs.join("; ") || undefined };
+}
+
 // ── D4 novelty ──────────────────────────────────────────────────────────────
 export function checkNovelty(fs: FactSheet, copy: Copy): Check {
   const errs: string[] = [];
@@ -261,6 +277,7 @@ export function runGate(
       verifyRendered(fs, slides, caption),
       checkBanned(fs, copy),
       checkLengths(copy, caption, fs.captionMaxWords ?? 60),
+      checkCaptionVoice(copy),
       checkNovelty(fs, copy),
       checkHygiene(fs, copy),
       checkAttribution(fs, slides, caption),
@@ -271,6 +288,7 @@ export function runGate(
     blocking.push({ id: "C1", pass: critic.C1_stranger === 1, detail: critic.C1_stranger === 1 ? undefined : critic.reasons.join("; ") });
     blocking.push({ id: "C2", pass: critic.C2_question !== "none", detail: critic.C2_question === "none" ? "answers no visitor question" : critic.C2_question });
     blocking.push({ id: "C5", pass: critic.C5_honest === 1, detail: critic.C5_honest === 1 ? undefined : critic.reasons.join("; ") });
+    blocking.push({ id: "C6", pass: critic.C6_caption === 1, detail: critic.C6_caption === 1 ? undefined : critic.reasons.join("; ") });
     advisory.push({ id: "C3", pass: critic.C3_specific === 1 });
     advisory.push({ id: "C4", pass: critic.C4_hook_style_match === 1 });
   }

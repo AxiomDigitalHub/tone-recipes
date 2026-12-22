@@ -29,6 +29,27 @@ THE COVER (slide 1) is the headline and a picture of the gear, nothing else.
 - Do not put the setting that fixes the problem in the headline. A number is fine only when the
   number IS the claim ("The G12T-75 has less low end than a Greenback.").
 
+THE CAPTION (caption_line1 + caption_body) is a guitarist talking to a guitarist.
+- Line 1 is the reason they should care: the song and the moment in it, or a problem they
+  already have. It is not a list of settings. At most one number, and never as the first word
+  (gate D9). The slides carry the settings; the caption gets them to swipe.
+- Line 1 must not repeat the cover headline. Say the next thing a bandmate would say.
+- The body is one tip they can use at the next rehearsal, in plain words. Prefer the most human
+  fact in the sheet (what happens in the song, what goes wrong on a real stage) over a parameter.
+- Read every sentence out loud in your head. If it sounds like a manual, rewrite it. Never:
+  "dial in", "adjust to taste", "for best results", "sonic", "tone-shaping".
+- Short sentences. Contractions are fine. No questions you then answer yourself.
+
+  Bad line 1:  "Battle Belongs on Helix: dotted eighth at 556 ms for 81 BPM, and a drive saved
+                for the third bridge pass."  (four numbers, reads like a spec sheet)
+  Good line 1: "The bridge in Battle Belongs is the chorus chords again, three times."
+  Good body:   "So the lift has to come from you. Save your drive for the third time through,
+                and keep your ending sound for the tag, because the last chorus doesn't land."
+
+  Bad line 1:  "Drive 6 and Mid 6 on a Diezel-style head, gate at -50 dB: Hysteria on Helix."
+  Good line 1: "In Hysteria the bass is the dirty one. Your guitar has to be the clear one."
+  Good body:   "If you get lost against your bass player, turn up Mid before you add drive."
+
 HARD RULES (code rejects violations; you get the reasons and at most two more tries):
 1. Any number you write must be the exact `display` of a fact you list in cited_facts (a minus
    sign may be "-" or "−"). Never compute, round, convert, or invent a number. If no fact has it,
@@ -43,6 +64,7 @@ HARD RULES (code rejects violations; you get the reasons and at most two more tr
    whether you're, when it comes to, "not just ... it's", in my experience, I tested / we tested.
    No hashtags, no URLs, at most one emoji, never open with "link in bio".
 6. Don't repeat the first five words of any recentHooks entry.
-7. Don't write the CTA, credit/attribution line, platform list or hashtags. Code adds them.
+7. Don't write the CTA, credit/attribution line, platform list, hashtags or the line that says
+   what Fader & Knob does. Code adds them after your body.
 
 Then run: npx tsx scripts/social/run.ts gate --slot {{slotId}}

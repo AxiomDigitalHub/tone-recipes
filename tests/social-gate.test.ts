@@ -6,9 +6,10 @@ import {
   checkNumbers,
   jaccard,
   runGate,
+  checkCaptionVoice,
   verifyRendered,
 } from "../scripts/social/gate";
-import { composeCaption, composeSlides } from "../scripts/social/render/compose";
+import { composeCaption, composeSlides, listWords, whatWeDoLine } from "../scripts/social/render/compose";
 import type { Copy, Critic, Fact, FactSheet, SlideSpec } from "../scripts/social/types";
 import { ctaFor } from "../scripts/social/factsheet";
 
@@ -81,6 +82,7 @@ const critic = (over: Partial<Critic> = {}): Critic => ({
   C3_specific: 1,
   C4_hook_style_match: 1,
   C5_honest: 1,
+  C6_caption: 1,
   reasons: [],
   ...over,
 });
@@ -198,10 +200,58 @@ describe("D1b rendered text (Mara #4)", () => {
     expect(r.pass).toBe(false);
     expect(r.detail).toContain('"6"');
   });
-  it("derives the platform line from otherPlatforms (no count)", () => {
+  it("says what Fader & Knob does, from the post's own song and rigs (no count)", () => {
     const cap = composeCaption(sheet(), copy());
-    expect(cap).toContain("Also written for Quad Cortex, Katana.");
-    expect(composeCaption(sheet({ display: { ...sheet().display, otherPlatforms: [] } }), copy())).not.toContain("Also written for");
+    expect(cap).toContain("Fader & Knob writes out every setting for Goodness of God on Helix, Quad Cortex, and Katana, and why each one is set that way. Link in profile.");
+    expect(cap).not.toContain("Also written for");
+    const solo = composeCaption(sheet({ display: { ...sheet().display, otherPlatforms: [] } }), copy());
+    expect(solo).toContain("for Goodness of God on Helix, and why");
+  });
+  it("puts the what-we-do line after the hook and tip, and before the ask", () => {
+    const cap = composeCaption(sheet(), copy());
+    expect(cap.indexOf(copy().caption_body)).toBeLessThan(cap.indexOf("Fader & Knob writes"));
+    expect(cap.indexOf("Fader & Knob writes")).toBeLessThan(cap.indexOf(sheet().cta));
+  });
+  it("uses a song-free what-we-do line for blog posts", () => {
+    const blog = sheet({ source: { kind: "blog", slug: "b", url: "https://faderandknob.com/blog/b", path: "/blog/b" }, display: { ...sheet().display, song: null, platformLabel: "HX Stomp", otherPlatforms: [] } });
+    expect(whatWeDoLine(blog)).toBe("Fader & Knob writes out every setting to sound like the record on HX Stomp, song by song.");
+    const board = sheet({ source: { kind: "blog", slug: "b", url: "u", path: "/blog/b" }, display: { ...sheet().display, song: null, platformLabel: "pedalboard", otherPlatforms: [] } });
+    expect(whatWeDoLine(board)).toContain("on a pedalboard,");
+  });
+  it("lists with the Oxford comma", () => {
+    expect(listWords(["Helix"])).toBe("Helix");
+    expect(listWords(["Helix", "Katana"])).toBe("Helix and Katana");
+    expect(listWords(["Helix", "Quad Cortex", "TONEX"])).toBe("Helix, Quad Cortex, and TONEX");
+  });
+  it("puts the what-we-do line on the closing slide and keeps every number licensed", () => {
+    const fsx = sheet();
+    const slides = composeSlides(fsx, copy());
+    const close = slides[slides.length - 1];
+    expect(close.lines.map((l) => l.text)).toContain(whatWeDoLine(fsx));
+    expect(verifyRendered(fsx, slides, composeCaption(fsx, copy())).pass).toBe(true);
+  });
+});
+
+describe("caption voice (D9, C6)", () => {
+  it("blocks a first line that is a string of settings", () => {
+    const r = checkCaptionVoice(copy({ caption_line1: "Delay at 549 ms, comp at −32 dB: Goodness of God on Helix." }));
+    expect(r.pass).toBe(false);
+    expect(r.detail).toContain("2 numbers");
+  });
+  it("blocks a first line that opens with a number", () => {
+    expect(checkCaptionVoice(copy({ caption_line1: "82 BPM, and the swells need room." })).pass).toBe(false);
+  });
+  it("allows one number when the reason comes first", () => {
+    expect(checkCaptionVoice(copy({ caption_line1: "The swells only work if the delay sits at 549 ms." })).pass).toBe(true);
+    expect(checkCaptionVoice(copy()).pass).toBe(true);
+  });
+  it("runs in the gate, and a C6 of 0 blocks the post", () => {
+    const bad = runGate(sheet(), copy({ caption_line1: "Delay at 549 ms, comp at −32 dB." }), critic(), [], { fixItAllowlist: [] });
+    expect(bad.pass).toBe(false);
+    expect(bad.blocking.find((c) => c.id === "D9")?.pass).toBe(false);
+    const flat = runGate(sheet(), copy(), critic({ C6_caption: 0, reasons: ["line 1 reads like a manual"] }), [], { fixItAllowlist: [] });
+    expect(flat.pass).toBe(false);
+    expect(flat.blocking.find((c) => c.id === "C6")?.detail).toContain("manual");
   });
 });
 
