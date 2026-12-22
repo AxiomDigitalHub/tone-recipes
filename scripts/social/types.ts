@@ -158,6 +158,8 @@ export interface Critic {
   C3_specific: 0 | 1;
   C4_hook_style_match: 0 | 1;
   C5_honest: 0 | 1;
+  /** Caption reads like a player talking: line 1 gives a reason to care, the body is one usable tip. */
+  C6_caption: 0 | 1;
   reasons: string[];
 }
 

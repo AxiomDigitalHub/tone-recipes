@@ -37,7 +37,7 @@ const COPY_SCHEMA = {
 
 const CRITIC_SCHEMA = {
   type: "object",
-  required: ["schema", "slotId", "independent", "C1_stranger", "C2_question", "C3_specific", "C4_hook_style_match", "C5_honest", "reasons"],
+  required: ["schema", "slotId", "independent", "C1_stranger", "C2_question", "C3_specific", "C4_hook_style_match", "C5_honest", "C6_caption", "reasons"],
   properties: {
     schema: { const: "fk.critic.v1" },
     slotId: { type: "string" },
@@ -47,6 +47,7 @@ const CRITIC_SCHEMA = {
     C3_specific: { enum: [0, 1] },
     C4_hook_style_match: { enum: [0, 1] },
     C5_honest: { enum: [0, 1] },
+    C6_caption: { enum: [0, 1] },
     reasons: { type: "array", items: { type: "string" } },
   },
 } as const;

@@ -49,3 +49,13 @@ Three agents debated the rebuild of the autoposter: Mara Quinn (Marketing Lead),
 - **Site bug fixed while building New Tone.** `variantFor()` in `src/components/v3/recipe-to-blocks.ts` matched "mic" inside "Dynamics", so 94 noise-gate and dynamics blocks drew as Cab·Mic tiles on live recipe pages. The fix is in the working tree and not deployed yet.
 - **Image fetch 403.** Zernio's validator got a 403 fetching faderandknob.com images, which is the likely cause of v1's failed and duplicate publishes. v2 uploads its media to Zernio instead.
 - **Kinky Boost data conflict.** On `hislop-goodness-of-god`, the Kinky Boost notes say "DEFAULT-OFF" but the block is enabled.
+
+## Caption voice and the "what we do" line (2026-12-21)
+
+Daniel said the posts read badly. Most live captions opened with three or four numbers and every one ended with the same stock lines. Changes:
+
+- `prompts/copy.md` has a new "THE CAPTION" section: line 1 is the reason a player would care, the body is one tip said the way a bandmate would say it, with good and bad examples taken from real posts.
+- Gate **D9** (blocking): `caption_line1` may hold one number at most and can't open with one. The settings stay on the slides.
+- Critic **C6** (blocking): scores whether the caption sounds like a player talking, not a manual.
+- `whatWeDoLine()` in `render/compose.ts` adds one plain sentence to every caption and closing slide, built from the post's own song and platform list: "Fader & Knob writes out every setting for {song} on {rigs}, and why each one is set that way." It replaces "Also written for … Full settings: link in profile."
+- Before and after samples for 7 live posts: `/mnt/project-files/fk/social-copy/before-after-captions.md` (outside the repo).

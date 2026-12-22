@@ -169,12 +169,33 @@ export function otherPlatformsLine(fs: FactSheet): string {
   return fs.display.otherPlatforms.length ? `Also written for ${fs.display.otherPlatforms.join(", ")}.` : "";
 }
 
+/** "A, B, and C" (Oxford comma, Daniel's house style). */
+export function listWords(items: string[]): string {
+  if (items.length <= 2) return items.join(" and ");
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
+
+/**
+ * One plain sentence that says what Fader & Knob does, tied to this post's own song and rigs
+ * (Daniel, 2026-12-21: "what about using the platform to say what fader and knob does?").
+ * Built by code from the fact sheet, so it can't overclaim: the song and the platform list come
+ * from the recipe's own data. It replaces the old "Also written for … Full settings: link in
+ * profile." pair, so the caption ends with fewer stock lines, not more.
+ */
+export function whatWeDoLine(fs: FactSheet): string {
+  if (fs.source.kind === "recipe" && fs.display.song) {
+    const rigs = listWords([fs.display.platformLabel, ...fs.display.otherPlatforms]);
+    return `Fader & Knob writes out every setting for ${fs.display.song} on ${rigs}, and why each one is set that way.`;
+  }
+  const rig = fs.display.platformLabel === "pedalboard" ? "a pedalboard" : fs.display.platformLabel;
+  return `Fader & Knob writes out every setting to sound like the record on ${rig}, song by song.`;
+}
+
 function closeSlide(fs: FactSheet): Omit<SlideSpec, "index" | "total" | "footer" | "altText"> {
   const lines: TextItem[] = [];
   if (fs.attribution.line) lines.push(t(fs.attribution.line));
-  const other = otherPlatformsLine(fs);
-  if (other) lines.push(t(other));
-  lines.push(t("Full settings: link in profile."));
+  lines.push(t(whatWeDoLine(fs)));
+  lines.push(t("Link in profile."));
   return { kind: "close", kicker: t(/^send\b/i.test(fs.cta) ? "Pass it on" : "Save it"), title: t(fs.cta), lines };
 }
 
@@ -372,11 +393,10 @@ export function composePin(fs: FactSheet, copy: Copy): SlideSpec {
 
 export function composeCaption(fs: FactSheet, copy: Copy): string {
   const parts = [copy.caption_line1.trim(), copy.caption_body.trim()];
-  const tail: string[] = [];
+  // Hook and tip first, then one line on what we do, then the credit and the ask.
+  const tail: string[] = [`${whatWeDoLine(fs)} Link in profile.`];
   if (fs.attribution.line) tail.push(fs.attribution.line);
   tail.push(fs.cta);
-  const other = otherPlatformsLine(fs);
-  tail.push(`${other ? other + " " : ""}Full settings: link in profile.`);
   const tags = fs.hashtags.slice(0, 5).map((h) => `#${h}`).join(" ");
   return [...parts, tail.join("\n"), ...(tags ? [tags] : [])].join("\n\n");
 }
