@@ -188,6 +188,10 @@ const SUBJECT_OVERRIDES: Record<string, string> = {
     "the body of a plain sunburst electric guitar on a stand, headstock out of frame, beside a plain black floor multi-effects unit with four blank footswitches on a wooden church stage, colored stage lights and empty dark stage behind, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
   "latching-vs-momentary-amp-footswitch-jack-modeler":
     "close-up of the back panel of a plain black combo guitar amplifier with a single empty quarter-inch jack, a plain two-button floor footswitch on the stage floor below it with a coiled black cable not yet plugged in, dim club stage light, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
+  "katana-4-cable-method-helix-hx-stomp":
+    "extreme close-up of four plain black instrument cable plugs seated in a row of metal jacks on a smooth blank black amplifier back panel, cables curving down out of frame, shallow depth of field, completely unlabelled surfaces, no logos, no badges, no text, no numbers, no lettering",
+  "jireh-elevation-maverick-city-guitar-tone-helix":
+    "close-up of the body only of a plain natural-wood double-cutaway electric guitar lying flat on a worn rug beside an old brick wall, neck running out of frame, a small plain black floor multi-effects unit with blank footswitches on a worn rug beside it, one warm bare bulb overhead, smooth unmarked surfaces, no logos, no badges, no text, no numbers, no lettering",
   "graves-into-gardens-elevation-worship-guitar-tone-helix":
     "the body of a plain cream-colored electric guitar on a stand, headstock out of frame, beside a plain black floor multi-effects unit with blank footswitches on a large dark arena-style church stage, a wide wash of white and soft green light in haze behind, smooth unmarked surfaces, no logos, no text, no numbers, no lettering",
   "helix-footswitch-min-max-two-parameters-one-switch":

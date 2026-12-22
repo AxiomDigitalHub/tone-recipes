@@ -3,7 +3,7 @@ title: "Modern Worship Guitar Tone on Helix: A Complete Preset Walkthrough"
 seo_title: "Modern Worship Guitar Tone on Helix: A Walkthrough"
 description: "How to build a worship guitar preset on the Line 6 Helix, from ambient cleans to full lead, with exact block names, settings, and snapshot assignments."
 date: "2026-03-30"
-updated: "2026-11-13"
+updated: "2026-12-22"
 author: "Nathan Cross"
 author_slug: "nathan-cross"
 category: "tone-recipes"
@@ -11,15 +11,13 @@ tags: ["worship", "helix", "ambient", "delay", "reverb", "ac30", "clean-tone", "
 readingTime: 10
 image: "/images/blog/worship-guitar-tone-helix.jpg"
 image_alt: >-
-  A Line 6 Helix preset laid out for worship guitar — compressor, Klon-style
-  drive, Vox AC30 amp, two delays, and a large Searchlights reverb in series,
-  with four snapshots for clean, building, full, and ambient swell dynamics
+  A pedalboard with reverb and delay pedals, a silver five-switch footswitch unit and an expression pedal on a concrete floor between two guitar amps, with purple stage haze behind
 takeaways:
   - >-
-    The core worship Helix tone is five blocks: a Vox AC30 (Essex A30 TB) amp
-    pushed by its master, a low-gain Klon-style drive always on, a dotted-eighth
-    tape delay, a long modulated delay for swells, and a large Searchlights
-    reverb.
+    The core worship Helix tone is five blocks: an Essex A30 amp (Vox AC30 with
+    top boost) kept just under breakup, a low-gain Klon-style drive always on, a
+    dotted-eighth tape delay, a long modulated delay for swells, and a large
+    Searchlights reverb. A light compressor in front is optional.
   - >-
     Snapshots are what make the Helix earn its place live — four snapshots
     (clean, building, full, ambient swell) move drive, delay mix, and reverb mix
@@ -29,7 +27,8 @@ takeaways:
     around 6 kHz so the delays and reverb don't pile up into a soupy low end or a
     fizzy top end behind the vocal.
   - >-
-    On an HX Stomp you've got one block to spare; if you need more, fold the
+    The six-block chain fits an HX Stomp's eight-block limit. If you need more
+    room, fold the
     second delay into the reverb's modulation, and drop the compressor before you
     drop anything tonal — the 3-snapshot limit becomes clean, full, ambient.
   - >-
@@ -41,6 +40,11 @@ takeaways:
     tone has to leave room for the congregation to sing, so the dry chord stays
     the loudest thing in every snapshot.
 faq:
+  - q: Is there an Essex A30 TB amp model on the Helix?
+    a: >-
+      No. Line 6 lists the Essex A30 as a Vox AC-30 with top boost, so the plain
+      Essex A30 is the one you want. The two A30 Fawn models are a different
+      AC30, with separate normal and bright channels.
   - q: Can I use this worship Helix preset for other contemporary music styles?
     a: >-
       Yes. The ambient clean-to-driven workflow applies directly to indie rock,
@@ -82,8 +86,10 @@ faq:
       each tap as a quarter note.
 ---
 
+> **Correction (December 22, 2026):** earlier versions of this guide named an "Essex A30 TB" amp model, which doesn't exist on the Helix, and gave it a Mid control the amp doesn't have. The model is the **Essex A30**, and the table below now covers its Drive, Bass, Treble, Cut and Sag. The block count was also one too high.
+
 > **Start Here: The Worship Tone in Five Blocks:**
-> 1. Amp: **Essex A30 TB** (Vox AC30 Top Boost), low gain, pushed by the master
+> 1. Amp: **Essex A30** (Vox AC30 with top boost), low gain, just under breakup
 > 2. Drive: **Minotaur** (Klon-style), always on at low drive for shimmer and sustain
 > 3. Delay 1: **Transistor Tape**, dotted eighth at low mix for rhythmic texture
 > 4. Delay 2: **Elephant Man**, long analog trail for ambient swells
@@ -97,7 +103,7 @@ Worship guitar demands three things simultaneously: pristine cleans that sparkle
 
 The [Helix](/platforms/helix) handles all of this in a single preset with snapshots. One footswitch press takes you from a shimmering clean arpeggio to a driven lead with different delay and reverb settings. No tap dancing, no volume drops, no gaps. Trails carry across snapshots, so your reverb tail from the clean section bleeds naturally into the next dynamic.
 
-This walkthrough builds a complete worship preset from an empty patch. Every block name and setting is exact; you can replicate this on a Helix Floor, Helix LT, HX Stomp, or HX Stomp XL. The HX Stomp's 8-block limit means you'll need to make some tradeoffs (covered at the end).
+This walkthrough builds a complete worship preset from an empty patch. It works on a Helix Floor, Helix LT, HX Stomp, or HX Stomp XL, with one change to the snapshots on the Stomp (covered at the end).
 
 ---
 
@@ -107,7 +113,7 @@ Here's the full chain in order, left to right on Path 1:
 
 **Input → Compressor → Drive → Amp+Cab → Delay 1 → Delay 2 → Reverb → Output**
 
-Seven blocks total. That fits comfortably on any Helix product, including the HX Stomp with one block to spare.
+Six processing blocks, since Amp+Cab counts as one. That leaves two spare on an HX Stomp.
 
 ---
 
@@ -134,30 +140,31 @@ The Minotaur is Helix's Klon Centaur model. In worship, it stays on most of the 
 |---|---|---|
 | Gain | 2.5 | Barely clipping; the amp does the heavy lifting |
 | Treble | 5.5 | Slight sparkle without harshness |
-| Level | 6.5 | Pushing the amp just past its clean threshold |
+| Output | 6.5 | Pushing the amp just past its clean threshold |
 
-For the lead snapshot, bump the Gain to 4.5 and the Level to 7.5. This pushes the AC30 model into a singing, sustained drive without getting fuzzy. The Klon circuit's midrange character helps leads cut through the mix. That's the same reason it's been a worship board staple for years. The [Klon settings guide](/blog/klon-centaur-settings-guide) covers the three standard use cases in detail.
+For the lead snapshot, bump the Gain to 4.5 and the Output to 7.5. This pushes the AC30 model into a singing, sustained drive without getting fuzzy. The Klon circuit's midrange character helps leads cut through the mix. That's the same reason it's been a worship board staple for years. The [Klon settings guide](/blog/klon-centaur-settings-guide) covers the three standard use cases in detail.
 
 ---
 
-## Block 3: Amp+Cab (Essex A30 TB)
+## Block 3: Amp+Cab (Essex A30)
 
-The Vox AC30 Top Boost is one of the most common amps in modern worship guitar. Its chimey high end, busy midrange, and the way it compresses when the master is pushed make it a forgiving foundation for clean-to-edge-of-breakup parts.
+The Vox AC30 Top Boost is one of the most common amps in modern worship guitar. Its chimey high end, busy midrange, and the way it compresses when you dig in make it a forgiving foundation for clean-to-edge-of-breakup parts.
 
-On the Helix, the model is called **Essex A30 TB**.
+On the Helix, the model is called **Essex A30**. Line 6's model list describes it as a Vox AC-30 with top boost. You'll also see **A30 Fawn Nrm** and **A30 Fawn Brt** nearby in the list; those are an older-style AC30 split into its two channels.
 
 | Parameter | Setting | Notes |
 |---|---|---|
 | Drive | 3.5 | Clean with harmonic complexity, not sterile |
 | Bass | 4 | Controlled low end; too much gets muddy with delays |
-| Mid | 6 | Presence and body |
 | Treble | 6 | The AC30 chime |
-| Master | 7 | Push the power section for natural compression |
-| Presence | 5 | Top-end air |
+| Cut | 5 | Works backwards from a tone knob: turn it up to take top end away |
+| Sag | 5 | How much the amp gives when you hit a chord hard |
+
+There's no Mid knob, which surprises people coming from a Fender or Marshall model. If you need more middle, turn Bass and Treble down together and raise Channel Volume to match.
 
 ### Cabinet Choice
 
-Use the **2x12 Blue Bell** cab, Line 6's model of a 2x12 AC30 cabinet with Celestion Blue speakers, added in firmware 3.50. On older firmware, the **1x12 US Deluxe** or a third-party Celestion Blue IR is the substitute. The Blue cab is the matched pairing for the Essex A30 TB, and its upper-mid chime is the part of the sound that lets a quiet arpeggio cut through a full band without being turned up.
+Use the **2x12 Blue Bell** cab, Line 6's model of a 2x12 AC30 cabinet with Celestion Blue speakers, added in firmware 3.50. On older firmware, the **1x12 US Deluxe** or a third-party Celestion Blue IR is the substitute. The Blue cab is the matched pairing for the Essex A30, and its upper-mid chime is the part of the sound that lets a quiet arpeggio cut through a full band without being turned up.
 
 If the top end feels harsh through your FRFR or in-ears, apply a high cut on the cab block at **8kHz**. This removes fizzy frequencies that real speakers naturally roll off. More on this in the [fizzy modeler fix guide](/blog/why-modeler-tone-sounds-fizzy).
 
@@ -193,6 +200,7 @@ Here are the songs we've built so far, with the delay that lands for each:
 | *Trust in God* (Elevation Worship) | C | 74 | 6/8 | 1/8, 405 ms | [Trust in God on Helix](/blog/trust-in-god-elevation-worship-guitar-tone-helix) |
 | *Firm Foundation (He Won't)* (Cody Carnes) | Bb | 75 | 6/8 | 1/8, 400 ms | [Firm Foundation on Helix](/blog/firm-foundation-cody-carnes-guitar-tone-helix) |
 | *Great Are You Lord* (All Sons & Daughters) | A | 72 | 6/8 | 1/8, 417 ms | [Great Are You Lord on Helix](/blog/great-are-you-lord-all-sons-daughters-guitar-tone-helix) |
+| *Jireh* (Elevation Worship and Maverick City) | Eb | 70 | 4/4 | 1/8 dotted, 643 ms | [Jireh on Helix](/blog/jireh-elevation-maverick-city-guitar-tone-helix) |
 | *Graves Into Gardens* (Elevation Worship) | B | 70 | 6/8 | 1/8, 429 ms | [Graves Into Gardens on Helix](/blog/graves-into-gardens-elevation-worship-guitar-tone-helix) |
 | *10,000 Reasons (Bless the Lord)* (Matt Redman) | G | 72.5 | 4/4 | 1/8 dotted, 621 ms | [10,000 Reasons on Helix](/blog/ten-thousand-reasons-matt-redman-guitar-tone-helix) |
 | *How Great Is Our God* (Chris Tomlin) | Db | 76 | 4/4 | 1/8 dotted, 592 ms | [How Great Is Our God on Helix](/blog/how-great-is-our-god-chris-tomlin-guitar-tone-helix) |
@@ -201,7 +209,7 @@ Here are the songs we've built so far, with the delay that lands for each:
 | *Living Hope* (Phil Wickham) | Eb | 72 | 4/4 | 1/8 dotted, 625 ms | [Living Hope on Helix](/blog/living-hope-phil-wickham-guitar-tone-helix) |
 | *Battle Belongs* (Phil Wickham) | Db | 81 | 4/4 | 1/8 dotted, 556 ms | [Battle Belongs on Helix](/blog/battle-belongs-phil-wickham-guitar-tone-helix) |
 
-Keys and tempos are the MultiTracks listings for the original recordings; live and medley versions often differ, so check the version your team is learning. Five of twelve songs on that list would be wrong with this preset's default dotted eighth, which is the strongest argument for setting delays per song instead of once per preset.
+Keys and tempos are the MultiTracks listings for the original recordings; live and medley versions often differ, so check the version your team is learning. Five of the thirteen songs on that list would be wrong with this preset's default dotted eighth, which is the strongest argument for setting delays per song instead of once per preset.
 
 For deeper exploration of delay types and the dotted-eighth technique, see [The Edge's delay settings guide](/blog/the-edge-delay-settings). The same rhythmic approach applied differently.
 
@@ -262,7 +270,7 @@ To set up snapshots: press the Snapshot button, select Snapshot 1, set all your 
 
 ## Adapting for HX Stomp (8-Block Limit)
 
-The HX Stomp's 8-block limit means you have one block to spare with this preset. If you need to cut a block, drop the compressor first; you can manage dynamics with your picking hand. If you need the compressor, consider using the Searchlights reverb's built-in modulation instead of the second delay, consolidating two blocks into one.
+The HX Stomp's 8-block limit leaves two blocks spare with this preset, provided its DSP (processing power) holds out. If you need to cut a block, drop the compressor first; you can manage dynamics with your picking hand. If you need the compressor, consider using the Searchlights reverb's built-in modulation instead of the second delay, consolidating two blocks into one.
 
 The HX Stomp supports 3 snapshots instead of 8, so use: Clean, Full, and Ambient as your three.
 
@@ -274,7 +282,7 @@ The same signal chain works on the Quad Cortex with equivalent blocks:
 
 | Helix Block | QC Equivalent |
 |---|---|
-| Essex A30 TB | UK C30 TopBoost |
+| Essex A30 | UK C30 TopBoost |
 | Minotaur | A Klon-style overdrive block or a capture of one |
 | Transistor Tape | Tape Delay |
 | Elephant Man | Analog Delay with modulation |

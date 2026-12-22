@@ -4,7 +4,7 @@ description: >-
   The Boss Katana has a lot more going on than the front panel shows. Here are 7
   settings that change what the amp can do, most of them buried in Tone Studio.
 date: '2026-04-04'
-updated: '2026-07-10'
+updated: '2026-12-22'
 author: Elena Ruiz
 author_slug: elena-ruiz
 category: settings-guides
@@ -17,8 +17,45 @@ tags:
   - bedroom
 image: /images/blog/boss-katana-hidden-settings.jpg
 readingTime: 11
-image_alt: a composition illustrating "Boss Katana Deep Dive"
+image_alt: >-
+  A small black guitar amp on a studio desk with a row of effects pedals, coiled cables and a notebook reading Boss Katana Deep Dive
+takeaways:
+  - >-
+    Most of the Katana's deeper controls live in the free Boss Tone Studio
+    editor. You set them once over USB and save them to the amp.
+  - >-
+    The noise suppressor has no front-panel control at all. Threshold and release
+    are set in Tone Studio.
+  - >-
+    The effects loop on the Katana 100, Head and Artist models can sit after the
+    amp section or after the reverb, in series or parallel. On those models it
+    can't be moved in front of the preamp on MkII or Gen 3.
+  - >-
+    To shape the signal before the Katana's distortion, use the built-in EQ with
+    its position set to AMP IN, or put your pedal in front of the amp.
+faq:
+  - q: Does Tone Studio work with all Katana models?
+    a: >-
+      Each generation pairs with its own version of the Tone Studio app, and some
+      features depend on the model. The effects loop settings, for example, only
+      matter on Katanas that have the SEND and RETURN jacks.
+  - q: Can the Katana effects loop go before the preamp?
+    a: >-
+      No. Boss's Tone Studio guides list POST AMP and POST REV as the loop
+      positions on MkII, and PRE FV, POST FV and POST REV on Gen 3. For something
+      in front of the preamp, plug it in before the amp's input or use the
+      built-in EQ set to AMP IN.
+  - q: Do settings saved in Tone Studio survive a factory reset?
+    a: >-
+      No. A factory reset clears your saved tones. Use Tone Studio's ALL DATA
+      BACKUP to save a copy to your computer first.
+  - q: Can I import third-party IRs into the Katana?
+    a: >-
+      No. The Katana doesn't load user impulse responses (recordings of a speaker
+      cabinet). If you want your own IRs, you need a modeler or an IR loader.
 ---
+
+> **Correction (December 22, 2026):** Setting 7 used to say the effects loop could be moved in front of the Katana's preamp to shape its distortion. Boss's Tone Studio guides don't list that position on MkII or Gen 3. The section now covers what the loop can do, and the built-in EQ setting that does the job instead.
 
 > **Start Here:** These 7 Katana settings are the difference between a decent practice amp and an amp that actually sounds like what you want. Six of them require Tone Studio. Download it once and it opens a completely different amp.
 
@@ -111,11 +148,23 @@ In Tone Studio, you can set the boost level per-preset to whatever dB increment 
 
 ## Setting 7: Effects Loop Integration With the Internal Effects
 
-On Katana models with an effects loop (the 100-watt models and the Artist), the loop can be used to insert external pedals into the chain at a specific position. This is standard. What's less obvious is that in Tone Studio, you can set where in the effects order the loop appears.
+The Katana 100, 100/212, Head and Artist models have SEND and RETURN jacks on the back. (The 50 doesn't.) What's easy to miss is that the loop has its own page in Tone Studio.
 
-By default, the effects loop is positioned toward the end of the chain, after the drive blocks and before the reverb. This is the most common configuration for traditional amp effects loops (time-based effects after drives). But if you want to run outboard gear (a compressor, an EQ pedal, an overdrive) in the loop and have it interact with the amp's internal effects differently, Tone Studio lets you reposition the loop block within the effects order.
+| Parameter | MkII | Gen 3 |
+|---|---|---|
+| Position | POST AMP, POST REV | PRE FV, POST FV, POST REV |
+| Mode | SERIES, PARALLEL | SERIES, PARALLEL |
+| Send Level, Return Level | 0–100 | 0–100 |
 
-The practical application: I run a specific EQ pedal in the effects loop, positioned pre-drive in the effects chain. It shapes the frequency content entering the Katana's internal amp character, which changes the distortion behavior. Same principle as running a Tube Screamer before a high-gain amp. The EQ is in the loop (for practical connection reasons), but positioned in the effects chain where it functions as a pre-drive shaper.
+Boss doesn't spell out FV in that list. It looks like foot volume, the volume pedal stage, which Boss's block diagram draws right after the preamp. So all of these positions come after the Katana's amp section.
+
+- **Pedal delay or reverb in the loop?** Start with POST AMP, or POST FV on Gen 3, and series mode. If you also use the Katana's own reverb, that order puts your delay into it, the usual way round.
+- **Want your pedal to be the last thing in line?** Choose POST REV.
+- **Want to keep your dry sound at full strength and add the pedal on top?** Try parallel, with the pedal's own mix turned all the way up.
+
+What the loop can't do is shape the signal *before* the distortion. For that, use the Katana's built-in EQ and set its position to **AMP IN**. Cutting some low end there tightens up a high-gain sound, the same idea as putting a Tube Screamer in front of a loud amp. Set it to **AMP OUT** and the same EQ changes the finished tone instead. No extra pedal, no extra cables.
+
+Running a Helix or HX Stomp with your Katana? The loop is how you do it, and our [Katana 4-cable method guide](/blog/katana-4-cable-method-helix-hx-stomp) walks through the wiring.
 
 ---
 
@@ -128,23 +177,6 @@ The free download is at the BOSS Tone Studio website. Setup takes about 10 minut
 If you've been using your Katana with only the front-panel controls, you are playing a different amp than the one you bought.
 
 ---
-
-## Frequently Asked Questions
-
-**Does Tone Studio work with all Katana models?**
-Yes. Katana-50, Katana-100, Katana-100/212, Katana-Artist, the MkII versions, and the Gen 3 models — though each generation pairs with its own version of the Tone Studio app. Some features are model-specific, but Tone Studio supports the entire current lineup.
-
-**Do settings saved in Tone Studio survive a factory reset?**
-No. Factory reset clears user presets. Back up your presets through Tone Studio's export function before performing a reset.
-
-**Can I use the Katana as a USB audio interface for live performance?**
-The USB connection is primarily for Tone Studio control and recording. It's not a low-latency live monitoring interface; there's enough USB processing delay to make real-time monitoring through the computer impractical. Use the amp's headphone output for real-time monitoring; use USB for recording capture.
-
-**Is the Tone Studio app available for iOS/Android?**
-There's a BOSS Tone Studio app for iOS and Android with Bluetooth connectivity on some Katana models. The full Tone Studio feature set (including effect routing and detailed parameter editing) is available on the desktop version. The mobile app has a more limited interface.
-
-**Can I import third-party IRs into the Katana?**
-No. Unlike the Helix, the Katana doesn't support user-importable impulse responses. The cab simulations are part of the amp character voicing and aren't user-replaceable. If IR flexibility is important to your workflow, that's a meaningful difference between the Katana and dedicated modeler platforms.
 
 <SaveThisTone
   title="Every recipe ships a Katana preset"

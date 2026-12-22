@@ -1,0 +1,186 @@
+---
+title: 'The 4-Cable Method With a Boss Katana: Helix and HX Stomp Setup'
+seo_title: Katana 4-Cable Method With a Helix or HX Stomp
+description: >-
+  Wire a Boss Katana to a Helix or HX Stomp with the 4-cable method: which
+  Katanas have a loop, why Power Amp In fails here, and the Tone Studio settings
+  to check.
+date: '2026-12-22'
+author_slug: sean-nakamura
+category: modeler-masterclass
+tags:
+  - boss-katana
+  - 4-cable-method
+  - effects-loop
+  - helix
+  - hx-stomp
+  - tone-studio
+  - amp-switching
+image: /images/blog/katana-4-cable-method-helix-hx-stomp.jpg
+image_alt: >-
+  Three black instrument cables plugged into a row of jacks on the back panel of a black guitar amplifier, with one jack left empty
+takeaways:
+  - >-
+    You need a Katana with an effects loop: the 100, 100/212, Head, Artist or
+    Artist Head, in MkII or Gen 3. The Katana-50 and 50 EX have no loop, so the
+    4-cable method can't be done on them.
+  - >-
+    The last cable goes to the Katana's RETURN jack, not POWER AMP IN. Boss says
+    INPUT and POWER AMP IN can't be used together and INPUT has priority, and
+    the 4-cable method needs INPUT for the preamp.
+  - >-
+    In Boss Tone Studio, set the loop's MODE to SERIES. Set POSITION to POST REV
+    if you want the modeler's delay and reverb after the Katana's own effects.
+  - >-
+    Set the HX Stomp or Helix output and send/return levels to Instrument. The
+    Katana's RETURN jack is rated at the same nominal level as its guitar input.
+  - >-
+    On an HX Stomp you can bypass the FX Loop block and turn on an amp or preamp
+    block in the same snapshot, which swaps the Katana's preamp for a modeled
+    one with no recabling.
+faq:
+  - q: Does the Boss Katana 50 have an effects loop?
+    a: >-
+      No. Boss lists the EFFECT LOOP SEND/RETURN jacks on the Katana 100,
+      100/212, Head, Artist and Artist Head only, for both MkII and Gen 3. The
+      Katana-50 has a POWER AMP IN jack instead, which takes a complete modeler
+      signal but can't be used for the 4-cable method.
+  - q: Can I use the Katana's Power Amp In for the 4-cable method?
+    a: >-
+      No. The 4-cable method uses the Katana's INPUT jack for the preamp, and
+      Boss's manuals say INPUT and POWER AMP IN can't be used at the same time.
+      If both have a cable, INPUT has priority. Use the effects loop RETURN.
+  - q: Is the Katana effects loop series or parallel?
+    a: >-
+      Either. Boss Tone Studio has a MODE setting for the loop with SERIES and
+      PARALLEL. Use SERIES for the 4-cable method, so the whole preamp signal
+      passes through the modeler.
+  - q: Is the Katana effects loop instrument level or line level?
+    a: >-
+      Treat it as instrument level. The MkII and Gen 3 manuals rate the RETURN
+      jack at -10 dBu, the same nominal level as the guitar INPUT, so set the
+      Helix or HX Stomp output to Instrument. Tone Studio also has send and
+      return level controls.
+  - q: Can a Helix switch Katana channels in a 4-cable rig?
+    a: >-
+      Yes, on a Helix Floor, LT or Rack, using the Ext Amp output into the GA-FC
+      jack with a stereo cable. The HX Stomp has no amp-switching output, but it
+      can send MIDI program changes to a Katana Head, Artist or Artist Head,
+      which have a MIDI IN.
+---
+
+You want the Katana's own preamp for the core sound, your drives in front of it, and your modeler's delay and reverb after it. That's the 4-cable method (4CM), and a Katana can do it. Two things trip people up: the smaller Katanas don't have the jacks for it, and the jack that looks right for the last cable is the wrong one.
+
+| Setting | Where | Value |
+|---|---|---|
+| FX Loop block | HX Stomp / Helix, where the preamp should sit | On, Mix 100% |
+| Output Level | Global Settings > Ins/Outs | Instrument |
+| Send/Return level | Global Settings > Ins/Outs | Instrument |
+| Cab and amp blocks | Preset | None while the Katana preamp is in use |
+| SEND/RETURN ON/OFF | Boss Tone Studio | ON |
+| SEND/RETURN MODE | Boss Tone Studio | SERIES |
+| SEND/RETURN POSITION | Boss Tone Studio | POST REV |
+
+## Which Katanas Can Do It?
+
+Only the ones with SEND and RETURN jacks. Check this before you buy cables.
+
+| Model (MkII and Gen 3) | Effects loop | Power Amp In | MIDI In | 4CM? |
+|---|---|---|---|---|
+| Katana-50, 50 EX | No | Yes | No | No |
+| Katana-100, 100/212 | Yes, mono | Yes | No | Yes |
+| Katana-Head | Yes, mono | Yes | Yes | Yes |
+| Katana-Artist, Artist Head | Yes, mono | Yes | Yes | Yes |
+
+If yours is a 50, skip to the section on Power Amp In below. It's a good setup, just a different one.
+
+The loop is mono on every model, so use the left/mono output of your modeler. A stereo ping-pong delay will come back as one side.
+
+## How Do You Wire It?
+
+These are the HX Stomp's jack names. On a Helix Floor, LT or Rack, use Send 1 and Return 1 and the same four steps.
+
+1. **Guitar → HX Stomp INPUT L/MONO.**
+2. **HX Stomp SEND → Katana INPUT.** A plain mono cable. Everything before the FX Loop block (wah, compressor, drives) hits the front of the amp.
+3. **Katana SEND → HX Stomp RETURN L/MONO.** This carries the Katana's preamp sound back to the floor.
+4. **HX Stomp OUTPUT L/MONO → Katana RETURN.** Everything after the FX Loop block (delay, reverb) goes to the amp's power section.
+
+Then add the block that makes it work: **Send/Return > Mono > FX Loop**, placed where the amp would normally go. Line 6's manual is blunt about this one. Without it, you won't hear anything. The Stomp also ships with factory presets whose names start with "4CM", which are the fastest way to prove the cabling before you build your own.
+
+If the preset is silent, the FX Loop block is the first suspect and cable 3 is the second.
+
+## Why Not Use Power Amp In for the Last Cable?
+
+I expected Power Amp In to be the better destination. It feeds the power section directly and skips the Katana's preamp and effects, which sounds like exactly what cable 4 is for.
+
+It can't work. Boss's MkII and Gen 3 manuals both say the POWER AMP IN and INPUT jacks can't be used at the same time, and that **INPUT has priority** when both are plugged in. The 4-cable method always has a cable in INPUT, so whatever you send to POWER AMP IN gets ignored.
+
+So cable 4 goes to RETURN. The cost is that the signal still passes through part of the Katana's own effects chain, and that's what the next setting controls.
+
+## What Should You Change in Tone Studio?
+
+The loop has settings that don't appear on the amp's panel. Connect the Katana by USB, open Boss Tone Studio, and find SEND/RETURN in the effect list.
+
+| Parameter | MkII options | Gen 3 options | For 4CM |
+|---|---|---|---|
+| ON/OFF | On, Off | On, Off | On |
+| POSITION | POST AMP, POST REV | PRE FV, POST FV, POST REV | POST REV |
+| MODE | SERIES, PARALLEL | SERIES, PARALLEL | SERIES |
+| SEND LEVEL, RETURN LEVEL | 0–100 | 0–100 | Match bypassed volume |
+
+**MODE matters most.** In series, the whole preamp signal goes out to the modeler and comes back. In parallel, some of it stays in the amp and mixes with whatever returns. A digital unit takes a moment to process sound, so blending the two copies risks a hollow, phasey tone. It also makes your delay mix control lie to you. (More on that trade-off in [series vs parallel effects loops](/blog/series-vs-parallel-effects-loop).)
+
+**POSITION decides whose effects come first.** On POST AMP, the modeler sits right after the Katana's preamp, and the Katana's own mod, delay and reverb come afterwards. On POST REV, the modeler is last. (Boss doesn't define "FV" in the Gen 3 options. It looks like foot volume, the volume pedal stage that sits right after the preamp in the block diagram.)
+
+My pick is POST REV with the Katana's delay and reverb switched off. That leaves one device in charge of time effects, which makes problems much easier to find. If you do want a Katana effect in the mix, keep it to the booster or one modulation.
+
+Save the setting when you're done, then step through every channel you use and check the loop on each one. If your delay disappears when you change channels, the SEND/RETURN switch is the first place to look.
+
+## Setting the Levels
+
+The HX Stomp manual gives the rule: Instrument when the amp's return is instrument level (what a guitar puts out), Line when it's line level, which is hotter. The Katana's spec sheet answers the question. RETURN is rated at −10 dBu, the same nominal figure as the guitar input, so both the Output Level and the Send/Return level go to **Instrument**.
+
+Then match volumes:
+
+1. Bypass every block except FX Loop.
+2. Plug the guitar straight into the Katana with the loop off, and note the volume.
+3. Reconnect the four cables and adjust the FX Loop block's Send and Return until it's the same.
+4. Watch the FX Loop block for a red clip indicator when you play hard. If it lights up, lower SEND LEVEL in Tone Studio before you touch anything else.
+
+These are global settings on the modeler, so if you also run the Stomp direct into an interface, write down what you changed.
+
+## Switching the Katana's Channels
+
+Which route you have depends on both boxes.
+
+- **Helix Floor, LT or Rack:** run a stereo cable from the Ext Amp output to the Katana's GA-FC jack and set the command to **Latching**. The tip switches CH1/CH2. The ring switches Bank A/B on MkII, and Solo on Gen 3. The [Helix Ext Amp guide](/blog/helix-ext-amp-channel-switching-snapshots-command-center) covers the snapshot side, and the [latching vs momentary guide](/blog/latching-vs-momentary-amp-footswitch-jack-modeler) explains why the type matters.
+- **HX Stomp with a Katana Head, Artist or Artist Head:** use MIDI. Program change messages, the ones that pick presets, do the work: values 0 to 3 recall Bank A channels 1 to 4, 4 is PANEL, and 5 to 8 are Bank B. (Boss's chart numbers them 1 to 9, so expect to be off by one until you check.) An Instant command on the Stomp can hold a different value in each snapshot.
+- **HX Stomp with a Katana-100 or 100/212:** there's no MIDI IN and the Stomp has no amp-switching output. Use a Boss footswitch or the GA-FC, or put a MIDI relay switcher in between.
+
+The Head and Artist models also accept **CC #21**, which turns the effects loop on and off. A value of 0 to 63 is off, 64 to 127 is on.
+
+## The Best Trick This Rig Can Do
+
+Once the four cables are in, the Katana's preamp is just another block in your preset. Bypass it and it's gone.
+
+| Snapshot | FX Loop block | Amp or Preamp block | What's in the path |
+|---|---|---|---|
+| 1 | On | Bypassed | Katana preamp, Katana speaker |
+| 2 | Bypassed | On, no cab | Modeled preamp, Katana speaker |
+
+Leave the cab block out of snapshot 2, because the signal still ends up in a real speaker. That gives you a Katana crunch and, say, a modeled Fender-style clean from the same four cables.
+
+## If You Have a Katana-50
+
+Two setups work well, and both use fewer cables.
+
+- **Everything in front:** modeler output into the Katana's INPUT, effects only. Use the Katana's own reverb and delay so your time effects aren't being pushed through a distorted preamp.
+- **Power Amp In:** modeler output into POWER AMP IN, with an amp block on (or a preamp block, which leaves out the modeled power section) and the cab block off. Nothing goes in INPUT. The Katana's MASTER knob and Power Control switch still work. The rest of its panel doesn't.
+
+The second one turns the Katana into a powered speaker for your modeler, and it's what I'd choose if you bought the modeler for its amps.
+
+## On a Quad Cortex or Other Modeler
+
+The wiring is the same for anything with a send and a return: guitar in, send to INPUT, SEND to return, output to RETURN. You need the unit's version of the FX Loop block in the amp's position, and its output set to instrument level. For the general method with any amp, see our [4-cable method explainer](/blog/4-wire-method-explained), and for gate placement in this kind of rig, [where to put a noise gate in 4CM](/blog/where-to-put-noise-gate-4-cable-method).
+
+Start with a 4CM factory preset, MODE on SERIES and the Katana's reverb off. When that passes sound at the right volume, build from there.

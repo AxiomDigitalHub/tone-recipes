@@ -9855,3 +9855,100 @@ brand). `image_alt` rewritten to match both.
 | AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
 | BF1 | katana-4-cable-method-helix-hx-stomp | The 4-Cable Method With a Boss Katana: Loop, Power Amp In and the GA-FC Jack | "katana 4 cable method," "katana fx loop helix," "hx stomp katana 4cm" | Sean Nakamura | 4 — Modeler Masterclass | **Surfaced by BE1:** Katana's GA-FC is latch-only and Gen 3 moved ring to Solo. **Gate 7 guard:** Katana MkII and Gen 3 manuals (A) for FX loop send/return levels, series vs parallel, Power Amp In; which Katana models have a loop; Helix/HX Stomp 4CM text (A); how channel switching via GA-FC interacts with a 4CM preset. No listening claims. |
 | BF2 | jireh-elevation-maverick-city-guitar-tone-helix | Jireh Guitar Tone on the Line 6 Helix (Elevation Worship & Maverick City) | "jireh guitar tone," "jireh helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster | Fetch MultiTracks key/BPM/meter/map, Elevation number chart PDF (elevationworship.com hosts them, see BE2), versions, per-track credits; derive a song-specific hook not in the used templates list (now also: cadence-doubling). **Verify MultiTracks page titles** — the BE2 sub-agent confused a same-album song. Rig-free unless an official playthrough names gear. |
+
+---
+
+## Daily Run — 2026-12-22 (2 new posts + 2 refreshes/factual corrections)
+
+### Posts published: katana-4-cable-method-helix-hx-stomp, jireh-elevation-maverick-city-guitar-tone-helix
+
+**Velocity:** `persona-velocity.ts` reported **2 posts in 7 days** (Nathan 1,
+Jess 1). BF1 → Sean (0 → 1). BF2 → Nathan (1 → 2). Bars checked, quoted:
+Sean's "Vintage gear history/collecting / 'Tone is in the fingers'
+philosophical pieces / Live gigging logistics": a routing question, clear.
+Nathan's "Metal or high-gain / Budget/punk rig guides / Vintage gear
+collecting": a worship song, clear. Collision checks: `4-wire-method-explained`
+covers 4CM in general and never mentions the Katana; no jireh slug existed.
+AT3 still deferred.
+
+**Gate 7 guards met** (PDFs downloaded and text-searched this run):
+- **BF1:** Katana MkII owner's manual (A) and Gen 3 reference manual (A):
+  SEND/RETURN on 100, 100/212, HEAD, Artist, Artist HEAD only, "Connect an
+  external effect device (mono)"; POWER AMP IN and INPUT can't be used
+  together, INPUT has priority; RETURN and INPUT both rated -10 dBu; MIDI IN on
+  HEAD/Artist/Artist HEAD only, PC 1-9 and CC #21 EFFECT LOOP SW. Tone Studio
+  MkII guide (A, `BTS_KTN-Mk2_eng04_W.pdf`): POSITION POST AMP / POST REV,
+  MODE SERIES / PARALLEL, send/return 0-100. Tone Studio Gen 3 guide (A,
+  `BTS_KTN3_PC_eng02_W.pdf`): PRE FV / POST FV / POST REV. HX Stomp 3.80 (A):
+  4CM wiring, FX Loop block requirement, "4CM" presets, Inst vs Line rule.
+  **Gate 5:** expected Power Amp In to be the better last cable; INPUT priority
+  rules it out. Inferences marked as such: FV = foot volume; parallel mode
+  phasing. No listening claims.
+- **BF2:** MultiTracks (A, page titles checked): Old Church Basement
+  Eb/70/4/4/10:03; Radio Version Eb/70/4:49; Stockton Eb/70/10:51; Juneteenth
+  Edition Eb/66/6:10; Worship Initiative C/70/6:56; I AM THEY C/73/3:35 (BRIGHT
+  Eb/80/3:54 seen, not used). RehearsalMix lists one electric part. PraiseCharts
+  (A): Eb, 4/4, "Med Slow", CCLI 7164826. Elevation number + chord charts (A,
+  elevationworship.com/resources/jireh, v3): from Chorus 2 every 4 goes to 1/3
+  and root-position 1 follows only 2m; "lilies" section is 4 and 1/3 only;
+  turnaround changes on beat 4. Section names conflict across sources (table in
+  post). **Non-commodity hook (new template): "bass-note-switch"**, plus the
+  section-name table. **Gate 5:** expected new chords in the second half; only
+  the bass moves. No player or rig credit found; rig-free.
+
+### SERP analysis
+
+| Post | Target query | Top results (WebSearch, not a Google SERP) | Gap our post fills | AI Overview? F&K cited? |
+|---|---|---|---|---|
+| katana-4-cable-method-helix-hx-stomp | "katana 4 cable method helix hx stomp" | Sweetwater Katana Gen 3 + MkII setup guides, JustinGuitar forum (Trio+), Line 6 forum threads (Helix into Power Amp In), Sweetwater and Andertons generic 4CM guides, Boss ME-90 article | Nobody combines Katana model eligibility, the INPUT-priority trap, and the Tone Studio loop settings with Helix wiring. | Not observable: search tool returns organic links only. |
+| jireh-elevation-maverick-city-guitar-tone-helix | "jireh guitar tone helix patch" | PraiseCharts Helix/HX Stomp/POD Go/Fractal patches, Worship Tutorials Helix patch ($7.99) | Only paid patches. Ours: six-version table, bass-note rules in capo shapes, section-name conflict table, beat-4 delay and swell advice. | Not observable. |
+| boss-katana-hidden-settings (R2) | "katana effects loop position parallel tone studio" | Roland Tone Studio PDFs, Premier Guitar and Quilter parallel-loop articles, Sweetwater | No page tabulates loop positions by generation. Ours now does. | Not observable. |
+
+### Refreshes
+
+| # | Slug | What changed | Why |
+|---|---|---|---|
+| R1 | worship-guitar-tone-helix | **Factual correction.** "Essex A30 TB" → **Essex A30** throughout; Mid/Master/Presence rows → Treble/Cut/Sag; Minotaur "Level" → Output; block count seven → six; new FAQ "Is there an Essex A30 TB?"; Jireh added to the song table ("five of the thirteen"); visible correction note; `image_alt` now describes the image; `updated: 2026-12-22`. | Closes debt #75. The cluster's pillar still carried the nonexistent model. |
+| R2 | boss-katana-hidden-settings | **Factual correction.** Setting 7 said the loop could be moved pre-drive to shape distortion, with a first-person usage claim. Boss's guides list no pre-amp position. Rewritten with a by-generation table and the built-in EQ (AMP IN) that does the job; body FAQ → frontmatter; `takeaways` added; `image_alt` rewritten; `updated: 2026-12-22`. Byline kept (Elena). | Found while researching BF1. |
+
+Also (no `updated:` bumps): "Essex A30 TB" fixed in
+`helix-worship-snapshots-sunday-morning` (Mid setting removed) and
+`great-are-you-lord-all-sons-daughters-guitar-tone-helix`;
+`effects-loop-explained` Katana section now names the models with a loop and
+links BF1; `elevation-worship-guitar-tone-helix` links BF2.
+
+**Gates (self-audit):**
+- **BF1** (Sean): self-references 2; signature phrases 0; Gate 6 n/a; Gate 10:
+  Helix, HX Stomp, QC, Katana-50 alternatives.
+- **BF2** (Nathan): self-references 2; signature phrases 0; no lyrics beyond
+  short section identifiers; Gate 10: Helix, HX Stomp, QC, pedalboard.
+- `validate-mdx.mts --changed --strict`: 8 files clean.
+
+**Image pipeline note:** Flux 2 Pro, about $0.24 (four renders). First Jireh
+render had a brand-style headstock script and the first Katana render had
+legible gibberish lettering; both prompts were changed and re-rendered.
+
+**Refresh debt carried forward** (items 1–18, 20–22, 24–30, 33–35, 37–40,
+42–46, 49–57, 59–61, 63–74, 76–78 unchanged; **#75 closed**):
+79. **NEW: rest of `boss-katana-hidden-settings`** still has first-person usage
+    claims and unsourced numbers (booster default level, "30% of what the amp
+    can do", Power Control saturation). Only Setting 7 was verified this run.
+80. **NEW: `src/lib/helix/model-map.ts`** still maps "Essex A30 TB" to
+    `HD2_AmpA30FawnBrt`, a different amp from Essex A30. Any preset built from
+    that name loads the Fawn model. Check recipes in `src/lib/data/index.ts`.
+
+### 2 New Topic Ideas (genuinely distinct questions, not keyword variants — per Gate 7 / Playbook §6)
+
+> Drained 2 (BF1, BF2), AT3 still deferred, added 2 — **queue now at 3.**
+> Bylines are best-fit proposals; the executing run re-checks velocity **and
+> quotes the never-assign bar it checked**, and verifies no colliding slug.
+>
+> **Rejected as re-slices:** (a) "Katana loop series or parallel" — BF1 + R2
+> sections; (b) "Does the Katana 50 have an effects loop" — BF1 FAQ; (c)
+> "Jireh radio version chords" — BF2 tables.
+
+| # | Slug | Title | Target queries | Writer | Pillar | AEO / non-commodity hook |
+|---|---|---|---|---|---|---|
+| AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
+| BG1 | modeler-into-katana-power-amp-in-amp-or-preamp-block | Modeler Into a Katana's Power Amp In: Amp Block or Preamp Block? | "helix into katana power amp in," "katana power amp in settings," "amp block or preamp block power amp in" | Dev Okonkwo or Sean Nakamura (cap check) | 4 — Modeler Masterclass | **Surfaced by BF1:** the Line 6 forum disagrees on amp vs preamp blocks. **Gate 7 guard:** Tone Studio POWER AMP IN settings (gain, high-pass; Boss product page mentions both) from the MkII and Gen 3 guides (A); Line 6 manual text on preamp vs amp blocks (A); check overlap with `reamp-out-power-amp-in-vs-effects-loop-jacks`. No listening claims. |
+| BG2 | same-god-elevation-worship-guitar-tone-helix | Same God Guitar Tone on the Line 6 Helix (Elevation Worship) | "same god guitar tone," "same god helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster | Fetch MultiTracks key/BPM/meter/map and versions; Elevation charts are at `elevationworship.com/resources/<song-slug>` (PDF links in the page source). Derive a song-specific hook not in the used templates list (now also: bass-note-switch). Rig-free unless an official playthrough names gear. |
