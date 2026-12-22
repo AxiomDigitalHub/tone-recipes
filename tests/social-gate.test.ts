@@ -9,7 +9,7 @@ import {
   checkCaptionVoice,
   verifyRendered,
 } from "../scripts/social/gate";
-import { composeCaption, composeSlides, listWords, whatWeDoLine } from "../scripts/social/render/compose";
+import { composeCaption, composeSlides, whatWeDoLine } from "../scripts/social/render/compose";
 import type { Copy, Critic, Fact, FactSheet, SlideSpec } from "../scripts/social/types";
 import { ctaFor } from "../scripts/social/factsheet";
 
@@ -200,28 +200,20 @@ describe("D1b rendered text (Mara #4)", () => {
     expect(r.pass).toBe(false);
     expect(r.detail).toContain('"6"');
   });
-  it("says what Fader & Knob does, from the post's own song and rigs (no count)", () => {
+  it("says what Fader & Knob does, from the post's own song, with no platform list", () => {
     const cap = composeCaption(sheet(), copy());
-    expect(cap).toContain("Fader & Knob writes out every setting for Goodness of God on Helix, Quad Cortex, and Katana, and why each one is set that way. Link in profile.");
+    expect(cap).toContain("The full settings for Goodness of God are on Fader & Knob, with why each knob sits where it does. Link in profile.");
     expect(cap).not.toContain("Also written for");
-    const solo = composeCaption(sheet({ display: { ...sheet().display, otherPlatforms: [] } }), copy());
-    expect(solo).toContain("for Goodness of God on Helix, and why");
+    expect(cap).not.toContain("Quad Cortex");
   });
   it("puts the what-we-do line after the hook and tip, and before the ask", () => {
     const cap = composeCaption(sheet(), copy());
-    expect(cap.indexOf(copy().caption_body)).toBeLessThan(cap.indexOf("Fader & Knob writes"));
-    expect(cap.indexOf("Fader & Knob writes")).toBeLessThan(cap.indexOf(sheet().cta));
+    expect(cap.indexOf(copy().caption_body)).toBeLessThan(cap.indexOf("on Fader & Knob"));
+    expect(cap.indexOf("on Fader & Knob")).toBeLessThan(cap.indexOf(sheet().cta));
   });
-  it("uses a song-free what-we-do line for blog posts", () => {
+  it("uses a neutral what-we-do line for guide posts (no song, no rig)", () => {
     const blog = sheet({ source: { kind: "blog", slug: "b", url: "https://faderandknob.com/blog/b", path: "/blog/b" }, display: { ...sheet().display, song: null, platformLabel: "HX Stomp", otherPlatforms: [] } });
-    expect(whatWeDoLine(blog)).toBe("Fader & Knob writes out every setting to sound like the record on HX Stomp, song by song.");
-    const board = sheet({ source: { kind: "blog", slug: "b", url: "u", path: "/blog/b" }, display: { ...sheet().display, song: null, platformLabel: "pedalboard", otherPlatforms: [] } });
-    expect(whatWeDoLine(board)).toContain("on a pedalboard,");
-  });
-  it("lists with the Oxford comma", () => {
-    expect(listWords(["Helix"])).toBe("Helix");
-    expect(listWords(["Helix", "Katana"])).toBe("Helix and Katana");
-    expect(listWords(["Helix", "Quad Cortex", "TONEX"])).toBe("Helix, Quad Cortex, and TONEX");
+    expect(whatWeDoLine(blog)).toBe("Fader & Knob writes out the guitar settings for real songs, knob by knob.");
   });
   it("puts the what-we-do line on the closing slide and keeps every number licensed", () => {
     const fsx = sheet();

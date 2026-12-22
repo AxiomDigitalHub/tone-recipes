@@ -57,5 +57,5 @@ Daniel said the posts read badly. Most live captions opened with three or four n
 - `prompts/copy.md` has a new "THE CAPTION" section: line 1 is the reason a player would care, the body is one tip said the way a bandmate would say it, with good and bad examples taken from real posts.
 - Gate **D9** (blocking): `caption_line1` may hold one number at most and can't open with one. The settings stay on the slides.
 - Critic **C6** (blocking): scores whether the caption sounds like a player talking, not a manual.
-- `whatWeDoLine()` in `render/compose.ts` adds one plain sentence to every caption and closing slide, built from the post's own song and platform list: "Fader & Knob writes out every setting for {song} on {rigs}, and why each one is set that way." It replaces "Also written for … Full settings: link in profile."
+- `whatWeDoLine()` in `render/compose.ts` adds one plain sentence to every caption and closing slide, built from the post's own song: "The full settings for {song} are on Fader & Knob, with why each knob sits where it does." Guide posts get "Fader & Knob writes out the guitar settings for real songs, knob by knob." It replaces "Also written for … Full settings: link in profile."
 - Before and after samples for 7 live posts: `/mnt/project-files/fk/social-copy/before-after-captions.md` (outside the repo).
