@@ -147,6 +147,8 @@ export interface Copy {
   caption_body: string;
   block_notes?: { blockId: string; line: string }[];
   cited_facts: { fact_id: string; text: string }[];
+  /** The swipe-file post whose shape this copy borrows (swipe.ts). Words are never reused (gate D8). */
+  emulates?: { swipeId: string; pattern: string };
 }
 
 export interface Critic {
