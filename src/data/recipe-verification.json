@@ -2144,5 +2144,41 @@
     "completePlatforms": [],
     "droppedCount": 1,
     "substitutedCount": 8
+  },
+  "townshend-pinball-wizard-rhythm": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 7
+  },
+  "keuning-when-you-were-young-lead": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 6
+  },
+  "cantrell-dam-that-river-riff": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 1,
+    "substitutedCount": 8
+  },
+  "hetfield-disposable-heroes-rhythm": {
+    "level": "partial",
+    "completePlatforms": [],
+    "droppedCount": 2,
+    "substitutedCount": 7
+  },
+  "felder-one-of-these-nights-solo": {
+    "level": "partial",
+    "completePlatforms": [],
+    "droppedCount": 2,
+    "substitutedCount": 6
   }
 }

@@ -393,22 +393,22 @@ backlog id and is referenced by the Done table; it is an identity, not a rank.
 | 532 | 320 | Float On (riff) | Modest Mouse | Isaac Brock | Good News for People Who Love Bad News (2004) | Amp/effects NOT documented. 2026-12-16: the strummed riff is Dann Gallucci (capo 6, Telecaster Deluxe), Brock plays the palm-muted melody (Guitar.com). Only 'Fender amps', no model; Micro POG postdates 2004 and no octave/chorus is documented. Re-queue if a Gallucci gear interview or the 2026 GQ piece names the amp | needs-research |
 | 636 | 320 | Hold the Line (riff/solo) | Toto | Steve Lukather | Toto (1978) | SHIPPED 2026-12-16 as lukather-hold-the-line-riff. CORRECTION: no Marshall. '71 Les Paul Deluxe main track ('58 Goldtop on solo, hedged) → Rivera-modded blackface Fender Deluxe Reverb, guitar on 10 (Guitar.com 2026 + Vintage Guitar 2000). Doubling is the solo's harmony punch-ins, not the riff | done |
 | 713 | 320 | El Paso (lead fills) | Marty Robbins | Grady Martin | Gunfighter Ballads (1959) | Guitar NOT documented. 2026-12-16: April 7 1959, Bradley studio, Martin + Jack Pruett confirmed. Nylon vs steel string is disputed (obits say gut; Harold Bradley via Steel Guitar Forum hearsay says Jim Glaser's borrowed steel-string); no make named; no amp (acoustic part). Bigsby/Gibson/amp claims unsupported | needs-research |
-| 817 | 320 | Pinball Wizard (intro) | The Who | Pete Townshend | Tommy (1969) | Gibson J-200 acoustic suspended-chord figure → into the band's Hiwatt/Sound City electric wall | queued |
+| 817 | 320 | Pinball Wizard (intro) | The Who | Pete Townshend | Tommy (1969) | SHIPPED 2026-12-23 as townshend-pinball-wizard-rhythm. Page covers the ELECTRIC part (strummed intro is a 1968 J-200 acoustic). SG Special (session photos; Owsinski allows ES-355) into customised Sound City L100, one 4x12 each; true Hiwatts came Aug 1969. Mostly clean with delayed reverb (Owsinski, isolated track). Morgan vs IBC disputed | done |
 | 858 | 320 | Unchained (riff) | Van Halen | Eddie Van Halen | Fair Warning (1981) | SHIPPED 2026-12-16 as evh-unchained-riff. MXR M-117 settings straight from EVH (GW 2015: knobs ~11 o'clock, regen full, toggled); drop D flat; Sunset Sound/Templeman/Landee. Variac'd '67-68 Super Lead era-level. Recording guitar undocumented (striped 'Unchained' Boogie Bodies is tour/video). 'Frankenstrat loaded with flanger' was garbled | done |
-| 927 | 320 | Fat Lip (riff) | Sum 41 | Dave Baksh | All Killer No Filler (2001) | PRS Singlecut → Marshall JCM2000 DSL, snotty bridge-pickup crunch | queued |
-| 988 | 320 | Psycho Killer (clean lines) | Talking Heads | David Byrne | Talking Heads: 77 (1977) | Sunburst Strat → Roland JC-120 clean, nervous palm-muted arpeggio | queued |
+| 927 | 320 | Fat Lip (riff) | Sum 41 | Dave Baksh | All Killer No Filler (2001) | Studio amps NOT documented. 2026-12-23: only Equipboard user claims (Whibley Dual Rectifier, which contradict themselves about the video); no source for a JCM2000 or PRS on the sessions. Leads: Stereogum 20th-anniversary Q&A has no gear; try 2001-02 GW/Total Guitar or a Jerry Finn session account | needs-research |
+| 988 | 320 | Psycho Killer (clean lines) | Talking Heads | David Byrne | Talking Heads: 77 (1977) | Amp NOT documented. 2026-12-23: Ed Stasium (Mix Classic Tracks) says Byrne was mostly on a Gibson, some Strat, amp miked with probably a 57 and an 87, but names no amp. JC-120 unsupported. Re-queue if Stasium, Harrison or Byrne names the Sundragon amp | needs-research |
 | 991 | 320 | Just What I Needed (solo) | The Cars | Elliot Easton | The Cars (1978) | SHIPPED 2026-12-16 as easton-just-what-i-needed-solo. CORRECTION: Ampeg V-2 (not V4) into a Marshall cab; no Twin (Ocasek's, My Best Friend's Girl); NO pedals (Easton brought a Boss chorus + Morley, used neither). '77 LP Standard w/ Super Distortions. Chorus sound = Baker double-tracking with tape-speed shift; three-mic blend | done |
-| 265 | 260 | When You Were Young (anthem lead) | The Killers | Dave Keuning | Sam's Town (2006) | Keuning's Fender Strat → Fender amp, big delay-soaked lead, bright overdrive | queued |
-| 292 | 260 | Slide (open-tuning riff) | Goo Goo Dolls | Johnny Rzeznik | Dizzy Up the Girl (1998) | Rzeznik's guitar in alt tuning → bright jangle, capo'd open chords, mild crunch | queued |
-| 299 | 260 | Soul Meets Body (clean) | Death Cab for Cutie | Chris Walla | Plans (2005) | Walla's guitar → Fender, clean jangly picking, tape-delay shimmer | queued |
-| 303 | 260 | Supermassive Black Hole (riff) | Muse | Matt Bellamy | Black Holes and Revelations (2006) | Bellamy's Manson → fuzz-funk riff, octave fuzz, tight muted groove | queued |
-| 313 | 260 | Dam That River (riff) | Alice in Chains | Jerry Cantrell | Dirt (1992) | G&L Rampage → Bogner Fish/VHT/Marshall cab with Vox Bulldog speakers, dropped-tuning grind | queued |
-| 331 | 260 | Pennyroyal Tea (verse/chorus) | Nirvana | Kurt Cobain | In Utero (1993) | Univox Hi-Flier → SansAmp/Quad Reverb, EHX Small Clone chorus on the clean verses | queued |
-| 343 | 260 | Lightning Crashes (build/leads) | Live | Chad Taylor | Throwing Copper (1994) | Les Paul → Marshall JMP / Vox AC30 / Fender split, Rotovibe for the gritty swell | queued |
-| 361 | 260 | Disposable Heroes (rhythm) | Metallica | James Hetfield | Master of Puppets (1986) | White Gibson Explorer → Mesa Mark IIC+ preamp into modded JCM800 power; Boss-tight downpicking | queued |
+| 265 | 260 | When You Were Young (anthem lead) | The Killers | Dave Keuning | Sam's Town (2006) | SHIPPED 2026-12-23 as keuning-when-you-were-young-lead. CORRECTION: Strat take was scrapped; Starcaster into Hiwatt head + Laney head + Hot Rod DeVille, each isolated/miked/tracked separately (Keuning, Guitar Player, song-specific). No delay documented | done |
+| 292 | 260 | Slide (open-tuning riff) | Goo Goo Dolls | Johnny Rzeznik | Dizzy Up the Girl (1998) | Studio guitar and amp NOT documented. 2026-12-23: tuning IS documented as DADGDD, .054 .042 .032 .024 .012 .012 (Guitar World). No source names the Dizzy Up the Girl amp; Matchless HC-30 is an artist-page listing. Re-queue on a Cavallo or Rzeznik session account | needs-research |
+| 299 | 260 | Soul Meets Body (clean) | Death Cab for Cutie | Chris Walla | Plans (2005) | Plans rig NOT documented. 2026-12-23: MusicRadar podcast covers Narrow Stairs gear, Tape Op piece predates Plans. No guitar or amp named for this song. Lead: Mix magazine 2005 Death Cab feature (not opened) | needs-research |
+| 303 | 260 | Supermassive Black Hole (riff) | Muse | Matt Bellamy | Black Holes and Revelations (2006) | LEAD 2026-12-23: Bellamy says the riff relies on DI'd fuzz, no amp (Guitar World 2022), so the sketch is right on fuzz but the page needs a no-cab exemption in audit-recipes.ts (like page-black-dog-riff) and a source for the actual fuzz. Rich Costey's Mix With The Masters video covers this song | queued |
+| 313 | 260 | Dam That River (riff) | Alice in Chains | Jerry Cantrell | Dirt (1992) | SHIPPED 2026-12-23 as cantrell-dam-that-river-riff. Drop Db (MusicRadar; Cantrell cites this song, GW). Album-level Jerden split: Bogner Fish/VHT, Bogner Ecstasy, Rockman direct, doubled. Leads used Jerden's modded 1988 Marshall | done |
+| 331 | 260 | Pennyroyal Tea (verse/chorus) | Nirvana | Kurt Cobain | In Utero (1993) | Song-level guitar NOT documented. 2026-12-23: Ground Guitar only guesses ('possibly Mustang'); a borrowed amp was used for clean guitars on the album (Guitar.com), song not named; no source for Small Clone on this track. Album rig already covered by cobain-serve-the-servants-riff | needs-research |
+| 343 | 260 | Lightning Crashes (build/leads) | Live | Chad Taylor | Throwing Copper (1994) | Throwing Copper rig NOT documented for this song. 2026-12-23: Equipboard quotes an unopened Guitar World interview (Les Pauls, Jazzmaster, Strats; Diaz CD-100, Marshall JMP); Rotovibe and AC30 unsupported. Re-queue if that interview is found | needs-research |
+| 361 | 260 | Disposable Heroes (rhythm) | Metallica | James Hetfield | Master of Puppets (1986) | SHIPPED 2026-12-23 as hetfield-disposable-heroes-rhythm. White Explorer with stock ceramic pickups (EMGs 1987) as main album guitar (Rasmussen, GW); IIC+ as preamp into 100W Marshall power amp; no pedals. Album-level, not song-specific | done |
 | 367 | 260 | Peace Sells (main riff/solo) | Megadeth | Dave Mustaine / Chris Poland | Peace Sells... But Who's Buying? (1986) | Jackson King V / B.C. Rich → Marshall, Rockman boost; bouncy riff, liquid lead | queued |
 | 396 | 260 | Old (rhythm/breakdown) | Machine Head | Robb Flynn / Logan Mader | Burn My Eyes (1994) | Ibanez RG (EMG 81) → Peavey 5150 + Mesa cabs, Boss SD-1; downtuned bounce | queued |
-| 435 | 260 | One of These Nights (solo) | Eagles | Don Felder | One of These Nights (1975) | '59 Les Paul → narrow-panel tweed Fender Deluxe, Echoplex + Boss chorus, lyrical solo | queued |
+| 435 | 260 | One of These Nights (solo) | Eagles | Don Felder | One of These Nights (1975) | SHIPPED 2026-12-23 as felder-one-of-these-nights-solo. CORRECTION: no Echoplex (Hotel California) and no Boss chorus (modern rig). '59 Les Paul into narrow-panel Tweed Deluxe (Felder, GW, song-specific); Criteria, Miami | done |
 | 470 | 260 | Roxanne (rhythm) | The Police | Andy Summers | Outlandos d'Amour (1978) | '63 Fender Telecaster Custom (PAF neck) → Fender Twin Reverb, sparse reggae-tinged off-beat stabs | queued |
 | 503 | 260 | Someday (lead) | The Strokes | Nick Valensi | Is This It (2001) | Epiphone Riviera → Fender Hot Rod Deville, bright clean-edge single-coil lead, no fuzz | queued |
 | 664 | 260 | Still of the Night (solo) | Whitesnake | John Sykes | Whitesnake (1987) | Gibson Les Paul Custom (Dirty Fingers) → twin Mesa Boogie Coliseum MkIII, PCM41 short delay | queued |
@@ -1296,6 +1296,11 @@ successful run.)
 | 2026-12-16 | lukather-hold-the-line-riff | 636 |
 | 2026-12-16 | evh-unchained-riff | 858 |
 | 2026-12-16 | easton-just-what-i-needed-solo | 991 |
+| 2026-12-23 | townshend-pinball-wizard-rhythm | 817 |
+| 2026-12-23 | keuning-when-you-were-young-lead | 265 |
+| 2026-12-23 | cantrell-dam-that-river-riff | 313 |
+| 2026-12-23 | hetfield-disposable-heroes-rhythm | 361 |
+| 2026-12-23 | felder-one-of-these-nights-solo | 435 |
 
 
 ### Corrections applied this run (2026-08-12)
@@ -1532,6 +1537,12 @@ existing Walsh / Keuning / Thayil / Corgan band-member recipes).
   Line tour.
 
 ### needs-research
+
+- **2026-12-23 run: #927, #988, #292, #299, #331, #343 skipped; #303 left queued with a lead.**
+  - Skips (details in each row): no session amp or guitar source for Fat Lip, Psycho Killer (amp only), Slide (tuning is documented), Soul Meets Body, Pennyroyal Tea or Lightning Crashes.
+  - #367 Peace Sells and #396 Old got one search each and stay queued. Peace Sells: only the debut album's Marshall/Rockman rig turned up. Old: the 5150 is well attested for Burn My Eyes, but a forum post claims a reamped Randall, and no source names the guitars.
+  - #503 Someday is ready to write: Sound on Sound has Gordon Raphael on the rig (Riviera with P-94s, Fender DeVille, Sennheiser 421, API preamp, no EQ).
+  - Corrected sketches: When You Were Young (Starcaster and three amps, not a Strat and one Fender), One of These Nights (no effects), Pinball Wizard (Sound City, not Hiwatt).
 
 - **2026-12-16 run: #362, #424, #482, #532, #713 skipped; five shipped sketches were corrected.**
   - Skips (details in each row): Welcome Home (Sanitarium) clean intro has only retailer/marketing JC-120 claims; Gimme Three Steps has no session amp source; La Bamba has no amp source (solo = Rosas, 1960 Strat); Float On has one gear source and no amp model (riff is Gallucci, not Brock); El Paso guitar type is disputed and unnamed.

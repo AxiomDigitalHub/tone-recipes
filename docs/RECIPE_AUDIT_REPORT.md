@@ -1,8 +1,8 @@
 # Recipe Audit Report
 
-**Date:** 2026-12-16
-**Recipes:** 291
-**Clean (no errors, no warns):** 291
+**Date:** 2026-12-23
+**Recipes:** 296
+**Clean (no errors, no warns):** 296
 **Warn-only:** 0
 **With errors:** 0
 
@@ -16,8 +16,8 @@
 
 | Rule | Severity | Recipes failing | Description |
 | --- | --- | --- | --- |
-| `settings-outside-unverified-range` | info | 291 / 291 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
-| `katana-kemper-multidrive-default-off` | info | 31 / 291 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
+| `settings-outside-unverified-range` | info | 296 / 296 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
+| `katana-kemper-multidrive-default-off` | info | 31 / 296 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
 
 ---
 
@@ -200,6 +200,12 @@ Passes every rule.
 ### `campbell-we-rock-riff` — ✓ clean
 
 *Dio's We Rock Riff Tone*
+
+Passes every rule.
+
+### `cantrell-dam-that-river-riff` — ✓ clean
+
+*Alice in Chains' Dam That River Riff Tone*
 
 Passes every rule.
 
@@ -521,6 +527,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `felder-one-of-these-nights-solo` — ✓ clean
+
+*Eagles' One of These Nights Solo Tone*
+
+Passes every rule.
+
 ### `fisher-barracuda-riff` — ✓ clean
 
 *Heart's Barracuda Riff Tone*
@@ -749,6 +761,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `hetfield-disposable-heroes-rhythm` — ✓ clean
+
+*Metallica's Disposable Heroes Rhythm Tone*
+
+Passes every rule.
+
 ### `hetfield-enter-sandman-tight-rhythm` — ✓ clean
 
 *James Hetfield's Enter Sandman Tight Rhythm Tone*
@@ -968,6 +986,12 @@ Passes every rule.
 ### `keuning-mr-brightside-riff` — ✓ clean
 
 *Dave Keuning's Mr. Brightside Ringing Riff*
+
+Passes every rule.
+
+### `keuning-when-you-were-young-lead` — ✓ clean
+
+*The Killers' When You Were Young Guitar Tone*
 
 Passes every rule.
 
@@ -1700,6 +1724,12 @@ Passes every rule.
 ### `townsend-death-of-music-wall` — ✓ clean
 
 *Devin Townsend's The Death of Music Wall of Sound*
+
+Passes every rule.
+
+### `townshend-pinball-wizard-rhythm` — ✓ clean
+
+*The Who's Pinball Wizard Electric Guitar Tone*
 
 Passes every rule.
 
