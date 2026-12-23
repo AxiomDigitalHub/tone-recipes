@@ -929,6 +929,13 @@ export const artists: Artist[] = [
     genres: ["new-wave", "rock"],
     image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/6b/3c/1d/6b3c1d3e-46a3-d0ac-e386-c2e60c8c8f49/mzm.hdqcumzx.jpg/600x600bb.jpg",
   },
+  {
+    name: "Neal Schon",
+    slug: "neal-schon",
+    bio: "Journey's guitarist and co-founder, who joined Santana as a teenager before starting the band in 1973. On Escape and Frontiers he played modified Hiwatt amps with the gain all the way up and no distortion pedals, often with a late-1970s Les Paul Pro. His solos are built like vocal lines, which is why people can sing them.",
+    genres: ["classic-rock", "aor", "hard-rock"],
+    image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2a/46/80/2a468026-f788-8bce-3fc8-77976ef2e9d6/074646772324.jpg/600x600bb.jpg",
+  },
 ];
 
 export const songs: Song[] = [
@@ -4798,6 +4805,18 @@ export const songs: Song[] = [
     difficulty: "intermediate",
     external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=the+cars+just+what+i+needed",
     external_video_url: "https://www.youtube.com/results?search_query=just+what+i+needed+the+cars+guitar+solo+lesson",
+  },
+  {
+    artist_slug: "neal-schon",
+    title: "Send Her My Love",
+    slug: "send-her-my-love-journey",
+    album: "Frontiers",
+    album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2a/46/80/2a468026-f788-8bce-3fc8-77976ef2e9d6/074646772324.jpg/600x600bb.jpg",
+    year: 1983,
+    genres: ["classic-rock", "aor", "rock"],
+    difficulty: "intermediate",
+    external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=journey+send+her+my+love",
+    external_video_url: "https://www.youtube.com/results?search_query=send+her+my+love+journey+guitar+solo+lesson",
   },
 ];
 
@@ -86999,6 +87018,239 @@ export const toneRecipes: ToneRecipe[] = [
         },
       ],
       notes: "Capture-driven. Pushed Ampeg-style head, no pedals, slight detune, a little room.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+{
+  id: "seed-schon-send-her-my-love",
+  song_slug: "send-her-my-love-journey",
+  title: "Journey's Send Her My Love Lead Guitar Tone",
+  slug: "schon-send-her-my-love-lead",
+  created_at: "2026-12-23",
+  description:
+    "Send Her My Love is the second track on Journey's Frontiers, recorded in 1982 at Fantasy Studios in Berkeley. Neal Schon told Rick Beato his Escape and Frontiers rig was a modified Hiwatt with the gain all the way up and no distortion pedals, with a Lexicon 224 bringing the long reverb on ballads, and he named this song as one of them. This recipe builds the singing lead tone on that rig, with a cleaner setting for the intro.",
+  tone_context: "lead",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "Late-1970s Gibson Les Paul Pro (album-level; not confirmed for this song)",
+    pickup_config: "P90",
+    pickup_position: "bridge for the solo, neck for the intro (inferred)",
+    string_count: 6,
+    scale_length: "24.75",
+    tuning: "standard (inferred)",
+    string_gauge: "not documented",
+    notable_mods:
+      "Schon told Guitar Player his 1977 or 1978 Les Paul Pro came with P-90s and is \"the guitar on a lot of Frontiers, Escape, and other albums.\" It has a maple neck and an ebony fretboard, which he credits with a natural compression. He told Beato he fitted a Floyd Rose to it and swapped in a DiMarzio double-rail pickup for Who's Crying Now, so the pickup on this song is not certain. He also played a Strat with a bridge humbucker on Stone in Love.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "wet_effect",
+      subcategory: "reverb",
+      gear_slug: null,
+      gear_name: "Lexicon 224 digital reverb",
+      icon_type: "rack_fx",
+      icon_color: "#3b82f6",
+      is_in_effects_loop: false,
+      settings: { Program: "not documented", Decay: "long", Mix: "ridden from a custom pedal" },
+      notes:
+        "Schon named Send Her My Love and Faithfully as the ballads where he wanted the long, lush Lexicon. He had a custom pedal built to control how much of it he heard, and said it went in front of everything, including the Hiwatt. The reverb is as much a part of this tone as the amp, because it carries the held notes across the gaps.",
+    },
+    {
+      position: 2,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Hiwatt head, modified through Leo's Music in Oakland (model not documented)",
+      icon_type: "amp_head",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { Gain: 10, Bass: 5, Middle: 6, Treble: 6, Presence: 5, Master: 6 },
+      notes:
+        "Schon said he turned the gain all the way up because these are very clean amps, then set the level with the master. The two channels were cascaded, one feeding the other, which is where the sustain comes from without a pedal. Gain at 10 is his account. The other settings are estimates, with the mids up so the melody sits with the vocal range.",
+    },
+    {
+      position: 3,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Balder solid-state amps on the sides (effects)",
+      icon_type: "amp_head",
+      icon_color: "#4b5563",
+      is_in_effects_loop: false,
+      settings: { Lows: "boosted", "Low mids": "boosted", Mids: "cut", Highs: "boosted" },
+      notes:
+        "Schon ran Swedish solid-state Balder amps for effects on either side of the Hiwatt, and said they were always on when he recorded with his stage rig. That comment came up while talking about another Journey ballad, so their use here is likely but not confirmed. They add clean width around the Hiwatt. No modeler has one, so the translations get the width from stereo delay and reverb.",
+    },
+    {
+      position: 4,
+      category: "wet_effect",
+      subcategory: "delay",
+      gear_slug: null,
+      gear_name: "Two Roland/Boss digital delays, set differently",
+      icon_type: "rack_fx",
+      icon_color: "#22c55e",
+      is_in_effects_loop: false,
+      settings: { Times: "not documented", Setup: "one per side, each set differently" },
+      notes:
+        "Schon described two early Roland/Boss digital delays, each with its own setting, that opened up the sound and brought out the chord voicings. He was talking about the same rig on another Journey ballad. Two slightly different echoes sound wider than one, because each side repeats at its own moment.",
+    },
+    {
+      position: 5,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Marshall-style straight 4x12 cabinets (stage rig)",
+      icon_type: "cab_4x12",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { Speakers: "not documented", Mics: "each cab miked; models not documented" },
+      notes:
+        "On stage Schon had three straight 4x12s under a riser, all miked, and he said he recorded with his stage rig. The speakers and the studio mics are not documented. A closed-back 4x12 keeps the low end firm, so long notes stay focused under all that reverb.",
+    },
+  ],
+  original_gear: {
+    guitar: "Late-1970s Gibson Les Paul Pro with P-90s, per Schon the guitar on a lot of Frontiers; not confirmed for this song",
+    effects: [
+      "Lexicon 224 reverb on a custom pedal (Schon, naming this song)",
+      "Two Roland/Boss digital delays set differently (Schon, on the same rig for another ballad)",
+    ],
+    amp: "Modified Hiwatt with cascaded channels, gain all the way up, plus solid-state Balder amps on the sides for effects",
+    cabinet: "Straight Marshall-style 4x12s in the stage rig; studio cabinet not documented",
+    microphone: "Not documented",
+    other_notes:
+      "Send Her My Love was written by Jonathan Cain and Steve Perry, produced by Mike Stone and Kevin Elson, and released as a single in September 1983. Schon said he used no compression pedal in this era and thought Stone compressed the guitars on his end. Knob settings, delay times and the reverb program are not documented, so every number here is a starting point to set by ear. Woodytone separately reports Hiwatts modified at Leo's Music for the Escape and Frontiers era.",
+  },
+  tags: ["classic-rock", "journey", "ballad", "lead", "solo", "hiwatt", "reverb"],
+  sources: [
+    "https://www.youtube.com/watch?v=zBfdZW96iD4",
+    "https://rosetta.to/u/rickbeato/the-neal-schon-interview-the-riffs-the-solos-and-the-soul-of-journey",
+    "https://www.guitarplayer.com/players/neal-schon-on-finding-his-voice-as-an-guitar-instrumentalist-learning-groove-with-santana-and-recording-without-an-amplifier",
+    "https://web.archive.org/web/20160424005059/http://www.woodytone.com/2010/08/04/neal-schon-on-rigs-santana-evh-and-salami/",
+    "https://en.wikipedia.org/wiki/Send_Her_My_Love",
+    "https://en.wikipedia.org/wiki/Frontiers_(Journey_album)",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        {
+          position: 1,
+          block_name: "Deluxe Comp",
+          block_category: "Compressor",
+          original_gear: "Studio compression (Mike Stone, per Schon)",
+          settings: { Threshold: -24, Ratio: 2.5, Knee: 6, Attack: 20, Release: 180, Mix: 45, Level: 0 },
+          notes:
+            "Schon used no compressor pedal, but he thought Mike Stone compressed the guitars at the desk. This stands in for that. Mix stays under half so the pick attack comes through and only the tail of each note is held up.",
+        },
+        {
+          position: 2,
+          block_name: "Minotaur",
+          block_category: "Distortion",
+          original_gear: "Extra gain stage from the modified Hiwatt's cascaded channels",
+          settings: { Gain: 3.5, Tone: 5, Level: 7 },
+          notes:
+            "Schon used no drive pedal. The stock Hiwatt model has less gain than his modified amp, so this block fakes the first channel feeding the second. Level does the work and Gain stays low, so it pushes the amp instead of adding its own fuzz. Switch it off for the intro.",
+        },
+        {
+          position: 3,
+          block_name: "WhoWatt 100",
+          block_category: "Amp",
+          original_gear: "Modified Hiwatt head",
+          settings: { Drive: 8, Bass: 4.5, Mid: 6, Treble: 6, Presence: 5, ChVol: 6, Master: 7, Bias: 5.5, BiasX: 5, Sag: 4.5, Hum: 4, Ripple: 4 },
+          notes:
+            "Helix's Hiwatt. Drive is high because Schon ran his all the way up, but it stops at 8 since the boost in front already adds a gain stage. Sag sits just under halfway because he liked how fast a Hiwatt answers the pick. For the intro, drop Drive to about 3.5.",
+        },
+        {
+          position: 4,
+          block_name: "4x12 Greenback25",
+          block_category: "Cab",
+          original_gear: "Marshall-style straight 4x12",
+          settings: { Mic: 0, Distance: 2, Position: 0.35, Angle: 0, LowCut: 90, HighCut: 6800, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
+          notes:
+            "A Marshall-style 4x12 to match the cabs in his stage rig. The speakers are a guess. Mic 0 is the 57, moved off-centre so high notes sing instead of biting. HighCut at 6800 stops fizz from reaching the long reverb.",
+        },
+        {
+          position: 5,
+          block_name: "Vintage Digital",
+          block_category: "Delay",
+          original_gear: "Two Roland/Boss digital delays",
+          settings: { Time: 420, Feedback: 25, Mix: 20, Level: 0 },
+          notes:
+            "An early digital delay, close in kind to the ones Schon described as warm even though they were digital. The time is an estimate, so nudge it until the repeats fall between your phrases. For his two-sided setup, use Dual Delay with one side about 30 ms longer than the other.",
+        },
+        {
+          position: 6,
+          block_name: "Hall",
+          block_category: "Reverb",
+          original_gear: "Lexicon 224",
+          settings: { Mix: 32, Decay: 4.5, Predelay: 40, LowCut: 180, HighCut: 6500, Level: 0 },
+          notes:
+            "This is the long Lexicon tail Schon wanted on this ballad. Forty milliseconds of predelay keeps the front of each note clear before the wash arrives. It sits after the cab because a long reverb into a high-gain amp turns to mush. Put Mix on an expression pedal to copy how he controlled it.",
+        },
+      ],
+      notes:
+        "Light comp, a boost standing in for the amp mod, WhoWatt 100, Greenback 4x12, digital delay, long hall. Use two snapshots. Solo: boost on, Drive 8, bridge pickup. Intro: boost off, Drive 3.5, neck pickup, and raise the reverb Mix to about 38.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Studio compression (Mike Stone, per Schon)", settings: { Threshold: -24, Ratio: 2.5, Attack: 20, Release: 180, Mix: 45, Level: 0 }, notes: "Stands in for compression at the desk, because Schon used no compressor pedal. Partial mix keeps the pick attack." },
+        { position: 2, block_name: "Search Cortex Cloud for 'Hiwatt DR103' capture", block_category: "Amp", original_gear: "Modified Hiwatt head", settings: { Gain: 8.0, Bass: 4.5, Mid: 6.0, Treble: 6.0, Presence: 5.0, Master: 6.0 }, notes: "Pick a cranked or jumped-channel capture, since Schon's amp had cascaded channels and the gain all the way up. A clean capture will not sustain enough on its own; if that is all you find, put a low-gain boost in front so it does." },
+        { position: 3, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Marshall-style straight 4x12", settings: { Mic: "57 Dynamic", Distance: 2.0, Position: 0.35, LowCut: 90, HighCut: 6800, Level: 0 }, notes: "Skip this block if your capture already includes a cab, because two cabs in a row sound muffled. Off-centre so high notes stay smooth." },
+        { position: 4, block_name: "Digital Delay", block_category: "Delay", original_gear: "Two Roland/Boss digital delays", settings: { Time: 420, Feedback: 25, Mix: 20, Level: 0 }, notes: "Fills the space between phrases. The time is an estimate, so adjust it by ear." },
+        { position: 5, block_name: "Hall Reverb", block_category: "Reverb", original_gear: "Lexicon 224", settings: { Decay: 4.5, Predelay: 40, Mix: 32, Level: 0 }, notes: "The long ballad reverb Schon described. The predelay keeps each note clear before the tail builds." },
+      ],
+      notes:
+        "Comp, Hiwatt capture, Greenback 4x12, digital delay, long hall. Make two scenes: the solo with Gain at 8, and the intro with Gain near 3.5 and a little more reverb.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Lead", block_category: "Amp Type", original_gear: "Modified Hiwatt head", settings: { Gain: 60, Volume: 60, Bass: 45, Middle: 60, Treble: 58, Presence: 50, Master: 60 }, notes: "The Katana has no Hiwatt, and Crunch runs out of sustain for this solo, so Lead at medium gain is the closest. Gain stays at 60 because Lead gets thicker than a Hiwatt when pushed. For the intro, switch to Clean." },
+        { position: 2, block_name: "Digital", block_category: "Delay", original_gear: "Two Roland/Boss digital delays", settings: { Time: 420, Feedback: 25, EffectLevel: 22 }, notes: "Schon used Roland/Boss digital delays, so this one is in the family. The time is an estimate; move it until the repeats land in the gaps." },
+        { position: 3, block_name: "Hall", block_category: "Reverb", original_gear: "Lexicon 224", settings: { Time: 4.5, PreDelay: 40, Tone: 5, EffectLevel: 35 }, notes: "A long hall for the Lexicon tail. Keep the predelay, because without it the reverb blurs the start of each note." },
+      ],
+      notes:
+        "Lead type at medium gain, digital delay and a long hall. No booster needed, which fits Schon playing with no distortion pedal. Save the intro as a second channel on Clean with the same delay and reverb.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Studio compression (Mike Stone, per Schon)", settings: { Intensity: 2.5, Attack: 20, Volume: 0.0 }, notes: "Stomp A. Light, because it stands in for desk compression and not a pedal." },
+        { position: 2, block_name: "Search Rig Exchange for 'Hiwatt 100 cranked' or 'Hiwatt jumped channels'", block_category: "Profile", original_gear: "Modified Hiwatt head and 4x12", settings: { Gain: 7.0, Bass: 4.5, Middle: 6.0, Treble: 6.0, Presence: 5.0 }, notes: "Choose a cranked profile, since Schon ran the gain all the way up. A clean Hiwatt profile with the Gain knob raised gets fuzzy instead of singing." },
+        { position: 3, block_name: "Single Delay", block_category: "Delay", original_gear: "Two Roland/Boss digital delays", settings: { Time: 420, Feedback: 25, Mix: 20 }, notes: "DLY slot. Fills the gaps between phrases. The time is an estimate." },
+        { position: 4, block_name: "Hall Reverb", block_category: "Reverb", original_gear: "Lexicon 224", settings: { Decay: 4.5, Predelay: 40, Mix: 32 }, notes: "REV slot. The long tail is the point of this tone, so it runs longer and louder than a normal lead reverb." },
+      ],
+      notes:
+        "Light comp, cranked Hiwatt profile, digital delay, long hall. No cab block, because the profile carries the cab. For the intro, use a clean Hiwatt profile in a second Performance slot.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compression (Mike Stone, per Schon)", settings: { Threshold: -24, Ratio: 2.5, Attack: 20, Release: 180, Mix: 0.45, Level: 0 }, notes: "Partial mix, so the notes hold longer without losing the pick attack. Schon had no compressor pedal." },
+        { position: 2, block_name: "Hipower Jumped", block_category: "Amp", original_gear: "Modified Hiwatt head", settings: { Drive: 8.5, Bass: 4.5, Mid: 6.0, Treble: 6.0, Presence: 5.0, MV: 6.5 }, notes: "The jumped-channel Hiwatt model gives the most gain of the family. Schon's channels were cascaded, which has more gain again, so turn on the amp block's input boost if the solo needs more sustain." },
+        { position: 3, block_name: "4x12 Green 25W", block_category: "Cab", original_gear: "Marshall-style straight 4x12", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 90, HighCut: 6800, Level: 0 }, notes: "A Marshall-style 4x12 like his stage cabs. The HighCut keeps fizz out of the reverb." },
+        { position: 4, block_name: "Digital Mono", block_category: "Delay", original_gear: "Two Roland/Boss digital delays", settings: { Time: 420, Feedback: 25, Mix: 20 }, notes: "Swap to Dual Delay with slightly different times per side to copy his two-delay setup, because the mismatch is what makes it wide." },
+        { position: 5, block_name: "Hall", block_category: "Reverb", original_gear: "Lexicon 224", settings: { Mix: 32, Decay: 4.5, Predelay: 40 }, notes: "The long Lexicon-style tail. Put Mix on an expression pedal so you can bring it up on held notes, as Schon did." },
+      ],
+      notes:
+        "Light comp, Hipower Jumped, Greenback 4x12, digital delay, long hall. Use two scenes: solo as written, intro with Drive near 3.5 and a little more reverb.",
+    },
+    tonex: {
+      chain_blocks: [
+        {
+          position: 1,
+          block_name: "Search ToneNET for 'Hiwatt 100 cranked' or 'Hiwatt DR103 crunch'",
+          block_category: "Tone Model",
+          original_gear: "Modified Hiwatt head into a 4x12",
+          settings: {},
+          notes:
+            "Choose a cranked Hiwatt capture with the cab included, because Schon ran his with the gain all the way up. Avoid captures made with a fuzz in front, which are common for this amp and far too thick for this solo.",
+        },
+      ],
+      notes:
+        "TONEX supplies the Hiwatt and cab. The long reverb matters as much as the amp here, so add a hall of about 4.5 seconds and a quiet digital delay near 420 ms after it.",
     },
   },
   is_editorial: true,
