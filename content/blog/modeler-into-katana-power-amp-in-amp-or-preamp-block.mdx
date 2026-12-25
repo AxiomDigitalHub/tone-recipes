@@ -1,0 +1,146 @@
+---
+title: 'Modeler Into a Katana''s Power Amp In: Amp Block or Preamp Block?'
+seo_title: 'Katana Power Amp In: Amp Block or Preamp Block?'
+description: >-
+  Running a Helix or HX Stomp into a Boss Katana's Power Amp In? Which block to
+  use for which amp, why the cab goes off, and the Tone Studio page to check.
+date: '2026-12-25'
+author_slug: dev-okonkwo
+category: modeler-masterclass
+tags:
+  - boss-katana
+  - power-amp-in
+  - helix
+  - hx-stomp
+  - preamp-block
+  - tone-studio
+  - amp-modeling
+image: /images/blog/modeler-into-katana-power-amp-in-amp-or-preamp-block.jpg
+image_alt: >-
+  The open back of a small black combo guitar amp on a desk with cables plugged into its rear jacks and a black floor multi-effects unit in front
+takeaways:
+  - >-
+    Turn the cab block or IR off either way. The Katana has a real 12-inch
+    guitar speaker, and a modeled cab in front of it filters the sound twice.
+  - >-
+    Use the full Amp block for models that get their crunch from the power
+    section, like a tweed Fender, an AC30 or a Plexi.
+  - >-
+    Try the Preamp block for high-gain amps and for cleans run at a low Master.
+    Most of their sound happens before the power section, and the block uses
+    less DSP.
+  - >-
+    With a cable in POWER AMP IN, only the Katana's MASTER knob and POWER
+    CONTROL switch still work. Its tone knobs and effects do nothing.
+  - >-
+    Boss Tone Studio has a separate POWER AMP IN SETTING page with a low cut and
+    a level control. Go there first if the sound is boomy or too quiet.
+faq:
+  - q: Should I use an amp block or a preamp block into a Katana's Power Amp In?
+    a: >-
+      Start with the full Amp block for vintage-style models such as tweed
+      Fenders, AC30s and Plexis, because much of their breakup is modeled in the
+      power section. Try the Preamp block for high-gain models. Turn the cab off
+      for both.
+  - q: Do the Katana's knobs work when I use Power Amp In?
+    a: >-
+      Only the MASTER knob and the POWER CONTROL switch. Boss's manuals for the
+      MkII and Gen 3 say no other control affects the sound from that jack, so
+      your EQ, reverb and delay have to come from the modeler.
+  - q: Should the cab block be on or off into a Katana?
+    a: >-
+      Off, along with any IR. The Katana's own speaker already does that job.
+      Turn the cab back on when you send the modeler to headphones, an interface
+      or a PA.
+  - q: Why does my modeler sound boomy through the Katana?
+    a: >-
+      Check that the cab block is off first. Then open Boss Tone Studio, go to
+      SYSTEM, then POWER AMP IN SETTING, and use the high-pass filter there.
+      Start at 50 Hz and raise it until the low end clears up.
+  - q: Should the Helix output be Line or Instrument for Power Amp In?
+    a: >-
+      Boss doesn't publish a level for that jack. Start at Instrument with the
+      Katana's MASTER low, and switch to Line only if you can't get enough
+      volume.
+---
+
+You plug a Helix or HX Stomp into the back of a Katana, load a Preamp block because that sounds like the logical choice, and it comes out flat and oddly clean. The advice online splits down the middle, and both sides have a point. The right block depends on which amp you're modeling.
+
+| Amp you're modeling | Start with | Why |
+|---|---|---|
+| Tweed Fender, AC30, Plexi | **Amp** block | A lot of the breakup comes from the power section |
+| Clean amp at a low Master | **Preamp** block | The power section is barely adding anything |
+| Rectifier, 5150, other high gain | **Preamp** block, then compare | Most of the distortion is in the preamp |
+| Anything, if you can't decide | **Amp** block | Nothing is missing, so there's less to guess at |
+
+**Cab block and IR (the parts that imitate a speaker and mic): off in every row.**
+
+## What Each Block Leaves Out
+
+A guitar amp works in two stages. The preamp shapes the tone and makes some of the distortion. The power amp makes it loud, and on older designs it adds its own crunch and squash when it's pushed.
+
+- **Amp block:** both stages, no speaker.
+- **Preamp block:** the first stage only.
+
+Line 6's manual recommends Preamp models when you're "feeding Helix LT into an external amplifier." The idea is that a real power section takes over the job of the missing one. With a loud tube amp, that makes sense.
+
+The Katana is a different kind of partner. Boss describes the Gen 3 power section as Class AB and "reactive," and offers the jack as a way to amplify a modeler. It isn't going to turn into the power tubes that made a Plexi, Marshall's loud late-'60s head, growl. So if you remove the modeled power section, that growl may simply be gone.
+
+This would explain what owners keep running into. In one [Line 6 forum thread](https://line6.com/support/topic/64041-helix-with-katana-power-amp-in), two players with a Katana-50 MkII tried Preamp blocks first, and one found that nearly all of them came out clean. Both leaned toward the full Amp block. In [another](https://line6.com/support/topic/62506-hx-stomp-to-boss-katana-power-amp-in), a player ran only Preamp models into the effects loop of a Katana 100 and liked it, but said some models worked much better than others.
+
+That last detail is the useful one. My read is that they're all hearing the same thing: some amps keep their character in the first stage, and some keep it in the second. (If you want to hear the difference for yourself, we have a guide to [telling preamp and power amp distortion apart](/blog/preamp-vs-power-amp-distortion-how-to-hear).)
+
+## How Do You Compare Them Fairly?
+
+Louder almost always wins, so match the volume before you judge.
+
+1. Put an Amp block and the matching Preamp block in the same preset, one after the other. Turn one off.
+2. Assign both to a single footswitch, so one turns on as the other turns off.
+3. Set the same Drive, Bass, Mid and Treble on each.
+4. Adjust the **Channel Volume** on each block until they're equally loud. Forum users report big jumps in level between Preamp models, so expect to do this for every amp.
+5. Play one part softly, then dig in. Listen for what happens when you dig in, because that's where a power section shows itself.
+
+If the two sound the same to you, keep the Preamp block. Line 6 says it uses less DSP (the processing budget each preset has to share), which leaves room for another delay.
+
+## Wiring It Up
+
+1. **Guitar → modeler input.**
+2. **Modeler left/mono output → Katana POWER AMP IN**, with a normal instrument cable.
+3. **Nothing in the Katana's INPUT.** If both jacks have a cable, INPUT wins and the modeler goes silent.
+4. **STEREO EXPAND off**, if your model has that switch.
+5. **MASTER low** before you play, then bring it up.
+
+The [PANEL] button turns green to show the amp is in this mode. If it's red on a Gen 3, STEREO EXPAND is on.
+
+The MASTER knob and the POWER CONTROL switch still work. That includes the 0.5-watt setting, which is a kind thing to have in a bedroom at midnight. Everything else on the panel is asleep.
+
+## The Tone Studio Page for This Jack
+
+I expected the spec sheet to settle the output level question. It doesn't. The Gen 3 manual lists a level for the guitar input, the aux input and the effects loop return, and leaves POWER AMP IN off the list. So set it by ear, starting with the modeler's output on **Instrument**.
+
+What Boss does give you is a small page of controls for this jack. Connect the Katana by USB, open Boss Tone Studio, and go to **SYSTEM > POWER AMP IN SETTING**. The rest of the editor is limited while the jack is in use, and this page is the part that matters.
+
+| Control | Shown in Boss's guide as | What it does | Try |
+|---|---|---|---|
+| HPF TYPE | FLAT | How steeply the lows are cut. FLAT means no cut | Leave FLAT unless it's boomy, then use the gentlest slope |
+| HPF FREQ | 1 Hz | Where the cut begins | 50 Hz, then up toward 80 Hz |
+| LEVEL | 0 dB | Overall level from this jack | Raise it if the amp is quiet with MASTER up |
+
+HPF is a high-pass filter, a low cut by another name. Roland's support page suggests this screen for a "muddy" sound. Stop at around 80 Hz in standard tuning, because the low E string sits at 82 and you'll start thinning out the note itself.
+
+## When You Need the Cab Back On
+
+Headphones, an audio interface and a PA have no guitar speaker in them, so they need the cab or IR. If you use both, build it as two paths:
+
+- **Path to the 1/4″ output:** amp or preamp, effects, no cab. This feeds the Katana.
+- **Path to the headphones, USB or XLR:** the same amp, plus the cab block.
+
+On an HX Stomp, the simpler version is two snapshots (saved variations of the same preset), one with the cab off for the speaker and one with it on for recording. Label them clearly. Forgetting which is which is a very ordinary way to lose twenty minutes.
+
+## On Other Modelers
+
+The rule doesn't belong to Line 6. On a Quad Cortex, leave the amp model on and turn the cab off. On a Boss GT or GX unit, use the output setting made for a power amp or a Return jack if yours has one, and turn the speaker simulation off. A standalone preamp pedal can go straight in, with the same caution about vintage sounds: it only ever had the first stage.
+
+If your Katana is a 100, Head or Artist, you also have an effects loop, the jacks between its preamp and power amp. That lets you keep the Katana's own preamp in the mix. That's a different setup, and the [Katana 4-cable method guide](/blog/katana-4-cable-method-helix-hx-stomp) covers it. If you're deciding between the Katana and a flat speaker, start with [FRFR vs guitar cab](/blog/frfr-vs-guitar-cab-for-modelers).
+
+For tonight: Amp block, cab off, output on Instrument, MASTER low. Get one sound you like, then swap in the Preamp block and see if you miss anything.

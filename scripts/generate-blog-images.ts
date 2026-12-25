@@ -118,6 +118,10 @@ function moodForPost(authorSlug: string, slug: string): string | undefined {
 /* -------------------------------------------------------------------------- */
 
 const SUBJECT_OVERRIDES: Record<string, string> = {
+  "same-god-elevation-worship-guitar-tone-helix":
+    "tight close-up of the lower body of a plain solid dark walnut electric guitar with two plain metal pickups lying on an empty wooden church platform beside a plain matte black floor multi-effects unit with four blank footswitches, background only soft out-of-focus amber haze and empty wooden pews, no amplifiers, no speaker cabinets, no road cases, headstock out of frame, smooth unmarked surfaces, no logos, no badges, no text, no numbers, no lettering",
+  "modeler-into-katana-power-amp-in-amp-or-preamp-block":
+    "close-up of the open back of a small plain black combo guitar amplifier in a bedroom, one plain black cable plugged into a single jack on its blank rear metal panel, the round magnet of the speaker visible inside, the cable leading to a plain matte black floor multi-effects unit with blank footswitches on the wooden floor, smooth unmarked surfaces, no knobs on the rear panel, no screen, no logos, no badges, no text, no numbers, no lettering",
   "modeler-input-impedance-setting-what-to-set-it-to": "a guitar multi-effects floor processor on a studio desk, the input jack and a plugged-in cable in sharp focus, unbranded",
   "reverb-diffusion-what-it-does-to-a-guitar-part": "a single reverb pedal on a bedroom desk beside an audio interface and over-ear headphones, unbranded, monitor glow",
   "tuning-two-guitars-to-each-other-not-the-tuner": "two electric guitars on stands side by side in a rehearsal room, a clip-on tuner on one headstock and a tuner pedal on the floor, unbranded",

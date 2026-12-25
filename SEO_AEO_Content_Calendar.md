@@ -9952,3 +9952,84 @@ legible gibberish lettering; both prompts were changed and re-rendered.
 | AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
 | BG1 | modeler-into-katana-power-amp-in-amp-or-preamp-block | Modeler Into a Katana's Power Amp In: Amp Block or Preamp Block? | "helix into katana power amp in," "katana power amp in settings," "amp block or preamp block power amp in" | Dev Okonkwo or Sean Nakamura (cap check) | 4 — Modeler Masterclass | **Surfaced by BF1:** the Line 6 forum disagrees on amp vs preamp blocks. **Gate 7 guard:** Tone Studio POWER AMP IN settings (gain, high-pass; Boss product page mentions both) from the MkII and Gen 3 guides (A); Line 6 manual text on preamp vs amp blocks (A); check overlap with `reamp-out-power-amp-in-vs-effects-loop-jacks`. No listening claims. |
 | BG2 | same-god-elevation-worship-guitar-tone-helix | Same God Guitar Tone on the Line 6 Helix (Elevation Worship) | "same god guitar tone," "same god helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster | Fetch MultiTracks key/BPM/meter/map and versions; Elevation charts are at `elevationworship.com/resources/<song-slug>` (PDF links in the page source). Derive a song-specific hook not in the used templates list (now also: bass-note-switch). Rig-free unless an official playthrough names gear. |
+
+---
+
+## Daily Run — 2026-12-25 (2 new posts + 1 refresh/factual correction)
+
+### Posts published: same-god-elevation-worship-guitar-tone-helix, modeler-into-katana-power-amp-in-amp-or-preamp-block
+
+**Velocity:** `persona-velocity.ts` reported **4 posts in 7 days** (Nathan 2,
+Sean 1, Jess 1). BG2 → Nathan (2 → 3, **now at cap**). BG1 → Dev (0 → 1). Bars
+checked, quoted: Nathan's "Metal or high-gain / Budget/punk rig guides / Vintage
+gear collecting": a worship song, clear. Dev's "Live rig or pedalboard reviews /
+High-gain or metal tones / Vintage gear or gear history": a routing question
+written for home use, clear. Collision checks: `preamp-out-power-amp-in-vs-
+effects-loop-jacks` (the queue note had this slug misspelled) covers the jacks,
+not block choice; no same-god slug existed. AT3 still deferred.
+
+**Gate 7 guards met** (documents fetched and read this run):
+- **BG1:** Katana MkII manual (A, `KTN-Mk2_eng03_W.pdf`) and Gen 3 reference (A):
+  only MASTER and POWER CONTROL affect POWER AMP IN; INPUT has priority; PANEL
+  button green (red with STEREO EXPAND on, Gen 3). **No nominal level is listed
+  for the jack** in either spec table. Tone Studio Gen 3 guide p.13 (A,
+  screenshot) and Roland support article 17817674617755 for MkII (A): HPF TYPE,
+  HPF FREQ, LEVEL, shown at FLAT / 1 Hz / 0 dB. Helix LT 3.0 manual (A, line6
+  JP): Preamp models "recommended when feeding Helix LT into an external
+  amplifier"; less DSP than Amp. Line 6 forum 64041 and 62506 (C, attributed as
+  owner reports; 62506 used a Katana 100 effects loop, not Power Amp In).
+  **Inference, labelled in the post:** amps whose breakup is in the power section
+  lose it as a Preamp block. **Gate 5:** expected the spec sheet to settle Line
+  vs Instrument. No listening claims.
+- **BG2:** MultiTracks (A, page titles checked): LION Db/72.5/4/4/8:01; Radio
+  Version Db/74/4:29; Live from the Loft C/72.5/11:23; Chris Quilala live
+  Db/72.5/7:00. RehearsalMix lists four electric parts. Elevation number and
+  chord charts v3 (A, `elevationworship.com/resources/same-god`): 4/1 lasts one
+  beat; Bridge 1 is six pairs, the sixth starts 6m, 1/5 and ends 2m; tag 4/6,
+  1/5, 4, 1/3, 1. Matching MultiTracks sections to the chart is by order, and the
+  post says so. **Non-commodity hooks (new templates): "one-beat-chord delay" and
+  "bridge exit cue."** **Gate 5:** expected a quarter-note delay to be the safe
+  choice. No player or rig credit found; rig-free.
+
+### SERP analysis
+
+| Post | Target query | Top results (WebSearch, not a Google SERP) | Gap our post fills | AI Overview? F&K cited? |
+|---|---|---|---|---|
+| modeler-into-katana-power-amp-in-amp-or-preamp-block | "helix into katana power amp in amp block or preamp block cab off" | Line 6 forum threads (64041, 56701, 62506, 54882), The Fretboard | Only conflicting forum opinions. Ours gives a rule by amp type, a level-matched comparison method and the Tone Studio page nobody mentions. | Not observable: search tool returns organic links only. |
+| same-god-elevation-worship-guitar-tone-helix | "same god elevation worship guitar tone helix patch" | PraiseCharts Helix patches for other Elevation songs, Worship Tutorials (Resurrecting) | No page for this song in the results. Ours: four-version table, delay collision table, bridge cue, section-name conflict. | Not observable. |
+| boss-katana-hidden-settings (R1) | "boss katana hidden settings tone studio" | Roland Tone Studio PDFs, Roland UK blog, JustinGuitar forum, Boss articles, Guitar Chalk | Manuals list parameters without saying what to change first. Ours orders them and gives a starting move for each. | Not observable. |
+
+### Refreshes
+
+| # | Slug | What changed | Why |
+|---|---|---|---|
+| R1 | boss-katana-hidden-settings | **Factual correction, Settings 1 to 6 rewritten against the MkII and Gen 3 manuals.** Removed: power-section saturation claim, "defaults set too high", dB boost amounts (booster uses 0 to 100), "front panel is 30% of the amp", first-person usage stories. Added: summary table, wattage table by model, Gen 3's sixth amp type (Pushed), SOLO SW / SOLO LEVEL, CHAIN screen steps, which USB pair carries the dry signal. Visible correction note; `updated: 2026-12-25`. Byline kept (Elena). | Closes debt #79. |
+
+Also (no `updated:` bumps): Same God row in `worship-guitar-tone-helix`; Same God
+link in `elevation-worship-guitar-tone-helix`; BG1 links in
+`katana-4-cable-method-helix-hx-stomp` and `frfr-vs-guitar-cab-for-modelers`,
+whose blanket "use preamp-only blocks" row now separates tube and solid-state
+power amps.
+
+**Gates (self-audit):** BG1 (Dev) and BG2 (Nathan): self-references 1 each,
+signature phrases 0, Gate 10 covered. R1 (Elena): no first-person testing.
+
+**Image pipeline note:** Flux 2 Pro, about $0.24 (four renders). First Same God
+render had Marshall logos in the background; first Katana render had the cable in
+the front panel. Both prompts were changed and re-rendered.
+
+**Refresh debt carried forward** (items 1–18, 20–22, 24–30, 33–35, 37–40, 42–46,
+49–57, 59–61, 63–74, 76–78, 80 unchanged; **#79 closed**).
+
+### 2 New Topic Ideas (genuinely distinct questions, not keyword variants — per Gate 7 / Playbook §6)
+
+> Drained 2 (BG1, BG2), AT3 still deferred, added 2 — **queue now at 3.**
+> **Nathan is at cap until the 12-18 post ages out.** Rejected as re-slices:
+> (a) "Katana Power Amp In line or instrument" — BG1 section; (b) "Same God radio
+> version" — BG2 table; (c) "Katana solo boost" — R1 Setting 6.
+
+| # | Slug | Title | Target queries | Writer | Pillar | AEO / non-commodity hook |
+|---|---|---|---|---|---|---|
+| AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
+| BH1 | katana-usb-dry-track-reamp-later | Record a Dry Guitar Track From a Katana and Reamp It Later | "katana usb recording dry signal," "reamp with boss katana," "katana as audio interface" | Dev Okonkwo or Elena Ruiz (cap check) | 4 — Modeler Masterclass | **Surfaced by R1:** Boss's block diagram puts the secondary USB pair before the preamp, in both directions. **Gate 7 guard:** USB SETTING parameters (DRY OUT LEVEL, TO EFFECT LEVEL, LOOP BACK) and the driver section from the MkII and Gen 3 manuals (A); check overlap with `reamping-through-the-effects-loop`. No listening claims. |
+| BH2 | o-come-to-the-altar-elevation-worship-guitar-tone-helix | O Come to the Altar Guitar Tone on the Line 6 Helix (Elevation Worship) | "o come to the altar guitar tone," "o come to the altar helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster (CCLI list #19) | MultiTracks key/BPM/meter/map and versions; Elevation number chart from `elevationworship.com/resources/<song-slug>`. Derive a hook not in the used list (now also: one-beat-chord delay, bridge exit cue). Rig-free unless an official playthrough names gear. |
