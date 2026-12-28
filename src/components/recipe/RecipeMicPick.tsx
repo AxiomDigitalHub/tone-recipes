@@ -69,6 +69,11 @@ export default function RecipeMicPick({
         {mics.length > 1 ? "The mics in this chain" : "The mic in this chain"}
       </div>
 
+      <p className="mic-pick-disclosure">
+        As an Amazon Associate we earn from qualifying purchases, at no extra
+        cost to you. The mic is here because the chain uses it.
+      </p>
+
       {mics.map(({ gear, hedged }) => {
         const model = bareModelName(gear.name, gear.manufacturer);
         const links = getAffiliateLinks(model, gear.manufacturer);
@@ -110,13 +115,6 @@ export default function RecipeMicPick({
           </div>
         );
       })}
-
-      <p className="mic-pick-disclosure">
-        Affiliate links. We may earn a commission at no extra cost to you,
-        and as an Amazon Associate we earn from qualifying purchases. The mic
-        is listed because the chain uses it, not because anyone paid for the
-        placement.
-      </p>
     </section>
   );
 }

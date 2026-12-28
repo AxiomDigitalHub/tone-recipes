@@ -11,11 +11,12 @@ export const metadata: Metadata = {
 
 export default function AffiliatePage() {
   return (
-    <LegalShell title="Affiliate disclosure" updated="July 29, 2026">
+    <LegalShell title="Affiliate disclosure" updated="December 28, 2026">
       <p>
-        Some of the gear links on Fader &amp; Knob are affiliate links:
-        clicking through and buying may earn us a commission at no extra
-        cost to you. Reverb, Sweetwater, and Amazon are the main ones.
+        Our Amazon links are affiliate links. If you click one and buy, we
+        may earn a commission at no extra cost to you. We also link to
+        Sweetwater and Reverb because they&apos;re good places to buy gear,
+        but we don&apos;t earn anything from those links today.
       </p>
 
       <p>
@@ -48,12 +49,11 @@ export default function AffiliatePage() {
 
       <h2>Where the links actually appear</h2>
       <p>
-        Buying links show up in three places: gear mentioned in blog posts,
-        the gear pages themselves, and a single module on recipe pages that
-        surfaces the microphone from that recipe&apos;s chain. The recipe
-        module is the only one placed automatically, and it renders nothing
-        when the chain&apos;s mic can&apos;t be resolved to a product. It
-        doesn&apos;t substitute something else in to fill the slot.
+        Buying links show up in two places: gear mentioned in blog posts, and
+        recipe pages, where the gear in the signal chain and its microphone
+        can link to a retailer. The recipe links are placed automatically
+        from the chain. When we can&apos;t match a piece to a product, it
+        gets no link.
       </p>
       <p>
         The signal chain itself is never an ad. Blocks are listed in the

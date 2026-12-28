@@ -30,6 +30,8 @@
  * dashboard, not in this file).
  */
 
+import { amazonProductId } from "@/lib/gear/amazon-products";
+
 export interface AffiliateLinks {
   sweetwater?: string;
   reverb?: string;
@@ -44,9 +46,10 @@ const AFFILIATE_TAGS = {
 };
 
 /**
- * Build the three search URLs for a given product. Manufacturer is
+ * Build the three retailer URLs for a given product. Manufacturer is
  * prepended when present so "Tube Screamer" alone doesn't collide
- * with knockoffs.
+ * with knockoffs. Amazon goes straight to the product when we have
+ * matched one (lib/gear/amazon-products.ts), and to a search otherwise.
  */
 export function getAffiliateLinks(
   productName: string,
@@ -58,12 +61,20 @@ export function getAffiliateLinks(
 
   const sweetwater = `https://www.sweetwater.com/store/search.php?s=${query}`;
   const reverb = `https://reverb.com/marketplace?query=${query}`;
-  const amazon = AFFILIATE_TAGS.amazon
-    ? `https://www.amazon.com/s?k=${query}&tag=${AFFILIATE_TAGS.amazon}`
-    : `https://www.amazon.com/s?k=${query}`;
+  const productId = amazonProductId(productName, manufacturer);
+  const tag = AFFILIATE_TAGS.amazon;
+  const amazon = productId
+    ? `https://www.amazon.com/dp/${productId}${tag ? `?tag=${tag}` : ""}`
+    : `https://www.amazon.com/s?k=${query}${tag ? `&tag=${tag}` : ""}`;
 
   return { sweetwater, reverb, amazon };
 }
+
+/**
+ * True until we join Sweetwater's program. While it pays nothing, Amazon
+ * leads every buy row; setting SWEETWATER_AFFILIATE_ID restores the old order.
+ */
+export const AMAZON_LEADS = AFFILIATE_TAGS.sweetwater.length === 0;
 
 /** True when at least one affiliate program has a tag configured. */
 export function hasAffiliateProgram(): boolean {

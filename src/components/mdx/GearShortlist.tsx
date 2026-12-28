@@ -1,4 +1,4 @@
-import { getAffiliateLinks } from "@/lib/affiliate";
+import { AMAZON_LEADS, getAffiliateLinks } from "@/lib/affiliate";
 import AffiliateCta from "@/components/ui/AffiliateCta";
 
 /**
@@ -53,13 +53,12 @@ export default function GearShortlist({
     <aside className="gear-shortlist" aria-label={label}>
       <div className="gear-shortlist-label">{label}</div>
 
-      <div className="gear-shortlist-items">{children}</div>
-
       <p className="gear-shortlist-disclosure">
-        Our verdict is further down. Nothing here is a recommendation yet.
-        Affiliate links; as an Amazon Associate we earn from qualifying
-        purchases, at no extra cost to you.
+        Our verdict is further down. As an Amazon Associate we earn from
+        qualifying purchases, at no extra cost to you.
       </p>
+
+      <div className="gear-shortlist-items">{children}</div>
     </aside>
   );
 }
@@ -89,6 +88,11 @@ export function GearShortlistItem({
 }: GearShortlistItemProps) {
   const links = getAffiliateLinks(name, manufacturer);
   const slug = itemSlug(name, manufacturer);
+  const buttons = [
+    { label: "Sweetwater", url: links.sweetwater },
+    { label: "Amazon", url: links.amazon },
+  ];
+  if (AMAZON_LEADS) buttons.reverse();
 
   return (
     <div className="gear-shortlist-item">
@@ -110,21 +114,17 @@ export function GearShortlistItem({
         {note && <span className="gear-shortlist-note">{note}</span>}
       </div>
       <div className="gear-shortlist-ctas">
-        {links.sweetwater && (
-          <AffiliateCta
-            retailer="Sweetwater"
-            url={links.sweetwater}
-            placement="gear_shortlist"
-            gearSlug={slug}
-          />
-        )}
-        {links.amazon && (
-          <AffiliateCta
-            retailer="Amazon"
-            url={links.amazon}
-            placement="gear_shortlist"
-            gearSlug={slug}
-          />
+        {buttons.map(
+          (b) =>
+            b.url && (
+              <AffiliateCta
+                key={b.label}
+                retailer={b.label}
+                url={b.url}
+                placement="gear_shortlist"
+                gearSlug={slug}
+              />
+            ),
         )}
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { getAffiliateLinks } from "@/lib/affiliate";
+import { AMAZON_LEADS, getAffiliateLinks } from "@/lib/affiliate";
 import AffiliateCta from "@/components/ui/AffiliateCta";
 
 /**
@@ -64,6 +64,12 @@ interface GearPickProps {
    * 3–8% and 14–30 day cookie win on gear people deliberate over.
    */
   amazonFirst?: boolean;
+  /**
+   * "yes" when Amazon doesn't sell this kind of product (IR packs). Keeps
+   * Sweetwater first even while AMAZON_LEADS is on. A string, because
+   * expression props can go missing in the MDX pipeline.
+   */
+  notOnAmazon?: string;
   children?: React.ReactNode;
 }
 
@@ -86,12 +92,13 @@ export default function GearPick({
   experiment,
   placement = "gear_pick",
   amazonFirst = false,
+  notOnAmazon,
   children,
 }: GearPickProps) {
   const links = getAffiliateLinks(name, manufacturer);
   const slug = pickSlug(name, manufacturer);
 
-  const buttons: { label: string; url: string | undefined }[] = amazonFirst
+  const buttons: { label: string; url: string | undefined }[] = (amazonFirst || AMAZON_LEADS) && notOnAmazon !== "yes"
     ? [
         { label: "Amazon", url: links.amazon },
         { label: "Sweetwater", url: links.sweetwater },
@@ -163,6 +170,12 @@ export default function GearPick({
         </div>
       )}
 
+      <p className="gear-pick-disclosure">
+        As an Amazon Associate we earn from qualifying purchases, at no
+        extra cost to you.
+        {price && " The street price is approximate, not a live quote."}
+      </p>
+
       <div className="gear-pick-cta-row">
         <span className="gear-pick-cta-label">Check price</span>
         {buttons.map(
@@ -181,13 +194,6 @@ export default function GearPick({
             ),
         )}
       </div>
-
-      <p className="gear-pick-disclosure">
-        Affiliate links. We may earn a small commission at no extra cost
-        to you, and as an Amazon Associate we earn from qualifying
-        purchases. Picks are editorial; prices are approximate street
-        prices, not live retailer quotes.
-      </p>
     </aside>
   );
 }

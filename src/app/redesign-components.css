@@ -446,7 +446,9 @@
 .fk-preview .gear-shortlist-note { font-size: 14px; line-height: 20px; color: var(--fk-ink-2); }
 .fk-preview .gear-shortlist-ctas { display: flex; flex-shrink: 0; gap: 8px; }
 .fk-preview .gear-shortlist-disclosure {
-  margin: 12px 0 0;
+  margin: 4px 0 0;
+  /* padding, not margin: .fk-prose p zeroes the bottom margin */
+  padding-bottom: 6px;
   max-width: 92ch;
   font-family: var(--fk-sans);
   font-size: 13px;
@@ -546,7 +548,7 @@
 .fk-preview .mic-pick-note { margin: 0; max-width: 56ch; font-size: 14px; line-height: 22px; color: var(--fk-ink-2); }
 .fk-preview .mic-pick-ctas { display: flex; flex-shrink: 0; gap: 8px; }
 .fk-preview .mic-pick-disclosure {
-  margin: 16px 0 0;
+  margin: 6px 0 14px;
   max-width: 72ch;
   font-family: var(--fk-sans);
   font-size: 13px;
