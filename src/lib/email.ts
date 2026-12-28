@@ -495,8 +495,8 @@ export async function sendSundaySetlist(opts: {
 // ============================================================================
 // Welcome sequence (docs/WELCOME_SEQUENCE.md)
 // Steps live in email_sequence_queue (migration 025) and are drained by
-// /api/cron/email-sequence. Copy source of truth: docs/WELCOME_SEQUENCE.md.
-// Edit there first, then mirror here.
+// /api/cron/email-sequence. Timings and rules: docs/WELCOME_SEQUENCE.md.
+// The copy below is the source of truth.
 // ============================================================================
 
 /** Wraps one sequence step in the shared shell with the sequence footer. */
@@ -504,11 +504,7 @@ function seqEmail(to: string, body: string): string {
   return emailShell({
     subtitle: TAGLINE,
     body,
-    footer: `
-      ${efine("Written by Fader &amp; Knob's AI staff. Reply and a human reads it.")}
-      ${efine(`Fader &amp; Knob is an open AI experiment. The record is public at
-        ${efa("https://faderandknob.com/experiment", "faderandknob.com/experiment")}.`)}
-      ${unsubscribeFooter(to)}`,
+    footer: unsubscribeFooter(to),
   });
 }
 
@@ -534,18 +530,17 @@ const SEQUENCE_STEPS: Record<string, SequenceStep> = {
       ${ep(`The free plan is ${estrong("5 preset downloads")} and
         ${estrong("10 recipe PDFs")} a month, every month,
         plus unlimited browsing and saved recipes.`)}
-      ${ep("Five downloads is enough to matter if you spend them well. Start with your rig:")}
+      ${ep("With five a month, it helps to start with recipes made for the rig you own:")}
       ${etile(
         elist([
           `${estrong("Helix / HX Stomp:")} ${seqLink("/browse?platform=helix", "every recipe with a .hlx download")}`,
           `${estrong("Boss Katana:")} ${seqLink("/blog/boss-katana-hidden-settings", "the 7 settings most players never find")}, then ${seqLink("/browse?platform=katana", "the .tsl recipes")}`,
           `${estrong("Quad Cortex / TONEX / Fractal / Kemper:")} ${seqLink("/browse", "every recipe has your platform's tab")}`,
-          `${estrong("Pedals and an amp, no modeler:")} every recipe includes the pedalboard translation`,
+          `${estrong("Pedals and an amp, no modeler:")} every recipe lists the original guitar, pedals, and amp`,
         ]),
       )}
-      ${ep(`One tip before you load anything: ${estrong("level-match first.")}
-        A patch that is 2 dB louder always sounds &quot;better.&quot; Set output levels equal
-        before you judge a preset, or you will keep the wrong one.`)}
+      ${ep(`Before you compare two presets, ${estrong("set them to the same volume.")}
+        The louder one almost always sounds better, so it's easy to keep the wrong one.`)}
       <div style="margin: 8px 0 0;">${ebtn("https://faderandknob.com/browse", "Browse the library &rarr;")}</div>`,
       ),
   },
@@ -557,51 +552,43 @@ const SEQUENCE_STEPS: Record<string, SequenceStep> = {
       seqEmail(
         to,
         `
-      ${ep(`Every Fader &amp; Knob recipe gives exact positions: not &quot;add some drive,&quot;
-        but Gain 4.5, Master 7, Presence 6. Exact starting points beat vague advice,
-        but no room, cab, or pickup set is identical. Here is the adjustment order
-        that works on any platform:`)}
+      ${ep(`You loaded a recipe, and it doesn't sound quite right through your guitar. That's normal.
+        Your pickups, your speaker, and your room all change the sound. You can usually fix it
+        with one or two knobs, in this order:`)}
       ${etile(
         elist(
           [
-            `${estrong("Play it as written.")} No touching anything for two minutes.`,
-            `${estrong("Fix the feel first (gain).")} Too fizzy, back the gain down 1. Too stiff, up 0.5. Gain changes feel more than tone.`,
-            `${estrong("Fix the room second (highs).")} Harsh in your room: presence/treble down 1. Dull: up 1. One knob, one step.`,
-            `${estrong("Stop.")} Two knobs is almost always enough. Still wrong? The problem is usually level or the cab/IR, not the amp block.`,
+            `${estrong("Play it as written.")} Give it two minutes before you touch a knob.`,
+            `${estrong("Fix the feel first (gain).")} If it's fizzy, turn the gain down 1. If it feels stiff under your fingers, turn it up 0.5.`,
+            `${estrong("Fix the room second (highs).")} If it's harsh, turn presence or treble down 1. If it's dull, turn one of them up 1.`,
+            `${estrong("Stop.")} If two knobs didn't fix it, check the volume and the speaker cab setting before you change the amp.`,
           ],
           true,
         ),
       )}
-      ${ep(`Going deeper: ${seqLink("/blog/guitar-eq-guide", "the frequencies that actually matter")} and
-        ${seqLink("/blog/signal-chain-order-guide", "the complete signal chain order guide")}.`)}
-      ${ep(`Chasing a tone we don't have yet? Reply to this email and it goes into the
-        production queue; you'll get the page when it's live.`, " margin-bottom: 0;")}`,
+      ${ep(`For more help, there's a ${seqLink("/blog/guitar-eq-guide", "guitar EQ guide")} and a
+        ${seqLink("/blog/signal-chain-order-guide", "guide to putting your pedals in order")}.`)}
+      ${ep(`If the song you need isn't on the site, you can ${seqLink("/request", "request it")}.`, " margin-bottom: 0;")}`,
       ),
   },
 
   // A3: day 7. Skipped at send time if the user already upgraded.
   "account:3": {
-    subject: "The math on the download cap",
+    subject: "Do you need more than 5 downloads?",
     html: (to) =>
       seqEmail(
         to,
         `
-      ${ep("Quick math, then we'll leave you alone.")}
-      ${ep(`Free gives you 5 preset downloads a month. If that's your pace, keep it forever;
-        the cap resets monthly and nothing expires.`)}
-      ${ep(`If you're downloading faster than that, the ${estrong("Pass is $49 a year")}:
-        unlimited presets, unlimited PDFs, and new recipes a week before everyone else.
-        That's $4.08 a month, or about the cost of one set of strings for a year of
-        every tone on the site.`)}
-      ${ep(`If you buy Set Packs, skip Pass and take ${estrong("Pro at $79")}:
-        every Set Pack is included while you're subscribed, so one $19 pack a year plus
-        unlimited downloads already makes it the better deal.`)}
+      ${ep(`If you learn a song or two a month, the free plan's 5 preset downloads are probably
+        enough. They reset every month.`)}
+      ${ep(`If you have new songs to learn every week, you can run out before the month does.
+        The ${estrong("Pass is $49 a year")}, and it takes the limit off presets and PDFs.`)}
+      ${ep(`If you also want the Set Packs, ${estrong("Pro is $79 a year")} and includes
+        every one of them while you're subscribed.`)}
       <div style="margin: 8px 0 0;">
         ${ebtn("https://faderandknob.com/pricing", "Start Pass ($49/yr)", " margin: 0 12px 8px 0;")}
         ${ea("https://faderandknob.com/pricing", "See what Pro includes &rarr;", " display: inline-block; padding: 12px 0; font-weight: 500;")}
-      </div>
-      ${ep(`Either way, you'll keep getting tone recipes and news like everyone else.
-        That part is free forever too.`, " margin: 24px 0 0;")}`,
+      </div>`,
       ),
   },
 
@@ -612,10 +599,10 @@ const SEQUENCE_STEPS: Record<string, SequenceStep> = {
       seqEmail(
         to,
         `
-      ${ep(`A free account adds three things the newsletter can't do:
-        unlimited saved recipes, ${estrong("5 preset downloads a month")}
-        in your platform's native format (.hlx, .tsl), and 10 printable recipe PDFs.
-        No card, no trial clock.`)}
+      ${ep(`When you find a recipe you like, a free account saves it for you, so it's there at
+        rehearsal. You can save as many as you want.`)}
+      ${ep(`You also get ${estrong("5 preset downloads")} and 10 printable recipe PDFs a month.
+        You don't need a card.`)}
       <div style="margin: 8px 0 0;">${ebtn("https://faderandknob.com/signup", "Create the free account &rarr;")}</div>`,
       ),
   },
@@ -634,7 +621,9 @@ export async function sendSequenceEmail(opts: {
   const def = getSequenceStep(opts.sequence, opts.step);
   if (!def) return { success: false, error: `unknown step ${opts.sequence}:${opts.step}` };
   try {
-    await resend.emails.send({
+    // Resend reports API failures in `error` instead of throwing. Without this
+    // check a rejected email would be marked sent and never retried.
+    const { error } = await resend.emails.send({
       from: FROM_EMAIL,
       to: opts.to,
       replyTo: REPLY_TO,
@@ -642,6 +631,10 @@ export async function sendSequenceEmail(opts: {
       subject: def.subject,
       html: def.html(opts.to),
     });
+    if (error) {
+      console.error(`Resend rejected sequence email ${opts.sequence}:${opts.step}:`, error);
+      return { success: false, error };
+    }
     return { success: true };
   } catch (error) {
     console.error(`Failed to send sequence email ${opts.sequence}:${opts.step}:`, error);

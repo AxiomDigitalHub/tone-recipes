@@ -5,6 +5,8 @@
 **Fixes:** the oldest known gap in the funnel ("29 sign-ups with no follow-up", April notes) and the retention problem (returning users at ~17% of new, current GA4 window).
 **Voice:** fk-staff. Plain, specific, verdict-first. Every email useful without clicking. No fake urgency, no countdown timers. AI authorship disclosed in the footer, per house rules.
 
+**Update 2026-12-28:** the copy was edited and now lives in `src/lib/email.ts` (`SEQUENCE_STEPS`). The drafts below are the July originals; keep using this file for timings and rules. The AI footer and the "a week before everyone else" perk were removed (the perk isn't on the pricing page).
+
 ---
 
 ## Sequence A: new account signup (primary)
