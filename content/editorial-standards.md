@@ -659,6 +659,9 @@ After writing, count and verify:
 - Could someone enjoy this article without knowing who wrote it? If the article only works because of the byline, revise.
 - Does the opener serve the reader or introduce the character?
 
+### Step 4: The Ten-Pass Edit (required)
+Before validation, take every draft through `content/ten-pass-edit.md`. It lists which passes apply to which kind of writing. Where it disagrees with an older rule here or in `writers.md` (em dashes, closings, first-hand claims), the ten-pass edit wins. Accuracy still comes first.
+
 ### The North Star
 The best guitar journalism reads like you're sitting next to someone at a gig who happens to know a lot about gear. They're not introducing themselves. They're not performing a character. They're just talking about the thing in front of them, and who they are comes through in how they talk about it.
 
