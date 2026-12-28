@@ -481,3 +481,25 @@ A second scheduled run fired a day after the 11-29 entry above. Its results matc
 - **Search-summary note:** the Bethel summary again named both **David** and **Paul** Hislop (flagged 11-30).
 - **Bing AI citation log: ⚠️ BLOCKED.** Chrome redirected to the signed-out `/webmasters/about` page. Week of 12-21 skipped; see docs/BING_AI_CITATIONS.md.
 - **Verdict:** the site is healthy: sitemap 1,153 (+14), all `200`. Worship coverage is steady at 3/5. In GSC, inspect bethel-music and phil-wickham, request indexing, and get inbound links to them. Coverage is limited by **authority (0 backlinks)**, not page count.
+
+## 2026-12-28
+
+- **Sitemap:** reachable (`200`), **1,168** `<loc>` URLs, **+15** vs 1,153 on 12-22. No drop. Thirteen consecutive reads have grown or held. All 5 worship posts are in it.
+- **HTTP:** homepage `200`, all five worship posts `200`, `/sitemap.xml` `200`. No non-200s.
+- **✅ 5 worship posts indexed? 5 of 5, confirmed by Google Search Console URL Inspection** (read through the OpenSEO connector's `inspect_urls`, first use in this log). Every one returns verdict `PASS`, "Submitted and indexed", with Google's canonical matching ours:
+
+  | Page | Last Google crawl |
+  |---|---|
+  | homepage | 12-28 |
+  | lincoln-brewster | 12-17 |
+  | hillsong | 12-21 |
+  | elevation | 12-26 |
+  | bethel-music | 12-25 |
+  | phil-wickham | 12-18 |
+
+- **Correction to earlier entries:** the "not indexed" status for bethel-music and phil-wickham came from a search-tool proxy, and it was wrong as of today. URL Inspection reports current state only, so we can't say when they were indexed or how many past alerts were false. The Lincoln Brewster "gain" on 12-07 may likewise have been a change in the search tool rather than in Google's index.
+- **`site:` spot-checks (proxy, for continuity):** queries using the `site:` operator returned zero F&K URLs. With the domain filter, lincoln-brewster was #1, elevation #1 and hillsong #2 on their queries. Bethel-music and phil-wickham still did not appear, although both are indexed. That shows absence from this tool is not evidence of non-indexing.
+- **Alert status:** the worship indexing alert is **closed**. No GSC indexing requests are needed for these five.
+- **Method from now on:** use `inspect_urls` (OpenSEO project `b0267603-449f-4517-ac2f-407d6f7000c3`, no credits) as the index check, and treat `site:` searches as a rough visibility check only.
+- **Bing AI citation log: ⚠️ BLOCKED.** Chrome redirected to the signed-out `/webmasters/about` page. Week of 12-28 skipped; see docs/BING_AI_CITATIONS.md.
+- **Verdict:** the site is healthy: sitemap 1,168 (+15), all `200`, all five worship posts indexed. For these posts the open question is now ranking, not indexing. The lever is still **authority** (inbound links), not more pages.

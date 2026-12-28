@@ -413,3 +413,7 @@ The scheduled pulse opened the dashboard in Claude-in-Chrome. Bing redirected it
 ### 2026-12-22: SKIPPED (blocked, no data)
 
 The scheduled pulse (due 12-21) opened the dashboard in Claude-in-Chrome. Bing redirected it to the signed-out marketing page (`/webmasters/about?…&from=aiperformance`), so there was no Microsoft session and nothing was captured. This is the **third consecutive miss** (12-07, 12-14, 12-22). The last read is still **11-29** (plus the 11-30 addendum). The open questions from 11-29 and 12-07 still stand: the daily-citation decline (677 → 584 → 557/day), the `frfr speaker` 56.71% outlier, and whether Google showing Lincoln Brewster moved its flat 17 Bing citations.
+
+### 2026-12-28: SKIPPED (blocked, no data)
+
+The scheduled pulse opened the dashboard in Claude-in-Chrome. Bing redirected it to the signed-out marketing page (`/webmasters/about?…&from=aiperformance`), so there was no Microsoft session and nothing was captured. This is the **fourth consecutive miss** (12-07, 12-14, 12-22, 12-28). The last read is still **11-29** (plus the 11-30 addendum). The open questions still stand: the daily-citation decline (677 → 584 → 557/day) and the `frfr speaker` 56.71% outlier. The question about Lincoln Brewster's Google indexing moving its Bing citations is weaker than it looked: the 12-07 date came from a search-tool proxy, not Search Console (see docs/index-health-log.md, 2026-12-28).
