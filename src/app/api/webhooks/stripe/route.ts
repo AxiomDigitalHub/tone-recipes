@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { stripe } from "@/lib/stripe";
+import { getStripe, stripe } from "@/lib/stripe";
+import { tierForPriceId } from "@/lib/subscription-plans";
 import { sendPurchaseWelcome, sendOwnerAlert } from "@/lib/email";
 import type Stripe from "stripe";
 
@@ -129,6 +130,28 @@ async function revokeSetPackByPaymentIntent(
     );
   }
   return rows.length;
+}
+
+/**
+ * True when the profile is on a different subscription than this one. An old
+ * subscription ending or changing must not touch the plan the customer is
+ * paying for now. Throws on a failed read so Stripe retries the event.
+ */
+async function isOtherSubscription(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  supabase: any,
+  userId: string,
+  subscriptionId: string,
+): Promise<boolean> {
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("stripe_subscription_id")
+    .eq("id", userId)
+    .maybeSingle();
+  if (error) throw new Error(`subscription lookup failed: ${error.message}`);
+  const stored = (data as { stripe_subscription_id?: string | null } | null)
+    ?.stripe_subscription_id;
+  return Boolean(stored) && stored !== subscriptionId;
 }
 
 /** Decode the `role` claim from a Supabase JWT without exposing the key. */
@@ -523,6 +546,33 @@ export async function POST(req: NextRequest) {
           userId,
         );
       }
+      if (!userId) break;
+
+      // A plan switch in the billing portal arrives here, and only here.
+      // Events can arrive out of order, so read the plan from Stripe now
+      // instead of trusting this copy of it.
+      try {
+        const current = await getStripe().subscriptions.retrieve(
+          subscription.id,
+        );
+        const tier = tierForPriceId(current.items.data[0]?.price.id);
+        const paidUp = ["active", "trialing"].includes(current.status);
+        if (!tier || !paidUp) break;
+        if (await isProtectedRole(supabase, userId)) break;
+        if (await isOtherSubscription(supabase, userId, subscription.id)) break;
+
+        const { error } = await supabase
+          .from("profiles")
+          .update({ role: tier })
+          .eq("id", userId);
+        if (error) throw new Error(error.message);
+        console.log("[stripe-webhook] plan synced:", userId, tier);
+      } catch (err) {
+        console.error("[stripe-webhook] plan sync failed:", err);
+        // Release so Stripe's retry can try again.
+        await releaseClaim();
+        return NextResponse.json({ error: "Plan sync failed" }, { status: 500 });
+      }
       break;
     }
 
@@ -554,6 +604,20 @@ export async function POST(req: NextRequest) {
           "userId=", userId,
         );
         break;
+      }
+
+      try {
+        if (await isOtherSubscription(supabase, userId, subscription.id)) {
+          console.log(
+            "[stripe-webhook] ended subscription isn't the current one, plan kept:",
+            userId,
+          );
+          break;
+        }
+      } catch (err) {
+        console.error("[stripe-webhook] downgrade check failed:", err);
+        await releaseClaim();
+        return NextResponse.json({ error: "Database error" }, { status: 500 });
       }
 
       const updateRes = await supabase
