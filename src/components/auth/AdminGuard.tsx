@@ -34,6 +34,9 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
     if (loading || !user) return;
 
     // User is authenticated but not an admin — bounce to dashboard.
+    // isModerator is undefined until the profile row loads; wait for it, or
+    // a direct link to an admin page bounces a real admin.
+    if (user.isModerator === undefined && !ADMIN_ROLES.has(user.role)) return;
     if (!hasAdminAccess(user)) {
       router.replace("/dashboard");
     }

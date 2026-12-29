@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { getUserFromRequest } from "@/lib/auth/request-user";
-import { sendToneRequestReady } from "@/lib/email";
+import { emailRequester } from "@/lib/tone-requests/email-requester";
 
 export const runtime = "nodejs";
 
@@ -70,29 +70,8 @@ export async function POST(
     const { getRecipeBySlug } = await import("@/lib/data");
     if (!getRecipeBySlug(slug)) return notSent("recipe_not_live", 409);
 
-    // Prefer the account's current address; fall back to the one stored
-    // when the request was filed.
-    let to = "";
-    if (row.requested_by) {
-      try {
-        const { data } = await supabase.auth.admin.getUserById(row.requested_by);
-        to = data?.user?.email ?? "";
-      } catch {
-        // fall back below
-      }
-    }
-    if (!to) to = String(row.requested_by_email ?? "");
-    if (!to) return notSent("no_address");
-
-    const result = await sendToneRequestReady({
-      to,
-      songName: String(row.song_name ?? ""),
-      artistName: String(row.artist_name ?? ""),
-      recipeSlug: slug,
-    });
-
-    if (result.success) return NextResponse.json({ sent: true });
-    return notSent(result.skipped ?? "send_failed");
+    const result = await emailRequester(supabase, row, slug);
+    return result.sent ? NextResponse.json({ sent: true }) : notSent(result.reason);
   } catch (err) {
     console.error("[tone-requests/notify] failed:", err);
     return notSent("error", 500);
