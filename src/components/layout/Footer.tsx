@@ -26,6 +26,8 @@ const columns = [
     links: [
       { href: "/blog", label: "Learning center" },
       { href: "/platforms", label: "Platform guides" },
+      { href: "/helix", label: "Helix library" },
+      { href: "/katana", label: "Katana library" },
       { href: "/how-it-works", label: "How it works" },
       { href: "/news", label: "News" },
       { href: "/community", label: "Community hub" },

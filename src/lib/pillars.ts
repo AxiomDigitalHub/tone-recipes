@@ -137,6 +137,12 @@ export const PILLARS: Pillar[] = [
         ],
       },
     ],
+    cta: {
+      title: "Playing a Helix?",
+      body: "The Helix library has the user guide by task, what every model is based on, tips, and the best tutorials.",
+      label: "Open the Helix library",
+      href: "/helix",
+    },
     art: { pattern: "path", color: "blue", layout: "stagger", gearHeight: 96, gear: [{ kind: "vol" }, { kind: "comp" }, { kind: "drive" }, { kind: "amp" }, { kind: "delay" }, { kind: "reverb" }] },
   },
   {

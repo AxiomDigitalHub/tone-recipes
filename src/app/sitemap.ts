@@ -5,6 +5,7 @@ import { getAllWriters } from "@/lib/writers";
 import { getAllPlatforms } from "@/lib/data/platforms";
 import { getAllNewsPosts } from "@/lib/news";
 import type { Platform } from "@/types/recipe";
+import { LIBRARY_UPDATED, libraryPaths } from "@/lib/library";
 
 /** Newest date in the list, or `fallback` when the list is empty. */
 function maxDate(dates: Date[], fallback: Date): Date {
@@ -183,5 +184,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...recipePages, ...artistPages, ...songPages, ...gearPages, ...blogPages, ...newsPages, ...platformPages, ...writerPages];
+  // /helix and /katana reference libraries.
+  const libraryPages: MetadataRoute.Sitemap = libraryPaths().map((p) => ({
+    url: `${baseUrl}${p}`,
+    lastModified: new Date(LIBRARY_UPDATED),
+    changeFrequency: "monthly",
+    priority: p.split("/").length === 2 ? 0.9 : 0.7,
+  }));
+
+  return [...staticPages, ...libraryPages, ...recipePages, ...artistPages, ...songPages, ...gearPages, ...blogPages, ...newsPages, ...platformPages, ...writerPages];
 }
