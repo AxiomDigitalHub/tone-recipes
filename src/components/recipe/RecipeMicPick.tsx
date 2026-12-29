@@ -112,15 +112,6 @@ export default function RecipeMicPick({
                   primary
                 />
               )}
-              {links.sweetwater && (
-                <AffiliateCta
-                  retailer="Sweetwater"
-                  url={links.sweetwater}
-                  placement="recipe_mic"
-                  gearSlug={gear.slug}
-                  pageSlug={recipeSlug}
-                />
-              )}
             </div>
           </div>
         );

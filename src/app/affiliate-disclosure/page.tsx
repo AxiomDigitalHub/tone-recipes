@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 
 export default function AffiliatePage() {
   return (
-    <LegalShell title="Affiliate disclosure" updated="December 28, 2026">
+    <LegalShell title="Affiliate disclosure" updated="December 29, 2026">
       <p>
         Our Amazon links are affiliate links. If you click one and buy, we
-        may earn a commission at no extra cost to you. We also link to
-        Sweetwater and Reverb because they&apos;re good places to buy gear,
-        but we don&apos;t earn anything from those links today.
+        may earn a commission at no extra cost to you. When Amazon
+        doesn&apos;t sell something, we may link to the maker&apos;s own
+        store, and we earn nothing from that.
       </p>
 
       <p>

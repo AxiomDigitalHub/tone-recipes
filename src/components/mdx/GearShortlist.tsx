@@ -1,4 +1,4 @@
-import { AMAZON_LEADS, getAffiliateLinks } from "@/lib/affiliate";
+import { getAffiliateLinks } from "@/lib/affiliate";
 import AffiliateCta from "@/components/ui/AffiliateCta";
 
 /**
@@ -88,11 +88,6 @@ export function GearShortlistItem({
 }: GearShortlistItemProps) {
   const links = getAffiliateLinks(name, manufacturer);
   const slug = itemSlug(name, manufacturer);
-  const buttons = [
-    { label: "Sweetwater", url: links.sweetwater },
-    { label: "Amazon", url: links.amazon },
-  ];
-  if (AMAZON_LEADS) buttons.reverse();
 
   return (
     <div className="gear-shortlist-item">
@@ -114,18 +109,12 @@ export function GearShortlistItem({
         {note && <span className="gear-shortlist-note">{note}</span>}
       </div>
       <div className="gear-shortlist-ctas">
-        {buttons.map(
-          (b) =>
-            b.url && (
-              <AffiliateCta
-                key={b.label}
-                retailer={b.label}
-                url={b.url}
-                placement="gear_shortlist"
-                gearSlug={slug}
-              />
-            ),
-        )}
+        <AffiliateCta
+          retailer="Amazon"
+          url={links.amazon}
+          placement="gear_shortlist"
+          gearSlug={slug}
+        />
       </div>
     </div>
   );

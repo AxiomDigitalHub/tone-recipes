@@ -281,11 +281,10 @@ traffic:
   be there anyway.
 - **Already applied:** `RecipeMicPick` puts Amazon first (an SM57 is ~$99).
   `GearShortlist` puts Sweetwater first (modelers and amps are $1,000+).
-- **Override, 2026-12-28:** Amazon leads everywhere (`AMAZON_LEADS` in
-  `src/lib/affiliate.ts`) because we aren't in Sweetwater's or Reverb's
-  program, so those clicks pay nothing. Setting `SWEETWATER_AFFILIATE_ID`
-  brings the rule above back. IR packs keep Sweetwater first
-  (`notOnAmazon`), since Amazon doesn't sell them.
+- **Replaced, 2026-12-29:** Amazon is now the only store on the site.
+  Daniel asked for the Sweetwater and Reverb links to go, since we aren't
+  in either program. IR packs link to the maker's own store (`makerUrl` on
+  `GearPick`), unpaid. The rule above only matters again if we join one.
 - **Also changed 2026-12-28, so readouts have a break here:** disclosures
   moved above the buttons on every block, exact Amazon products replaced
   searches where matched, and seven more guides got a companion block

@@ -18,7 +18,7 @@ import { getAffiliateLinks } from "@/lib/affiliate";
 import type { SignalChainNode } from "@/types/recipe";
 
 /** [RETAILER]: Amazon is the only programme with a live affiliate tag today. */
-export const PRIMARY_RETAILER: { key: "amazon" | "sweetwater" | "reverb"; label: string } = {
+export const PRIMARY_RETAILER: { key: "amazon"; label: string } = {
   key: "amazon",
   label: "Amazon",
 };
