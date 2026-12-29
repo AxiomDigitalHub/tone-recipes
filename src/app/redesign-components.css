@@ -487,7 +487,7 @@
 }
 
 /* ══════════════════════════════════════════════════════════════════════
-   Inline affiliate gear link (Buy menu in prose)
+   Inline affiliate gear link (Buy button in prose)
    ══════════════════════════════════════════════════════════════════════ */
 .fk-preview .fk-gearlink-buy,
 .fk-preview.fk-preview main .fk-gearlink-buy {
@@ -507,31 +507,6 @@
   transition: border-color 0.15s ease;
 }
 .fk-preview .fk-gearlink-buy:hover { border-color: var(--fk-ink); }
-.fk-preview .fk-gearlink-menu {
-  display: flex;
-  flex-direction: column;
-  padding: 6px;
-  background: var(--fk-paper);
-  border: 1px solid var(--fk-line);
-  border-radius: var(--fk-r-md);
-  corner-shape: squircle;
-  box-shadow: 0 8px 24px var(--fk-shadow);
-}
-.fk-preview .fk-gearlink-item,
-.fk-preview .fk-prose a.fk-gearlink-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: var(--fk-r-sm);
-  font-size: 15px;
-  line-height: 20px;
-  color: var(--fk-ink);
-  text-decoration: none;
-}
-.fk-preview .fk-gearlink-item:hover,
-.fk-preview .fk-prose a.fk-gearlink-item:hover { background: var(--fk-wash); color: var(--fk-ink); }
-.fk-preview .fk-gearlink-item svg { color: var(--fk-ink-3); }
 
 /* ══════════════════════════════════════════════════════════════════════
    Recipe page modules (inside .fk-recipe-legacy)

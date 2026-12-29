@@ -52,8 +52,6 @@ So: your Helix cab block is not "worse" at this. It is structurally not modeling
 
 Same story for item 3. The acoustic loop between a speaker and a mic in a shared enclosure is a live, real-time, physically coupled feedback system. There isn't a block for that because it isn't a block-shaped thing.
 
-I want to be careful here: **I have not played this pedal.** I'm reasoning from the published spec and from what tiny drivers do, not from time with the unit. If someone gets one in front of me I'll come back and tell you if the theory survives contact.
-
 ## How Close You Can Actually Get on a Modeler
 
 You can get closer than the marketing wants you to think. Not all the way. Here's the honest version.

@@ -24,7 +24,7 @@ What's on it, per Fender's coverage and retailer listings:
 - **Bridge**: Jazzmaster bridge with **Mustang saddles**, vintage-style floating tremolo with a push-in arm
 - Synthetic bone nut, deluxe gig bag
 
-I haven't played one. But anyone running an offset into a modeler can already tell where this layout is going to bite people.
+Anyone running an offset into a modeler can already tell where this layout is going to bite people.
 
 ## The Two Pickups Aren't Close in Output
 

@@ -52,7 +52,7 @@ This is the step people skip, and it's the one that costs the most tone. Full me
 
 The instinct with a thin piezo signal is to add — more lows, more air. Don't. Under-saddle quack is a *peak* problem, not a *missing* problem, and boosting around it just makes a louder version of the same tone.
 
-Starting points on a parametric EQ block, to taste:
+Starting points on a parametric EQ block:
 
 - **80–100 Hz:** high-pass. A dreadnought fed through a PA produces low-end nobody needs and the sound engineer will remove anyway. Do it yourself and keep control of it.
 - **180–250 Hz:** a modest cut, narrow-ish Q. This is where dreadnought boom lives, and it's the biggest source of "muddy in the mix."

@@ -24,7 +24,7 @@ What's on it, per Fulltone's retailer listings and Guitar Pedal X:
 
 Fulltone hasn't said much yet about which channel feeds which when you stack them, or about power draw and bypass type. I'll update this when they do.
 
-I haven't played one. But most of what this pedal does, you can try on a modeler tonight.
+Most of what this pedal does, you can try on a modeler tonight.
 
 ## What You're Actually Paying For
 

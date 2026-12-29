@@ -199,7 +199,7 @@ export default function HomePage() {
               <span className="fk-step-num" aria-hidden="true">3</span>
               <h3 className="fk-t3">Rock on</h3>
               <p className="fk-body fk-muted">
-                Plug in and play along with the record. Tweak to taste from there. Then turn it
+                Plug in and play along with the record. Then turn it
                 right up to 11.
               </p>
             </li>

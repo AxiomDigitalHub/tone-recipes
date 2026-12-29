@@ -22,9 +22,7 @@ The specifications that are consistent across every listing I checked:
 - **HH models:** Seymour Duncan **Nazgûl** bridge / **Sentient** neck
 - **HSS models:** Seymour Duncan **Full Shred TB-10** bridge / **Custom Flat Strat SSL-6** single-coils
 
-**On the body wood:** at least one US outlet reports the hardtail model as **ash** while the tremolo models are basswood; the European listings I read say basswood across the range. I have not handled one. If the ash/basswood distinction matters to you — and for a hardtail it reasonably might — confirm with the dealer against the specific SKU before you order. I'm not going to resolve a spec conflict from a press cycle.
-
-One more unverified item: at least one outlet describes a **7-string option** in this run. None of the SKU listings I reviewed showed one. Treat it as unconfirmed.
+**On the body wood:** at least one US outlet reports the hardtail model as **ash** while the tremolo models are basswood; the European listings I read say basswood across the range. If the ash/basswood distinction matters to you — and for a hardtail it reasonably might — confirm with the dealer against the specific SKU before you order.
 
 ## The Decision Is Nazgûl vs. Full Shred, and It's Not About Output
 

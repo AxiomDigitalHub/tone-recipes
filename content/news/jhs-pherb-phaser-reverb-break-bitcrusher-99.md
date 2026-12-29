@@ -24,7 +24,7 @@ What's on it, per JHS and retailer listings:
 - **The reverb** is described as dark, lo-fi and chorused
 - One input, one output (it reads as mono, like the rest of the 3 Series), **9V center-negative, 70 mA**
 
-I haven't played one. Gearnews called it a niche pedal for ambient and shoegaze players and not much use to anyone else, which is fair. But there's an idea inside it that's useful no matter what you play, and you can try it on whatever you already own.
+Gearnews called it a niche pedal for ambient and shoegaze players and not much use to anyone else, which is fair. But there's an idea inside it that's useful no matter what you play, and you can try it on whatever you already own.
 
 ## The Phaser Comes After the Reverb
 

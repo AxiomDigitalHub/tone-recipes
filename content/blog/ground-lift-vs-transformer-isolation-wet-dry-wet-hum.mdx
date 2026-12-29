@@ -37,10 +37,6 @@ takeaways:
     transformer. An audio isolation transformer fully galvanically breaks the
     loop and is the reliable fix for stubborn multi-amp hum.
   - >-
-    Never defeat the AC safety ground — no cheater plugs, no clipped third pins.
-    Lifting mains earth can leave a live chassis and is a genuine shock hazard.
-    Lift signal grounds, isolate with transformers, leave the wall ground alone.
-  - >-
     Match the fix to the symptom: hum that changes when you touch strings or
     move a cable is a signal loop (lift first); hum that's constant and only
     dies with full isolation needs a transformer.
@@ -65,10 +61,8 @@ faq:
     a: >-
       It is safe to lift a signal ground — that's what the ground-lift switch on
       a DI or transformer isolator does, and it doesn't affect electrical
-      safety. It is not safe to lift the AC mains ground. Never use a cheater
-      plug or clip the third prong on a power cord to chase hum; that defeats
-      the safety earth and can leave a live chassis. Fix hum on the signal side
-      only.
+      safety. It is not safe to lift the ground on a wall plug, so fix hum on
+      the signal side only.
   - q: What does a transformer isolator actually do?
     a: >-
       An audio isolation transformer passes the signal magnetically across two
@@ -85,7 +79,7 @@ faq:
       lift as the first fix rather than reaching straight for a transformer.
 ---
 
-> **Quick read:** A wet/dry/wet rig hums because two or more amps are tied together by signal cables while also sharing a power ground — a loop that picks up 60Hz mains hum (50Hz abroad). Work the ladder: first flip the signal ground-lift switch on your DI or splitter (free, reversible, fixes most cases); if that only helps partway or there's nothing to lift, use an audio isolation transformer to fully break the loop. Never defeat the AC mains ground with a cheater plug — that's a shock hazard. Lift signal grounds, isolate with transformers, leave the wall earth alone.
+> **Quick read:** A wet/dry/wet rig hums because two or more amps are tied together by signal cables while also sharing a power ground — a loop that picks up 60Hz mains hum (50Hz abroad). Work the ladder: first flip the signal ground-lift switch on your DI or splitter (free, reversible, fixes most cases); if that only helps partway or there's nothing to lift, use an audio isolation transformer to fully break the loop.
 
 A single amp rarely hums on its own. Add a second amp — the moment a wet/dry/wet rig becomes worth building — and a steady buzz often arrives with it. That buzz isn't a bad cable or a noisy pedal. It's a ground loop, and it's the predictable cost of connecting two grounded amps with a signal path between them. The good news is that the fix follows a clear order, and the first rung costs nothing.
 
@@ -106,8 +100,6 @@ Work these in order. Stop at the first one that gives you silence.
 | 1 | Flip the signal ground-lift switch on your DI or splitter | Hum drops to silence | Free |
 | 2 | Add an audio isolation transformer in the looping signal path | Lift helped only partway, or no lift available | One transformer per path |
 | 3 | Isolate amp power supplies (separate sources / conditioner) | Hum persists with all signal loops broken | Conditioner or iso supply |
-
-Below that table is the one rung that does **not** belong on the ladder, and it's important enough to call out on its own: defeating the AC mains ground. We'll get to why.
 
 ### Step 1: Lift the Signal Ground First
 
@@ -137,8 +129,8 @@ There is a tempting "fix" that you will see suggested everywhere, and you must n
 
 It often kills the hum, because it breaks the power leg of the loop. It also defeats the safety earth that's there to carry fault current away from the chassis. With the ground gone, a single internal fault can put mains voltage on the metal you're touching while holding a grounded guitar. That's not a tone risk; it's a genuine shock hazard, and it has killed musicians.
 
-The whole reason the ladder above exists is that you never have to do this. Signal ground lifts and isolation transformers break the loop on the **signal** side, where breaking it is safe. The mains ground stays connected, every time, no exceptions. If your only idea left is a cheater plug, the real answer is a transformer — buy the box, keep the ground.
+The whole reason the ladder above exists is that you never have to do this. Signal ground lifts and isolation transformers break the loop on the **signal** side, where breaking it is safe. The mains ground stays connected.
 
 ## The Short Version
 
-Hum that moves when you touch the strings → flip the signal ground lift. Hum that won't fully quit → add an isolation transformer in the path. Hum with every signal loop already broken → look at power. And the AC safety ground never comes out of the wall, no matter how quiet it would make things. Break the loop on the signal side, and a three-amp rig can be as quiet as one.
+Hum that moves when you touch the strings → flip the signal ground lift. Hum that won't fully quit → add an isolation transformer in the path. Hum with every signal loop already broken → look at power. Break the loop on the signal side, and a three-amp rig can be as quiet as one.

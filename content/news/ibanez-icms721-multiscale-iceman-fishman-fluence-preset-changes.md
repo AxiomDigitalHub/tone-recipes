@@ -64,11 +64,9 @@ Set the threshold on **the quieter voice** and let the louder one clear it comfo
 
 If the two voices end up too far apart to share one preset, the honest answer is two snapshots with different input trims — not one compromise gate setting that half-works on both.
 
-## What I Have Not Measured
+## What to Check When You Play One
 
-I have not played this guitar. Nobody has, outside of Ibanez.
-
-Things I would want to check before recommending it, and which no spec sheet answers: whether the **bolt-on** construction changes the Iceman's sustain character against the set-neck models — this is a real departure for the platform and I do not want to guess at it. Whether **okoume** behaves like the mahogany it is usually substituted for; it is lighter and generally slightly brighter in my experience with it in other builds, but that is anecdote, not data. And whether the **Mono-Rail G2** saddles on a multiscale hold intonation as well across the fanned spread as they do on a straight-scale RG, since individual saddles are exactly the right bridge choice for a fanned layout but the setup tolerances are less forgiving.
+Three things no spec sheet answers: whether the **bolt-on** construction changes the Iceman's sustain character against the set-neck models — this is a real departure for the platform. Whether **okoume** behaves like the mahogany it is usually substituted for; it is lighter. And whether the **Mono-Rail G2** saddles on a multiscale hold intonation as well across the fanned spread as they do on a straight-scale RG, since individual saddles are exactly the right bridge choice for a fanned layout but the setup tolerances are less forgiving.
 
 Also worth saying plainly: a 27.2-inch bass side is a real adjustment for the fretting hand, particularly on chords low on the neck. Multiscale is not free ergonomics. It is a trade, and if you have never played one, play one before you buy one on spec.
 

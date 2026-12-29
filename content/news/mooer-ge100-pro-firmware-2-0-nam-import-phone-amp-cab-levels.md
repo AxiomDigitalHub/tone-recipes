@@ -66,7 +66,7 @@ Starting points, given as a share of each control's full travel:
 | Amp gain | 30% | 60% | Verse to chorus on one preset |
 | Reverb mix | 10% | 45% | A slow bloom for an intro or outro |
 
-These are places to start, not measurements from the unit. Set the toe-down position first, at your loudest useful sound, then bring the heel up until the quiet end still works with a band.
+Set the toe-down position first, at your loudest useful sound, then bring the heel up until the quiet end still works with a band.
 
 One thing to test: Mooer says EXP mode adds the pedal's movement to the setting's current value. If the range feels off, check where that setting sits in the saved preset before you redo the min and max. If you're deciding what the pedal should do in the first place, start with [expression pedal vs. volume pedal](/blog/expression-pedal-vs-volume-pedal).
 

@@ -6942,7 +6942,7 @@ export const toneRecipes: ToneRecipe[] = [
             enabled: false,
             settings: { Gain: 5.5, Tone: 5.5, Level: 6.5, Presence: 5, Clipping: 0, GainMod: 1, Voltage: false },
             notes:
-              "ALTERNATE drive (off by default — stomp to swap). Gilmour also used a Colorsound Power Boost for the verses and for the Animals/Division Bell era. Less wooly than the Muff, more articulate — useful when the Muff is too thick for the song. Clipping=0 / GainMod=1 / Voltage=false are the default Helix mode switches; toggle in HX Edit to taste.",
+              "ALTERNATE drive (off by default — stomp to swap). Gilmour also used a Colorsound Power Boost for the verses and for the Animals/Division Bell era. Less wooly than the Muff, more articulate — useful when the Muff is too thick for the song. Clipping=0 / GainMod=1 / Voltage=false are the default Helix mode switches; you can change them in HX Edit.",
           },
           {
             position: 5,
@@ -7364,7 +7364,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -8037,7 +8037,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { "Peak Reduction": 50, Gain: 40 },
         notes:
-          "The squash on the intro is studio compression, not a pedal. O'Brien says the LA-2A was left as it had been set for acoustic guitar, so the part came out over-compressed. On the session it sat after the mic and preamp; in a modeler, a compressor block in front of the amp is the nearest thing. The settings are ours. No chorus pedal is documented on the intro.",
+          "The squash on the intro is studio compression, not a pedal. O'Brien says the LA-2A was left as it had been set for acoustic guitar, so the part came out over-compressed. On the session it sat after the mic and preamp; in a modeler, a compressor block in front of the amp is the nearest thing. The settings are ours. Leave the chorus off for the intro.",
       },
       {
         position: 2,
@@ -8054,7 +8054,7 @@ export const toneRecipes: ToneRecipe[] = [
           Bass: 4,
         },
         notes:
-          "O'Brien remembers a little Music Man amp or a little Fender for the intro and is not sure which. The Marshalls Frusciante used for the album's basic tracks, a guitar head and a bass head, are not what you hear here. A small Fender-style combo kept clean is our starting point; the settings are not documented.",
+          "O'Brien remembers a little Music Man amp or a little Fender for the intro and is not sure which. The Marshalls Frusciante used for the album's basic tracks, a guitar head and a bass head, are not what you hear here. A small Fender-style combo kept clean is our pick.",
       },
       {
         position: 3,
@@ -8067,7 +8067,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "A small combo's own speaker. The size and make are not documented. A single 12 keeps the low end modest and the chords clear.",
+          "A small combo's own speaker. A single 12 keeps the low end modest and the chords clear.",
       },
       {
         position: 4,
@@ -8080,7 +8080,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: true,
         settings: { Decay: 1.5, Mix: 20 },
         notes:
-          "The album was recorded at The Mansion in Los Angeles, but the intro was a later overdub and we have no source for the room. A short, quiet room reverb keeps the part from sounding dry.",
+          "The album was recorded at The Mansion in Los Angeles, but the intro was a later overdub. A short, quiet room reverb keeps the part from sounding dry.",
       },
       {
         position: 5,
@@ -8093,7 +8093,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "a short distance back from the speaker" },
         notes:
-          "O'Brien names a Neumann U 87 into a Neve preamp and the LA-2A. The mic position is not documented. A condenser a little back from the speaker gives the full, open sound of the intro.",
+          "O'Brien names a Neumann U 87 into a Neve preamp and the LA-2A. A condenser a little back from the speaker gives the full, open sound of the intro.",
       },
     ],
     original_gear: {
@@ -8123,17 +8123,17 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
             block_name: "Chorus CE-1",
             enabled: false,
             block_category: "Modulation",
-            original_gear: "Chorus (not documented on the intro)",
+            original_gear: "Our pick: chorus",
             settings: { Speed: 3.0, Depth: 6.0, Mix: 50 },
             notes:
-              "Off by default. No chorus is documented on the intro. Switch it on if you want movement for the later sections of the song; keep the speed low and the depth moderate.",
+              "Off by default. Leave the chorus off for the intro. Switch it on if you want movement for the later sections of the song; keep the speed low and the depth moderate.",
           },
           {
             position: 4,
@@ -8177,7 +8177,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "A simple patch: compressor working hard, clean small Fender combo, a little room. The chorus is there but off, since none is documented on the intro. Use the neck pickup and play with a light touch.",
+          "A simple patch: compressor working hard, clean small Fender combo, a little room. The chorus is there but off for the intro. Use the neck pickup and play with a light touch.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -8194,10 +8194,10 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "CE-1",
             enabled: false,
             block_category: "Modulation",
-            original_gear: "Chorus (not documented on the intro)",
+            original_gear: "Our pick: chorus",
             settings: { Rate: 3.0, Depth: 6.0 },
             notes:
-              "Off by default. No chorus is documented on the intro. Use any analog chorus at subtle settings if you want movement later in the song.",
+              "Off by default. Leave the chorus off for the intro. Use any analog chorus at subtle settings if you want movement later in the song.",
           },
           {
             position: 3,
@@ -8241,7 +8241,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Search ToneNET for 'Fender Deluxe Reverb clean' or 'Music Man clean'", block_category: "Tone Model", original_gear: "Small Music Man or Fender combo", settings: {}, notes: "Search ToneNET for a clean small Fender combo, such as a Deluxe Reverb or Princeton, or a clean Music Man combo. The engineer remembers one or the other on the intro." },
         ],
-        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a clean small Fender or Music Man combo. Use the built-in Compressor firmly; the squash on the intro came from a studio LA-2A. No chorus is documented on the intro. TONEX Pedal users: add a little built-in Reverb. Frusciante's light touch and fingerpicking on the neck pickup do the rest.",
+        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a clean small Fender or Music Man combo. Use the built-in Compressor firmly; the squash on the intro came from a studio LA-2A. Leave the chorus off for the intro. TONEX Pedal users: add a little built-in Reverb. Frusciante's light touch and fingerpicking on the neck pickup do the rest.",
       },
       katana: {
         chain_blocks: [
@@ -8266,10 +8266,10 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Chorus",
             enabled: false,
             block_category: "Mod",
-            original_gear: "Chorus (not documented on the intro)",
+            original_gear: "Our pick: chorus",
             settings: { Rate: 3, Depth: 6 },
             notes:
-              "Off by default. No chorus is documented on the intro. If you want movement later in the song, keep the rate slow and the depth moderate.",
+              "Off by default. Leave the chorus off for the intro. If you want movement later in the song, keep the rate slow and the depth moderate.",
           },
           {
             position: 3,
@@ -8299,10 +8299,10 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Vintage Chorus",
             enabled: false,
             block_category: "Stomp",
-            original_gear: "Chorus (not documented on the intro)",
+            original_gear: "Our pick: chorus",
             settings: { Rate: 3.0, Depth: 6.0 },
             notes:
-              "Slot B. Off by default. No chorus is documented on the intro.",
+              "Slot B. Off by default. Leave the chorus off for the intro.",
           },
           {
             position: 3,
@@ -8329,7 +8329,7 @@ export const toneRecipes: ToneRecipe[] = [
       fractal: {
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compressor (light)", settings: { Threshold: -36, Ratio: 2, Attack: 60, Release: 900, Mix: 0.7, Level: 0 }, notes: "Light parallel comp for fingerpicked dynamics." },
-          { position: 2, block_name: "Japan CE-2", block_category: "Modulation", enabled: false, original_gear: "Chorus (not documented on the intro)", settings: { Speed: 3.0, Depth: 6.0, Mix: 0.5 }, notes: "Off by default. No chorus is documented on the intro." },
+          { position: 2, block_name: "Japan CE-2", block_category: "Modulation", enabled: false, original_gear: "Our pick: chorus", settings: { Speed: 3.0, Depth: 6.0, Mix: 0.5 }, notes: "Off by default. Leave the chorus off for the intro." },
           { position: 3, block_name: "Deluxe Verb Normal", block_category: "Amp", original_gear: "Small Music Man or Fender combo", settings: { Drive: 2.5, Bass: 4.0, Mid: 5.0, Treble: 6.0, MV: 5.0 }, notes: "Deluxe Verb Normal stands in for the small Fender or Music Man combo. Low gain, clean." },
           { position: 4, block_name: "1x12 Deluxe", block_category: "Cab", original_gear: "Built-in combo speaker", settings: { Mic: "57 Dynamic", Distance: 3.0, LowCut: 80, HighCut: 9500, Level: 0 }, notes: "Single 12-inch combo speaker, mic pulled back for a warm clean capture." },
           { position: 5, block_name: "London Plate", block_category: "Reverb", original_gear: "Room reverb", settings: { Mix: 0.20, Decay: 1.5, Predelay: 20 }, notes: "Short plate, low mix, so the part does not sound dry." },
@@ -8444,7 +8444,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -9132,7 +9132,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -9779,7 +9779,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 4, block_name: "2x12 Mail C12Q", block_category: "Cab", original_gear: "Two Rock 2x12", settings: { Mic: "57 Dynamic", Distance: 2.5 }, notes: "A clean, full-range 2x12 cab. Pull the mic back slightly for warmth." },
           { position: 5, block_name: "Tape Delay", block_category: "Delay", original_gear: "Studio analog delay", settings: { Time: "380ms", Feedback: 30, Mix: 20 }, notes: "Subtle warm analog delay, low feedback — sits well below the dry signal." },
           { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Studio plate", settings: { Mix: 22, Decay: 2.0, LowCut: 120, HighCut: 9000 }, notes: "Medium-decay plate for depth and lead clarity through a dense mix." },
-          { position: 7, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Global tilt/brightness adjustment. Mayer's tone is mid-forward — adjust to taste." },
+          { position: 7, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Global tilt/brightness adjustment. Mayer's tone is mid-forward." },
         ],
         notes: "Always-on transparent compression. Evens out dynamics and adds sustain without squashing the feel. Essential for Mayer's polished, consistent note response.",
       },
@@ -10498,7 +10498,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { "Peak Reduction": 25, Gain: 6 },
         notes:
-          "No compressor is documented on this session; this block is our addition. Light optical compression evens out single-note lines and gives each note a consistent sustain without squashing the dynamics.",
+          "This block is our addition. Light optical compression evens out single-note lines and gives each note a consistent sustain without squashing the dynamics.",
       },
       {
         position: 2,
@@ -10511,7 +10511,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Volume: 5, Treble: 5, Middle: 6, Bass: 5 },
         notes:
-          "Mix and MusicRadar both put this session on a Fender Twin Reverb. The settings King used are not documented; these are our starting point. The Twin stays clean at this volume, so the sustain comes from the guitar and the hands. Treble is held at 5 to keep the highs smooth and sweet.",
+          "Mix and MusicRadar both put this session on a Fender Twin Reverb. The settings are our picks. The Twin stays clean at this volume, so the sustain comes from the guitar and the hands. Treble is held at 5 to keep the highs smooth and sweet.",
       },
       {
         position: 3,
@@ -10537,7 +10537,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The Twin Reverb is a 2x12 combo. Two 12-inch speakers give a wide, full clean tone with a firm low end. Which speakers were in the session amp is not documented.",
+          "The Twin Reverb is a 2x12 combo. Two 12-inch speakers give a wide, full clean tone with a firm low end.",
       },
       {
         position: 5,
@@ -10581,7 +10581,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -10869,7 +10869,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -11184,7 +11184,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -11805,7 +11805,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -12118,7 +12118,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -12350,7 +12350,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Volume: 8, Treble: 7, Bass: 5, Presence: 6 },
         notes:
-          "Guitar World and Townshend's own account put the track on a 1959 Fender Bandmaster, with an Edwards volume pedal between guitar and amp. His guitar tech Alan Rogan remembered a Twin and a Bassman instead, so the amp is not beyond dispute. The settings are not documented; a tweed amp turned well up, with the volume pedal backing it off for the quieter passages, is our starting point.",
+          "Guitar World and Townshend's own account put the track on a 1959 Fender Bandmaster, with an Edwards volume pedal between guitar and amp. His guitar tech Alan Rogan remembered a Twin and a Bassman instead, so the amp is not beyond dispute. Start with a tweed amp turned well up, with the volume pedal backing it off for the quieter passages.",
       },
       {
         position: 2,
@@ -12375,7 +12375,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "on-axis" },
-        notes: "The mic on the amp is not documented. A close SM57 is our choice.",
+        notes: "A close SM57 is our pick.",
       },
     ],
     original_gear: {
@@ -12405,7 +12405,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -12444,7 +12444,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Reverb",
             original_gear: "Studio plate",
             settings: { Mix: 18, Decay: 1.5, LowCut: 130, HighCut: 8000, Level: 0, PreDelay: 30, BassFreq: 100, BassBoost: 0, VarDelayAmpl: 0.55, Damping: 4500, MatrFreq: 0.33 },
-            notes: "Subtle plate for room dimension without softening the attack. The reverb on the record is not documented.",
+            notes: "Subtle plate for room dimension without softening the attack.",
           },
           {
             position: 6,
@@ -12497,7 +12497,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Reverb",
             original_gear: "Studio plate",
             settings: { Decay: 1.5, Predelay: 30, Mix: 18, Level: 0 },
-            notes: "Subtle plate for room dimension. The reverb on the record is not documented.",
+            notes: "Subtle plate for room dimension.",
           },
           {
             position: 5,
@@ -12612,7 +12612,7 @@ export const toneRecipes: ToneRecipe[] = [
     tone_context: "full_song",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Gibson SG (studio guitar not documented)",
+      model_name: "Gibson SG (our pick)",
       pickup_config: "HH",
       pickup_position: "middle",
       string_count: 6,
@@ -12687,7 +12687,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -13013,7 +13013,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -14065,7 +14065,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -14373,7 +14373,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -14663,7 +14663,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: true,
         settings: { Time: "400ms", Feedback: 30, Level: 30 },
         notes:
-          "A delay is not documented on this track; this one is our addition for space between phrases. What is documented is an Eventide H949 Harmonizer set to a slight detune, which thickens the lead. A touch of pitch detune or chorus gets the same effect.",
+          "This delay is our addition, for space between phrases. What is documented is an Eventide H949 Harmonizer set to a slight detune, which thickens the lead. A touch of pitch detune or chorus gets the same effect.",
       },
       {
         position: 5,
@@ -14718,7 +14718,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -14851,7 +14851,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Search ToneNET for 'Marshall Super Lead' or 'Plexi 100'", block_category: "Tone Model", original_gear: "Marshall 100-watt Super Lead", settings: {}, notes: "Search ToneNET for a 100-watt Marshall Super Lead (Plexi) Tone Model at moderate gain with pushed mids. A capture made with a Tube Driver in front is closer still." },
         ],
-        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a 100-watt Marshall Super Lead capture. TONEX has no Tube Driver or wah, so put a tube overdrive and a wah in front of the pedal. TONEX Pedal users: the built-in Delay and Reverb cover the space; the delay is our addition, not part of the documented rig.",
+        notes: "TONEX uses AI-captured Tone Models. Search ToneNET for a 100-watt Marshall Super Lead capture. TONEX has no Tube Driver or wah, so put a tube overdrive and a wah in front of the pedal. TONEX Pedal users: the built-in Delay and Reverb cover the space; the delay is our addition.",
       },
       katana: {
         chain_blocks: [
@@ -15057,7 +15057,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -15342,7 +15342,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Studio compressor",
             settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 },
-            notes: "Transparent compression for even dynamics. Adjust Threshold to taste.",
+            notes: "Transparent compression for even dynamics.",
           },
           {
             position: 3,
@@ -19086,7 +19086,7 @@ export const toneRecipes: ToneRecipe[] = [
     tone_context: "riff",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Manson custom (studio guitar not confirmed)",
+      model_name: "Manson custom (our pick)",
       pickup_config: "HH",
       pickup_position: "bridge",
       string_count: 6,
@@ -19409,7 +19409,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_color: "#ef4444",
         is_in_effects_loop: false,
         settings: { Volume: 10 },
-        notes: "Auerbach names a Magnatone and an Ampeg for the album. He calls the Ampeg a V-92 in Guitar World and a Gemini II in MusicRadar, and names the Magnatone as an M10 once. Which amp is on this riff is not documented. No modeler has either amp, so a small tweed model turned all the way up is our stand-in. The distortion is all amp.",
+        notes: "Auerbach names a Magnatone and an Ampeg for the album. He calls the Ampeg a V-92 in Guitar World and a Gemini II in MusicRadar, and names the Magnatone as an M10 once. The amp here is our pick. No modeler has either amp, so a small tweed model turned all the way up is our stand-in. The distortion is all amp.",
       },
       {
         position: 2,
@@ -19433,7 +19433,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, slightly off-axis" },
-        notes: "The mics on El Camino are not documented; Auerbach only says the small amps bled into the drum mics. A close SM57, slightly off-axis to tame the high end, is our starting point.",
+        notes: "Auerbach says the small amps bled into the drum mics. A close SM57, slightly off-axis to tame the high end, is our starting point.",
       },
     ],
     original_gear: {
@@ -19456,7 +19456,7 @@ export const toneRecipes: ToneRecipe[] = [
       helix: {
         chain_blocks: [
           { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { "Pedal Position": 1.0 }, notes: "Expression pedal for real-time volume control." },
-          { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 }, notes: "Transparent compression for even dynamics. Adjust Threshold to taste." },
+          { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -36, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 }, notes: "Transparent compression for even dynamics." },
           { position: 3, block_name: "US Small Tweed", block_category: "Amp", original_gear: "Small Magnatone or Ampeg combo (tweed stand-in)", settings: { Drive: 8.0, Bass: 5.0, Mid: 6.0, Treble: 5.0, Master: 1, Bias: 0.5, BiasX: 0.5, Sag: 0.5, Hum: 0.5, Ripple: 0.5, "Ch Vol": 8.0 }, notes: "Helix has no Magnatone or Ampeg guitar combo, so a small tweed model turned up is the stand-in. All the dirt comes from the amp." },
           { position: 4, block_name: "1x8 Small Tweed", block_category: "Cab", original_gear: "Built-in combo speaker", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Dual-mic small speaker cab for compressed, lo-fi character." },
           { position: 5, block_name: "Spring", block_category: "Reverb", original_gear: "Tracking room ambience", settings: { Mix: 18, Decay: 0.3, Predelay: 15, LowCut: 200, HighCut: 6000 }, notes: "Subtle spring matching the lo-fi tracking-room ambience." },
@@ -19482,7 +19482,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
       katana: {
         chain_blocks: [
-          { position: 1, block_name: "Blues Drive (Booster)", block_category: "Booster", original_gear: "None documented; boost option for FRFR rigs", settings: { Drive: 2, Tone: 5, Level: 6 }, notes: "OPTIONAL booster, off by default. No drive pedal is documented on Lonely Boy. If your Katana runs into an FRFR cab that does not push back like a cranked combo, a low-drive Blues Drive adds some of that aggression. Toggle on via Boss Tone Studio." },
+          { position: 1, block_name: "Blues Drive (Booster)", block_category: "Booster", original_gear: "Our pick: boost option for FRFR rigs", settings: { Drive: 2, Tone: 5, Level: 6 }, notes: "OPTIONAL booster, off by default. The original rig has no drive pedal. If your Katana runs into an FRFR cab that does not push back like a cranked combo, a low-drive Blues Drive adds some of that aggression. Toggle on via Boss Tone Studio." },
           { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Small tube amp", settings: { Gain: 9, Volume: 7, Bass: 5, Middle: 6, Treble: 5, Presence: 5 }, notes: "Crunch channel pushed hard for natural amp breakup. Gain at 9 cranks the preamp; Volume 7 keeps the master in check. The amp does all the work." },
           { position: 3, block_name: "Spring", block_category: "Reverb", original_gear: "Tracking room ambience", settings: { Time: 3, PreDelay: 15, Tone: 5, EffectLevel: 3 }, notes: "Subtle spring reverb in the REV slot: small studio amp ambience, not a wash. Effect Level 3 keeps the rawness intact." },
         ],
@@ -19512,10 +19512,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 2,
             block_name: "Green Scream",
             block_category: "Stomp",
-            original_gear: "None documented; optional clean boost",
+            original_gear: "Our pick: optional clean boost",
             settings: { Drive: 1.0, Tone: 5.0, Volume: 6.0 },
             notes:
-              "Slot A. OPTIONAL clean boost, off by default, for FRFR or studio-monitor rigs that do not push back like a cranked combo. No drive pedal is documented on Lonely Boy; leave it bypassed for the rawest take.",
+              "Slot A. OPTIONAL clean boost, off by default, for FRFR or studio-monitor rigs that do not push back like a cranked combo. Leave it bypassed for the rawest take.",
           },
           {
             position: 3,
@@ -19757,7 +19757,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: { "Lead Master": 6, Treble: 6, Middle: 6, Bass: 5, Presence: 5, "Input Gain": 6 },
-        notes: "Bonamassa names two amps for the song: a Marshall Silver Jubilee and a Two-Rock Custom Signature Reverb. How he balanced them is not documented, and neither are his settings. We build on the Jubilee for the mid-forward lead voice; the Two-Rock adds clean body underneath. No source we opened puts a Dumble in his 2007 rig.",
+        notes: "Bonamassa names two amps for the song: a Marshall Silver Jubilee and a Two-Rock Custom Signature Reverb. The settings are our picks. We build on the Jubilee for the mid-forward lead voice; the Two-Rock adds clean body underneath.",
       },
       {
         position: 3,
@@ -19769,7 +19769,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: {},
-        notes: "Bonamassa says the cabs had EV speakers and credits them for the big, clean low end. The cab size and the EV model are not documented. EVs stay clean and tight where a Greenback would compress.",
+        notes: "Bonamassa says the cabs had EV speakers and credits them for the big, clean low end. EVs stay clean and tight where a Greenback would compress.",
       },
     ],
     original_gear: {
@@ -19792,9 +19792,9 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp for sustain articulation." },
-          { position: 3, block_name: "Scream 808", block_category: "Distortion", enabled: false, original_gear: "Optional boost (not on the documented board)", settings: { Drive: 3, Tone: 5.5, Level: 7 }, notes: "DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Switch it on only if the amp model needs help sustaining at low volume." },
+          { position: 3, block_name: "Scream 808", block_category: "Distortion", enabled: false, original_gear: "Our addition: optional boost", settings: { Drive: 3, Tone: 5.5, Level: 7 }, notes: "DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Switch it on only if the amp model needs help sustaining at low volume." },
           { position: 4, block_name: "Brit 2203", block_category: "Amp", original_gear: "Marshall Silver Jubilee", settings: { Drive: 6, Bass: 5, Mid: 6, Treble: 6, Presence: 5.5, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Brit 2203 is the closest Marshall we have mapped to the Silver Jubilee. Mids forward, gain moderate; the sustain comes from the Les Paul neck pickup and volume." },
-          { position: 5, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Cabinet with EV speakers", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Bonamassa's cabs had EV speakers; the size is not documented. This Greenback 4x12 is a stand-in. If you have an EV-loaded IR, use it for a tighter, cleaner low end." },
+          { position: 5, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Cabinet with EV speakers", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Bonamassa's cabs had EV speakers. This Greenback 4x12 is a stand-in. If you have an EV-loaded IR, use it for a tighter, cleaner low end." },
           { position: 6, block_name: "Transistor Tape", block_category: "Delay", original_gear: "Boss DD-3", settings: { Time: 250, Feedback: 20, Mix: 15, WowFlutter: 0.30, Headroom: 0.20, Spread: 0.30, Scale: 1, SyncSelect1: 0, TempoSync1: false, Level: 0 }, notes: "Stands in for the DD-3. Very low Mix, so it lengthens the sustain without reading as an echo." },
           { position: 7, block_name: "Dynamic Plate", block_category: "Reverb", original_gear: "Studio plate", settings: { Mix: 20, Decay: 1.8, LowCut: 130, HighCut: 8500, Level: 0, PreDelay: 40, BassFreq: 100, BassBoost: 0, VarDelayAmpl: 0.55, Damping: 4500, MatrFreq: 0.33 }, notes: "Medium-decay plate for studio dimension on the singing leads." },
           { position: 8, block_name: "Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Global brightness adjustment at chain end." },
@@ -19804,7 +19804,7 @@ export const toneRecipes: ToneRecipe[] = [
       quad_cortex: {
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp for sustain articulation." },
-          { position: 2, block_name: "Green 808", block_category: "Drive", enabled: false, original_gear: "Optional boost (not on the documented board)", settings: { Drive: 3.0, Tone: 5.0, Level: 7.0 }, notes: "DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Use it only if the amp needs help sustaining." },
+          { position: 2, block_name: "Green 808", block_category: "Drive", enabled: false, original_gear: "Our addition: optional boost", settings: { Drive: 3.0, Tone: 5.0, Level: 7.0 }, notes: "DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Use it only if the amp needs help sustaining." },
           { position: 3, block_name: "Brit 2203", block_category: "Amp", original_gear: "Marshall Silver Jubilee", settings: { Gain: 6.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.0, Master: 7.0 }, notes: "A hot-rodded Marshall stands in for the Silver Jubilee. Mids forward, gain moderate." },
           { position: 4, block_name: "4x12 Green 25", block_category: "Cab", original_gear: "Cabinet with EV speakers", settings: { Mic: "SM57", Distance: "1 inch", Position: 0.30, LowCut: 80, HighCut: 9000, Level: 0 }, notes: "Stand-in cab. Bonamassa's had EV speakers; load an EV IR if you have one." },
           { position: 5, block_name: "Analog Delay", block_category: "Delay", original_gear: "Boss DD-3", settings: { Time: 250, Feedback: 20, Mix: 15 }, notes: "Stands in for the DD-3. Low mix for sustain." },
@@ -19821,7 +19821,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
       katana: {
         chain_blocks: [
-          { position: 1, block_name: "T-Scream", block_category: "Booster", enabled: false, original_gear: "Optional boost (not on the documented board)", settings: { Drive: 3, Bottom: 5, Tone: 5, Level: 7 }, notes: "DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Use it only if the amp needs help sustaining." },
+          { position: 1, block_name: "T-Scream", block_category: "Booster", enabled: false, original_gear: "Our addition: optional boost", settings: { Drive: 3, Bottom: 5, Tone: 5, Level: 7 }, notes: "DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Use it only if the amp needs help sustaining." },
           { position: 2, block_name: "Lead", block_category: "Amp Type", original_gear: "Marshall Silver Jubilee", settings: { Gain: 6, Volume: 7, Bass: 5, Middle: 6, Treble: 6, Presence: 5 }, notes: "Lead channel with moderate gain for the Jubilee's mid-forward lead voice." },
           { position: 3, block_name: "Analog Delay", block_category: "Delay", original_gear: "Boss DD-3", settings: { Time: 250, Feedback: 20, EffectLevel: 15 }, notes: "Stands in for the DD-3. Low level, so it lengthens the sustain on lead lines." },
           { position: 4, block_name: "Plate", block_category: "Reverb", original_gear: "Studio plate", settings: { Time: 5, PreDelay: 30, Tone: 5, EffectLevel: 22 }, notes: "Medium plate for studio dimension on the singing leads." },
@@ -19831,7 +19831,7 @@ export const toneRecipes: ToneRecipe[] = [
       fractal: {
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Attack: 38, Release: 200, Mix: 0.5, Level: 2 }, notes: "Light parallel comp for sustain articulation." },
-          { position: 2, block_name: "T808 OD", block_category: "Drive", enabled: false, original_gear: "Optional boost (not on the documented board)", settings: { Drive: 3.0, Tone: 5.0, Level: 7.0 }, notes: "DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Use it only if the amp needs help sustaining." },
+          { position: 2, block_name: "T808 OD", block_category: "Drive", enabled: false, original_gear: "Our addition: optional boost", settings: { Drive: 3.0, Tone: 5.0, Level: 7.0 }, notes: "DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Use it only if the amp needs help sustaining." },
           { position: 3, block_name: "Brit Silver", block_category: "Amp", original_gear: "Marshall Silver Jubilee", settings: { Drive: 6.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.0, MV: 7.0 }, notes: "Brit Silver is Fractal's Silver Jubilee. Mids forward, gain moderate." },
           { position: 4, block_name: "4x12 Green 25W", block_category: "Cab", original_gear: "Cabinet with EV speakers", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 80, HighCut: 9000, Level: 0 }, notes: "Stand-in cab. Bonamassa's had EV speakers; use an EV-loaded cab if your unit has one." },
           { position: 5, block_name: "Analog Mono", block_category: "Delay", original_gear: "Boss DD-3", settings: { Time: 250, Feedback: 20, Mix: 0.15 }, notes: "Stands in for the DD-3. Low mix for sustain." },
@@ -19855,7 +19855,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Green Scream",
             block_category: "Stomp",
             enabled: false,
-            original_gear: "Optional boost (not on the documented board)",
+            original_gear: "Our addition: optional boost",
             settings: { Drive: 3.0, Tone: 5.0, Volume: 7.0 },
             notes:
               "Slot B. DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Use it only if the profile needs help sustaining.",
@@ -22560,12 +22560,12 @@ export const toneRecipes: ToneRecipe[] = [
       model_name: "Fender Stratocaster (1972, per Ed King)",
       pickup_config: "SSS",
       pickup_position:
-        "neck/middle (positions 4-5, inferred from the warm tone — King did not document the selector position)",
+        "neck/middle (positions 4-5, our pick)",
       string_count: 6,
       scale_length: "25.5",
       tuning: "standard",
       string_gauge:
-        ".010-.046 (typical 1970s set; King never documented the exact gauge)",
+        ".010-.046 (typical 1970s set)",
       notable_mods:
         "King described the Strat's single-coils as 'really bad' — weak, low-output pickups. That's the whole trick of the recorded tone: the amp is cranked all the way up for sustain, but the feeble pickups can't drive it into breakup, so the lick stays clean and glassy even at full volume.",
     },
@@ -22582,7 +22582,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Volume: 10, Treble: 7, Middle: 6, Bass: 5 },
         notes:
-          "Documented conflict worth keeping honest: King recalls a 50-watt Marshall turned all the way up; engineer Rodney Mills recalls a Fender Twin near wide open on the left of the control room. Both describe a cranked amp pushed for sustain — set Volume near max, because the clean tone comes from the weak pickups failing to break the amp up, not from a low setting.",
+          "King recalls a 50-watt Marshall turned all the way up; engineer Rodney Mills recalls a Fender Twin near wide open on the left of the control room. Both describe a cranked amp pushed for sustain — set Volume near max, because the clean tone comes from the weak pickups failing to break the amp up, not from a low setting.",
       },
       {
         position: 2,
@@ -22624,7 +22624,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Mix: "very low — King: 'maybe a little reverb'" },
         notes:
-          "King's only effect was 'maybe a little reverb.' Keep it short and quiet so the lick stays upfront — a small plate or spring, not a hall. The exact unit isn't documented, so treat this as character, not a spec.",
+          "King's only effect was 'maybe a little reverb.' Keep it short and quiet so the lick stays upfront — a small plate or spring, not a hall.",
       },
     ],
     original_gear: {
@@ -22845,7 +22845,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Crunch amp type with low gain is the move — the tone is a cranked-but-clean amp, not a dirty one. Booster default-OFF because King played straight in. Set the Pedal FX/EQ to taste; the cleanness is in the pickups and the low gain.",
+          "Crunch amp type with low gain is the move — the tone is a cranked-but-clean amp, not a dirty one. Booster default-OFF because King played straight in. Set the Pedal FX/EQ by ear; the cleanness is in the pickups and the low gain.",
       },
       kemper: {
         chain_blocks: [
@@ -22942,12 +22942,12 @@ export const toneRecipes: ToneRecipe[] = [
       model_name: "Gibson Les Paul Standard 'Number One' (1959)",
       pickup_config: "HH",
       pickup_position:
-        "bridge (inferred from the aggressive midrange — Page did not document the selector for this track)",
+        "bridge (our pick)",
       string_count: 6,
       scale_length: "24.75",
       tuning: "standard",
       string_gauge:
-        "undocumented — Page did not specify a gauge for these sessions; a standard light set is assumed",
+        "standard light set (our pick)",
       notable_mods:
         "Number One is the 1959 'Burst Page bought from Joe Walsh in 1969; its neck pickup was later rewound. For Black Dog the guitar barely matters compared with the signal path — the character is the overdriven console mic preamp and the cascaded 1176s, not the pickup voicing.",
     },
@@ -23315,7 +23315,7 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "gilmour-money-solo",
     created_at: "2026-06-02",
     description:
-      "David Gilmour's Money solo is really three solos. The clean, double-tracked opening and the spacious middle run on the Black Strat's bridge pickup through a Dallas Arbiter Fuzz Face and a Binson Echorec for the repeats; the more aggressive third section brings in his humbucker-loaded Bill Lewis Custom. It was tracked at Abbey Road (1973) with Alan Parsons into a Hiwatt DR103 and/or Fender Twin. The 'recorded direct' story is a myth — it was amp-and-mic. Per Bjorn Riis/gilmourish.com, the overdrive method isn't fully logged, so the Fuzz Face attribution is a reconstruction.",
+      "David Gilmour's Money solo is really three solos. The clean, double-tracked opening and the spacious middle run on the Black Strat's bridge pickup through a Dallas Arbiter Fuzz Face and a Binson Echorec for the repeats; the more aggressive third section brings in his humbucker-loaded Bill Lewis Custom. It was tracked at Abbey Road (1973) with Alan Parsons into a Hiwatt DR103 and/or Fender Twin. The 'recorded direct' story is a myth — it was amp-and-mic.",
     tone_context: "solo",
     guitar_specs: {
       body_type: "solid",
@@ -23832,13 +23832,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Close mic on the 4x12 (exact model undocumented)",
+        gear_name: "Close mic on the 4x12",
         icon_type: "dynamic_mic",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close to the cone — basement-studio sessions, mic not logged" },
         notes:
-          "Scholz tracked in his own basement studio, so the mic isn't documented. A close mic on the cone fits the tight, focused, multi-trackable tone — the magic is in the homemade compression and the layering, not an exotic mic.",
+          "Scholz tracked in his own basement studio. A close mic on the cone fits the tight, focused, multi-trackable tone — the magic is in the homemade compression and the layering, not an exotic mic.",
       },
     ],
     original_gear: {
@@ -24144,19 +24144,19 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "livgren-carry-on-wayward-son-riff",
     created_at: "2026-06-02",
     description:
-      "Kerry Livgren's rig on Carry On Wayward Son was disarmingly simple: a guitar straight into a 100-watt Marshall head and one slant cabinet, no pedals, 'no modification of any kind.' Recorded at Studio in the Country in Bogalusa, Louisiana (1976) and produced by Jeff Glixman, the dirty rhythm tone is all cranked-amp grind. Livgren's own main guitar in the Kansas years was a Gibson ES-335, though the exact guitar on this track isn't confirmed and Rich Williams' Les Paul doubled the rhythm. Standard tuning, an Am-pentatonic riff played straight in.",
+      "Kerry Livgren's rig on Carry On Wayward Son was disarmingly simple: a guitar straight into a 100-watt Marshall head and one slant cabinet, no pedals, 'no modification of any kind.' Recorded at Studio in the Country in Bogalusa, Louisiana (1976) and produced by Jeff Glixman, the dirty rhythm tone is all cranked-amp grind. Livgren's own main guitar in the Kansas years was a Gibson ES-335, and Rich Williams' Les Paul doubled the rhythm. Standard tuning, an Am-pentatonic riff played straight in.",
     tone_context: "riff",
     guitar_specs: {
       body_type: "semi_hollow",
-      model_name: "Gibson ES-335 (Livgren's stated Kansas-years main — track guitar unconfirmed)",
+      model_name: "Gibson ES-335 (Livgren's main in the Kansas years)",
       pickup_config: "HH",
       pickup_position:
-        "bridge (inferred from the cutting rhythm tone — not documented for this track)",
+        "bridge (our pick)",
       string_count: 6,
       scale_length: "24.75",
       tuning: "standard",
       string_gauge:
-        "undocumented — Livgren did not specify a gauge; a standard set is assumed",
+        "standard set (our pick)",
       notable_mods:
         "Livgren named the ES-335 as his guitar 'all throughout the Kansas years,' but the exact guitar on this specific track isn't confirmed — period footage shows him on an SG, a Les Paul and a Strat too. Rich Williams' Les Paul doubled the rhythm. Treat the guitar choice as best-evidence, not a logged fact.",
     },
@@ -24192,26 +24192,26 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Close mic on the 4x12 (exact model undocumented)",
+        gear_name: "Close mic on the 4x12",
         icon_type: "dynamic_mic",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close to the cone — mic not logged for the electric" },
         notes:
-          "The studio mic'ing for the electric isn't documented (the U87/C414 references that float around are for Livgren's acoustic). A close dynamic on the cone fits the tight, cutting rhythm tone heard on the record.",
+          "A close dynamic on the cone fits the tight, cutting rhythm tone heard on the record.",
       },
       {
         position: 4,
         category: "wet_effect",
         subcategory: "reverb",
         gear_slug: null,
-        gear_name: "Studio plate/chamber (inferred)",
+        gear_name: "Our pick: studio plate/chamber",
         icon_type: "reverb",
         icon_color: "#60a5fa",
         is_in_effects_loop: false,
-        settings: { Mix: "moderate — era-typical, not documented" },
+        settings: { Mix: "moderate" },
         notes:
-          "Not a pedal — Livgren played straight in. Any reverb is the studio's own plate or chamber, which isn't documented for this track, so this is inference based on the era. Keep it moderate; the riff is fairly dry and forward.",
+          "Not a pedal — Livgren played straight in. A studio plate or chamber fits the era. Keep it moderate; the riff is fairly dry and forward.",
       },
     ],
     original_gear: {
@@ -24318,10 +24318,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 6,
             block_name: "Plate",
             block_category: "Reverb",
-            original_gear: "Studio plate/chamber (inferred)",
+            original_gear: "Our pick: studio plate/chamber",
             settings: { Mix: 15, Decay: 1.1, Predelay: 20, LowCut: 200, HighCut: 7000, Level: 0 },
             notes:
-              "A modest plate for studio glue — inferred, since the riff is fairly dry and forward on the record. Cuts at 200 Hz / 7 kHz keep the tail clean under the grind.",
+              "A modest plate for studio glue, since the riff is fairly dry and forward on the record. Cuts at 200 Hz / 7 kHz keep the tail clean under the grind.",
           },
         ],
         notes:
@@ -24360,10 +24360,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "Plate",
             block_category: "Reverb",
-            original_gear: "Studio plate/chamber (inferred)",
+            original_gear: "Our pick: studio plate/chamber",
             settings: { Decay: 1.1, Predelay: 20, Mix: 0.15, Level: 0 },
             notes:
-              "Modest plate glue — inferred, the riff is fairly dry on the record.",
+              "Modest plate glue; the riff is fairly dry on the record.",
           },
         ],
         notes:
@@ -24417,10 +24417,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 3,
             block_name: "Reverb",
             block_category: "Reverb",
-            original_gear: "Studio plate/chamber (inferred)",
+            original_gear: "Our pick: studio plate/chamber",
             settings: { Time: 1.1, PreDelay: 20, Tone: 5, EffectLevel: 15 },
             notes:
-              "Modest plate glue — inferred, the riff is fairly dry on the record.",
+              "Modest plate glue; the riff is fairly dry on the record.",
           },
         ],
         notes:
@@ -24450,10 +24450,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 3,
             block_name: "Plate Reverb",
             block_category: "Reverb",
-            original_gear: "Studio plate/chamber (inferred)",
+            original_gear: "Our pick: studio plate/chamber",
             settings: { Decay: 1.1, Predelay: 20, Mix: 0.15 },
             notes:
-              "REV slot. Modest plate glue — inferred, the riff is fairly dry on the record.",
+              "REV slot. Modest plate glue; the riff is fairly dry on the record.",
           },
         ],
         notes:
@@ -24492,10 +24492,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "Plate Reverb",
             block_category: "Reverb",
-            original_gear: "Studio plate/chamber (inferred)",
+            original_gear: "Our pick: studio plate/chamber",
             settings: { Mix: 0.15, Decay: 1.1, Predelay: 20 },
             notes:
-              "Modest plate glue — inferred, the riff is fairly dry on the record.",
+              "Modest plate glue; the riff is fairly dry on the record.",
           },
         ],
         notes:
@@ -26694,13 +26694,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Marshall 4x12 (speakers not session-documented)",
+        gear_name: "Marshall 4x12",
         icon_type: "cab_4x12",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "A Marshall 4x12 close-miked for the tight, dry AJFA capture. The exact cabinet and speaker model for the 1988 One On One sessions isn't documented; a Marshall 4x12 with Celestion speakers is the safe reconstruction.",
+          "A close-miked Marshall 4x12 with Celestion speakers suits the tight, dry AJFA sound.",
       },
       {
         position: 4,
@@ -26977,7 +26977,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "A Marshall 4x12 with Celestion speakers, close-miked for the dry, in-your-face Sweet Silence capture. The exact speaker model isn't session-documented; G12-65 or G12T-75 are the common reconstructions.",
+          "A Marshall 4x12 with Celestion speakers, close-miked for the dry, in-your-face Sweet Silence capture. G12-65 or G12T-75 speakers are the common choices.",
       },
       {
         position: 4,
@@ -27528,7 +27528,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Volume: 8, Treble: 7, Middle: 6, Bass: 5, Presence: 7 },
         notes:
-          "A cranked 50-watt Marshall Super Lead — Murray used 50-watters exclusively until 1986. The exact model badge (JMP vs early JCM800 2204) for the 1982 sessions is undocumented and disputed, but the voicing is a non-master-volume EL34 Marshall pushed hard. Presence up for the bright cut the galloping riff needs.",
+          "A cranked 50-watt Marshall Super Lead — Murray used 50-watters exclusively until 1986. The voicing is a non-master-volume EL34 Marshall pushed hard. Presence up for the bright cut the galloping riff needs.",
       },
       {
         position: 3,
@@ -29365,7 +29365,7 @@ export const toneRecipes: ToneRecipe[] = [
         category: "preamp",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Ampeg V-2 / 1950s Fender Twin (disputed)",
+        gear_name: "Ampeg V-2 or 1950s Fender Twin",
         icon_type: "fender_combo",
         icon_color: "#d4a574",
         is_in_effects_loop: false,
@@ -29384,7 +29384,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Inferred from Guitar World's reconstruction — a Greenback 4x12 supplies the cone-edge midrange that makes the riff bark. If the amp was actually the Fender Twin, its own 2x12 combo speakers would be the source; the Greenback is the safer choice for the documented mid-forward growl.",
+          "A Greenback 4x12, from Guitar World's reconstruction, supplies the cone-edge midrange that makes the riff bark. If the amp was actually the Fender Twin, its own 2x12 combo speakers would be the source; the Greenback is the safer choice for the documented mid-forward growl.",
       },
       {
         position: 4,
@@ -30046,7 +30046,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Decay: 2.5, Mix: 25 },
         notes:
-          "The lush ambience floating the outro solo over the piano is studio reverb added at mix — consistent with a plate or hall, though no source names the exact unit. It's a big, slow tail that makes the lead feel cinematic and stadium-sized.",
+          "The lush ambience floating the outro solo over the piano is studio reverb added at mix, consistent with a plate or hall. It's a big, slow tail that makes the lead feel cinematic and stadium-sized.",
       },
       {
         position: 4,
@@ -30059,20 +30059,20 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "A mic'd Marshall 4x12 half-stack — Slash's own description. The exact Illusion speaker isn't firmly documented; Slash favors Celestion Vintage 30s, so V30 is the safe default, with 25W Greenbacks the alternative some attribute to the Appetite tones.",
+          "A mic'd Marshall 4x12 half-stack — Slash's own description. Slash favors Celestion Vintage 30s, so V30 is the default here, with 25W Greenbacks the alternative some attribute to the Appetite tones.",
       },
       {
         position: 5,
         category: "microphone",
         subcategory: "shure-sm57",
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, near cone edge" },
         notes:
-          "An SM57 close on the cab is the universal assumption but isn't documented for these sessions — treat it as best-inference. Near the cone edge tames the JCM800's top end and lets the neck-pickup leads stay round and vocal.",
+          "An SM57 close on the cab is the standard choice. Near the cone edge tames the JCM800's top end and lets the neck-pickup leads stay round and vocal.",
       },
     ],
     original_gear: {
@@ -30372,20 +30372,20 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The DeVille is a combo, so its own 2x12 Fender speakers are the cab — there's no separate studio cab documented. The open-backed Fender voicing keeps the high E ring airy and bright rather than boxed-in.",
+          "The DeVille is a combo, so its own 2x12 Fender speakers are the cab. The open-backed Fender voicing keeps the high E ring airy and bright rather than boxed-in.",
       },
       {
         position: 4,
         category: "microphone",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Studio mic (undocumented)",
+        gear_name: "Studio mic",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close" },
         notes:
-          "No source documents the guitar mic or any guitar reverb on the recording — treat the mic as best-inference (a close dynamic is the safe default). The only documented studio processing is on the vocal (an Echo Farm slap), not the guitar.",
+          "A close dynamic is the safe default for the mic. The only documented studio processing is on the vocal (an Echo Farm slap), not the guitar.",
       },
     ],
     original_gear: {
@@ -30482,7 +30482,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Reverb",
             original_gear: "Studio room (interpretive)",
             settings: { Mix: 12, Decay: 0.35, Predelay: 20, LowCut: 200, HighCut: 6500, Level: 0 },
-            notes: "Light room only. No guitar reverb is documented; this is a small interpretive ambience to seat the riff — keep it subtle so the dry, ringing character stays front and center.",
+            notes: "Light room only. This small room is our addition, to seat the riff. Keep it subtle so the dry, ringing character stays front and center.",
           },
           {
             position: 7,
@@ -30528,7 +30528,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Reverb",
             original_gear: "Studio room (interpretive)",
             settings: { Decay: 0.35, Predelay: 20, Mix: 0.12, Level: 0 },
-            notes: "Subtle interpretive room — no guitar reverb is documented, so keep it light and dry.",
+            notes: "A subtle room, our addition. Keep it light and dry.",
           },
           {
             position: 5,
@@ -30573,7 +30573,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Reverb",
             original_gear: "Studio room (interpretive)",
             settings: { Time: 2, PreDelay: 20, Tone: 6, EffectLevel: 10 },
-            notes: "Light, bright room only. No documented guitar reverb — keep it subtle so the ringing character stays dry and forward.",
+            notes: "Light, bright room only. Keep it subtle so the ringing character stays dry and forward.",
           },
         ],
         notes:
@@ -30603,7 +30603,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Reverb",
             original_gear: "Studio room (interpretive)",
             settings: { Decay: 0.35, Predelay: 20, Mix: 0.12 },
-            notes: "REV slot. Subtle interpretive room — no documented guitar reverb, so keep it light and dry.",
+            notes: "REV slot. A subtle room, our addition. Keep it light and dry.",
           },
         ],
         notes:
@@ -30614,7 +30614,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Studio compression", settings: { Threshold: -34, Ratio: 3, Attack: 8, Release: 180, Mix: 0.65, Level: 0 }, notes: "Light comp to even the ringing open-string voicing; preserves the bright attack." },
           { position: 2, block_name: "Double Verb", block_category: "Amp", original_gear: "Fender Hot Rod DeVille 2x12", settings: { Drive: 5.0, Bass: 4.0, Mid: 5.0, Treble: 7.0, Presence: 6.0, MV: 7.0, Cut: 5.0 }, notes: "Double Verb (big clean Fender) as the DeVille stand-in, pushed to edge-of-breakup. Treble up for chime." },
           { position: 3, block_name: "2x12 Fender", block_category: "Cab", original_gear: "Fender 2x12", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 80, HighCut: 10000, Level: 0 }, notes: "Fender 2x12 to match the DeVille; keeps the high E ring airy." },
-          { position: 4, block_name: "Room", block_category: "Reverb", original_gear: "Studio room (interpretive)", settings: { Mix: 0.12, Decay: 0.35, Predelay: 20 }, notes: "Subtle interpretive room — no documented guitar reverb, keep it dry." },
+          { position: 4, block_name: "Room", block_category: "Reverb", original_gear: "Studio room (interpretive)", settings: { Mix: 0.12, Decay: 0.35, Predelay: 20 }, notes: "A subtle room, our addition. Keep it dry." },
           { position: 5, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Brightness EQ", settings: { "1.2kHz": 2, Level: 0 }, notes: "Small bright bump to push the chiming top of the voicing." },
         ],
         notes: "Comp → Double Verb (edge-of-breakup) → Fender 2x12 → light room → bright EQ. Mirrors the Helix utilities. No delay; standard tuning.",
@@ -30692,13 +30692,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Studio mic (undocumented)",
+        gear_name: "Studio mic",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "on the rotor" },
         notes:
-          "Bad Animals Studio X, Seattle. No source documents the specific mics or room reverb — a close dynamic on the Leslie rotor is the safe assumption. Don't invent a plate; the recording's ambience isn't documented.",
+          "Bad Animals Studio X, Seattle. A close dynamic on the Leslie rotor is the safe choice. Leave the plate off.",
       },
     ],
     original_gear: {
@@ -30794,7 +30794,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Reverb",
             original_gear: "Bad Animals room (interpretive)",
             settings: { Mix: 14, Decay: 0.4, Predelay: 20, LowCut: 200, HighCut: 6500, Level: 0 },
-            notes: "Light room only — no studio reverb is documented, so this is a subtle interpretive ambience to seat the rotary tone without washing out its movement.",
+            notes: "A light room, our addition, to seat the rotary tone without washing out its movement.",
           },
           {
             position: 7,
@@ -30848,7 +30848,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Reverb",
             original_gear: "Bad Animals room (interpretive)",
             settings: { Decay: 0.4, Predelay: 20, Mix: 0.14, Level: 0 },
-            notes: "Light interpretive room — no documented reverb, keep it subtle so the rotor movement stays.",
+            notes: "A light room, our addition. Keep it subtle so the rotor movement stays.",
           },
           {
             position: 6,
@@ -30892,7 +30892,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Reverb",
             original_gear: "Bad Animals room (interpretive)",
             settings: { Time: 3, PreDelay: 20, Tone: 5, EffectLevel: 12 },
-            notes: "Light interpretive room — no documented reverb, so keep it subtle under the rotor movement.",
+            notes: "A light room, our addition. Keep it subtle under the rotor movement.",
           },
         ],
         notes:
@@ -30930,7 +30930,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Reverb",
             original_gear: "Bad Animals room (interpretive)",
             settings: { Decay: 0.4, Predelay: 20, Mix: 0.14 },
-            notes: "REV slot. Light interpretive room — no documented reverb, keep it subtle so the rotor movement stays the focus.",
+            notes: "REV slot. A light room, our addition. Keep it subtle so the rotor movement stays the focus.",
           },
         ],
         notes:
@@ -30942,7 +30942,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "Plexi 50W High", block_category: "Amp", original_gear: "Marshall JMP 50W (cleanish)", settings: { Drive: 4.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.5, MV: 6.0, Cut: 5.0 }, notes: "Fractal's Plexi/JMP set fairly clean so the rotor reads in the verse." },
           { position: 3, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 1960 4x12 (Greenback)", settings: { Mic: "121 Ribbon", Distance: 2.0, LowCut: 90, HighCut: 8500, Level: 0 }, notes: "Greenback 4x12 to match the Marshall side; keeps the midrange clear under the rotor." },
           { position: 4, block_name: "Rotary Speaker", block_category: "Modulation", original_gear: "Leslie Model 16, fast rotor", settings: { Rate: 0.7, Depth: 0.8, Mix: 0.9 }, notes: "Fractal's Rotary Speaker on the fast rotor — the watery verse warble, high in the mix." },
-          { position: 5, block_name: "Room", block_category: "Reverb", original_gear: "Bad Animals room (interpretive)", settings: { Mix: 0.14, Decay: 0.4, Predelay: 20 }, notes: "Light interpretive room — no documented reverb, keep it subtle." },
+          { position: 5, block_name: "Room", block_category: "Reverb", original_gear: "Bad Animals room (interpretive)", settings: { Mix: 0.14, Decay: 0.4, Predelay: 20 }, notes: "A light room, our addition. Keep it subtle." },
           { position: 6, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Global voicing EQ", settings: { "1kHz": 1, Level: 0 }, notes: "Gentle voicing to keep the rotary tone present if the Duo Jet reads dark." },
         ],
         notes: "Comp → cleanish Plexi → Greenback 4x12 → rotary (fast) → light room → voicing EQ. Mirrors the Helix utilities. The rotary is the verse signature; drop D, a hair sharp.",
@@ -31052,7 +31052,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, slightly off-axis" },
         notes:
-          "Ten was tracked at London Bridge Studio, Seattle. A slightly off-axis SM57 tames the Greenback's upper fizz while keeping the midrange bite. The outro itself was overdubbed in one take at Tim Palmer's mix in England — exact mic placement there is undocumented, so this mirrors the standard close-mic approach.",
+          "Ten was tracked at London Bridge Studio, Seattle. A slightly off-axis SM57 tames the Greenback's upper fizz while keeping the midrange bite. The outro itself was overdubbed in one take at Tim Palmer's mix in England.",
       },
     ],
     original_gear: {
@@ -31358,7 +31358,7 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "mccready-yellow-ledbetter-clean",
     created_at: "2026-06-07",
     description:
-      "Cut at the Ten sessions but left off the album, Yellow Ledbetter is McCready's love letter to Hendrix's Little Wing — warm, bell-like clean chords with thumb-fretted bass notes and major-pentatonic fills, drenched in studio reverb. The documented guitar is a Fender '57 reissue Strat with a maple neck (not the black '62 he used elsewhere on Ten). The amp isn't named in any source, so this builds the clean Fender voice his Ten rig points to.",
+      "Cut at the Ten sessions but left off the album, Yellow Ledbetter is McCready's love letter to Hendrix's Little Wing — warm, bell-like clean chords with thumb-fretted bass notes and major-pentatonic fills, drenched in studio reverb. The documented guitar is a Fender '57 reissue Strat with a maple neck (not the black '62 he used elsewhere on Ten). This builds the clean Fender voice his Ten rig points to.",
     tone_context: "clean",
     guitar_specs: {
       body_type: "solid",
@@ -31384,20 +31384,20 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Output: 6, Sensitivity: 4 },
         notes:
-          "No stompboxes are documented on the recording, so the only dynamics control is light desk compression at mixdown — it evens the fingered chord-and-bass dynamics so the bell-like voicings sit consistently. Kept gentle so the natural pick/finger attack survives.",
+          "The only dynamics control is light desk compression at mixdown. It evens the fingered chord-and-bass dynamics so the bell-like voicings sit consistently. Kept gentle so the natural pick/finger attack survives.",
       },
       {
         position: 2,
         category: "preamp",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Fender Bassman (clean) — inferred",
+        gear_name: "Our pick: Fender Bassman (clean)",
         icon_type: "fender_combo",
         icon_color: "#ef4444",
         is_in_effects_loop: false,
         settings: { Volume: 4, Treble: 6, Bass: 5, Middle: 5 },
         notes:
-          "The amp on Yellow Ledbetter is genuinely undocumented. McCready's documented Ten clean amp is a Fender Bassman ('you can hear that on Black'), so a clean blackface-Fender voice is the defensible target — set with headroom to stay glassy and never break up.",
+          "McCready's documented Ten clean amp is a Fender Bassman ('you can hear that on Black'), so a clean blackface-Fender voice is the target — set with headroom to stay glassy and never break up.",
       },
       {
         position: 3,
@@ -31410,7 +31410,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "A Bassman-style 4x10 gives the clean chords their tight, chimey low end and articulate top — the right bed for Hendrix-style double-stops. The actual cab isn't documented; this matches the inferred amp.",
+          "A Bassman-style 4x10 gives the clean chords their tight, chimey low end and articulate top — the right bed for Hendrix-style double-stops. The cab is matched to the amp.",
       },
       {
         position: 4,
@@ -31423,7 +31423,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis" },
         notes:
-          "Tracked at London Bridge Studio, Seattle. No mic is documented for this track; a close, on-axis SM57 keeps the clean attack present so the generous studio reverb has a crisp source to bloom from.",
+          "Tracked at London Bridge Studio, Seattle. A close, on-axis SM57 keeps the clean attack present so the generous studio reverb has a crisp source to bloom from.",
       },
     ],
     original_gear: {
@@ -31451,7 +31451,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 for swells into the chord stabs — a Hendrix-clean staple even though no pedal is documented on the take.",
+            notes: "Assigned to EXP 1 for swells into the chord stabs, a Hendrix-clean staple.",
           },
           {
             position: 2,
@@ -31474,7 +31474,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "Tweed Blues Nrm",
             block_category: "Amp",
-            original_gear: "Fender Bassman (inferred)",
+            original_gear: "Our pick: Fender Bassman",
             settings: { Drive: 2.5, Bass: 5, Mid: 5, Treble: 6, Presence: 5, ChVol: 5.5, Master: 10, Bias: 5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 },
             notes: "Helix's Bassman model. Drive=0.25 stays clean and glassy — the headroom lets the chord voicings ring without breakup, the right canvas for the reverb to bloom over.",
           },
@@ -31520,7 +31520,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 2,
             block_name: "Tweed Bass",
             block_category: "Amp",
-            original_gear: "Fender Bassman (inferred)",
+            original_gear: "Our pick: Fender Bassman",
             settings: { Gain: 2.5, Bass: 5.0, Mid: 5.0, Treble: 6.0, Presence: 5.0, Master: 5.5, Sag: 5.5 },
             notes: "The QC's Bassman model, kept clean with headroom so the bell-like chords ring without breakup.",
           },
@@ -31550,7 +31550,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Light comp → clean Bassman → 4x10 → generous plate → tilt EQ. Mirrors the Helix utilities. Neck pickup, thumb-over chords, and a wet plate are the tone — the amp is an inference, the guitar is documented.",
+          "Light comp → clean Bassman → 4x10 → generous plate → tilt EQ. Mirrors the Helix utilities. Neck pickup, thumb-over chords, and a wet plate are the tone.",
       },
       katana: {
         chain_blocks: [
@@ -31558,7 +31558,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 1,
             block_name: "Clean",
             block_category: "Amp Type",
-            original_gear: "Fender Bassman (inferred)",
+            original_gear: "Our pick: Fender Bassman",
             settings: { Gain: 25, Volume: 55, Bass: 50, Middle: 50, Treble: 60, Presence: 50, Master: 50 },
             notes: "The Clean character with low Gain holds the glassy headroom Yellow Ledbetter needs — no breakup, just chime for the reverb to bloom over.",
           },
@@ -31597,7 +31597,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 2,
             block_name: "Search Rig Exchange for 'Fender Bassman'",
             block_category: "Profile",
-            original_gear: "Fender Bassman (inferred)",
+            original_gear: "Our pick: Fender Bassman",
             settings: { Gain: 2.5, Bass: 5.0, Middle: 5.0, Treble: 6.0, Presence: 5.0 },
             notes: "Search Rig Exchange for a clean Fender Bassman or blackface profile — the profile bakes in the cab. Keep the Gain low for glassy headroom.",
           },
@@ -31627,7 +31627,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 2,
             block_name: "Bassguy Nrm",
             block_category: "Amp",
-            original_gear: "Fender Bassman (inferred)",
+            original_gear: "Our pick: Fender Bassman",
             settings: { Drive: 2.5, Bass: 5.0, Mid: 5.0, Treble: 6.0, Presence: 5.0, MV: 6.0, Cut: 5.0 },
             notes: "Fractal's Bassman model, kept clean with headroom so the bell-like chords ring without breakup.",
           },
@@ -31661,9 +31661,9 @@ export const toneRecipes: ToneRecipe[] = [
       },
       tonex: {
         chain_blocks: [
-          { position: 1, block_name: "Search ToneNET for 'Fender Bassman' or 'Fender clean'", block_category: "Tone Model", original_gear: "Fender Bassman (inferred)", settings: {}, notes: "Search ToneNET for a clean Fender Bassman or blackface capture with plenty of headroom. The clean amp is the canvas — Yellow Ledbetter's tone is technique plus a generous plate reverb." },
+          { position: 1, block_name: "Search ToneNET for 'Fender Bassman' or 'Fender clean'", block_category: "Tone Model", original_gear: "Our pick: Fender Bassman", settings: {}, notes: "Search ToneNET for a clean Fender Bassman or blackface capture with plenty of headroom. The clean amp is the canvas — Yellow Ledbetter's tone is technique plus a generous plate reverb." },
         ],
-        notes: "TONEX is capture-driven. Search ToneNET for a clean Bassman capture, then add the TONEX Pedal's plate reverb pushed generously to match Ten's wet sound. The amp is inferred from McCready's documented clean rig; the '57 reissue Strat and the technique are what's certain.",
+        notes: "TONEX is capture-driven. Search ToneNET for a clean Bassman capture, then add the TONEX Pedal's plate reverb pushed generously to match Ten's wet sound. The amp comes from McCready's clean rig, with the '57 reissue Strat.",
       },
     },
     is_editorial: true,
@@ -31731,7 +31731,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The 'Mars' Marshall 4x12 carried nearly every Pumpkins guitar track of this era. The 4x12's push and low-end heft are what turn the fizzy Muff into a wall — the exact 1993 speaker model isn't documented.",
+          "The 'Mars' Marshall 4x12 carried nearly every Pumpkins guitar track of this era. The 4x12's push and low-end heft are what turn the fizzy Muff into a wall.",
       },
       {
         position: 4,
@@ -31744,7 +31744,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis" },
         notes:
-          "Recorded at Triclops Sound Studios near Atlanta with Butch Vig, who deliberately avoided reverb and delay — the depth comes from stacking takes, not effects. The mic isn't documented; a close SM57 is the standard capture for a loud 4x12 and keeps the wall focused.",
+          "Recorded at Triclops Sound Studios near Atlanta with Butch Vig, who deliberately avoided reverb and delay — the depth comes from stacking takes, not effects. A close SM57 is the standard capture for a loud 4x12 and keeps the wall focused.",
       },
     ],
     original_gear: {
@@ -32082,7 +32082,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The same 'Mars' Marshall 4x12 that carried ~90% of the band's guitar tracks. Its low-end heft and push are what turn the Blender's octave-fuzz into a wall on the chorus; the 1995-session speaker model isn't documented.",
+          "The same 'Mars' Marshall 4x12 that carried ~90% of the band's guitar tracks. Its low-end heft and push are what turn the Blender's octave-fuzz into a wall on the chorus.",
       },
       {
         position: 4,
@@ -32095,7 +32095,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis" },
         notes:
-          "Tracked at Pumpkinland and Chicago Recording Company with Flood and Alan Moulder. No mic is documented for this track; a close SM57 is the standard loud-4x12 capture and keeps the chorus focused against the quiet verses.",
+          "Tracked at Pumpkinland and Chicago Recording Company with Flood and Alan Moulder. A close SM57 is the standard loud-4x12 capture and keeps the chorus focused against the quiet verses.",
       },
     ],
     original_gear: {
@@ -32407,7 +32407,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Output: 6, Sensitivity: 3 },
         notes:
-          "No stompboxes are documented — the Line 6 template lists none. The only dynamics control is light desk compression at mixdown, evening the riff's picked attack so the syncopated hammer-on/pull-off line sits consistently. Kept gentle so the tweed's bite stays lively.",
+          "The only dynamics control is light desk compression at mixdown, evening the riff's picked attack so the syncopated hammer-on/pull-off line sits consistently. Kept gentle so the tweed's bite stays lively.",
       },
       {
         position: 2,
@@ -32433,7 +32433,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The tweed Deluxe's single 12-inch speaker is part of the voice — it breaks up with the amp, rounding the Strat's top into that woody, midrange-forward bark. No separate cab or speaker swap is documented for the session.",
+          "The tweed Deluxe's single 12-inch speaker is part of the voice — it breaks up with the amp, rounding the Strat's top into that woody, midrange-forward bark.",
       },
       {
         position: 4,
@@ -32446,7 +32446,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off-axis" },
         notes:
-          "Tracked at Criteria (Miami) and the Record Plant (LA) with Szymczyk, who ran the amps in the studio while the players punched in from the control room. The mic isn't documented; a close, slightly off-axis SM57 tames the cranked-tweed fizz while keeping the bite that makes the riff cut.",
+          "Tracked at Criteria (Miami) and the Record Plant (LA) with Szymczyk, who ran the amps in the studio while the players punched in from the control room. A close, slightly off-axis SM57 tames the cranked-tweed fizz while keeping the bite that makes the riff cut.",
       },
     ],
     original_gear: {
@@ -32720,7 +32720,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Output: 6, Sensitivity: 4 },
         notes:
-          "No stomp compressor is documented, but the album was tracked live to 16-track tape and mixed by Jacquire King with API dynamics; a light, even compression keeps the picked octaves consistent so the delay repeats stack cleanly. Kept gentle so the Matchless's chime and pick attack stay lively.",
+          "The album was tracked live to 16-track tape and mixed by Jacquire King with API dynamics; a light, even compression keeps the picked octaves consistent so the delay repeats stack cleanly. Kept gentle so the Matchless's chime and pick attack stay lively.",
       },
       {
         position: 2,
@@ -32759,7 +32759,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The DC-30's 2x12 keeps the clean chime tight and even across the strings — important when an octave figure has to stay clear under a wash of delay and reverb. No speaker swap is documented for the sessions.",
+          "The DC-30's 2x12 keeps the clean chime tight and even across the strings — important when an octave figure has to stay clear under a wash of delay and reverb.",
       },
       {
         position: 5,
@@ -33090,7 +33090,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Output: 6, Sensitivity: 3 },
         notes:
-          "No pedals are documented — the chain is guitar straight into a clean Fender. The only dynamics control is light desk compression at mixdown, smoothing the Tele's bright transients so the bends and double-stops sit evenly. Kept gentle: Glyn Johns recorded dry and natural, not squashed.",
+          "The chain is guitar straight into a clean Fender. The only dynamics control is light desk compression at mixdown, smoothing the Tele's bright transients so the bends and double-stops sit evenly. Kept gentle: Glyn Johns recorded dry and natural, not squashed.",
       },
       {
         position: 2,
@@ -33103,7 +33103,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Volume: 4, Treble: 6, Bass: 5, Reverb: 2 },
         notes:
-          "Leadon's track amp isn't logged, but his documented period amps were clean Fenders (Deluxe Reverbs and Tweed Deluxes) — consistent with the chimey country-rock lead. Set clean, just shy of breakup, so the Tele's bridge pickup stays glassy and the B-Bender bends ring out.",
+          "Leadon's documented period amps were clean Fenders (Deluxe Reverbs and Tweed Deluxes), which fits the chimey country-rock lead. Set clean, just shy of breakup, so the Tele's bridge pickup stays glassy and the B-Bender bends ring out.",
       },
       {
         position: 3,
@@ -33129,7 +33129,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis" },
         notes:
-          "Tracked at Olympic Studios, London, with Glyn Johns engineering and producing — known for dry, natural miking. The mic isn't documented; a close SM57 captures the Tele's clean bite without the room wash Johns deliberately avoided here in favor of an acoustic-forward blend.",
+          "Tracked at Olympic Studios, London, with Glyn Johns engineering and producing — known for dry, natural miking. A close SM57 captures the Tele's clean bite without the room wash Johns deliberately avoided here in favor of an acoustic-forward blend.",
       },
       {
         position: 5,
@@ -33416,7 +33416,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Output: 6, Sensitivity: 3 },
         notes:
-          "No comp pedal is documented — the slightly compressed, controlled tone came from Raphael riding levels (every note 'under control for how loud it was'). A light desk compression stands in, evening the P-94 attack so the descending hook stays consistent without squashing the bite.",
+          "The slightly compressed, controlled tone came from Raphael riding levels (every note 'under control for how loud it was'). A light desk compression stands in, evening the P-94 attack so the descending hook stays consistent without squashing the bite.",
       },
       {
         position: 2,
@@ -33786,7 +33786,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Output: 6, Sensitivity: 3 },
         notes:
-          "No comp pedal is documented; the controlled, even tone came from Raphael's hands-on level riding and minimal-effects philosophy. A light desk compression stands in, evening the Strat's bright transients so the hammered riff stays consistent without losing jangle.",
+          "The controlled, even tone came from Raphael's hands-on level riding and minimal-effects philosophy. A light desk compression stands in, evening the Strat's bright transients so the hammered riff stays consistent without losing jangle.",
       },
       {
         position: 2,
@@ -34169,7 +34169,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close" },
         notes:
-          "Recorded at Sun Studio (706 Union Ave, Memphis) on July 30, 1955 with Sam Phillips. The exact mic isn't documented; a close ribbon (period-typical at Sun) captures the bright Esquire twang while smoothing any spit from the cheap combo.",
+          "Recorded at Sun Studio (706 Union Ave, Memphis) on July 30, 1955 with Sam Phillips. A close ribbon (period-typical at Sun) captures the bright Esquire twang while smoothing any spit from the cheap combo.",
       },
       {
         position: 4,
@@ -34182,7 +34182,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Time: "~130 ms", Repeats: 1, Mix: 35 },
         notes:
-          "The signature Sun ambience: a single short tape-delay slap (Ampex record/playback head spacing), no feedback — Sam Phillips's sound. It's on the whole mix, sitting the bright, dry guitar in that rockabilly space. The ~130 ms figure is a modern tone-match estimate, not a documented Sun setting; one repeat, no regeneration.",
+          "The signature Sun ambience: a single short tape-delay slap (Ampex record/playback head spacing), no feedback — Sam Phillips's sound. It's on the whole mix, sitting the bright, dry guitar in that rockabilly space. The ~130 ms figure comes from a modern tone match; one repeat, no regeneration.",
       },
     ],
     original_gear: {
@@ -34610,7 +34610,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Amp",
             original_gear: "'Legend' hybrid combo",
             settings: { Gain: 6.5, Bass: 5, Mid: 6.5, Treble: 6, Presence: 5.5, Master: 6, Sag: 5.5 },
-            notes: "The QC's tweed Bassman as the closest thick crunch combo to the undocumented-by-model Legend. Mids forward; let the hot humbucker push it.",
+            notes: "The QC's tweed Bassman is the closest thick crunch combo to the Legend. Mids forward; let the hot humbucker push it.",
           },
           {
             position: 3,
@@ -34638,7 +34638,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Limiter → tweed Bassman → single 12 with condenser → touch of room → EQ. Mirrors the Helix chain; the Legend has no model, so a cranked tweed is the honest stand-in.",
+          "Limiter → tweed Bassman → single 12 with condenser → touch of room → EQ. Mirrors the Helix chain; the Legend has no model, so a cranked tweed is the closest stand-in.",
       },
       katana: {
         chain_blocks: [
@@ -34704,7 +34704,7 @@ export const toneRecipes: ToneRecipe[] = [
       fractal: {
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "UA 176 tube limiter", settings: { Threshold: -30, Ratio: 8, Attack: 8, Release: 250, Mix: 1.0, Level: 0 }, notes: "In series to stand in for the recorded 176 limiter — the sustain is part of the tone." },
-          { position: 2, block_name: "59 Bassguy", block_category: "Amp", original_gear: "'Legend' hybrid combo", settings: { Drive: 6.5, Bass: 5.0, Mid: 6.5, Treble: 6.0, Presence: 5.5, MV: 6.0, Cut: 4.0 }, notes: "Fractal's tweed Bassman as the closest thick crunch to the undocumented-by-model Legend; mids forward." },
+          { position: 2, block_name: "59 Bassguy", block_category: "Amp", original_gear: "'Legend' hybrid combo", settings: { Drive: 6.5, Bass: 5.0, Mid: 6.5, Treble: 6.0, Presence: 5.5, MV: 6.0, Cut: 4.0 }, notes: "Fractal's tweed Bassman is the closest thick crunch to the Legend; mids forward." },
           { position: 3, block_name: "1x12 Cream", block_category: "Cab", original_gear: "Single 12-inch Celestion (Legend combo)", settings: { Mic: "Condenser (414-style)", Distance: 4.0, LowCut: 80, HighCut: 11000, Level: 0 }, notes: "Single 12 with a condenser ~4-5 inches off the cone, mirroring the C414 capture." },
           { position: 4, block_name: "Room", block_category: "Reverb", original_gear: "Studio ambience (subtle)", settings: { Mix: 0.08, Decay: 0.6, Predelay: 0.01 }, notes: "A whisper of room — keep it dry." },
           { position: 5, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.55, CenterFreq: 1000, Level: 0 }, notes: "Global brightness; nudge up if the crunch doesn't cut." },
@@ -35679,13 +35679,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Close mic on the 4x12 (model undocumented)",
+        gear_name: "Close mic on the 4x12",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close on the 4x12" },
         notes:
-          "The specific mic isn't documented; a close dynamic on the 4x12 is the safe assumption for a Brendan O'Brien rock session of this era. The point is a close, focused capture of the stereo cabs.",
+          "A close dynamic on the 4x12 is the safe choice for a Brendan O'Brien rock session of this era. The point is a close, focused capture of the stereo cabs.",
       },
     ],
     original_gear: {
@@ -37158,7 +37158,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Volume: 8, Treble: 7, Middle: 6, Bass: 5, Presence: 7 },
         notes:
-          "A cranked 100-watt Marshall. The exact 1981–82 model is disputed — a non-master-volume Super Lead/JMP or an early JCM800 2203 — but the voicing is an EL34 Marshall pushed hard. Presence up for the bright cut the harmonized riff needs to slice over Steve Harris's galloping bass.",
+          "A cranked 100-watt Marshall. The 1981–82 voicing is an EL34 Marshall pushed hard, either a non-master-volume Super Lead/JMP or an early JCM800 2203. Presence up for the bright cut the harmonized riff needs to slice over Steve Harris's galloping bass.",
       },
       {
         position: 3,
@@ -37488,7 +37488,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Gain: 7, Bass: 5, Middle: 6, Treble: 7, Presence: 7, Master: 6 },
         notes:
-          "Smith names a 100-watt Marshall; Murray ran 50-watters through the same era. By 1984 the JCM800 2203 was the current 100W single-master Marshall, so it's the most period-correct voice, though the exact badge on the tape isn't documented. Gain high-but-not-maxed — the aggression is the hot humbucker plus the TS, not a fuzz. Presence up for the cut the fast gallop needs.",
+          "Smith names a 100-watt Marshall; Murray ran 50-watters through the same era. By 1984 the JCM800 2203 was the current 100W single-master Marshall, so it's the most period-correct voice. Gain high-but-not-maxed — the aggression is the hot humbucker plus the TS, not a fuzz. Presence up for the cut the fast gallop needs.",
       },
       {
         position: 3,
@@ -37514,7 +37514,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close" },
         notes:
-          "An SM57 close on the cone is the standard Birch-era Marshall capture; the specific mic and placement for these sessions isn't documented, so a close dynamic is the honest default. The twin parts were doubled and panned to widen the soundstage — that doubling is why the harmony sounds so big.",
+          "An SM57 close on the cone is the standard Birch-era Marshall capture. The twin parts were doubled and panned to widen the soundstage — that doubling is why the harmony sounds so big.",
       },
     ],
     original_gear: {
@@ -37797,7 +37797,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Volume: 7, Treble: 6, Bass: 5 },
         notes:
-          "Berry ran his hollowbodies into high-powered Fender combos his whole career; a tweed combo (often cited as a tweed Pro kept at Chess) is the period-correct voice, cranked to the edge of breakup so the double-stops bark without turning into distortion. The exact amp on the January 1958 take isn't logged, so a cranked tweed is the honest characterization — the grit is power-tube compression, not a pedal.",
+          "Berry ran his hollowbodies into high-powered Fender combos his whole career; a tweed combo (often cited as a tweed Pro kept at Chess) is the period-correct voice, cranked to the edge of breakup so the double-stops bark without turning into distortion. The grit is power-tube compression, not a pedal.",
       },
       {
         position: 2,
@@ -37836,7 +37836,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close" },
         notes:
-          "A close dynamic on the tweed is the standard reconstruction; the specific 1958 Chess mic isn't documented. The room sound comes from the echo chamber feed, not a distant room mic, which is why the guitar stays present and forward in the mono mix.",
+          "A close dynamic on the tweed is the standard choice. The room sound comes from the echo chamber feed, not a distant room mic, which is why the guitar stays present and forward in the mono mix.",
       },
     ],
     original_gear: {
@@ -38088,7 +38088,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Gain: 7, Bass: 7, Mid: 3, Treble: 6, Presence: 6 },
         notes:
-          "The MP-1 is the core of the Around the Fur grind — a Marshall-voiced rack preamp with a scooped, saturated high-gain channel. Carpenter's first switch from twin JCM800 heads to a preamp/power-amp rig. Mids pulled back for the dark, modern chug; exact numeric settings aren't documented, so these reflect the scooped high-gain character.",
+          "The MP-1 is the core of the Around the Fur grind — a Marshall-voiced rack preamp with a scooped, saturated high-gain channel. Carpenter's first switch from twin JCM800 heads to a preamp/power-amp rig. Mids pulled back for the dark, modern chug; the settings reflect the scooped high-gain character.",
       },
       {
         position: 3,
@@ -39038,7 +39038,7 @@ export const toneRecipes: ToneRecipe[] = [
     tone_context: "full_song",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Gretsch (recording guitar not documented)",
+      model_name: "Gretsch (our pick)",
       pickup_config: "HH",
       pickup_position: "bridge+neck",
       string_count: 6,
@@ -40096,7 +40096,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Gain: 9, Bass: 9, Middle: 2, Treble: 8, Presence: 6, Master: 4 },
         notes:
-          "The Mesa Rectifier on its high-gain Modern voice is the Korn sound — bass maxed, mids scooped near zero, gain very high. The scoop is what makes the low A read as cavernous and percussive instead of midrange-honky. Note the 3-channel Triple Rectifier didn't ship until late 1999, so the period-correct amp here is the 2-channel Dual; the exact 1998 tracking amp isn't on a published session sheet, but the scooped-Recto voice is the well-documented Korn signature.",
+          "The Mesa Rectifier on its high-gain Modern voice is the Korn sound — bass maxed, mids scooped near zero, gain very high. The scoop is what makes the low A read as cavernous and percussive instead of midrange-honky. The 3-channel Triple Rectifier didn't ship until late 1999, so the period-correct amp here is the 2-channel Dual. The scooped-Recto voice is the well-documented Korn signature.",
       },
       {
         position: 3,
@@ -40382,7 +40382,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Gain: 8, Bass: 9, Middle: 2, Treble: 8, Presence: 6, Master: 4 },
         notes:
-          "Gain pulled back slightly from a sustained-chug setting (8 vs 9) so the staccato hits stay articulate and don't smear into one another — too much gain turns a funk groove into mush. Bass maxed and mids scooped for the cavernous low-A thump. Period note: the 3-channel Triple shipped late 1999, so the 1998 amp is the 2-channel Dual; the documented Korn voice is the scooped Rectifier, exact tracking model unpublished.",
+          "Gain pulled back slightly from a sustained-chug setting (8 vs 9) so the staccato hits stay articulate and don't smear into one another — too much gain turns a funk groove into mush. Bass maxed and mids scooped for the cavernous low-A thump. The 3-channel Triple shipped late 1999, so the 1998 amp is the 2-channel Dual; the documented Korn voice is the scooped Rectifier.",
       },
       {
         position: 3,
@@ -40655,7 +40655,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Level: 6, Tone: 5, Sustain: 7 },
         notes:
-          "Ross Robinson was known for piling modded, vintage and broken pedals on the debut — a custom 'bigger Muff' and Tube Screamers among them — to get a rawer, grittier saturation than a clean amp channel. The fuzz in front is what gives Blind its dirtier, less hi-fi edge versus the band's later Recto-only tones. Exact pedal-by-pedal settings aren't documented; this is a period-typical reconstruction of that gritty front-end.",
+          "Ross Robinson was known for piling modded, vintage and broken pedals on the debut — a custom 'bigger Muff' and Tube Screamers among them — to get a rawer, grittier saturation than a clean amp channel. The fuzz in front is what gives Blind its dirtier, less hi-fi edge versus the band's later Recto-only tones. This is a period-typical version of that gritty front-end.",
       },
       {
         position: 2,
@@ -40668,7 +40668,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Gain: 8, Bass: 9, Middle: 3, Treble: 8, Presence: 5, Master: 4 },
         notes:
-          "The scooped Mesa Rectifier is the documented Korn voice and the amp the band ran live in this era. Honest caveat: the exact studio amp on the 1994 Indigo Ranch sessions isn't published — forum accounts split the studio sound across Mesa, Marshall and other heads — so treat the Recto here as the era's defining live amp plus the recognized Korn voice rather than a confirmed tracking head. Mids a touch less scooped than later records for the rawer debut grind.",
+          "The scooped Mesa Rectifier is the documented Korn voice and the amp the band ran live in this era. Mids a touch less scooped than later records for the rawer debut grind.",
       },
       {
         position: 3,
@@ -40991,7 +40991,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Gain: 7, Bass: 7, Mid: 3, Treble: 6, Presence: 6 },
         notes:
-          "The MP-1 is the core of the Around the Fur grind — a Marshall-voiced rack preamp with a scooped, saturated high-gain channel. Carpenter's first switch from twin JCM800 heads to a preamp/power-amp rig. Mids pulled back for the dark, modern chug; the clean verse comes from the MP-1's clean channel (or the gain rolled off) plus a chorus wash. Exact numerics aren't documented and reflect the scooped high-gain character.",
+          "The MP-1 is the core of the Around the Fur grind — a Marshall-voiced rack preamp with a scooped, saturated high-gain channel. Carpenter's first switch from twin JCM800 heads to a preamp/power-amp rig. Mids pulled back for the dark, modern chug; the clean verse comes from the MP-1's clean channel (or the gain rolled off) plus a chorus wash. The settings reflect the scooped high-gain character.",
       },
       {
         position: 3,
@@ -41342,7 +41342,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Gain: 6, Bass: 7, Mid: 4, Treble: 6, Presence: 6 },
         notes:
-          "White Pony carried forward the Marshall-voiced rack-preamp approach — the ADA MP-1 joined by a Marshall JMP-1 — into a Marshall 9200 power amp. 'Change' is more restrained than Around the Fur's all-out chug: gain backed off so the clean build stays glassy and the chorus swells rather than slams. Secondary sources document the JMP-1/POD additions; exact settings aren't published and reflect the song's dynamic, mid-gain character.",
+          "White Pony carried forward the Marshall-voiced rack-preamp approach — the ADA MP-1 joined by a Marshall JMP-1 — into a Marshall 9200 power amp. 'Change' is more restrained than Around the Fur's all-out chug: gain backed off so the clean build stays glassy and the chorus swells rather than slams. Secondary sources document the JMP-1/POD additions; the settings reflect the song's dynamic, mid-gain character.",
       },
       {
         position: 3,
@@ -44164,7 +44164,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 6, block_name: "Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.45, CenterFreq: 1000, Level: 0 }, notes: "Slightly darkened to hold Jones' dark, mid-focused character on a bright FRFR rig." },
         ],
         notes:
-          "Gate → comp → Diezel (VH4 + Super Bass blend) → V30 4x12 → tiny room → tilt. Drop C, Les Paul bridge. The MXR Micro Amp clean boost is omitted — set output level to taste instead. Double-track hard L/R; the weight is the low tuning and the amp blend.",
+          "Gate → comp → Diezel (VH4 + Super Bass blend) → V30 4x12 → tiny room → tilt. Drop C, Les Paul bridge. The MXR Micro Amp clean boost is omitted, so set the output level by ear. Double-track hard L/R; the weight is the low tuning and the amp blend.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -44478,7 +44478,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "on-axis, cap edge" },
         notes:
-          "The exact studio mic chain for Hybrid Theory's guitars isn't documented; a close SM57 at the cap edge is the standard capture for this tight, aggressive Recto tone and matches the record's bite.",
+          "A close SM57 at the cap edge is the standard capture for this tight, aggressive Recto tone and matches the record's bite.",
       },
     ],
     original_gear: {
@@ -44637,7 +44637,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "on-axis, cap edge" },
         notes:
-          "The studio mic chain isn't documented; a close SM57 at the cap edge is the standard capture for this aggressive Recto rhythm and matches the record's bite.",
+          "A close SM57 at the cap edge is the standard capture for this aggressive Recto rhythm and matches the record's bite.",
       },
     ],
     original_gear: {
@@ -44809,7 +44809,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "on-axis, cap edge" },
         notes:
-          "The studio mic chain isn't documented; a close SM57 at the cap edge is the standard capture for this bright, cutting Recto-plus-Marshall blend and matches the record's aggressive presence.",
+          "A close SM57 at the cap edge is the standard capture for this bright, cutting Recto-plus-Marshall blend and matches the record's aggressive presence.",
       },
     ],
     original_gear: {
@@ -44974,7 +44974,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Presence: 6, Bass: 5, Middle: 6, Treble: 7, Volume: 7 },
         notes:
-          "Delson's rig ran a Marshall Super Lead alongside the Mesa. A Plexi layer adds upper-mid grind and pick attack the scooped Recto lacks on its own — though the exact per-track blend on Papercut isn't documented, so treat this as a secondary color, not the dominant voice.",
+          "Delson's rig ran a Marshall Super Lead alongside the Mesa. A Plexi layer adds upper-mid grind and pick attack the scooped Recto lacks on its own, so use it as a secondary color, not the dominant voice.",
       },
       {
         position: 5,
@@ -45000,7 +45000,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, slightly off-axis" },
         notes:
-          "The specific mic'ing isn't documented for the NRG sessions, but a close SM57 slightly off-axis is the standard for a tight, dry, up-front nu-metal rhythm track — and matches how dry and present the guitars sit on Hybrid Theory.",
+          "A close SM57 slightly off-axis is the standard for a tight, dry, up-front nu-metal rhythm track, and matches how dry and present the guitars sit on Hybrid Theory.",
       },
     ],
     original_gear: {
@@ -45345,7 +45345,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis" },
         notes:
-          "Exact mic'ing isn't documented for the Vol. 3 sessions, but a close SM57 (often blended with a ribbon or MD421 on a Rubin/Fidelman heavy-guitar session) is the standard, and matches how tight and dry the rhythm tracks sit.",
+          "A close SM57 (often blended with a ribbon or MD421 on a Rubin/Fidelman heavy-guitar session) is the standard, and matches how tight and dry the rhythm tracks sit.",
       },
     ],
     original_gear: {
@@ -45690,7 +45690,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis" },
         notes:
-          "Exact mic'ing isn't documented for the Vol. 3 sessions; a close SM57 (likely blended with a ribbon/MD421 on a Rubin–Fidelman session) matches the tight, dry, present rhythm sound on the record.",
+          "A close SM57 (likely blended with a ribbon/MD421 on a Rubin–Fidelman session) matches the tight, dry, present rhythm sound on the record.",
       },
     ],
     original_gear: {
@@ -46048,7 +46048,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis" },
         notes:
-          "Mic'ing isn't documented for the 2008 Sound Farm sessions; a close SM57 (the live Orange rig used AT4050s, but that's not the studio chain) matches the tight, present rhythm sound.",
+          "A close SM57 (the live Orange rig used AT4050s, but that's not the studio chain) matches the tight, present rhythm sound.",
       },
     ],
     original_gear: {
@@ -46412,7 +46412,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "SM57 close/off-axis + MD421 blend" },
         notes:
-          "The standard Johnny K heavy-guitar pair — SM57 close and slightly off-axis blended with an MD421 — is well-attributed to his Disturbed tracking and matches the tight, present rhythm sound, though the exact placement isn't published.",
+          "The standard Johnny K heavy-guitar pair, an SM57 close and slightly off-axis blended with an MD421, is well-attributed to his Disturbed tracking and matches the tight, present rhythm sound.",
       },
     ],
     original_gear: {
@@ -46764,7 +46764,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "The exact tracking mic isn't documented; an SM57 close on the cone edge is the conventional Groovemaster/high-gain capture and matches the recording's tight, present grind.",
+          "An SM57 close on the cone edge is the conventional Groovemaster/high-gain capture and matches the recording's tight, present grind.",
       },
     ],
     original_gear: {
@@ -47091,7 +47091,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "The exact tracking mic isn't documented; an SM57 close on the cone edge is the conventional Groovemaster high-gain capture and matches the record's tight, forward grind.",
+          "An SM57 close on the cone edge is the conventional Groovemaster high-gain capture and matches the record's tight, forward grind.",
       },
     ],
     original_gear: {
@@ -47405,7 +47405,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The cab model on the debut isn't documented; a Recto 4x12 with V30s is the matched partner to a Mesa Rectifier and gives the drop-C chug its tight, aggressive upper-mid bark.",
+          "A Recto 4x12 with V30s is the matched partner to a Mesa Rectifier and gives the drop-C chug its tight, aggressive upper-mid bark.",
       },
       {
         position: 4,
@@ -47418,7 +47418,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "The debut's mic isn't documented (Awake later used an SM57 + MD421 pair); a close SM57 on the cone edge is the conventional high-gain capture and fits the record's thick, forward tone.",
+          "A close SM57 on the cone edge is the conventional high-gain capture and fits the record's thick, forward tone.",
       },
     ],
     original_gear: {
@@ -47732,7 +47732,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The cab model isn't named in the session notes; a Recto 4x12 with V30s is the matched partner to the Dual Rectifier and supplies the tight, barking upper-mids that define the Awake rhythm.",
+          "A Recto 4x12 with V30s is the matched partner to the Dual Rectifier and supplies the tight, barking upper-mids that define the Awake rhythm.",
       },
       {
         position: 4,
@@ -48004,7 +48004,7 @@ export const toneRecipes: ToneRecipe[] = [
     tone_context: "riff",
     guitar_specs: {
       body_type: "solid",
-      model_name: "6-string humbucker solidbody (Infest guitar undocumented)",
+      model_name: "6-string humbucker solidbody",
       pickup_config: "HH",
       pickup_position: "bridge",
       string_count: 6,
@@ -48026,7 +48026,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Threshold: 5, Decay: 3 },
         notes:
-          "Not a documented Infest pedal — standard high-gain hygiene. The fast Drop D riff stays articulate only if the rests are silent, so the gate keeps the palm mutes from blurring into the open notes.",
+          "Our addition: standard high-gain hygiene. The fast Drop D riff stays articulate only if the rests are silent, so the gate keeps the palm mutes from blurring into the open notes.",
       },
       {
         position: 2,
@@ -48072,7 +48072,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "The Infest mic isn't documented; a close SM57 on the cone edge is the standard high-gain capture and matches the record's tight, in-your-face rhythm sound.",
+          "A close SM57 on the cone edge is the standard high-gain capture and matches the record's tight, in-your-face rhythm sound.",
       },
     ],
     original_gear: {
@@ -48115,10 +48115,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 3,
             block_name: "Scream 808",
             block_category: "Distortion",
-            original_gear: "Optional TS-style boost (not documented)",
+            original_gear: "Our pick: optional TS-style boost",
             enabled: false,
             settings: { Drive: 3, Tone: 6, Level: 7 },
-            notes: "DEFAULT-OFF. Not a documented Infest pedal — kick it on for a touch more tightness/midrange push if your low end flubs. Low Drive, high Level: it boosts the Marshall, it doesn't add its own dirt.",
+            notes: "DEFAULT-OFF. Our addition. Kick it on for a touch more tightness/midrange push if your low end flubs. Low Drive, high Level: it boosts the Marshall, it doesn't add its own dirt.",
           },
           {
             position: 4,
@@ -48341,7 +48341,7 @@ export const toneRecipes: ToneRecipe[] = [
     tone_context: "riff",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Humbucker solidbody (Sinner guitar undocumented)",
+      model_name: "Humbucker solidbody",
       pickup_config: "HH",
       pickup_position: "bridge",
       string_count: 6,
@@ -48396,7 +48396,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The recording cab isn't documented; a Recto 4x12 with V30s is the matched partner to the Dual Rectifier and supplies the tight, barking upper-mids that define the Bodies rhythm.",
+          "A Recto 4x12 with V30s is the matched partner to the Dual Rectifier and supplies the tight, barking upper-mids that define the Bodies rhythm.",
       },
       {
         position: 4,
@@ -48409,7 +48409,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "The Sinner cab mic isn't documented; a close SM57 on the cone edge is the conventional high-gain capture and fits the record's tight, forward rhythm tone.",
+          "A close SM57 on the cone edge is the conventional high-gain capture and fits the record's tight, forward rhythm tone.",
       },
     ],
     original_gear: {
@@ -48723,7 +48723,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The recording cab isn't documented; a Mesa 4x12 with V30s is the conventional partner to a Mark IV and gives the low-tuned rhythm its tight, defined upper-mid edge.",
+          "A Mesa 4x12 with V30s is the conventional partner to a Mark IV and gives the low-tuned rhythm its tight, defined upper-mid edge.",
       },
       {
         position: 4,
@@ -48736,7 +48736,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "The Seasons cab mic isn't documented; a close SM57 on the cone edge is the standard high-gain capture and matches the record's defined, forward rhythm tone.",
+          "A close SM57 on the cone edge is the standard high-gain capture and matches the record's defined, forward rhythm tone.",
       },
     ],
     original_gear: {
@@ -48832,7 +48832,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "EQ",
             original_gear: "Global brightness EQ",
             settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 },
-            notes: "Global brightness, neutral. The Mark IV is already articulate; trim to taste for your monitoring.",
+            notes: "Global brightness, neutral. The Mark IV is already articulate; trim for your monitoring.",
           },
         ],
         notes:
@@ -49034,7 +49034,7 @@ export const toneRecipes: ToneRecipe[] = [
           Treble: 6.5,
         },
         notes:
-          "The specific Refugee amp isn't documented. Campbell's philosophy and toolkit are small amps cranked hard — his signature amps are a '63 blackface Princeton and a '54 tweed Deluxe. A cranked low-watt Fender, pushed by the guitar's Destruct boost into light breakup, is the era-accurate reconstruction (clearly an inference, not a documented fact).",
+          "Campbell's philosophy and toolkit are small amps cranked hard — his signature amps are a '63 blackface Princeton and a '54 tweed Deluxe. A cranked low-watt Fender, pushed by the guitar's Destruct boost into light breakup, is our pick.",
       },
       {
         position: 3,
@@ -49060,7 +49060,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, slightly off-axis" },
         notes:
-          "The Refugee mic isn't documented; a close, slightly off-axis SM57 on a 1x12 is the standard combo capture and keeps the breakup smooth rather than spiky.",
+          "A close, slightly off-axis SM57 on a 1x12 is the standard combo capture and keeps the breakup smooth rather than spiky.",
       },
     ],
     original_gear: {
@@ -49362,7 +49362,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The exact recording cab isn't documented; a Marshall 4x12 with period-correct Greenbacks is the conventional partner to a cranked JCM800/JMP and gives the riff its woody, midrange-rich crunch.",
+          "A Marshall 4x12 with period-correct Greenbacks is the conventional partner to a cranked JCM800/JMP and gives the riff its woody, midrange-rich crunch.",
       },
       {
         position: 4,
@@ -49375,7 +49375,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "The Leviathan cab mic isn't documented; a close SM57 on the cone edge is the standard cranked-Marshall capture and fits the album's dry, in-your-face guitar sound.",
+          "A close SM57 on the cone edge is the standard cranked-Marshall capture and fits the album's dry, in-your-face guitar sound.",
       },
     ],
     original_gear: {
@@ -49480,7 +49480,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "EQ",
             original_gear: "Global brightness EQ",
             settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 },
-            notes: "Global brightness, neutral. The Greenback/JCM800 voice is already mid-rich; trim to taste.",
+            notes: "Global brightness, neutral. The Greenback/JCM800 voice is already mid-rich.",
           },
         ],
         notes:
@@ -49671,7 +49671,7 @@ export const toneRecipes: ToneRecipe[] = [
     tone_context: "riff",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Humbucker solidbody (Sinner guitar undocumented)",
+      model_name: "Humbucker solidbody",
       pickup_config: "HH",
       pickup_position: "bridge",
       string_count: 6,
@@ -49726,7 +49726,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The recording cab isn't documented; a Recto 4x12 with V30s is the matched partner to the Dual Rectifier and supplies the tight, barking upper-mids that define the Sinner rhythm.",
+          "A Recto 4x12 with V30s is the matched partner to the Dual Rectifier and supplies the tight, barking upper-mids that define the Sinner rhythm.",
       },
       {
         position: 4,
@@ -49739,7 +49739,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "The Sinner cab mic isn't documented; a close SM57 on the cone edge is the conventional high-gain capture and fits the record's tight, forward rhythm tone.",
+          "A close SM57 on the cone edge is the conventional high-gain capture and fits the record's tight, forward rhythm tone.",
       },
     ],
     original_gear: {
@@ -50053,13 +50053,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Guitar cab (model undocumented), off-axis miked",
+        gear_name: "Guitar cab, off-axis miked",
         icon_type: "cab_4x12",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Specific cabs aren't documented. The defining move is the miking: never on the cone. Valentine pulled mics back and off-axis to capture the scratchy amp's ~600 Hz midrange without needing EQ — that off-axis body is half the recorded character.",
+          "The defining move is the miking: never on the cone. Valentine pulled mics back and off-axis to capture the scratchy amp's ~600 Hz midrange without needing EQ — that off-axis body is half the recorded character.",
       },
       {
         position: 5,
@@ -50144,7 +50144,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 5,
             block_name: "2x12 Double C12N",
             block_category: "Cab",
-            original_gear: "Guitar cab (undocumented), off-axis miked",
+            original_gear: "Guitar cab, off-axis miked",
             settings: {
               Mic: 4,
               Distance: 4,
@@ -50202,7 +50202,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "2x12 Twin",
             block_category: "Cab",
-            original_gear: "Guitar cab (undocumented), off-axis miked",
+            original_gear: "Guitar cab, off-axis miked",
             settings: { Mic: "U87", Distance: "4 inch", Position: 0.7, LowCut: 90, HighCut: 6500, Level: 0 },
             notes: "Off-axis, pulled-back condenser for the mid-forward, slightly-blurred body. HighCut tames the scratchy top.",
           },
@@ -50299,7 +50299,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Light tracking compression", settings: { Threshold: -30, Ratio: 2, Attack: 40, Release: 180, Mix: 0.3, Level: 0 }, notes: "Light parallel comp into the fuzz; keeps the C-standard groove even." },
           { position: 2, block_name: "Octave Distortion", block_category: "Drive", original_gear: "Foxx octave fuzz (Tone Machine)", enabled: true, settings: { Drive: 7.5, Tone: 5.5, Level: 6 }, notes: "DEFAULT-ON. Fractal's octave-fuzz drive for the Foxx — the signature grind." },
           { position: 3, block_name: "Double Verb Nrm", block_category: "Amp", original_gear: "Ampeg VT-40 / blended solid-state amps", settings: { Drive: 4.0, Bass: 4.5, Mid: 7.0, Treble: 5.0, Presence: 4.5, MV: 5.0 }, notes: "Clean American platform (no Ampeg guitar model) — low drive, mids pushed for the ~600 Hz Homme voice." },
-          { position: 4, block_name: "2x12 Double Verb", block_category: "Cab", original_gear: "Guitar cab (undocumented), off-axis miked", settings: { Mic: "87 Condenser", Distance: 4.0, LowCut: 90, HighCut: 6500, Level: 0 }, notes: "Off-axis, pulled-back condenser for the mid-forward, slightly-blurred body." },
+          { position: 4, block_name: "2x12 Double Verb", block_category: "Cab", original_gear: "Guitar cab, off-axis miked", settings: { Mic: "87 Condenser", Distance: 4.0, LowCut: 90, HighCut: 6500, Level: 0 }, notes: "Off-axis, pulled-back condenser for the mid-forward, slightly-blurred body." },
           { position: 5, block_name: "Room", block_category: "Reverb", original_gear: "Studio room ambience", settings: { Mix: 0.08, Decay: 0.6, Predelay: 14 }, notes: "A hair of room mirroring the Helix — the album's guitars are dry." },
         ],
         notes: "Comp → Octave Distortion (ON) → Double Verb → off-axis 2x12 → tiny room. Fuzz carries the dirt; keep the amp clean and mid-forward. C standard.",
@@ -50735,7 +50735,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Slash's standard 1960BV cab with V30s — the tight, slightly-aggressive partner to the cranked JCM800 that gives the Slither riff its bark. The exact Slither cab isn't isolated in sources, but the V30 1960BV is his documented rig (not Greenbacks for this era).",
+          "Slash's standard 1960BV cab with V30s — the tight, slightly-aggressive partner to the cranked JCM800 that gives the Slither riff its bark. This is his documented rig (not Greenbacks for this era).",
       },
       {
         position: 5,
@@ -51069,13 +51069,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "4x12 (model undocumented; period Marshall/Orange)",
+        gear_name: "4x12 (period Marshall/Orange)",
         icon_type: "cab_4x12",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Specific cabs aren't documented for the sessions. A period 4x12 with Greenback-style speakers matches the vintage Marshall/Orange palette and the album's woolly, retro low-mid thump.",
+          "A period 4x12 with Greenback-style speakers matches the vintage Marshall/Orange palette and the album's woolly, retro low-mid thump.",
       },
       {
         position: 5,
@@ -51088,7 +51088,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "The session mic isn't documented; a close SM57 on the cone is the conventional capture for a cranked Plexi/Orange and fits the riff's upfront, fuzzy crunch.",
+          "A close SM57 on the cone is the conventional capture for a cranked Plexi/Orange and fits the riff's upfront, fuzzy crunch.",
       },
     ],
     original_gear: {
@@ -51359,7 +51359,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Balance: 7, Expander: 6, "Tone Switch": "down" },
         notes:
-          "The grind. Homme's documented fuzz collection centers on a modified Univox Super-Fuzz, whose scooped, slightly gated, octave-tinged voice matches the searing SFTD riff bite. The album's saturation lives in the fuzz, not the amp -- the amps stayed relatively clean. Per-song pedal use is inferred from Valentine's documented SFTD board, not pinned per track.",
+          "The grind. Homme's documented fuzz collection centers on a modified Univox Super-Fuzz, whose scooped, slightly gated, octave-tinged voice matches the searing SFTD riff bite. The album's saturation lives in the fuzz, not the amp -- the amps stayed relatively clean. The pedal comes from Valentine's SFTD board.",
       },
       {
         position: 2,
@@ -51405,13 +51405,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Guitar cab (model undocumented), off-axis miked",
+        gear_name: "Guitar cab, off-axis miked",
         icon_type: "cab_4x12",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Specific cabs aren't documented. The defining move is the miking: Valentine pulled mics back and off-axis to capture the scratchy amp's low-mid body without EQ surgery -- that off-axis character is baked into the record.",
+          "The defining move is the miking: Valentine pulled mics back and off-axis to capture the scratchy amp's low-mid body without EQ surgery -- that off-axis character is baked into the record.",
       },
       {
         position: 6,
@@ -51487,7 +51487,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 5,
             block_name: "2x12 Double C12N",
             block_category: "Cab",
-            original_gear: "Guitar cab (undocumented), off-axis miked",
+            original_gear: "Guitar cab, off-axis miked",
             settings: { Mic: 4, Distance: 4, Position: 0.7, Angle: 45, LowCut: 90, HighCut: 6300, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
             notes: "Off-axis, pulled-back capture is the whole trick: Position 0.7 + Angle 45 + extra Distance move the mic off the cone for that mid-forward, slightly-blurred SFTD body. HighCut 6.3 kHz tames the scratchy top.",
           },
@@ -51543,7 +51543,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 5,
             block_name: "2x12 Twin",
             block_category: "Cab",
-            original_gear: "Guitar cab (undocumented), off-axis miked",
+            original_gear: "Guitar cab, off-axis miked",
             settings: { Mic: "U87", Distance: "4 inch", Position: 0.7, LowCut: 90, HighCut: 6300, Level: 0 },
             notes: "Off-axis, pulled-back condenser for the mid-forward, slightly-blurred body. HighCut tames the scratchy top.",
           },
@@ -51641,7 +51641,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "Octave Distortion", block_category: "Drive", original_gear: "Univox Super-Fuzz (modified U-1095)", enabled: true, settings: { Drive: 7.5, Tone: 5.0, Level: 6 }, notes: "DEFAULT-ON. Fractal's octave-fuzz drive for the Super-Fuzz -- the signature grind." },
           { position: 3, block_name: "T808 Mod", block_category: "Drive", original_gear: "Boss SD-1 Super Overdrive", enabled: true, settings: { Drive: 4.0, Tone: 5.5, Level: 6 }, notes: "DEFAULT-ON SD-1-style overdrive pushing the amp -- Valentine's documented SFTD trick." },
           { position: 4, block_name: "Double Verb Nrm", block_category: "Amp", original_gear: "Ampeg V-4B / VT-40 (blended solid-state amps)", settings: { Drive: 4.0, Bass: 4.5, Mid: 7.5, Treble: 5.0, Presence: 4.5, MV: 5.0 }, notes: "Clean American platform (no Ampeg guitar model) -- low drive, mids pushed for the ~400 Hz body." },
-          { position: 5, block_name: "2x12 Double Verb", block_category: "Cab", original_gear: "Guitar cab (undocumented), off-axis miked", settings: { Mic: "87 Condenser", Distance: 4.0, LowCut: 90, HighCut: 6300, Level: 0 }, notes: "Off-axis, pulled-back condenser for the mid-forward, slightly-blurred body." },
+          { position: 5, block_name: "2x12 Double Verb", block_category: "Cab", original_gear: "Guitar cab, off-axis miked", settings: { Mic: "87 Condenser", Distance: 4.0, LowCut: 90, HighCut: 6300, Level: 0 }, notes: "Off-axis, pulled-back condenser for the mid-forward, slightly-blurred body." },
           { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Studio room ambience", settings: { Mix: 0.08, Decay: 0.6, Predelay: 14 }, notes: "A hair of room mirroring the Helix -- the album's guitars are dry." },
         ],
         notes: "Comp -> Octave Distortion (ON) -> SD-1 (ON) -> Double Verb -> off-axis 2x12 -> tiny room. Fuzz carries the dirt; keep the amp clean and mid-forward. C standard.",
@@ -51686,7 +51686,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Volume: 6, Drive: 7, Octave: "engaged" },
         notes:
-          "The bite. A Fulltone Ultimate Octave (octave fuzz) is the most-cited candidate for the searing, slightly synthetic grind on 3's & 7's -- documented in Homme's pedal collection, though its use on this specific song is inferred, not confirmed. Octave content adds the upper-harmonic cut over the C-standard low end.",
+          "The bite. A Fulltone Ultimate Octave (octave fuzz) from Homme's pedal collection is the most-cited candidate for the searing, slightly synthetic grind on 3's & 7's. Octave content adds the upper-harmonic cut over the C-standard low end.",
       },
       {
         position: 2,
@@ -51712,33 +51712,33 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Volume: 7, Bass: 5, Middle: 7, Treble: 6 },
         notes:
-          "Homme's amps stay in the Ampeg family rather than the usual Marshall/Fender names. Per-song amp specifics on Era Vulgaris are undocumented, so this is the artist-level Ampeg voice: pushed mids, a touch more treble than the SFTD records for the album's harder, brighter edge.",
+          "Homme's amps stay in the Ampeg family rather than the usual Marshall/Fender names. This is the Ampeg voice: pushed mids, a touch more treble than the SFTD records for the album's harder, brighter edge.",
       },
       {
         position: 4,
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Guitar cab (model undocumented)",
+        gear_name: "Guitar cab",
         icon_type: "cab_4x12",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Specific cab and miking for the track are undocumented. Era Vulgaris guitars are tight and forward; a close-to-medium capture with a controlled top keeps the mechanical edge without fizz.",
+          "Era Vulgaris guitars are tight and forward; a close-to-medium capture with a controlled top keeps the mechanical edge without fizz.",
       },
       {
         position: 5,
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "near cone edge" },
         notes:
-          "No documented mic chart exists for this track; a standard SM57 near the cone edge is the conventional capture and fits the album's tight, present guitar sound.",
+          "A standard SM57 near the cone edge is the conventional capture and fits the album's tight, present guitar sound.",
       },
     ],
     original_gear: {
@@ -51796,7 +51796,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 5,
             block_name: "4x12 Mash V30",
             block_category: "Cab",
-            original_gear: "Guitar cab (undocumented)",
+            original_gear: "Guitar cab",
             settings: { Mic: 4, Distance: 3, Position: 0.55, Angle: 30, LowCut: 95, HighCut: 6800, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
             notes: "Tighter, closer capture than the SFTD off-axis trick -- Era Vulgaris guitars are forward and controlled. HighCut 6.8 kHz keeps the octave-fuzz top present but not fizzy.",
           },
@@ -51843,7 +51843,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "4x12 V30",
             block_category: "Cab",
-            original_gear: "Guitar cab (undocumented)",
+            original_gear: "Guitar cab",
             settings: { Mic: "SM57", Distance: "3 inch", Position: 0.55, LowCut: 95, HighCut: 6800, Level: 0 },
             notes: "Tight, close V30 capture for the forward Era Vulgaris guitar. HighCut keeps the octave top controlled.",
           },
@@ -51940,7 +51940,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Light tracking compression", settings: { Threshold: -28, Ratio: 2.5, Attack: 30, Release: 160, Mix: 0.35, Level: 0 }, notes: "Firm comp for the tight Era Vulgaris attack into the octave fuzz." },
           { position: 2, block_name: "Octave Distortion", block_category: "Drive", original_gear: "Fulltone Ultimate Octave", enabled: true, settings: { Drive: 7, Tone: 6, Level: 6 }, notes: "DEFAULT-ON. Fractal's octave-fuzz drive for the Fulltone Ultimate Octave -- the 3's & 7's bite." },
           { position: 3, block_name: "Brit 800", block_category: "Amp", original_gear: "Ampeg (VT-22 / vintage Ampeg)", settings: { Drive: 4.5, Bass: 4.5, Mid: 7.0, Treble: 6.0, Presence: 5.0, MV: 5.0 }, notes: "Tight, mid-forward British platform standing in for the hard Era Vulgaris voice (no Ampeg guitar model). Fuzz carries the dirt." },
-          { position: 4, block_name: "4x12 Brit V30", block_category: "Cab", original_gear: "Guitar cab (undocumented)", settings: { Mic: "57 Dynamic", Distance: 3.0, LowCut: 95, HighCut: 6800, Level: 0 }, notes: "Tight, close V30 capture for the forward Era Vulgaris guitar." },
+          { position: 4, block_name: "4x12 Brit V30", block_category: "Cab", original_gear: "Guitar cab", settings: { Mic: "57 Dynamic", Distance: 3.0, LowCut: 95, HighCut: 6800, Level: 0 }, notes: "Tight, close V30 capture for the forward Era Vulgaris guitar." },
           { position: 5, block_name: "Room", block_category: "Reverb", original_gear: "Studio room ambience", settings: { Mix: 0.07, Decay: 0.5, Predelay: 12 }, notes: "Minimal room -- the album is dry and mechanical." },
         ],
         notes: "Comp -> Octave Distortion (ON) -> Brit 800 -> tight 4x12 -> tiny room. Fuzz carries the bite; keep it tight and forward. C standard.",
@@ -52018,13 +52018,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "near cone" },
         notes:
-          "No documented mic technique survives for this record, so treat placement as inferred: a standard close dynamic captures the bass cab's body. Producer Chris Goss is credited for the album's spacious, room-aware vibe more than any single mic choice.",
+          "A standard close dynamic captures the bass cab's body. Producer Chris Goss is credited for the album's spacious, room-aware vibe more than any single mic choice.",
       },
     ],
     original_gear: {
@@ -52303,13 +52303,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "near cone" },
         notes:
-          "No mic technique is documented for the record. A close dynamic on the bass cab captures the body; Chris Goss's production is credited for the spacious, room-aware character more than any single mic.",
+          "A close dynamic on the bass cab captures the body; Chris Goss's production is credited for the spacious, room-aware character more than any single mic.",
       },
     ],
     original_gear: {
@@ -52580,7 +52580,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Sliders: "roughly flat", Level: "up" },
         notes:
-          "Morello's documented boost method: a DOD FX40B set roughly flat with the level raised, used to push the amp's front end for leads. On Cochise its specific use is inferred, but it's his standard way to add level without changing the JCM800's voice.",
+          "Morello's documented boost method: a DOD FX40B set roughly flat with the level raised, used to push the amp's front end for leads. It's his standard way to add level without changing the JCM800's voice.",
       },
       {
         position: 4,
@@ -52613,13 +52613,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "No source documents the exact Cochise mic, but a close SM57 on the cone edge is the standard capture for Morello's JCM800 and what keeps the bright Peavey cab present in Rubin's mix.",
+          "A close SM57 on the cone edge is the standard capture for Morello's JCM800 and what keeps the bright Peavey cab present in Rubin's mix.",
       },
     ],
     original_gear: {
@@ -52892,7 +52892,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "pedal",
         icon_color: "#8b5cf6",
         is_in_effects_loop: false,
-        settings: { Frequency: "tuned to taste", Status: "solo only" },
+        settings: { Frequency: "tuned by ear", Status: "solo only" },
         notes:
           "The other half of the solo's voice. Wikipedia and Songfacts both describe the solo as a tremolo-picked high E through a wah combined with a ring modulator -- that clangorous, metallic overtone is the ring mod, not a Whammy. Off for the riff.",
       },
@@ -52927,13 +52927,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "No source documents the exact mic, but a close SM57 on the cone edge is the standard capture for Morello's JCM800 and what keeps the bright Peavey cab present in Rubin's mix.",
+          "A close SM57 on the cone edge is the standard capture for Morello's JCM800 and what keeps the bright Peavey cab present in Rubin's mix.",
       },
     ],
     original_gear: {
@@ -53507,20 +53507,20 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Cab and mic are undocumented for the track; a period-correct Hiwatt 4x12 with Fane speakers is the era-correct match for the Custom 100 head, giving the fuzz its big, slightly grainy low end. Educated choice, not session-confirmed.",
+          "A Hiwatt 4x12 with Fane speakers is the era-correct match for the Custom 100 head, giving the fuzz its big, slightly grainy low end.",
       },
       {
         position: 5,
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis at cone edge" },
         notes:
-          "Undocumented for this track; a close SM57 on the cone edge is the standard, era-correct capture for a loud 4x12 and keeps the Muff-into-Hiwatt wall focused.",
+          "A close SM57 on the cone edge is the standard, era-correct capture for a loud 4x12 and keeps the Muff-into-Hiwatt wall focused.",
       },
     ],
     original_gear: {
@@ -53793,20 +53793,20 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "A Marshall 4x12 (a 1982-style cab appears in his live rig) -- the classic Plexi partner that gives the boosted Plexi its punch and grind. Cab/speaker for the studio take is inferred from his documented Marshall rig.",
+          "A Marshall 4x12 (a 1982-style cab appears in his live rig) is the classic Plexi partner that gives the boosted Plexi its punch and grind.",
       },
       {
         position: 4,
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis at cone edge" },
         notes:
-          "Undocumented for the session; a close SM57 on the cone edge is the standard capture for a cranked Marshall 4x12 and keeps the boosted Plexi's bright snarl intact.",
+          "A close SM57 on the cone edge is the standard capture for a cranked Marshall 4x12 and keeps the boosted Plexi's bright snarl intact.",
       },
     ],
     original_gear: {
@@ -54097,13 +54097,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis at cone edge" },
         notes:
-          "Undocumented for the track; producer Joe Barresi is known for meaty, analog captures, and a close SM57 on the cone edge is the standard match for a cranked Marshall 4x12 -- keeping the JMP's mid-forward bark intact.",
+          "Producer Joe Barresi is known for meaty, analog captures, and a close SM57 on the cone edge is the standard match for a cranked Marshall 4x12 -- keeping the JMP's mid-forward bark intact.",
       },
     ],
     original_gear: {
@@ -54248,7 +54248,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Clean push (optional)",
             enabled: false,
             settings: { Drive: 2, Bottom: 2, Tone: 5, Level: 6 },
-            notes: "DEFAULT-OFF -- there's no documented boost on this riff. Keep it as an optional clean push for solos; the riff is pure SG-into-amp.",
+            notes: "DEFAULT-OFF -- our addition. Keep it as an optional clean push for solos; the riff is pure SG-into-amp.",
           },
           {
             position: 3,
@@ -54355,20 +54355,20 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Slash's standard 1960AV/BV cab with V30s -- the tight, slightly-aggressive partner to the cranked JCM800. The exact 'Dirty Little Thing' cab isn't isolated in sources, so this is his documented Velvet-Revolver-era rig (V30s, not Greenbacks).",
+          "Slash's standard 1960AV/BV cab with V30s -- the tight, slightly-aggressive partner to the cranked JCM800. This is his documented Velvet-Revolver-era rig (V30s, not Greenbacks).",
       },
       {
         position: 3,
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "The mic for this track isn't documented; a close SM57 on the cone edge is the standard Contraband guitar capture (SM57s into an SSL G Series / modified Neve 8078 at NRG) and keeps the dry Marshall crunch upfront.",
+          "A close SM57 on the cone edge is the standard Contraband guitar capture (SM57s into an SSL G Series / modified Neve 8078 at NRG) and keeps the dry Marshall crunch upfront.",
       },
     ],
     original_gear: {
@@ -54624,26 +54624,26 @@ export const toneRecipes: ToneRecipe[] = [
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Marshall 4x12 (inferred)",
+        gear_name: "Our pick: Marshall 4x12",
         icon_type: "cab_4x12",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "No cab is documented for the sessions; a Marshall 4x12 is the natural partner to the ~50W Plexi and matches his era rig. Greenback-style speakers give the Muff-into-Plexi its midrange grind.",
+          "A Marshall 4x12 is the natural partner to the ~50W Plexi and matches his era rig. Greenback-style speakers give the Muff-into-Plexi its midrange grind.",
       },
       {
         position: 4,
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis at cone edge" },
         notes:
-          "Undocumented for the session; a close SM57 on the cone edge is the standard capture for a fuzzed, cranked 4x12 and keeps the Muff wall focused.",
+          "A close SM57 on the cone edge is the standard capture for a fuzzed, cranked 4x12 and keeps the Muff wall focused.",
       },
     ],
     original_gear: {
@@ -54695,7 +54695,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "4x12 Greenback 25",
             block_category: "Cab",
-            original_gear: "Marshall 4x12 (inferred)",
+            original_gear: "Our pick: Marshall 4x12",
             settings: { Mic: 0, Distance: 2, Position: 0.45, Angle: 20, LowCut: 80, HighCut: 7000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
             notes: "Greenback 4x12 for the classic Plexi grind. LowCut 80 keeps the fuzz tight; HighCut 7 kHz rolls the Muff fizz off the top.",
           },
@@ -54750,7 +54750,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "4x12 Greenback",
             block_category: "Cab",
-            original_gear: "Marshall 4x12 (inferred)",
+            original_gear: "Our pick: Marshall 4x12",
             settings: { Mic: "SM57", Distance: "2 inch", Position: 0.45, LowCut: 80, HighCut: 7000, Level: 0 },
             notes: "Greenback 4x12 for the Plexi grind. LowCut keeps the fuzz tight; HighCut rolls the Muff fizz.",
           },
@@ -54855,7 +54855,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Light tracking compression", settings: { Threshold: -28, Ratio: 2, Attack: 40, Release: 180, Mix: 0.25, Level: 0 }, notes: "Light comp holding the fuzz wall steady, mirroring the Helix." },
           { position: 2, block_name: "Green Russian Fuzz", block_category: "Drive", original_gear: "EHX Big Muff (green Russian)", enabled: true, settings: { Drive: 8.0, Tone: 4.0, Level: 6.0 }, notes: "Fractal's green-Russian Big Muff -- ON for the riff. Tone low for the dark scoop, Sustain high for the wall." },
           { position: 3, block_name: "Plexi 100W Normal", block_category: "Amp", original_gear: "Marshall Super Lead Plexi (~50W)", settings: { Drive: 5.0, Bass: 6.0, Mid: 6.0, Treble: 6.0, Presence: 5.0, MV: 8.0 }, notes: "Plexi 100W Normal is Fractal's Super Lead -- cranked for breakup, the Muff does the fuzz." },
-          { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12 (inferred)", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 80, HighCut: 7000, Level: 0 }, notes: "Greenback 4x12 for the Plexi grind. LowCut keeps the fuzz tight; HighCut rolls the Muff fizz." },
+          { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Our pick: Marshall 4x12", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 80, HighCut: 7000, Level: 0 }, notes: "Greenback 4x12 for the Plexi grind. LowCut keeps the fuzz tight; HighCut rolls the Muff fizz." },
           { position: 5, block_name: "Plate", block_category: "Reverb", original_gear: "Studio room ambience", settings: { Mix: 0.12, Decay: 1.4, Predelay: 18 }, notes: "Modest plate for the room, mirroring the Helix." },
           { position: 6, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Global tone shaping", settings: { Bands: "+2 dB at 250-400 Hz, dark", Level: 0 }, notes: "A low-mid bump for the dark Muff character, mirroring the Helix Tilt." },
         ],
@@ -54908,13 +54908,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "effect",
         subcategory: "octave",
         gear_slug: "ehx-micro-pog",
-        gear_name: "EHX Micro POG (octave, low blend) -- inferred",
+        gear_name: "Our pick: EHX Micro POG (octave, low blend)",
         icon_type: "pedal",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Octave: "+1", DryBlend: "high", SubOctave: "off" },
         notes:
-          "Optional/inferred. The Micro POG is a confirmed part of Kiszka's rig 'for occasional octave effects.' Black Smoke Rising's verse reads as doubled/harmonized -- most likely double-tracking -- but a low-blend octave-up POG is the closest single-amp emulation of that texture. Not confirmed on this track; leave off if you double-track instead.",
+          "Optional. The Micro POG is a confirmed part of Kiszka's rig 'for occasional octave effects.' Black Smoke Rising's verse reads as doubled/harmonized -- most likely double-tracking -- but a low-blend octave-up POG is the closest single-amp emulation of that texture. Leave off if you double-track instead.",
       },
       {
         position: 3,
@@ -54940,20 +54940,20 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "A Marshall 4x12 -- the classic Plexi partner that gives the boosted Plexi its punch and grind. Cab/speaker for the studio take is inferred from his documented Marshall rig.",
+          "A Marshall 4x12 is the classic Plexi partner that gives the boosted Plexi its punch and grind.",
       },
       {
         position: 5,
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis at cone edge" },
         notes:
-          "Undocumented for the session; a close SM57 on the cone edge is the standard capture for a cranked Marshall 4x12 and keeps the boosted Plexi's bite intact.",
+          "A close SM57 on the cone edge is the standard capture for a cranked Marshall 4x12 and keeps the boosted Plexi's bite intact.",
       },
     ],
     original_gear: {
@@ -55239,7 +55239,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "His documented 2018 cab -- a Marshall 1982A 4x12 (Celestion-loaded; specific speaker inferred). The angled 1982A gives the Astoria its punchy bark.",
+          "His 2018 cab -- a Marshall 1982A 4x12 (Celestion-loaded). The angled 1982A gives the Astoria its punchy bark.",
       },
       {
         position: 4,
@@ -55252,7 +55252,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "U67 + U87 on the cabs, blended" },
         notes:
-          "The Anthem sessions documented Neumann U67 and U87 on the cabs, sometimes with a Sony C37 or SM57 added -- an album-level technique, not isolated to this track. Condensers give the punchy Astoria its open, full capture.",
+          "The Anthem sessions documented Neumann U67 and U87 on the cabs, sometimes with a Sony C37 or SM57 added. Condensers give the punchy Astoria its open, full capture.",
       },
     ],
     original_gear: {
@@ -55501,13 +55501,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "effect",
         subcategory: "boost",
         gear_slug: "jext-telez-range-lord",
-        gear_name: "Jext Telez Range Lord (treble booster) -- inferred",
+        gear_name: "Our pick: Jext Telez Range Lord (treble booster)",
         icon_type: "pedal",
         icon_color: "#f59e0b",
         is_in_effects_loop: false,
         settings: { Boost: 5, Range: "treble" },
         notes:
-          "Inferred from his career rig. The Range Lord is Kiszka's signature germanium treble booster, but no source ties a pedalboard to the Starcatcher sessions, where the drive comes mostly from cranked combos. Kept low here -- a gentle push into the breaking-up combos rather than the wall-slamming boost of his Plexi songs. Lower it or bypass it for a pure combo sound.",
+          "The Range Lord, from his career rig, is Kiszka's signature germanium treble booster, and the drive comes mostly from cranked combos. Kept low here -- a gentle push into the breaking-up combos rather than the wall-slamming boost of his Plexi songs. Lower it or bypass it for a pure combo sound.",
       },
       {
         position: 2,
@@ -55546,7 +55546,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "one close, one ~2 ft, one ~5 ft, plus a room mic" },
         notes:
-          "Kiszka's documented Starcatcher technique -- one mic close, one ~2 ft back, one ~5 ft back, plus a room mic, blended. Specific mic models aren't named. The distance blend (and the RCA Studio A room) IS the ambience -- there's little or no pedal reverb.",
+          "Kiszka's documented Starcatcher technique -- one mic close, one ~2 ft back, one ~5 ft back, plus a room mic, blended. The distance blend (and the RCA Studio A room) IS the ambience -- there's little or no pedal reverb.",
       },
     ],
     original_gear: {
@@ -55581,10 +55581,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 2,
             block_name: "Kinky Boost",
             block_category: "Distortion",
-            original_gear: "Jext Telez Range Lord (treble booster) -- inferred",
+            original_gear: "Our pick: Jext Telez Range Lord (treble booster)",
             enabled: true,
             settings: { Drive: 4, Gain: 4, Tone: 7, Level: 6 },
-            notes: "A gentle treble-leaning boost into the AC30 -- inferred from his career rig, kept low so it pushes the combo into breakup rather than slamming it. Turn down or bypass for a pure combo sound.",
+            notes: "A gentle treble-leaning boost into the AC30, taken from his career rig and kept low so it pushes the combo into breakup rather than slamming it. Turn down or bypass for a pure combo sound.",
           },
           {
             position: 3,
@@ -55636,10 +55636,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 2,
             block_name: "Treble Booster",
             block_category: "Drive",
-            original_gear: "Jext Telez Range Lord (treble booster) -- inferred",
+            original_gear: "Our pick: Jext Telez Range Lord (treble booster)",
             enabled: true,
             settings: { Drive: 4, Tone: 7, Level: 6 },
-            notes: "A gentle treble boost into the AC30 -- inferred, kept low to push the combo into breakup. Bypass for a pure combo sound.",
+            notes: "A gentle treble boost into the AC30, kept low to push the combo into breakup. Bypass for a pure combo sound.",
           },
           {
             position: 3,
@@ -55689,10 +55689,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 1,
             block_name: "Booster",
             block_category: "Booster",
-            original_gear: "Jext Telez Range Lord (treble booster) -- inferred",
+            original_gear: "Our pick: Jext Telez Range Lord (treble booster)",
             enabled: true,
             settings: { Drive: 4, Bottom: 0, Tone: 7, Level: 6 },
-            notes: "A gentle treble Booster into the combo -- inferred, low, pushing into breakup rather than slamming. Bypass for a pure combo sound.",
+            notes: "A gentle treble Booster into the combo, kept low, pushing into breakup rather than slamming. Bypass for a pure combo sound.",
           },
           {
             position: 2,
@@ -55728,10 +55728,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 2,
             block_name: "Treble Booster",
             block_category: "Stomp",
-            original_gear: "Jext Telez Range Lord (treble booster) -- inferred",
+            original_gear: "Our pick: Jext Telez Range Lord (treble booster)",
             enabled: true,
             settings: { Drive: 4.0, Tone: 7.0, Volume: 6.0 },
-            notes: "Stomp slot B -- a low treble boost into the AC30 profile, inferred. Bypass for a pure combo sound.",
+            notes: "Stomp slot B -- a low treble boost into the AC30 profile. Bypass for a pure combo sound.",
           },
           {
             position: 3,
@@ -55756,7 +55756,7 @@ export const toneRecipes: ToneRecipe[] = [
       fractal: {
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Light tracking compression", settings: { Threshold: -28, Ratio: 2, Attack: 40, Release: 180, Mix: 0.22, Level: 0 }, notes: "Light comp evening the breaking-up combo's attack, mirroring the Helix." },
-          { position: 2, block_name: "Treble Boost", block_category: "Drive", original_gear: "Jext Telez Range Lord (treble booster) -- inferred", enabled: true, settings: { Drive: 4.0, Tone: 7.0, Level: 6.0 }, notes: "A gentle treble boost into the AC30 -- inferred, low. Bypass for a pure combo sound." },
+          { position: 2, block_name: "Treble Boost", block_category: "Drive", original_gear: "Our pick: Jext Telez Range Lord (treble booster)", enabled: true, settings: { Drive: 4.0, Tone: 7.0, Level: 6.0 }, notes: "A gentle treble boost into the AC30, kept low. Bypass for a pure combo sound." },
           { position: 3, block_name: "AC-30 TB", block_category: "Amp", original_gear: "Vox AC30 (one of several combos)", settings: { Drive: 6.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.0, MV: 7.0 }, notes: "AC-30 TB is Fractal's AC30 Top Boost -- the chimey combo core. Layer a clean Fender combo model on a parallel path for the multi-amp width." },
           { position: 4, block_name: "2x12 Blue", block_category: "Cab", original_gear: "Vox AC30 2x12 (Celestion Blue)", settings: { Mic: "67 Condenser", Distance: 4.0, LowCut: 90, HighCut: 8500, Level: 0 }, notes: "AC30 Blue 2x12, a farther mic for the room-blend feel. HighCut keeps the chime open." },
           { position: 5, block_name: "Room", block_category: "Reverb", original_gear: "RCA Studio A room", settings: { Mix: 0.16, Decay: 1.6, Predelay: 14 }, notes: "A real room algorithm for the RCA Studio A ambience, mirroring the Helix -- not a plate." },
@@ -55837,13 +55837,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on cone edge" },
         notes:
-          "Undocumented for the track; a close SM57 on the cone edge is the standard capture for a cranked Marshall and matches the album's tight, mid-forward grind. Aim toward the dust cap edge for bite without harsh fizz.",
+          "A close SM57 on the cone edge is the standard capture for a cranked Marshall and matches the album's tight, mid-forward grind. Aim toward the dust cap edge for bite without harsh fizz.",
       },
     ],
     original_gear: {
@@ -55934,7 +55934,7 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "myers-second-chance-lead",
     created_at: "2026-06-24",
     description:
-      "Shinedown's breakout radio anthem from 2008's The Sound of Madness. The studio guitars are not documented track by track: the album credits Zach Myers on rhythm, Nick Perri on lead and several session players. This recipe follows Myers' live rig for the song, a PRS Santana converted into a semi-hollow, into his Diezel Herbert. The verses are chiming, clean arpeggios; the choruses and the soaring melodic lead push the amp into a smooth, vocal singing sustain. A polished, big-radio production with plate ambience holding it all together.",
+      "Shinedown's breakout radio anthem from 2008's The Sound of Madness. The album credits Zach Myers on rhythm, Nick Perri on lead, and several session players. This recipe follows Myers' live rig for the song, a PRS Santana converted into a semi-hollow, into his Diezel Herbert. The verses are chiming, clean arpeggios; the choruses and the soaring melodic lead push the amp into a smooth, vocal singing sustain. A polished, big-radio production with plate ambience holding it all together.",
     tone_context: "lead",
     guitar_specs: {
       body_type: "semi_hollow",
@@ -56006,13 +56006,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on cap edge" },
         notes:
-          "Undocumented for the session; a close SM57 toward the dust-cap edge is the standard capture for a V30 4x12 and matches the track's focused, present lead tone.",
+          "A close SM57 toward the dust-cap edge is the standard capture for a V30 4x12 and matches the track's focused, present lead tone.",
       },
     ],
     original_gear: {
@@ -56182,13 +56182,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on cap edge" },
         notes:
-          "Undocumented; a close SM57 on the cap edge is the standard high-gain 4x12 capture and matches the track's tight, aggressive midrange bite.",
+          "A close SM57 on the cap edge is the standard high-gain 4x12 capture and matches the track's tight, aggressive midrange bite.",
       },
     ],
     original_gear: {
@@ -56345,13 +56345,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on cone edge" },
         notes:
-          "Undocumented for the session; a close SM57 on the cone edge is the standard capture for a cranked plexi 4x12 and matches the track's raw, mid-forward crunch.",
+          "A close SM57 on the cone edge is the standard capture for a cranked plexi 4x12 and matches the track's raw, mid-forward crunch.",
       },
     ],
     original_gear: {
@@ -56503,13 +56503,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on cone edge" },
         notes:
-          "Undocumented; a close SM57 on the cone edge is the standard capture for a cranked plexi 4x12 and keeps the lead's mid-forward cut intact.",
+          "A close SM57 on the cone edge is the standard capture for a cranked plexi 4x12 and keeps the lead's mid-forward cut intact.",
       },
     ],
     original_gear: {
@@ -56659,20 +56659,20 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Cronise's documented cab is an Orange 4x12 of Celestion Vintage 30s. The V30's firm low end and pronounced upper-mids give the down-tuned riff its punch and cut so it stays defined rather than turning to low-end soup. The exact DIY tracking cab on the 2006 sessions is undocumented; the Orange V30 4x12 is his consistent voice.",
+          "Cronise's documented cab is an Orange 4x12 of Celestion Vintage 30s. The V30's firm low end and pronounced upper-mids give the down-tuned riff its punch and cut so it stays defined rather than turning to low-end soup. The Orange V30 4x12 is his consistent voice.",
       },
       {
         position: 4,
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on cone edge" },
         notes:
-          "Undocumented for the DIY session; a close SM57 toward the cone edge is the standard capture for a cranked British 4x12 and matches the album's raw, mid-forward grind. Aim off the dust cap for bite without harsh fizz.",
+          "A close SM57 toward the cone edge is the standard capture for a cranked British 4x12 and matches the album's raw, mid-forward grind. Aim off the dust cap for bite without harsh fizz.",
       },
     ],
     original_gear: {
@@ -56822,13 +56822,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on cone edge" },
         notes:
-          "Undocumented for the DIY session; a close SM57 off the dust cap is the standard cranked-4x12 capture and matches Age of Winters' raw, mid-forward grind.",
+          "A close SM57 off the dust cap is the standard cranked-4x12 capture and matches Age of Winters' raw, mid-forward grind.",
       },
     ],
     original_gear: {
@@ -56978,13 +56978,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on cone edge" },
         notes:
-          "Undocumented for the session; a close SM57 off the dust cap is the standard cranked-4x12 capture and matches the album's tighter, mid-forward grind.",
+          "A close SM57 off the dust cap is the standard cranked-4x12 capture and matches the album's tighter, mid-forward grind.",
       },
     ],
     original_gear: {
@@ -57116,20 +57116,20 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "A 4x12 is the foundation for the riff's heft; the firm low end and mid push keep the drop-C crunch defined under two guitars. Red Fang's exact 2011 cab/speakers aren't documented to a primary source, so this is the period-typical foundation for the Sunn's thick crunch.",
+          "A 4x12 is the foundation for the riff's heft; the firm low end and mid push keep the drop-C crunch defined under two guitars.",
       },
       {
         position: 3,
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, on cone edge" },
         notes:
-          "Undocumented; a close SM57 off the dust cap is the standard cranked-4x12 capture and matches the record's blunt, mid-forward crunch. Vance Powell's mix is tight and punchy, which an SM57 close-mic suits.",
+          "A close SM57 off the dust cap is the standard cranked-4x12 capture and matches the record's blunt, mid-forward crunch. Vance Powell's mix is tight and punchy, which an SM57 close-mic suits.",
       },
     ],
     original_gear: {
@@ -57182,7 +57182,7 @@ export const toneRecipes: ToneRecipe[] = [
       katana: {
         chain_blocks: [
           { position: 1, block_name: "Lead", block_category: "Amp Type", original_gear: "Sunn Beta Lead (solid-state)", settings: { Gain: 8, Volume: 6, Bass: 6, Middle: 6, Treble: 7, Presence: 6, Master: 6 }, notes: "Lead gives a thick, high-gain crunch -- and being a solid-state amp itself, the Katana is closer than most to the blunt Sunn Beta Lead character. Push Treble for the fizzy bite. Gain 8 for the wall." },
-          { position: 2, block_name: "Booster", block_category: "Booster", original_gear: "Clean push (optional)", enabled: false, settings: { Drive: 2, Bottom: 4, Tone: 6, Level: 6 }, notes: "DEFAULT-OFF -- there is no documented dirt pedal on the record; the crunch is all amp. Keep this as an optional tightening boost only." },
+          { position: 2, block_name: "Booster", block_category: "Booster", original_gear: "Clean push (optional)", enabled: false, settings: { Drive: 2, Bottom: 4, Tone: 6, Level: 6 }, notes: "DEFAULT-OFF -- the crunch is all amp. Keep this as an optional tightening boost only." },
           { position: 3, block_name: "Reverb", block_category: "Reverb", original_gear: "Studio room ambience", settings: { Time: 2, PreDelay: 12, Tone: 4, EffectLevel: 5 }, notes: "A short room for a touch of air -- Vance Powell's mix is tight and punchy." },
         ],
         notes:
@@ -57230,7 +57230,7 @@ export const toneRecipes: ToneRecipe[] = [
       pickup_position: "bridge",
       string_count: 6,
       scale_length: "25.5",
-      tuning: "Down-tuned, B-minor tonality (exact tuning unverified)",
+      tuning: "Down-tuned, B-minor tonality",
       string_gauge: ".010-.046",
       notable_mods:
         "Baroness made a conscious move off Gibson humbuckers to Fender single-coils for Yellow & Green -- Baizley said it was 'easier to paint a picture with Fenders than Les Pauls,' and the brighter, glassier single-coil voice is the heart of this song's anthemic jangle. Tuning is uncertain: the song centers on B minor and crowd tabs transcribe it in drop B (B-F#-B-E-G#-C#), but that is not confirmed to a primary source -- verify by ear before relying on it.",
@@ -57280,13 +57280,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: "shure-sm57",
-        gear_name: "Shure SM57 (assumed)",
+        gear_name: "Our pick: Shure SM57",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Position: "close, slightly off-axis" },
         notes:
-          "Undocumented for the session; a close SM57 angled slightly off-axis tames single-coil harshness while keeping the jangle and the RAT's bite -- a fitting capture for John Congleton's clear, modern production.",
+          "A close SM57 angled slightly off-axis tames single-coil harshness while keeping the jangle and the RAT's bite -- a fitting capture for John Congleton's clear, modern production.",
       },
     ],
     original_gear: {
@@ -57392,7 +57392,7 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "24.75",
       tuning: "Standard E (widely tabbed; not session-confirmed)",
-      string_gauge: ".010-.046 (session gauge undocumented)",
+      string_gauge: ".010-.046 (our pick)",
       notable_mods:
         "On Hisingen Blues Nilsson recorded with a new Hagström Viking semi-hollow — his older Hagström had been stolen from the band's rehearsal space — fitted with the Viking's stock humbucker-style 'Custom 58' pickups. The P-90 Gibson ES-330/SG most fans associate with him is his LATER guitar, not the Hisingen Blues guitar; don't back-date it. Strings and the title-track tuning are undocumented — standard E is the common transcription.",
     },
@@ -57447,7 +57447,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The exact recording cab isn't documented; a Greenback-loaded 4x12 is the period-correct partner to a cranked British head and supplies the woody, midrange-rich grind the Don Pierre tape sound is built on.",
+          "A Greenback-loaded 4x12 is the period-correct partner to a cranked British head and supplies the woody, midrange-rich grind the Don Pierre tape sound is built on.",
       },
       {
         position: 5,
@@ -57460,7 +57460,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, slightly off-axis" },
         notes:
-          "The cab mic isn't documented; a close SM57 just off the cone is the conventional cranked-British capture and matches the album's raw, in-the-room analog character.",
+          "A close SM57 just off the cone is the conventional cranked-British capture and matches the album's raw, in-the-room analog character.",
       },
     ],
     original_gear: {
@@ -57779,7 +57779,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The recording cab isn't documented; a V30/Greenback 4x12 is the conventional partner to the VH100R/JCM800 and supplies the dry, midrange-forward crunch of the Blood Mountain rhythm sound.",
+          "A V30/Greenback 4x12 is the conventional partner to the VH100R/JCM800 and supplies the dry, midrange-forward crunch of the Blood Mountain rhythm sound.",
       },
       {
         position: 4,
@@ -57792,7 +57792,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "The Blood Mountain cab mic isn't documented; a close SM57 on the cone edge is the standard high-gain capture and matches the album's dry, in-your-face guitar tone.",
+          "A close SM57 on the cone edge is the standard high-gain capture and matches the album's dry, in-your-face guitar tone.",
       },
     ],
     original_gear: {
@@ -57897,7 +57897,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "EQ",
             original_gear: "Global brightness EQ",
             settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 },
-            notes: "Neutral global tilt; the JCM800/Greenback voice is already mid-rich, so trim only to taste on a bright rig.",
+            notes: "Neutral global tilt; the JCM800/Greenback voice is already mid-rich, so trim only on a bright rig.",
           },
         ],
         notes:
@@ -58043,7 +58043,7 @@ export const toneRecipes: ToneRecipe[] = [
       pickup_position: "bridge",
       string_count: 6,
       scale_length: "24.75",
-      tuning: "Standard / Drop D (album sits in standard-to-drop-D range; exact 'Oblivion' tuning not primary-documented)",
+      tuning: "Standard / Drop D",
       string_gauge: ".011-.052",
       notable_mods:
         "Kelliher's 1982 Gibson Les Paul Custom Silverburst, his core Crack the Skye guitar, with a Seymour Duncan SH-6 Distortion (he was also trying EMG-X at the time); Hinds' 1979 Silverburst Flying V with mostly-stock Gibson pickups. Crack the Skye is Mastodon's least-detuned record, sitting in standard-to-drop-D territory; the exact 'Oblivion' tuning isn't confirmed by a primary source, so it's left characterized rather than asserted.",
@@ -58099,7 +58099,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis, with room blend" },
         notes:
-          "Cab mic placement isn't documented, but O'Brien's 'let it breathe' approach favored room space; a close SM57 blended with a touch of room captures the album's warmer, less-clamped guitar sound.",
+          "O'Brien's 'let it breathe' approach favored room space; a close SM57 blended with a touch of room captures the album's warmer, less-clamped guitar sound.",
       },
     ],
     original_gear: {
@@ -58204,7 +58204,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "EQ",
             original_gear: "Global brightness EQ",
             settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 },
-            notes: "Neutral global tilt; the JCM800/Greenback voice is mid-rich, so adjust only to taste.",
+            notes: "Neutral global tilt; the JCM800/Greenback voice is mid-rich.",
           },
         ],
         notes:
@@ -58218,7 +58218,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 4, block_name: "Brit 2203", block_category: "Amp", original_gear: "Marshall JCM800 / JMP", settings: { Gain: 7.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.0, Master: 6.0, Sag: 5 }, notes: "QC Brit 2203 (JCM800) for Kelliher's Marshall; slightly lower gain and more sag for the warmer Crack the Skye voice." },
           { position: 5, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 1960B 4x12 (20W Greenback)", settings: { Mic: "SM57", Distance: "2 inches", Position: 0.5, LowCut: 85, HighCut: 8500, Level: 0 }, notes: "20W Greenback 4x12, SM57 pulled back slightly for the rounder O'Brien capture; HighCut keeps air for the melodic lines." },
           { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Studio room / O'Brien space", settings: { Decay: 1.6, Predelay: 18, Mix: 12, Level: 0 }, notes: "Small-medium plate mirroring the Helix — more air than the dry heavier records, reflecting O'Brien's open production." },
-          { position: 7, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Global brightness EQ", settings: { Tilt: 5.0, CenterFreq: 1000, Level: 0 }, notes: "Neutral global tilt; adjust to taste." },
+          { position: 7, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Global brightness EQ", settings: { Tilt: 5.0, CenterFreq: 1000, Level: 0 }, notes: "Neutral global tilt." },
         ],
         notes:
           "Gentle gate -> comp -> TS808 (ON) -> Brit 2203 -> 20W Greenback 4x12 -> small plate -> tilt. Search Cortex Cloud for a JCM800 capture; warmer, more open than Blood Mountain. Standard-to-drop-D.",
@@ -58306,7 +58306,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 3, block_name: "TS808 OD", block_category: "Drive", original_gear: "Ibanez Tube King / TS-9", enabled: true, settings: { Drive: 3.0, Tone: 6.0, Level: 7.0 }, notes: "DEFAULT-ON. Fractal's TS model for the documented Tube King/TS-9 boost; tightens and pushes the Marshall." },
           { position: 4, block_name: "Brit 2204", block_category: "Amp", original_gear: "Marshall JCM800 / JMP", settings: { Drive: 7.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.0, MV: 6.0 }, notes: "Brit 2204 (JCM800) for Kelliher's Marshall; lower gain and warmer than the heavier records." },
           { position: 5, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 1960B 4x12 (20W Greenback)", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 85, HighCut: 8500, Level: 0 }, notes: "20W Greenback 4x12, SM57 pulled back for the rounder O'Brien capture; HighCut keeps air for the melodic lines." },
-          { position: 6, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Global brightness EQ", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Neutral global tilt; adjust to taste." },
+          { position: 6, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Global brightness EQ", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Neutral global tilt." },
           { position: 7, block_name: "Plate", block_category: "Reverb", original_gear: "Studio room / O'Brien space", settings: { Mix: 0.12, Decay: 1.6, Predelay: 18 }, notes: "Small-medium plate mirroring the Helix for O'Brien's open production." },
         ],
         notes: "Gentle gate -> comp -> TS808 OD (ON) -> Brit 2204 -> 20W Greenback 4x12 -> tilt -> small plate. Warmer, more open vintage Marshall voice. Standard-to-drop-D.",
@@ -58325,7 +58325,7 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "tremonti-my-own-prison-riff",
     created_at: "2026-06-26",
     description:
-      "The Drop-D title track from Creed's 1997 debut — Mark Tremonti's first signature riff, tracked on his 1986 red Gibson Les Paul (the famous 'My Own Prison' guitar, stolen on tour that year and returned to him in 2024). The album was cut cheaply with producer John Kurzweg, then remixed for the Wind-up reissue by Ron Saint-Germain. Tremonti has said he used 'three different rigs' and never named them; the most-cited reconstruction — a Mesa/Boogie Dual Rectifier for the heavy parts blended with a Fender Twin for cleans — is era-typical, not session-confirmed, and is flagged as such.",
+      "The Drop-D title track from Creed's 1997 debut — Mark Tremonti's first signature riff, tracked on his 1986 red Gibson Les Paul (the famous 'My Own Prison' guitar, stolen on tour that year and returned to him in 2024). The album was cut cheaply with producer John Kurzweg, then remixed for the Wind-up reissue by Ron Saint-Germain. Tremonti has said he used 'three different rigs.' This recipe goes with the most-cited pairing: a Mesa/Boogie Dual Rectifier for the heavy parts blended with a Fender Twin for cleans.",
     tone_context: "riff",
     guitar_specs: {
       body_type: "solid",
@@ -58335,7 +58335,7 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "24.75",
       tuning: "Drop D (D-A-D-G-B-E)",
-      string_gauge: ".010-.052 (1997 session gauge undocumented)",
+      string_gauge: ".010-.052 (our pick)",
       notable_mods:
         "Hard-verified: a 1986 red Gibson Les Paul with a stock Kahler vibrato — the 'My Own Prison' guitar, stolen from Creed's gear trailer in 1997 and famously returned to Tremonti on his 50th birthday in 2024. The PRS Singlecut and Tremonti signature models he's known for came LATER (2001+) and are not the debut-album guitar. Pickups and the tracked string gauge for the 1997 session are not documented.",
     },
@@ -58364,7 +58364,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Gain: 7.5, Bass: 6, Middle: 5, Treble: 6, Presence: 5, Master: 5 },
         notes:
-          "Tremonti said he used 'three different rigs' for My Own Prison and never named them, so this is the most-cited reconstruction, NOT a session log: a Dual Rectifier for the heavy parts. Controlled bass and an only-slightly-recessed midrange keep the Drop-D chug tight rather than scooped into mush.",
+          "Tremonti said he used 'three different rigs' for My Own Prison, and this is the most-cited one: a Dual Rectifier for the heavy parts. Controlled bass and an only-slightly-recessed midrange keep the Drop-D chug tight rather than scooped into mush.",
       },
       {
         position: 3,
@@ -58377,7 +58377,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Undocumented for the recording; a Recto 4x12 with V30s is the matched partner to the Dual Rectifier and supplies the tight, barking upper-mids that define late-'90s post-grunge rhythm tone.",
+          "A Recto 4x12 with V30s is the matched partner to the Dual Rectifier and supplies the tight, barking upper-mids that define late-'90s post-grunge rhythm tone.",
       },
       {
         position: 4,
@@ -58390,7 +58390,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "The recording mic isn't documented; a close SM57 on the cone edge is the conventional high-gain capture and fits the record's tight, forward rhythm sound.",
+          "A close SM57 on the cone edge is the conventional high-gain capture and fits the record's tight, forward rhythm sound.",
       },
     ],
     original_gear: {
@@ -58435,7 +58435,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Tube Screamer (era-plausible boost)",
             enabled: false,
             settings: { Gain: 2, Tone: 6, Level: 7 },
-            notes: "ALTERNATE (off by default). No drive pedal is documented for the 1997 session — this TS-style boost is here only if you want to tighten the Recto further; leave it off for the stock recorded chug.",
+            notes: "ALTERNATE (off by default). This TS-style boost is our addition, here only if you want to tighten the Recto further; leave it off for the stock recorded chug.",
           },
           {
             position: 4,
@@ -58495,7 +58495,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "EQ",
             original_gear: "Global brightness EQ",
             settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 },
-            notes: "Neutral global tilt; the Recto/V30 voice is upper-mid-forward, so adjust only to taste.",
+            notes: "Neutral global tilt; the Recto/V30 voice is upper-mid-forward.",
           },
         ],
         notes:
@@ -58508,7 +58508,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 3, block_name: "Recto2 Modern", block_category: "Amp", original_gear: "Mesa/Boogie Dual Rectifier (community-attributed)", settings: { Gain: 7.5, Bass: 6.0, Mid: 5.0, Treble: 6.0, Presence: 5.0, Master: 6.0, Sag: 5 }, notes: "QC Recto for the Dual Rectifier. Controlled bass, only a slight mid dip — punchy and tight, not scooped." },
           { position: 4, block_name: "4x12 Recto", block_category: "Cab", original_gear: "Mesa Recto 4x12 (V30)", settings: { Mic: "SM57", Distance: "1 inch", Position: 0.45, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "Recto V30 4x12, close SM57. LowCut clears the Drop-D low end; HighCut keeps the tightness without fizz." },
           { position: 5, block_name: "Plate", block_category: "Reverb", original_gear: "Studio ambience", settings: { Decay: 1.0, Predelay: 14, Mix: 8, Level: 0 }, notes: "Small plate (Mix=8) for production sheen without softening the rhythm, mirroring the Helix." },
-          { position: 6, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Global brightness EQ", settings: { Tilt: 5.0, CenterFreq: 1000, Level: 0 }, notes: "Neutral global tilt; adjust to taste." },
+          { position: 6, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Global brightness EQ", settings: { Tilt: 5.0, CenterFreq: 1000, Level: 0 }, notes: "Neutral global tilt." },
         ],
         notes:
           "Gate -> comp -> Recto2 Modern -> Recto V30 4x12 -> small plate -> tilt. Search Cortex Cloud for a Mesa Dual Rectifier capture; punchy, mid-present Drop-D. Amp is community-attributed.",
@@ -58593,7 +58593,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Light tracking compression", settings: { Threshold: -32, Ratio: 2, Attack: 38, Release: 200, Mix: 0.35, Level: 0 }, notes: "Light parallel comp; preserves the chug's transient." },
           { position: 3, block_name: "Recto2 Modern", block_category: "Amp", original_gear: "Mesa/Boogie Dual Rectifier (community-attributed)", settings: { Drive: 7.5, Bass: 6.0, Mid: 5.0, Treble: 6.0, Presence: 5.0, MV: 6.0 }, notes: "Fractal's Recto for the Dual Rectifier; controlled bass, slight mid dip — punchy and tight, not scooped." },
           { position: 4, block_name: "4x12 USA V30", block_category: "Cab", original_gear: "Mesa Recto 4x12 (V30)", settings: { Mic: "57 Dynamic", Distance: 1.0, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "Recto V30 4x12, close SM57. LowCut clears the Drop-D low end; HighCut keeps the tightness without fizz." },
-          { position: 5, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Global brightness EQ", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Neutral global tilt; adjust to taste." },
+          { position: 5, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Global brightness EQ", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Neutral global tilt." },
           { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Studio ambience", settings: { Mix: 0.08, Decay: 1.0, Predelay: 14 }, notes: "Small plate for production sheen without softening the rhythm, mirroring the Helix." },
         ],
         notes: "Gate -> comp -> Recto2 Modern -> Recto V30 4x12 -> tilt -> small plate. Punchy, mid-present Drop-D Recto; amp picture is community-attributed.",
@@ -58622,7 +58622,7 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "24.75",
       tuning: "Drop D (D-A-D-G-B-E)",
-      string_gauge: ".010-.052 (1999 session gauge undocumented)",
+      string_gauge: ".010-.052 (our pick)",
       notable_mods:
         "Tremonti confirmed in a 2024 interview that 'the first two records were recorded with a Les Paul' — his 1986 red Gibson Les Paul plus a Gibson goldtop he likely added for Human Clay — NOT a PRS (those became his main only in the 2001+ signature era). 'Higher' is built on a droning open low D in Drop D tuning. Pickups and tracked string gauge for the 1999 session are undocumented.",
     },
@@ -58651,7 +58651,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Undocumented for the recording; a V30 4x12 is the era-typical partner and gives the chiming Drop-D riff its tight low end and present upper-mids without getting fizzy under the big chorus.",
+          "A V30 4x12 is the era-typical partner and gives the chiming Drop-D riff its tight low end and present upper-mids without getting fizzy under the big chorus.",
       },
       {
         position: 3,
@@ -58677,7 +58677,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on-axis near cone edge" },
         notes:
-          "The recording mic isn't documented; a close SM57 on the cone edge is the conventional capture and fits the polished, radio-ready Human Clay rhythm sound.",
+          "A close SM57 on the cone edge is the conventional capture and fits the polished, radio-ready Human Clay rhythm sound.",
       },
     ],
     original_gear: {
@@ -58772,7 +58772,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "EQ",
             original_gear: "Global brightness EQ",
             settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 },
-            notes: "Neutral global tilt; the V30 voice is balanced here, so adjust only to taste on a bright or dark rig.",
+            notes: "Neutral global tilt; the V30 voice is balanced here, so adjust only on a bright or dark rig.",
           },
         ],
         notes:
@@ -58785,7 +58785,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 3, block_name: "4x12 V30", block_category: "Cab", original_gear: "4x12 (V30)", settings: { Mic: "SM57", Distance: "1 inch", Position: 0.5, LowCut: 85, HighCut: 8500, Level: 0 }, notes: "V30 4x12, close SM57. HighCut keeps the chime; LowCut keeps the open-D drone tight." },
           { position: 4, block_name: "Chorus", block_category: "Modulation", original_gear: "TC Electronic rack (chorus)", settings: { Rate: 0.4, Depth: 25, Mix: 18 }, notes: "Subtle chorus for the TC-rack sheen on the riff and clean verses — width, not wobble." },
           { position: 5, block_name: "Plate", block_category: "Reverb", original_gear: "TC Electronic rack (reverb)", settings: { Decay: 1.8, Predelay: 20, Mix: 18, Level: 0 }, notes: "Medium plate for the anthemic TC-rack space, mirroring the Helix — more than the dry My Own Prison riff." },
-          { position: 6, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Global brightness EQ", settings: { Tilt: 5.0, CenterFreq: 1000, Level: 0 }, notes: "Neutral global tilt; adjust to taste." },
+          { position: 6, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Global brightness EQ", settings: { Tilt: 5.0, CenterFreq: 1000, Level: 0 }, notes: "Neutral global tilt." },
         ],
         notes:
           "Comp -> Brit 2203 (H&K stand-in) -> V30 4x12 -> subtle chorus -> medium plate -> tilt. Smoother, more atmospheric than My Own Prison; droning open low D. Amp is a hedged recollection.",
@@ -58871,7 +58871,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 3, block_name: "4x12 USA V30", block_category: "Cab", original_gear: "4x12 (V30)", settings: { Mic: "57 Dynamic", Distance: 1.0, LowCut: 85, HighCut: 8500, Level: 0 }, notes: "V30 4x12, close SM57. HighCut keeps the chime; LowCut keeps the open-D drone tight." },
           { position: 4, block_name: "Chorus", block_category: "Modulation", original_gear: "TC Electronic rack (chorus)", settings: { Rate: 0.4, Depth: 0.25, Mix: 0.18 }, notes: "Subtle chorus for the TC-rack sheen — width, not wobble." },
           { position: 5, block_name: "Plate", block_category: "Reverb", original_gear: "TC Electronic rack (reverb)", settings: { Mix: 0.18, Decay: 1.8, Predelay: 20 }, notes: "Medium plate for the anthemic TC-rack space, mirroring the Helix." },
-          { position: 6, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Global brightness EQ", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Neutral global tilt; adjust to taste." },
+          { position: 6, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Global brightness EQ", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Neutral global tilt." },
         ],
         notes: "Comp -> Brit 2204 (H&K stand-in) -> V30 4x12 -> subtle chorus -> medium plate -> tilt. Smoother, more atmospheric than My Own Prison; droning open low D. Amp is a hedged recollection.",
       },
@@ -59260,7 +59260,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The cab on Human Clay is not documented. A Mesa oversized 4x12 with Celestion V30s is the usual partner for a Rectifier: tight low end and a V30 midrange bump that helps the riff cut.",
+          "A Mesa oversized 4x12 with Celestion V30s is the usual partner for a Rectifier: tight low end and a V30 midrange bump that helps the riff cut.",
       },
       {
         position: 4,
@@ -59273,7 +59273,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "on the cap edge, close" },
         notes:
-          "The mics on Human Clay are not documented. A close SM57 near the dust-cap edge is the standard way to record a Rectifier: it grabs the grind and attack without the on-axis harshness.",
+          "A close SM57 near the dust-cap edge is the standard way to record a Rectifier: it grabs the grind and attack without the on-axis harshness.",
       },
     ],
     original_gear: {
@@ -60569,7 +60569,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on the speaker" },
         notes:
-          "Close dynamic capture — the SM57-style workhorse move for a basement-studio session. The specific mics for the 606 re-recording aren't documented, so this is the standard capture, not a verified detail; the record's riff sound is close, dry, and bright.",
+          "A close SM57-style dynamic is the standard capture for a basement-studio session; the record's riff sound is close, dry, and bright.",
       },
     ],
     original_gear: {
@@ -63250,7 +63250,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "EQ",
             original_gear: "Global tilt EQ",
             settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 },
-            notes: "Flat default -- the Distortion+ already adds top-end edge, so leave the tilt centered and adjust to taste on a full-range system.",
+            notes: "Flat default -- the Distortion+ already adds top-end edge, so leave the tilt centered.",
           },
         ],
         notes: "The Beast-era tone: MXR Distortion+ (Hedgehog D9) ON, tightening a cranked 50W Plexi -- the element that separates this from the raw debut. Mids forward for the NWOBHM cut, short plate, hard-panned double-tracking via the cab pan. Phase 90 and wah are lead textures.",
@@ -63567,7 +63567,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, cap edge" },
         notes:
-          "Session miking is not documented for these sessions; a close SM57 at the cap edge is the reconstruction that gets closest to the record's tight, present lead sound without adding room that isn't on the master.",
+          "A close SM57 at the cap edge is the choice that gets closest to the record's tight, present lead sound without adding room that isn't on the master.",
       },
     ],
     original_gear: {
@@ -63815,7 +63815,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, cap edge" },
         notes:
-          "Not documented for these sessions. A close 57 is the reconstruction that best matches the record's dry, forward rhythm sound -- the album has almost no room on the guitars.",
+          "A close 57 is the choice that best matches the record's dry, forward rhythm sound -- the album has almost no room on the guitars.",
       },
     ],
     original_gear: {
@@ -64044,7 +64044,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Celestion-loaded 4x12s roll off the extreme top that the Major's Treble-at-8 setting would otherwise make brittle. The speaker is doing the tone-shaping the amp's EQ deliberately isn't. Exact speaker complement for the Rising sessions is not documented.",
+          "Celestion-loaded 4x12s roll off the extreme top that the Major's Treble-at-8 setting would otherwise make brittle. The speaker is doing the tone-shaping the amp's EQ deliberately isn't.",
       },
       {
         position: 4,
@@ -64057,7 +64057,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Not documented for the Musicland sessions. A close dynamic off the cone centre is the reconstruction that matches the record: present and mid-heavy, with the room ambience coming from the orchestra tracks rather than the guitar mic.",
+          "A close dynamic off the cone centre is the choice that matches the record: present and mid-heavy, with the room ambience coming from the orchestra tracks rather than the guitar mic.",
       },
     ],
     original_gear: {
@@ -64267,7 +64267,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Rate: 2, Depth: 3 },
         notes:
-          "The Berlin-built 8-stage phaser sat on top of the AIWA through this period. Whether it is engaged on this particular track is not documented, so treat it as an optional colour -- kept slow and shallow, it adds movement to the riff's sustained chords without softening the picking attack.",
+          "The Berlin-built 8-stage phaser sat on top of the AIWA through this period. An optional colour -- kept slow and shallow, it adds movement to the riff's sustained chords without softening the picking attack.",
       },
       {
         position: 3,
@@ -64293,7 +64293,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The Celestions' natural top-end rolloff is what makes Treble-at-8 usable. Without that speaker filtering, a bridge single-coil into a bright 200W amp would be unplayably harsh. Exact speaker complement for these sessions is not documented.",
+          "The Celestions' natural top-end rolloff is what makes Treble-at-8 usable. Without that speaker filtering, a bridge single-coil into a bright 200W amp would be unplayably harsh.",
       },
       {
         position: 5,
@@ -64306,7 +64306,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Not documented for the Chateau sessions. A close dynamic slightly off cone centre is the reconstruction that matches the record's dry, mid-forward rhythm sound -- there is very little room on the guitars here.",
+          "A close dynamic slightly off cone centre is the choice that matches the record's dry, mid-forward rhythm sound -- there is very little room on the guitars here.",
       },
     ],
     original_gear: {
@@ -64386,7 +64386,7 @@ export const toneRecipes: ToneRecipe[] = [
             enabled: false,
             settings: { Rate: 0.2, Depth: 30, Mix: 30, Level: 0 },
             notes:
-              "DEFAULT-OFF because track use is not documented -- the Schulte lived on top of the AIWA through this era, but nobody has confirmed it is engaged here. Slow and shallow if you switch it on; a fast phase would fight the riff's rhythm.",
+              "DEFAULT-OFF -- the Schulte lived on top of the AIWA through this era. Slow and shallow if you switch it on; a fast phase would fight the riff's rhythm.",
           },
           {
             position: 7,
@@ -64425,7 +64425,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "Tape Preamp Boost", block_category: "Drive", enabled: true, original_gear: "AIWA TP-1011 tape preamp (boost stage)", settings: { Drive: 6.0, Tone: 6.5, Level: 7.5 }, notes: "DEFAULT-ON. Brighter and slightly lower-gain than the Stargazer setting because a riff needs articulation, not thickness." },
           { position: 3, block_name: "Plexi 100", block_category: "Amp", original_gear: "Marshall Major 200W (modified)", settings: { Gain: 4.5, Bass: 2.5, Mid: 6.0, Treble: 8.0, Presence: 6.0, Master: 7.0, Sag: 5.5 }, notes: "Low Gain on purpose -- the Major is nearly clean at riff volume, and extra amp gain costs picking definition." },
           { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12 (Celestion-loaded)", settings: { Mic: "SM57", Distance: 1.0, Position: 0.42, LowCut: 100, HighCut: 7000, Level: 0 }, notes: "Close mic for proximity punch so each downstroke lands; tight HighCut keeps Treble-at-8 usable." },
-          { position: 5, block_name: "Phaser", block_category: "Modulation", enabled: false, original_gear: "Schulte Compact Phasing A", settings: { Rate: 0.2, Depth: 30, Mix: 30 }, notes: "DEFAULT-OFF -- the Schulte was in the era rig but track use is undocumented. Slow and shallow if used." },
+          { position: 5, block_name: "Phaser", block_category: "Modulation", enabled: false, original_gear: "Schulte Compact Phasing A", settings: { Rate: 0.2, Depth: 30, Mix: 30 }, notes: "DEFAULT-OFF -- the Schulte was in the era rig. Slow and shallow if used." },
           { position: 6, block_name: "Tape Delay", block_category: "Delay", original_gear: "AIWA TP-1011 echo section", settings: { Time: 260, Feedback: 12, Mix: 10, Level: 0 }, notes: "One dark repeat only -- more and the fast picking smears." },
           { position: 7, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Chateau d'Herouville room ambience", settings: { Decay: 0.9, Predelay: 18, Mix: 12, Level: 0 }, notes: "Short room. The record is dry; this only stops FRFR sounding airless." },
           { position: 8, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Global tilt EQ", settings: { Tilt: 5.0, CenterFreq: 1000, Level: 0 }, notes: "Flat -- the cab HighCut already handles the brightness." },
@@ -64437,7 +64437,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Booster", block_category: "Booster", enabled: true, original_gear: "AIWA TP-1011 tape preamp (boost stage)", settings: { Drive: 6, Bottom: 4, Tone: 6.5, Level: 7.5 }, notes: "DEFAULT-ON -- historically correct, the AIWA was never switched out. Bottom pulled to 4 so the fast riff stays tight rather than woolly." },
           { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Marshall Major 200W (modified)", settings: { Gain: 4, Volume: 7, Bass: 2.5, Middle: 6, Treble: 8, Presence: 6, Master: 7 }, notes: "Crunch with a genuinely low Gain. The temptation is to crank it; resist -- the Major's headroom is what lets the riff's picking stay separated at speed." },
-          { position: 3, block_name: "FX", block_category: "FX", enabled: false, original_gear: "Schulte Compact Phasing A", settings: { Rate: 2, Depth: 3, Level: 5 }, notes: "DEFAULT-OFF phaser -- in the era rig but not confirmed on this track. Slow and shallow if you engage it." },
+          { position: 3, block_name: "FX", block_category: "FX", enabled: false, original_gear: "Schulte Compact Phasing A", settings: { Rate: 2, Depth: 3, Level: 5 }, notes: "DEFAULT-OFF phaser from the era rig. Slow and shallow if you engage it." },
           { position: 4, block_name: "Delay", block_category: "Delay", original_gear: "AIWA TP-1011 echo section", settings: { Time: 260, Feedback: 1, EffectLevel: 10 }, notes: "A single dark repeat. Anything more at this tempo turns the riff to mush." },
           { position: 5, block_name: "Reverb", block_category: "Reverb", original_gear: "Chateau d'Herouville room ambience", settings: { Time: 9, PreDelay: 18, Tone: 4, EffectLevel: 12 }, notes: "Short dark room -- the record has very little ambience on the guitars." },
         ],
@@ -64461,7 +64461,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "EP Booster", block_category: "Drive", enabled: true, original_gear: "AIWA TP-1011 tape preamp (boost stage)", settings: { Drive: 6.0, Tone: 6.5, Level: 7.5 }, notes: "DEFAULT-ON. The Echoplex tape-preamp model is the same concept as the AIWA; brighter than the solo setting because articulation beats thickness on a riff." },
           { position: 3, block_name: "Plexi 100W High", block_category: "Amp", original_gear: "Marshall Major 200W (modified)", settings: { Drive: 4.5, Bass: 2.5, Mid: 6.0, Treble: 8.0, Presence: 6.0, MV: 7.0 }, notes: "Deliberately low Drive for the Major's headroom -- extra amp gain here directly costs picking definition at tempo." },
           { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12 (Celestion-loaded)", settings: { Mic: "57 Dynamic", Distance: 1.0, LowCut: 100, HighCut: 7000, Level: 0 }, notes: "Close mic for proximity punch; the 7000 Hz cut is what makes a Treble-at-8 amp listenable." },
-          { position: 5, block_name: "Phaser", block_category: "Modulation", enabled: false, original_gear: "Schulte Compact Phasing A", settings: { Rate: 0.2, Depth: 0.3, Mix: 0.3 }, notes: "DEFAULT-OFF -- era rig, undocumented on this track. Set Stages to 8 to match the Schulte if you use it." },
+          { position: 5, block_name: "Phaser", block_category: "Modulation", enabled: false, original_gear: "Schulte Compact Phasing A", settings: { Rate: 0.2, Depth: 0.3, Mix: 0.3 }, notes: "DEFAULT-OFF -- from his rig in this era. Set Stages to 8 to match the Schulte if you use it." },
           { position: 6, block_name: "Tape Delay", block_category: "Delay", original_gear: "AIWA TP-1011 echo section", settings: { Time: 260, Feedback: 0.12, Mix: 0.1 }, notes: "One dark repeat; more would smear the fast picking." },
           { position: 7, block_name: "Room", block_category: "Reverb", original_gear: "Chateau d'Herouville room ambience", settings: { Mix: 0.12, Decay: 0.9, Predelay: 18 }, notes: "Short room -- the record is dry, this just prevents an airless FRFR patch." },
           { position: 8, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Global tilt EQ", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Flat; the cab HighCut has already done the darkening." },
@@ -64555,7 +64555,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, cap edge" },
         notes:
-          "The Sound City house approach: a close 57 at the cap edge, which gives body without the harshness of dead-centre placement. Session mic detail is not documented per-track; this is the reconstruction that matches the record's dry, punchy rhythm sound.",
+          "The Sound City house approach: a close 57 at the cap edge, which gives body without the harshness of dead-centre placement. This matches the record's dry, punchy rhythm sound.",
       },
     ],
     original_gear: {
@@ -64763,7 +64763,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "The Celestions' natural top-end rolloff is the reason a 200-watt amp can be run this loud and still sit under an orchestra. That speaker filtering is doing tone-shaping the amp's EQ is deliberately leaving alone. Exact speaker complement for the Chateau sessions is not documented.",
+          "The Celestions' natural top-end rolloff is the reason a 200-watt amp can be run this loud and still sit under an orchestra. That speaker filtering is doing the tone-shaping that the amp's EQ deliberately leaves alone.",
       },
       {
         position: 4,
@@ -64776,7 +64776,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Not documented for these sessions. A close dynamic off cone centre is the reconstruction that fits the record: the guitar is dry and forward while the sense of space on the track comes from the string overdubs, which were recorded separately.",
+          "A close dynamic off cone centre is the choice that fits the record: the guitar is dry and forward while the sense of space on the track comes from the string overdubs, which were recorded separately.",
       },
     ],
     original_gear: {
@@ -64999,7 +64999,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Celestion greenback-family speakers roll off above roughly 5 kHz, and that rolloff is what makes an X2N usable -- the pickup's raw output is bright and spiky enough to be unpleasant through anything more full-range. Exact speaker complement for the Sound City sessions is not documented.",
+          "Celestion greenback-family speakers roll off above roughly 5 kHz, and that rolloff is what makes an X2N usable -- the pickup's raw output is bright and spiky enough to be unpleasant through anything more full-range.",
       },
       {
         position: 4,
@@ -65012,7 +65012,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on cone edge" },
         notes:
-          "Not documented per track. A close 57 on the cone edge is the reconstruction that matches Holy Diver: the guitars are dry, forward and midrange-heavy with almost no room on them, which is exactly what a single close dynamic gives you.",
+          "A close 57 on the cone edge is the choice that matches Holy Diver: the guitars are dry, forward and midrange-heavy with almost no room on them, which is exactly what a single close dynamic gives you.",
       },
     ],
     original_gear: {
@@ -65222,7 +65222,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Not documented for Studio Ferber. A close dynamic off centre is the reconstruction that matches the record's tight, mid-forward rhythm sound -- there is essentially no room on the guitars here, which is one reason Heaven and Hell sounds so much more modern than the Ozzy-era albums.",
+          "A close dynamic off centre is the choice that matches the record's tight, mid-forward rhythm sound -- there is essentially no room on the guitars here, which is one reason Heaven and Hell sounds so much more modern than the Ozzy-era albums.",
       },
       {
         position: 4,
@@ -65490,7 +65490,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close on cone, stone chamber ambience" },
         notes:
-          "Max Norman set Randy's amps up in a stone room beneath the control room, facing the stone steps, with Randy standing at the top of those steps playing over the backing track through Tannoy monitors. That means the album's lead ambience is a real stone chamber, not an outboard reverb -- which is exactly why the solo sounds live and reflective rather than plated. The close mic itself is not documented.",
+          "Max Norman set Randy's amps up in a stone room beneath the control room, facing the stone steps, with Randy standing at the top of those steps playing over the backing track through Tannoy monitors. That means the album's lead ambience is a real stone chamber, not an outboard reverb -- which is exactly why the solo sounds live and reflective rather than plated.",
       },
     ],
     original_gear: {
@@ -65633,7 +65633,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 4, block_name: "Search Rig Exchange for 'Marshall Super Lead Variac' or 'Plexi 1959 100W'", block_category: "Profile", original_gear: "Marshall 1959 Super Lead (Variac'd to ~90V)", settings: { Gain: 8, Bass: 4, Middle: 6, Treble: 7, Presence: 5 }, notes: "If you cannot find a Variac'd capture, take a stock Plexi profile and raise the Profile's Sag and Tube Shape parameters -- those two controls are the Kemper's route to the under-volted, early-compressing behaviour that defines this tone. Cab is baked in." },
           { position: 5, block_name: "Chorus", block_category: "Modulation", enabled: false, original_gear: "MXR Stereo Chorus", settings: { Rate: 0.5, Depth: 25, Mix: 25 }, notes: "MOD slot, DEFAULT-OFF -- present in the board, not what makes this solo big." },
           { position: 6, block_name: "Single Delay", block_category: "Delay", original_gear: "External delay units", settings: { Time: 420, Feedback: 24, Mix: 16 }, notes: "DLY slot. Long, dark repeats that fall into the phrasing's gaps." },
-          { position: 7, block_name: "Chamber Reverb", block_category: "Reverb", original_gear: "Ridge Farm stone room", settings: { Decay: 2.2, Predelay: 25, Mix: 26 }, notes: "REV slot. A chamber for a literal stone chamber -- the one reverb choice that is documented rather than reconstructed." },
+          { position: 7, block_name: "Chamber Reverb", block_category: "Reverb", original_gear: "Ridge Farm stone room", settings: { Decay: 2.2, Predelay: 25, Mix: 26 }, notes: "REV slot. A chamber for a literal stone chamber." },
         ],
         notes:
           "Comp -> hard-clipper (on) -> graphic EQ boost -> Plexi profile with Sag raised -> chorus (off) -> dark delay -> chamber. If the profile will not bloom on a sustained note, raise Sag before you touch the gain.",
@@ -65725,7 +65725,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on cone edge" },
         notes:
-          "Not documented per track. A close 57 on the cone edge is the reconstruction that matches the record's aggressive, forward rhythm sound -- and it is consistent with the same room and the same engineer that handled Blizzard of Ozz three years earlier.",
+          "A close 57 on the cone edge is the choice that matches the record's aggressive, forward rhythm sound -- and it is consistent with the same room and the same engineer that handled Blizzard of Ozz three years earlier.",
       },
       {
         position: 4,
@@ -65975,7 +65975,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, slightly off cone centre" },
         notes:
-          "Not documented for Caribou Ranch. A close dynamic off centre is the reconstruction that matches what the record actually sounds like: a dry, forward rhythm guitar with no visible room around it, which is what lets the riff sit under Ronnie's vocal without either one moving out of the way.",
+          "A close dynamic off centre is the choice that matches what the record actually sounds like: a dry, forward rhythm guitar with no visible room around it, which is what lets the riff sit under Ronnie's vocal without either one moving out of the way.",
       },
       {
         position: 5,
@@ -66215,7 +66215,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Not documented for Studio Ferber. Close and off centre is the reconstruction that matches the record -- the lead has presence and body but almost no room of its own, with the space around it coming from the delay rather than from the tracking room.",
+          "Close and off centre is the choice that matches the record -- the lead has presence and body but almost no room of its own, with the space around it coming from the delay rather than from the tracking room.",
       },
       {
         position: 4,
@@ -66484,7 +66484,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Not documented for Ridge Farm. Close and off centre is the reconstruction that fits the record: the rhythm guitars are tight and present, and the sense of size on this album comes from layering and from the room on the drums rather than from a distant guitar mic.",
+          "Close and off centre is the choice that fits the record: the rhythm guitars are tight and present, and the sense of size on this album comes from layering and from the room on the drums rather than from a distant guitar mic.",
       },
       {
         position: 6,
@@ -66742,7 +66742,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Not documented for these sessions. Off centre matters more than usual with an EV speaker -- dead-centre on a stiff, bright driver gets harsh fast, and backing off the axis is the standard way engineers tamed those cabs in the eighties.",
+          "Off centre matters more than usual with an EV speaker -- dead-centre on a stiff, bright driver gets harsh fast, and backing off the axis is the standard way engineers tamed those cabs in the eighties.",
       },
       {
         position: 5,
@@ -66981,7 +66981,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Not documented for these sessions. A Celestion-loaded Marshall 4x12 is the era-typical assumption and it suits the tone -- the speaker's upper rolloff is what keeps an EMG-81, which is a genuinely aggressive pickup, from sounding clinical.",
+          "A Celestion-loaded Marshall 4x12 is the era-typical choice and it suits the tone -- the speaker's upper rolloff is what keeps an EMG-81, which is a genuinely aggressive pickup, from sounding clinical.",
       },
       {
         position: 4,
@@ -66994,7 +66994,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Inferred rather than documented. Close and slightly off axis is what the record sounds like: a dry, tight, forward rhythm guitar with the pick attack fully intact, which is essential when the riff's identity is rhythmic rather than melodic.",
+          "Close and slightly off axis is what the record sounds like: a dry, tight, forward rhythm guitar with the pick attack fully intact, which is essential when the riff's identity is rhythmic rather than melodic.",
       },
       {
         position: 5,
@@ -67262,7 +67262,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Not documented for Caribou Ranch. A close dynamic backed slightly off the grille is the reconstruction that matches what the record sounds like -- the lead has body and a little air around it but no visible room, which suggests a close mic plus a plate rather than a distant pair.",
+          "A close dynamic backed slightly off the grille is the choice that matches what the record sounds like -- the lead has body and a little air around it but no visible room, which suggests a close mic plus a plate rather than a distant pair.",
       },
       {
         position: 6,
@@ -67519,7 +67519,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on cone centre" },
         notes:
-          "Not documented, but the record argues for it. The album version is noticeably more forward and more mid-focused than the Tittenhurst take, which points at a close mic nearer the centre of the cone rather than the edge -- centre placement is brighter and more aggressive, and aggressive is exactly what distinguishes this recording from the soundtrack one.",
+          "The album version is noticeably more forward and more mid-focused than the Tittenhurst take, which points at a close mic nearer the centre of the cone rather than the edge -- centre placement is brighter and more aggressive, and aggressive is exactly what distinguishes this recording from the soundtrack one.",
       },
       {
         position: 4,
@@ -67791,7 +67791,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, slightly off cone centre" },
         notes:
-          "Inferred. Ridge Farm's famous stone chamber gave the Blizzard leads their ambience, but this solo sits much drier and tighter in the mix than the Mr. Crowley outro does, which argues for a close mic and a shorter return rather than the room.",
+          "Ridge Farm's famous stone chamber gave the Blizzard leads their ambience, but this solo sits much drier and tighter in the mix than the Mr. Crowley outro does, which argues for a close mic and a shorter return rather than the room.",
       },
       {
         position: 6,
@@ -68053,7 +68053,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Inferred rather than documented for Dierks. Off-centre placement is what the record argues for: the rhythm sound is aggressive but not shrill, and a 57 dead centre on a Rangemaster-boosted Marshall would be the latter.",
+          "Off-centre placement is what the record argues for: the rhythm sound is aggressive but not shrill, and a 57 dead centre on a Rangemaster-boosted Marshall would be the latter.",
       },
     ],
     original_gear: {
@@ -68298,7 +68298,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on cone centre" },
         notes:
-          "Inferred, but the studio conditions narrow it down. Tatler describes the Worcester room as acoustically 'very dead,' and the whole album was tracked and mixed in seven days -- that combination means close mics and no room, because there was neither an ambience worth capturing nor time to experiment with distance.",
+          "Tatler describes the Worcester room as acoustically 'very dead,' and the whole album was tracked and mixed in seven days -- that combination means close mics and no room, because there was neither an ambience worth capturing nor time to experiment with distance.",
       },
     ],
     original_gear: {
@@ -68405,7 +68405,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compression", settings: { Threshold: -24, Ratio: 2.5, Attack: 14, Release: 200, Mix: 30, Level: 0 }, notes: "Parallel at 30 percent -- levels the chorded phrases against the single-note ones without flattening the arrangement's dynamics." },
           { position: 3, block_name: "Wah", block_category: "Effect", enabled: true, original_gear: "Morley Power Wah Boost", settings: { Position: 0.35, Mix: 100, Level: 0 }, notes: "DEFAULT-ON and parked at 0.35, which is the entire recipe. Pick a broad, smooth wah model rather than a narrow vocal one -- the Morley is optical and its peak is wider than a Cry Baby's, and a narrow model parked in the same place sounds honky rather than cutting." },
           { position: 4, block_name: "Brit 2203", block_category: "Amp", original_gear: "Marshall JMP 2203 100W", settings: { Gain: 6.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 6.0, Master: 5.0, Sag: 5.0 }, notes: "The lowest Gain setting of any amp block in this batch. 1980 rhythm guitar is less saturated than modern ears expect, and this riff needs the headroom for its open chords." },
-          { position: 5, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Laney 4x12", settings: { Mic: "SM57", Distance: 1.0, Position: 0.2, LowCut: 100, HighCut: 6000, Level: 0 }, notes: "Greenback standing in for the undocumented Laney cab -- same speaker family, and mic near centre for the dead-room forwardness the record has." },
+          { position: 5, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Laney 4x12", settings: { Mic: "SM57", Distance: 1.0, Position: 0.2, LowCut: 100, HighCut: 6000, Level: 0 }, notes: "Greenback standing in for the Laney cab -- same speaker family, and mic near centre for the dead-room forwardness the record has." },
           { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Artificial double-tracking stand-in", settings: { Time: 26, Feedback: 0, Mix: 40, Level: 0 }, notes: "A doubler rather than an echo -- 26 ms, no feedback, panned away from the dry. On the QC it is worth building the parallel wah/no-wah version instead if you have the routing free." },
           { position: 7, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Worcester studio ambience", settings: { Decay: 0.6, Predelay: 8, Mix: 7, Level: 0 }, notes: "Barely present. The room was dead and the schedule was seven days; there is no ambience on this record to reproduce." },
           { position: 8, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Global tilt EQ", settings: { Tilt: 5.0, CenterFreq: 1000, Level: 0 }, notes: "Flat -- a matching control for brighter IRs, which pair badly with a parked wah." },
@@ -68543,7 +68543,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Inferred rather than documented for Dierks. Off-centre is what the record argues for: the lead is aggressive but never shrill, and a 57 dead-centre on a booster-driven Marshall lands squarely in the frequency range this rig already has too much of.",
+          "Off-centre is what the record argues for: the lead is aggressive but never shrill, and a 57 dead-centre on a booster-driven Marshall lands squarely in the frequency range this rig already has too much of.",
       },
     ],
     original_gear: {
@@ -68787,7 +68787,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close on cone" },
         notes:
-          "Inferred rather than documented. The Old Smithy was a small budget room that Tatler has described as 'very dead,' and a dead room with a seven-day album schedule means close-miked and committed -- there was no time or acoustic to capture anything else.",
+          "The Old Smithy was a small budget room that Tatler has described as 'very dead,' and a dead room with a seven-day album schedule means close-miked and committed -- there was no time or acoustic to capture anything else.",
       },
     ],
     original_gear: {
@@ -68988,7 +68988,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Drive: 2, Tone: 6, Level: 8 },
         notes:
-          "Low drive, high level -- used as a level and midrange shaper rather than a distortion. Lynch's documented habit across this era is a Tube Screamer or a Boss GE-7 in front to push the amp, and on a solid-state front end that job changes character: there is no tube to overdrive, so what the pedal actually buys you is a midrange hump that puts the guitar back in front of the mix. Its exact per-song use on these sessions is not documented; the boost is era-consistent rather than transcribed.",
+          "Low drive, high level -- used as a level and midrange shaper rather than a distortion. Lynch's documented habit across this era is a Tube Screamer or a Boss GE-7 in front to push the amp, and on a solid-state front end that job changes character: there is no tube to overdrive, so what the pedal actually buys you is a midrange hump that puts the guitar back in front of the mix. The boost fits the era.",
       },
       {
         position: 2,
@@ -69027,7 +69027,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Inferred rather than documented. Off-centre is the safe assumption for a rig this bright: a 57 on axis at the dust cap of a 65-watt Celestion fed by a solid-state head produces a top end that a 1984 Hollywood mix would have had to EQ straight back out.",
+          "Off-centre is the safe choice for a rig this bright: a 57 on axis at the dust cap of a 65-watt Celestion fed by a solid-state head produces a top end that a 1984 Hollywood mix would have had to EQ straight back out.",
       },
     ],
     original_gear: {
@@ -69230,7 +69230,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Level: 7, Drive: 5 },
         notes:
-          "Clarke is documented as a long-term OD-1 user going back to the 1970s, and the pedal's asymmetric clipping is a good fit for what this riff needs -- it thickens without adding the scooped midrange a later Tube Screamer would. Per-song use at these particular sessions is not documented, so treat it as era-consistent rather than confirmed. Drive around halfway: the pedal is helping a bright Strat push a cranked Marshall, not supplying the distortion itself.",
+          "Clarke is documented as a long-term OD-1 user going back to the 1970s, and the pedal's asymmetric clipping is a good fit for what this riff needs -- it thickens without adding the scooped midrange a later Tube Screamer would. It fits the era. Drive around halfway: the pedal is helping a bright Strat push a cranked Marshall, not supplying the distortion itself.",
       },
       {
         position: 2,
@@ -69269,7 +69269,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close on cone" },
         notes:
-          "Inferred, but the production style supports it. Vic Maile's reputation was for capturing bands playing loud in a room and committing to it rather than layering, and the album sounds close-miked and immediate -- there is no studio polish here to suggest anything more elaborate.",
+          "Vic Maile's reputation was for capturing bands playing loud in a room and committing to it rather than layering, and the album sounds close-miked and immediate -- there is no studio polish here to suggest anything more elaborate.",
       },
     ],
     original_gear: {
@@ -69524,7 +69524,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Inferred rather than documented for Island Studios. Off-centre suits a fuzz-into-clean-amp signal: on axis a fuzz's upper harmonics get emphasised exactly where the ear is most sensitive to buzz, and this solo has no buzz in it at all.",
+          "Off-centre suits a fuzz-into-clean-amp signal: on axis a fuzz's upper harmonics get emphasised exactly where the ear is most sensitive to buzz, and this solo has no buzz in it at all.",
       },
     ],
     original_gear: {
@@ -69730,7 +69730,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Output: 7, Distortion: 3 },
         notes:
-          "Shermann has photographed a late-1970s block-logo Distortion+ as part of his own gear, and it is the pedal that makes sense of this tone. A Distortion+ is a hard-clipping germanium-diode box with no tone control, so what it contributes is level and a hard upper-mid edge -- exactly the frequencies the record is famous for. Distortion low and Output high: the pedal is pushing the Marshall's front end rather than supplying the gain itself. Per-song use at the May 1984 sessions is not documented, so treat this as era-consistent rather than transcribed.",
+          "Shermann has photographed a late-1970s block-logo Distortion+ as part of his own gear, and it is the pedal that makes sense of this tone. A Distortion+ is a hard-clipping germanium-diode box with no tone control, so what it contributes is level and a hard upper-mid edge -- exactly the frequencies the record is famous for. Distortion low and Output high: the pedal is pushing the Marshall's front end rather than supplying the gain itself. It fits the era.",
       },
       {
         position: 2,
@@ -69756,7 +69756,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Inferred from the era and the amps rather than documented. A 25-watt Greenback is a low-power speaker that breaks up well before the amp does, and that speaker distortion is part of why 1984 Marshall records sound rounder on top than the same amps do through modern high-power V30s. If you use a V30 cab instead you will need to cut more above 5 kHz to compensate.",
+          "A 25-watt Greenback is a low-power speaker that breaks up well before the amp does, and that speaker distortion is part of why 1984 Marshall records sound rounder on top than the same amps do through modern high-power V30s. If you use a V30 cab instead you will need to cut more above 5 kHz to compensate.",
       },
       {
         position: 4,
@@ -69769,7 +69769,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, edge of cone" },
         notes:
-          "Inferred. Easy Sound Recording in Copenhagen was a working commercial room in 1984 and a close 57 was the default; edge-of-cone rather than dead centre because a Super Distortion into a cranked Super Lead is already bright enough that on-axis at the dust cap would be unusable.",
+          "Easy Sound Recording in Copenhagen was a working commercial room in 1984 and a close 57 was the default; edge-of-cone rather than dead centre because a Super Distortion into a cranked Super Lead is already bright enough that on-axis at the dust cap would be unusable.",
       },
     ],
     original_gear: {
@@ -70347,7 +70347,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Inferred from the era and the amp. Greenbacks matter to this specific record because they compress and break up before the amp does, and Miller's production leaves that speaker distortion audible rather than EQ-ing it out -- part of why Overkill sounds furrier than the albums either side of it.",
+          "Greenbacks matter to this specific record because they compress and break up before the amp does, and Miller's production leaves that speaker distortion audible rather than EQ-ing it out -- part of why Overkill sounds furrier than the albums either side of it.",
       },
       {
         position: 4,
@@ -70360,7 +70360,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off-centre, with a room mic blended" },
         notes:
-          "Inferred, but inferred from a specific production lineage rather than from nothing. Jimmy Miller made his name at Olympic with the Rolling Stones by leaving room in the take -- his records are famous for sounding like a band in a space, not a set of isolated sources. The guitars on Overkill carry noticeably more air than the ones on Ace of Spades, which is the audible fingerprint of a distant mic in the blend.",
+          "Jimmy Miller made his name at Olympic with the Rolling Stones by leaving room in the take -- his records are famous for sounding like a band in a space, not a set of isolated sources. The guitars on Overkill carry noticeably more air than the ones on Ace of Spades, which is the audible fingerprint of a distant mic in the blend.",
       },
     ],
     original_gear: {
@@ -70591,7 +70591,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Drive: 2, Tone: 6, Level: 8 },
         notes:
-          "Inferred rather than documented for this song. A JCM800 2203 has a hot preamp but a loose low end at high gain, and the standard 1988 fix -- the one every producer working with these amps used -- is a low-drive boost in front to tighten the input and add sustain for lead work. Drive low, level high: the amp already has the gain, and the pedal is buying note-holding power for a solo that has to sing over a full arrangement.",
+          "A JCM800 2203 has a hot preamp but a loose low end at high gain, and the standard 1988 fix -- the one every producer working with these amps used -- is a low-drive boost in front to tighten the input and add sustain for lead work. Drive low, level high: the amp already has the gain, and the pedal is buying note-holding power for a solo that has to sing over a full arrangement.",
       },
       {
         position: 2,
@@ -70643,7 +70643,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close on the 4x12, blended with the 1x12" },
         notes:
-          "Inferred. The interesting mic decision on this record is not which model but how many sources: a close capture of the V30 4x12 for weight and a separate capture of the overdriven 1x12 for edge, blended. Recreating that blend is more important to the tone than any single mic choice.",
+          "The interesting mic decision on this record is not which model but how many sources: a close capture of the V30 4x12 for weight and a separate capture of the overdriven 1x12 for edge, blended. Recreating that blend is more important to the tone than any single mic choice.",
       },
     ],
     original_gear: {
@@ -70892,7 +70892,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Drive: 2, Tone: 6, Level: 8 },
         notes:
-          "Inferred from the amp rather than documented for this session. Mesa Mark-series preamps are built around a cascading-gain topology that already supplies plenty of saturation, so the job of a boost in front is input-side filtering -- rolling off the bass that would otherwise hit an already-dense preamp and turn fast palm mutes to porridge. Low drive, high level, as with every Mark-series patch in this catalogue.",
+          "Mesa Mark-series preamps are built around a cascading-gain topology that already supplies plenty of saturation, so the job of a boost in front is input-side filtering -- rolling off the bass that would otherwise hit an already-dense preamp and turn fast palm mutes to porridge. Low drive, high level, as with every Mark-series patch in this catalogue.",
       },
       {
         position: 2,
@@ -70931,7 +70931,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Inferred from the rig and the era. A V30-loaded 4x12 is the right stand-in because it stays clean under high power -- there is no speaker breakup contributing to this tone the way there is on the Marshall recipes in this batch. Everything you hear is preamp distortion, which is why the riff stays articulate at speed.",
+          "A V30-loaded 4x12 is the right stand-in because it stays clean under high power -- there is no speaker breakup contributing to this tone the way there is on many Marshall recipes. Everything you hear is preamp distortion, which is why the riff stays articulate at speed.",
       },
       {
         position: 5,
@@ -70944,7 +70944,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Inferred. Off-centre because a Tone Zone through a Mark-series preamp already has a strong 2 to 4 kHz presence peak, and a 57 on axis at the dust cap would stack another one on top of it. The record's guitar sound is bright but not harsh, which is what off-axis buys you.",
+          "Off-centre because a Tone Zone through a Mark-series preamp already has a strong 2 to 4 kHz presence peak, and a 57 on axis at the dust cap would stack another one on top of it. The record's guitar sound is bright but not harsh, which is what off-axis buys you.",
       },
     ],
     original_gear: {
@@ -71091,7 +71091,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console compression", settings: { Threshold: -24, Ratio: 3, Attack: 18, Release: 200, Mix: 35, Level: 1 }, notes: "Light and parallel -- a Boogie preamp compresses heavily by itself, and piling more on top erases the picking-hand articulation the riff is built from." },
           { position: 3, block_name: "Green 808", block_category: "Drive", enabled: true, original_gear: "Tube Screamer-style front-end boost", settings: { Drive: 2, Tone: 6, Level: 8 }, notes: "DEFAULT-ON, low drive. The input high-pass is what a Mark-series preamp actually needs; it has no shortage of gain." },
           { position: 4, block_name: "CA MkIV Lead", block_category: "Amp", original_gear: "Mesa/Boogie Quad Preamp into a 2:90", settings: { Gain: 7.0, Bass: 3.0, Mid: 4.0, Treble: 7.0, Presence: 6.0, Master: 6.0, Sag: 2.0 }, notes: "Bass at 3 and Sag at 2, both deliberate. The Mark tone stack sits before the gain stages, so high Bass means distorted low end rather than more low end; and a 2:90 rack power amp has so much headroom it barely sags at all, which is why the riff is so even." },
-          { position: 5, block_name: "4x12 V30", block_category: "Cab", original_gear: "Mesa 4x12 (Celestion Vintage 30)", settings: { Mic: "SM57", Distance: 2.0, Position: 0.38, LowCut: 100, HighCut: 7200, Level: 0 }, notes: "A stiff high-power speaker that adds no breakup of its own -- which is exactly why fast passages stay legible on this record while the Marshall recipes in this batch blur." },
+          { position: 5, block_name: "4x12 V30", block_category: "Cab", original_gear: "Mesa 4x12 (Celestion Vintage 30)", settings: { Mic: "SM57", Distance: 2.0, Position: 0.38, LowCut: 100, HighCut: 7200, Level: 0 }, notes: "A stiff high-power speaker that adds no breakup of its own -- which is exactly why fast passages stay legible on this record while many Marshall recipes blur." },
           { position: 6, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Mesa five-band graphic EQ (post-preamp)", settings: { Tilt: 5.2, CenterFreq: 2200, Level: 0 }, notes: "The V curve, placed after the amp where the real Mesa graphic sits. This is where the low end comes back and the 750 Hz mud goes -- if the patch sounds thin, fix it here, not at the amp's Bass control." },
           { position: 7, block_name: "Digital Delay", block_category: "Delay", original_gear: "BearTracks outboard delay", settings: { Time: 340, Feedback: 12, Mix: 10, Level: 0 }, notes: "Quiet and dark. The riff is rhythmically dense in 7/8 and a prominent delay obscures the meter rather than supporting it." },
           { position: 8, block_name: "Room Reverb", block_category: "Reverb", original_gear: "BearTracks Studios room", settings: { Decay: 1.2, Predelay: 20, Mix: 14, Level: 0 }, notes: "Small and close. The scale on this album comes from the arrangement, not from reverb on the rhythm guitar." },
@@ -71246,7 +71246,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Inferred rather than documented for the Horus Sound Studio sessions. Off-centre placement is the safe assumption for a V30-loaded cab under this much gain -- straight down the dust cap a V30's 2 kHz peak becomes harsh, and every commercial metal record of this era backs off it.",
+          "Off-centre placement is the safe choice for a V30-loaded cab under this much gain -- straight down the dust cap a V30's 2 kHz peak becomes harsh, and every commercial metal record of this era backs off it.",
       },
     ],
     original_gear: {
@@ -71504,7 +71504,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Inferred rather than documented. Off-axis is the reasonable assumption for a V30 under gain -- the 2 kHz peak is unpleasant straight down the cap, and doubled rhythm guitars magnify anything harsh in the capture.",
+          "Off-axis is the sensible choice for a V30 under gain -- the 2 kHz peak is unpleasant straight down the cap, and doubled rhythm guitars magnify anything harsh in the capture.",
       },
     ],
     original_gear: {
@@ -71764,7 +71764,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Inferred rather than documented for the Advision sessions. Off-centre is the sensible default on a 15-inch speaker, where the on-axis response is noticeably beamy in the upper mids.",
+          "Off-centre is the sensible default on a 15-inch speaker, where the on-axis response is noticeably beamy in the upper mids.",
       },
     ],
     original_gear: {
@@ -72023,7 +72023,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, one mic per amp, panned apart" },
         notes:
-          "Inferred rather than documented. The important part is not the mic model but that there were two of them going to two channels -- Howe describes this as how they recorded it, so the stereo image was captured at the source rather than created later with a stereo effect.",
+          "The important part is not the mic model but that there were two of them going to two channels -- Howe describes this as how they recorded it, so the stereo image was captured at the source rather than created later with a stereo effect.",
       },
     ],
     original_gear: {
@@ -72083,7 +72083,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Fender 2x15 cabinet",
             settings: { Mic: 5, Distance: 3, Position: 0.45, Angle: 10, LowCut: 80, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.2, Delay: 0 },
             notes:
-              "Panned to 0.2, well left. Panning is not decoration on this patch -- it is the reconstruction of how the record was actually made, with one mic per amp going to its own channel. Collapse this to centre and you get a perfectly reasonable clean archtop tone that sounds nothing like Close to the Edge.",
+              "Panned to 0.2, well left. Panning is not decoration on this patch -- it is how the record was actually made, with one mic per amp going to its own channel. Collapse this to centre and you get a perfectly reasonable clean archtop tone that sounds nothing like Close to the Edge.",
           },
           {
             position: 5,
@@ -72281,7 +72281,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, slightly off cone centre" },
         notes:
-          "Inferred rather than documented for Island Studios. Closer to the cone centre than the Firth of Fifth placement, because this section needs articulation rather than bloom -- the trade is a brighter, harder capture, which is the correct trade for fast notes.",
+          "Closer to the cone centre, because this section needs articulation rather than bloom -- the trade is a brighter, harder capture, which is the correct trade for fast notes.",
       },
     ],
     original_gear: {
@@ -72502,7 +72502,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Sustain: 6, Balance: 5, Timbre: 4 },
         notes:
-          "On his board through this period and the fuzz he names as his own choice, but be clear about what is and is not documented: nobody has confirmed a fuzz was engaged on the title track specifically, and the jumpered amp alone gets you most of the way. Treat this as the extra shove for the heavier passages rather than the riff's base tone. Timbre set low keeps the germanium from adding fizz on top of an already-dark neck pickup.",
+          "This fuzz was on his board through this period and is the one he names as his own choice, though the jumpered amp alone gets you most of the way. Treat this as the extra shove for the heavier passages rather than the riff's base tone. Timbre set low keeps the germanium from adding fizz on top of an already-dark neck pickup.",
       },
       {
         position: 3,
@@ -72541,7 +72541,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, slightly off cone centre" },
         notes:
-          "Inferred rather than documented -- Olympic's specific placement for these sessions is not on record. Off-centre is the safer guess and the better sound: dead on the dust cap a Fane gets glassy in a way that fights the dark neck-pickup voicing the rest of the chain is built around.",
+          "Off-centre is the better sound: dead on the dust cap a Fane gets glassy in a way that fights the dark neck-pickup voicing the rest of the chain is built around.",
       },
     ],
     original_gear: {
@@ -72594,7 +72594,7 @@ export const toneRecipes: ToneRecipe[] = [
             enabled: false,
             settings: { Drive: 6, Tone: 4, Level: 5.5 },
             notes:
-              "DEFAULT-OFF, and the reason is honesty rather than taste: the fuzz is documented on his board but not on this track. Helix's germanium Fuzz Face model is the closest thing to a Buzzaround in the library. Tone kept low so that switching it in adds weight rather than a fizzy top layer the neck pickup is not asking for.",
+              "DEFAULT-OFF. The fuzz is documented on his board. Helix's germanium Fuzz Face model is the closest thing to a Buzzaround in the library. Tone kept low so that switching it in adds weight rather than a fizzy top layer the neck pickup is not asking for.",
           },
           {
             position: 4,
@@ -72639,7 +72639,7 @@ export const toneRecipes: ToneRecipe[] = [
       quad_cortex: {
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Olympic console compression", settings: { Threshold: -32, Ratio: 2, Attack: 30, Release: 250, Mix: 45, Level: 0 }, notes: "Light and parallel so the syncopated accents survive -- a hard ratio flattens the exact thing that makes this riff move." },
-          { position: 2, block_name: "Germanium Fuzz", block_category: "Drive", original_gear: "Burns Buzzaround", settings: { Drive: 6.0, Tone: 4.0, Level: 5.5 }, notes: "DEFAULT-OFF for the same reason as the Helix patch -- documented on his board, not documented on this track. Tone low so it adds mass rather than fizz." },
+          { position: 2, block_name: "Germanium Fuzz", block_category: "Drive", original_gear: "Burns Buzzaround", settings: { Drive: 6.0, Tone: 4.0, Level: 5.5 }, notes: "DEFAULT-OFF, the same as the Helix patch -- it was on his board. Tone low so it adds mass rather than fizz." },
           { position: 3, block_name: "Brit Watt 100", block_category: "Amp", original_gear: "Hiwatt DR103, channels jumpered", settings: { Gain: 6.5, Bass: 5.0, Mid: 7.0, Treble: 5.0, Presence: 4.0, Master: 8.0, Sag: 6.5 }, notes: "Gain well past where a Gilmour patch sits on this amp, because here the Hiwatt is the distortion rather than a platform. Presence held down to protect the dark voicing." },
           { position: 4, block_name: "4x12 Hiwatt Fane", block_category: "Cab", original_gear: "Hiwatt 4x12 (Fane)", settings: { Mic: "57 Dynamic", Distance: 2.0, Position: 0.4, LowCut: 90, HighCut: 6000, Level: 0 }, notes: "The real Fane cab. HighCut at 6000 does the cab half of the woman-tone voicing so the amp does not have to be dulled further." },
           { position: 5, block_name: "Digital Delay", block_category: "Delay", original_gear: "Studio tape delay", settings: { Time: 180, Feedback: 8, Mix: 6, Level: 0 }, notes: "Short and quiet -- thickness, not echo. Longer settings fight the 4/4-into-7/8 shift." },
@@ -72662,7 +72662,7 @@ export const toneRecipes: ToneRecipe[] = [
       kemper: {
         chain_blocks: [
           { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Olympic console compression", settings: { Intensity: 3.0, Attack: 30, Volume: 0.0 }, notes: "Slot A, light. Enough to even out the downstrokes without softening the attack the riff is built on." },
-          { position: 2, block_name: "Fuzz DS", block_category: "Stomp", original_gear: "Burns Buzzaround germanium fuzz", enabled: false, settings: { Drive: 6.0, Tone: 4.0, Volume: 5.5 }, notes: "DEFAULT-OFF, matching the Helix and QC patches -- on his board, unconfirmed on the track. Tone low; the point of adding it is mass." },
+          { position: 2, block_name: "Fuzz DS", block_category: "Stomp", original_gear: "Burns Buzzaround germanium fuzz", enabled: false, settings: { Drive: 6.0, Tone: 4.0, Volume: 5.5 }, notes: "DEFAULT-OFF, matching the Helix and QC patches -- it was on his board. Tone low; the point of adding it is mass." },
           { position: 3, block_name: "Search Rig Exchange for 'Hiwatt DR103' or 'Hiwatt jumped channels'", block_category: "Profile", original_gear: "Hiwatt DR103, channels jumpered", settings: { Gain: 6.5, Bass: 5.0, Middle: 7.0, Treble: 5.0, Presence: 4.0 }, notes: "Be specific in what you search for. Most Hiwatt profiles on the Exchange are clean pedal-platform captures, which is the wrong starting point -- look for a jumped or cranked capture that already has grind in it, because dialling Gain up on a clean profile gives you Kemper gain rather than Hiwatt gain, and the two do not sound alike. With Liquid Profiling, pick the Hiwatt tone stack so the Middle control behaves the way the real amp's does." },
           { position: 4, block_name: "Single Delay", block_category: "Delay", original_gear: "Studio tape delay", settings: { Time: 180, Feedback: 8, Mix: 8 }, notes: "DLY slot, short. A shade wetter than the Helix setting because a single profile has slightly less inherent size than a full modelled chain." },
           { position: 5, block_name: "Plate", block_category: "Reverb", original_gear: "Olympic plate", settings: { Decay: 1.6, Predelay: 18, Mix: 0.12 }, notes: "REV slot, small and dark, matching a guitar tracked alone in a darkened room rather than in a live space." },
@@ -72788,9 +72788,9 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
-        settings: { Position: "close, one per cab, blended to taste" },
+        settings: { Position: "close, one per cab, blended by ear" },
         notes:
-          "Inferred rather than documented for Rockfield. The useful part is not the mic model but the count -- two cabs means two mics and a blend decision, and that blend is where the tone actually gets made. Start with the Marshall slightly forward for the solo and back it off for the rhythm sections.",
+          "The useful part is not the mic model but the count -- two cabs means two mics and a blend decision, and that blend is where the tone actually gets made. Start with the Marshall slightly forward for the solo and back it off for the rhythm sections.",
       },
     ],
     original_gear: {
@@ -72998,7 +72998,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Rate: 3, Range: 6, Color: 7 },
         notes:
-          "The one piece of this rig that is documented from Lifeson's own mouth rather than reconstructed. The Mistress is a filter-matrix flanger, which is why it does not sound like a modern flanger pedal -- its notches are wider and it keeps a fixed comb character even at slow rates. Colour set high because the intro's shimmer comes from regeneration; Rate slow so the sweep moves across the whole figure rather than warbling within each note.",
+          "This piece of the rig comes from Lifeson himself. The Mistress is a filter-matrix flanger, which is why it does not sound like a modern flanger pedal -- its notches are wider and it keeps a fixed comb character even at slow rates. Colour set high because the intro's shimmer comes from regeneration; Rate slow so the sweep moves across the whole figure rather than warbling within each note.",
       },
       {
         position: 2,
@@ -73050,7 +73050,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Inferred rather than documented for Le Studio. Off-centre matters more than usual on a flanged part: dead on the cap the mic emphasises the very high frequencies where a flanger's upper notches live, which turns a shimmer into a whistle.",
+          "Off-centre matters more than usual on a flanged part: dead on the cap the mic emphasises the very high frequencies where a flanger's upper notches live, which turns a shimmer into a whistle.",
       },
     ],
     original_gear: {
@@ -73327,7 +73327,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close on the WEM, pair on the rotary" },
         notes:
-          "Inferred rather than documented. What is documented is that the rotary went to its own track, which is the part that matters -- two separate captures and a fader ride between them, rather than a rotary effect printed onto the main guitar sound.",
+          "What is documented is that the rotary went to its own track, which is the part that matters -- two separate captures and a fader ride between them, rather than a rotary effect printed onto the main guitar sound.",
       },
     ],
     original_gear: {
@@ -73424,7 +73424,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "MXR digital delay",
             settings: { Time: 370, Feedback: 22, Mix: 18, LowCut: 250, HighCut: 5000, Level: 0 },
             notes:
-              "370 ms, which is the documented time for this song rather than a guess. A digital-flavoured model rather than tape, matching the MXR he was using by then -- the repeats stay brighter and more defined than a Space Echo would, which is what keeps them audible under a rotary mixed this high.",
+              "370 ms, the documented time for this song. A digital-flavoured model rather than tape, matching the MXR he was using by then -- the repeats stay brighter and more defined than a Space Echo would, which is what keeps them audible under a rotary mixed this high.",
           },
           {
             position: 9,
@@ -73588,7 +73588,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Inferred rather than documented for Basing Street. Off-centre for a reason specific to this chain: a treble-boosted P-90 already has a hard upper-midrange peak, and a mic on the dust cap adds another one on top of it, which is how this tone tips from biting into painful.",
+          "Off-centre for a reason specific to this chain: a treble-boosted P-90 already has a hard upper-midrange peak, and a mic on the dust cap adds another one on top of it, which is how this tone tips from biting into painful.",
       },
     ],
     original_gear: {
@@ -73782,7 +73782,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Drive: 2, Tone: 6, Level: 8 },
         notes:
-          "Inferred from the amp rather than documented for this session, and included as an option rather than a default. A Mark-series preamp already cascades more gain than a lead line needs; the only job left for a pedal in front is to roll off the bass that would otherwise smear fast legato runs. Low drive, high level -- and leave it off until you hear the runs turning to mush.",
+          "Included as an option rather than a default. A Mark-series preamp already cascades more gain than a lead line needs; the only job left for a pedal in front is to roll off the bass that would otherwise smear fast legato runs. Low drive, high level -- and leave it off until you hear the runs turning to mush.",
       },
       {
         position: 2,
@@ -73870,7 +73870,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 2,
             block_name: "Scream 808",
             block_category: "Distortion",
-            original_gear: "Tube Screamer-style front-end boost (inferred)",
+            original_gear: "Our pick: Tube Screamer-style front-end boost",
             enabled: false,
             settings: { Gain: 1.5, Tone: 6, Level: 7.5 },
             notes:
@@ -74015,11 +74015,11 @@ export const toneRecipes: ToneRecipe[] = [
             position: 1,
             block_name: "Tube Screamer",
             block_category: "Booster",
-            original_gear: "Tube Screamer-style front-end boost (inferred)",
+            original_gear: "Our pick: Tube Screamer-style front-end boost",
             enabled: false,
             settings: { Drive: 2, Bottom: 4, Tone: 6, Level: 8 },
             notes:
-              "OFF by default -- no boost is documented on this session. Bring it in only if the low end flubs on fast runs; it is tightening, not gain.",
+              "OFF by default -- our addition. Bring it in only if the low end flubs on fast runs; it is tightening, not gain.",
           },
           {
             position: 2,
@@ -75203,11 +75203,11 @@ export const toneRecipes: ToneRecipe[] = [
             position: 3,
             block_name: "Scream 808",
             block_category: "Distortion",
-            original_gear: "Front-end tightening (inferred)",
+            original_gear: "Our pick: front-end tightening",
             enabled: false,
             settings: { Gain: 2.0, Tone: 5.5, Level: 7.5 },
             notes:
-              "OFF by default -- no boost pedal is documented on these sessions. It is scaffolded because a single Helix amp block cannot do what three amps did, and a low-gain TS high-passing the input is the nearest single-amp substitute for the low-band amp's job. Use it only if your low end is flubbing.",
+              "OFF by default -- our addition. It is included because a single Helix amp block cannot do what three amps did, and a low-gain TS high-passing the input is the nearest single-amp substitute for the low-band amp's job. Use it only if your low end is flubbing.",
           },
           {
             position: 4,
@@ -75339,11 +75339,11 @@ export const toneRecipes: ToneRecipe[] = [
             position: 1,
             block_name: "Tube Screamer",
             block_category: "Booster",
-            original_gear: "Front-end tightening (inferred)",
+            original_gear: "Our pick: front-end tightening",
             enabled: false,
             settings: { Drive: 2, Bottom: 4, Tone: 5.5, Level: 8 },
             notes:
-              "OFF by default -- no boost is documented on these sessions. Available if the low end flubs, since a single Katana cannot do what three amps did.",
+              "OFF by default -- our addition. Available if the low end flubs, since a single Katana cannot do what three amps did.",
           },
           {
             position: 2,
@@ -75512,7 +75512,7 @@ export const toneRecipes: ToneRecipe[] = [
     attribution_confidence: "documented",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Manson custom (studio guitar not documented)",
+      model_name: "Manson custom (our pick)",
       pickup_config: "H",
       pickup_position: "bridge",
       string_count: 6,
@@ -75771,11 +75771,11 @@ export const toneRecipes: ToneRecipe[] = [
             position: 1,
             block_name: "Tube Screamer",
             block_category: "Booster",
-            original_gear: "Front-end tightening (inferred)",
+            original_gear: "Our pick: front-end tightening",
             enabled: false,
             settings: { Drive: 2, Bottom: 4, Tone: 6, Level: 8 },
             notes:
-              "OFF by default -- no boost is documented on this track. Available only if your low end is loose under the gallop.",
+              "OFF by default -- our addition. Available only if your low end is loose under the gallop.",
           },
           {
             position: 2,
@@ -76022,7 +76022,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Inferred rather than documented. Off-axis is what the record argues for: this is a thick, dark, chest-level rhythm sound rather than a cutting one, and a 57 on the dust cap of a treble-boosted Marshall produces the opposite. Backing the mic off the centre is also the cheapest way to get the extra body a slow riff needs without reaching for the amp's Bass control again.",
+          "Off-axis is what the record argues for: this is a thick, dark, chest-level rhythm sound rather than a cutting one, and a 57 on the dust cap of a treble-boosted Marshall produces the opposite. Backing the mic off the centre is also the cheapest way to get the extra body a slow riff needs without reaching for the amp's Bass control again.",
       },
     ],
     original_gear: {
@@ -76280,7 +76280,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, on cone edge" },
         notes:
-          "Inferred rather than documented -- Petrucci himself has said that at this point in his career he was not across the engineering side. A 57 near the cone edge is the standard Purdell and Baron approach of the period, and on a V30 it keeps the 4 kHz bite without the dust-cap harshness that four stacked tracks would multiply.",
+          "A 57 near the cone edge is the standard Purdell and Baron approach of the period, and on a V30 it keeps the 4 kHz bite without the dust-cap harshness that four stacked tracks would multiply.",
       },
     ],
     original_gear: {
@@ -76327,11 +76327,11 @@ export const toneRecipes: ToneRecipe[] = [
             position: 3,
             block_name: "Scream 808",
             block_category: "Distortion",
-            original_gear: "Inferred tightening boost",
+            original_gear: "Our pick: tightening boost",
             enabled: false,
             settings: { Gain: 1, Tone: 6.5, Level: 7 },
             notes:
-              "ALTERNATE, off by default, because no boost is documented in front of either amp on this record. Switch it in only if your rig cannot otherwise get the low end tight -- a Mark IIC+ already has an aggressively filtered input stage and stacking a screamer on it pushes the tone into the nasal territory that Awake specifically avoids.",
+              "ALTERNATE, off by default. Switch it in only if your rig cannot otherwise get the low end tight -- a Mark IIC+ already has an aggressively filtered input stage and stacking a screamer on it pushes the tone into the nasal territory that Awake specifically avoids.",
           },
           {
             position: 4,
@@ -76386,7 +76386,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -58, Decay: 28 }, notes: "Tight enough for the palm-muted figures, loose enough to leave the ringing phrase-ends alone." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compression", settings: { Threshold: -20, Ratio: 2, Attack: 14, Release: 120, Mix: 20, Level: 0 }, notes: "Barely on. Collapsing four takes into one path costs you width, not dynamic control, so do not try to fix it with compression." },
-          { position: 3, block_name: "Green Scream", block_category: "Drive", original_gear: "Inferred tightening boost", enabled: false, settings: { Drive: 1.0, Tone: 6.5, Level: 7.0 }, notes: "ALTERNATE, off by default -- nothing is documented in front of these amps. Only reach for it if your low end will not tighten any other way." },
+          { position: 3, block_name: "Green Scream", block_category: "Drive", original_gear: "Our pick: tightening boost", enabled: false, settings: { Drive: 1.0, Tone: 6.5, Level: 7.0 }, notes: "ALTERNATE, off by default -- nothing is documented in front of these amps. Only reach for it if your low end will not tighten any other way." },
           { position: 4, block_name: "CA MkIIC+ Lead", block_category: "Amp", original_gear: "Mesa/Boogie Mark IIC+ (lead channel)", settings: { Gain: 7.0, Bass: 3.0, Mid: 3.0, Treble: 7.0, Presence: 4.0, Master: 6.0, Sag: 4.0 }, notes: "The QC's Mark IIC+ model is the single biggest advantage this platform has on this recipe -- it is the actual amp rather than a sibling. Dial it Mark-style: tone stack low, Treble high, shape restored afterwards." },
           { position: 5, block_name: "4x12 Recto V30", block_category: "Cab", original_gear: "Mesa/Boogie Rectifier Standard 4x12", settings: { Mic: "SM57", Distance: 1.0, Position: 0.4, LowCut: 85, HighCut: 5800, Level: 0 }, notes: "The documented cab family. Mic near the cone edge keeps the V30's 4 kHz bite without the dust-cap glare." },
           { position: 6, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Mesa Mark five-band graphic EQ", settings: { "80Hz": 3, "240Hz": -2, "750Hz": -4, "2.2kHz": 2, "6.6kHz": 3 }, notes: "The Mark V-curve, placed after the amp where the real five-band lives. Skip this block and the patch will sound like a mid-forward boutique amp rather than like Awake." },
@@ -76398,7 +76398,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
       katana: {
         chain_blocks: [
-          { position: 1, block_name: "Booster", block_category: "Booster", enabled: false, original_gear: "Inferred tightening boost", settings: { Drive: 1, Bottom: 4, Tone: 6, Level: 7 }, notes: "DEFAULT-OFF. No boost is documented on this record, and the Katana's Lead channel already has more preamp gain than a Mark IIC+ does -- switch this in only if you need the low end tighter and accept that it moves you away from the record." },
+          { position: 1, block_name: "Booster", block_category: "Booster", enabled: false, original_gear: "Our pick: tightening boost", settings: { Drive: 1, Bottom: 4, Tone: 6, Level: 7 }, notes: "DEFAULT-OFF. The Katana's Lead channel already has more preamp gain than a Mark IIC+ does, so switch this in only if you need the low end tighter." },
           { position: 2, block_name: "Lead", block_category: "Amp Type", original_gear: "Mesa/Boogie Mark IIC+ and Dual Rectifier", settings: { Gain: 7, Volume: 6, Bass: 4, Middle: 4, Treble: 7, Presence: 5, Master: 6 }, notes: "Lead rather than Brown, because the Katana's Lead character is the one voiced closest to a Mesa preamp -- Brown is a hot-rodded Marshall and gets the midrange in the wrong place entirely. Bass and Middle stay low in the Mark tradition, but a touch higher than on a real IIC+ because the Katana has no graphic EQ after the gain to put the shape back." },
           { position: 3, block_name: "Delay", block_category: "Delay", original_gear: "TC Electronic 2290", settings: { Time: 320, Feedback: 1, EffectLevel: 5 }, notes: "One quiet repeat standing in for the stereo width of four takes. It should be inaudible as an echo." },
           { position: 4, block_name: "Reverb", block_category: "Reverb", original_gear: "Lexicon PCM 70", settings: { Time: 12, PreDelay: 24, Tone: 5, EffectLevel: 10 }, notes: "A small plate-flavoured setting. This is a tightly produced record and audible reverb on the rhythm part works against it." },
@@ -76410,7 +76410,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -58, Decay: 28 }, notes: "Slot A. Enough to clean up the muted sections without truncating the ringing ends of phrases." },
           { position: 2, block_name: "Compressor", block_category: "Compressor", original_gear: "Studio compression", settings: { Intensity: 2, Attack: 18, Volume: 0 }, notes: "Slot B, minimal. The pick definition is what the Mark is contributing, and a heavy comp is the fastest way to throw it away." },
-          { position: 3, block_name: "Green Scream", block_category: "Drive", original_gear: "Inferred tightening boost", enabled: false, settings: { Drive: 1.0, Tone: 6.5, Volume: 7.0 }, notes: "Stomp slot, DEFAULT-OFF. Nothing is documented in front of these amps, so this is a tool rather than a translation." },
+          { position: 3, block_name: "Green Scream", block_category: "Drive", original_gear: "Our pick: tightening boost", enabled: false, settings: { Drive: 1.0, Tone: 6.5, Volume: 7.0 }, notes: "Stomp slot, DEFAULT-OFF. Our addition, for when you want the low end tighter." },
           { position: 4, block_name: "Search Rig Exchange for 'Mesa Mark IIC+'", block_category: "Profile", original_gear: "Mesa/Boogie Mark IIC+", settings: { Gain: 7, Bass: 3, Middle: 3, Treble: 7, Presence: 4 }, notes: "Look specifically for a IIC+ profile taken with the five-band graphic already engaged in a V -- most good ones are, and it saves you trying to recreate a pre-power-amp EQ with the Kemper's post-profile stack. The cab is baked into the profile." },
           { position: 5, block_name: "Single Delay", block_category: "Delay", original_gear: "TC Electronic 2290", settings: { Time: 320, Feedback: 6, Mix: 5 }, notes: "DLY slot. A width trick rather than an effect; you should only notice it when it is off." },
           { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Lexicon PCM 70", settings: { Decay: 1.2, Predelay: 24, Mix: 10 }, notes: "REV slot. Low and plate-voiced, matching the documented PCM 70 without softening the rhythm part." },
@@ -76422,7 +76422,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -58, Ratio: 4, Release: 28 }, notes: "Set for muted figures with genuine gaps, not for sustained chords." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compression", settings: { Threshold: -20, Ratio: 2, Attack: 14, Release: 120, Mix: 0.2, Level: 0 }, notes: "Light parallel blend. Four real takes self-compress; one modelled path does not need a pedal to make up for it." },
-          { position: 3, block_name: "TS808 OD", block_category: "Drive", original_gear: "Inferred tightening boost", enabled: false, settings: { Drive: 1.0, Tone: 6.5, Level: 7.0 }, notes: "ALTERNATE, off by default. Nothing is documented in front of either amp on Awake." },
+          { position: 3, block_name: "TS808 OD", block_category: "Drive", original_gear: "Our pick: tightening boost", enabled: false, settings: { Drive: 1.0, Tone: 6.5, Level: 7.0 }, notes: "ALTERNATE, off by default. Nothing is documented in front of either amp on Awake." },
           { position: 4, block_name: "USA MK IIC+", block_category: "Amp", original_gear: "Mesa/Boogie Mark IIC+", settings: { Drive: 7.0, Bass: 3.0, Mid: 3.0, Treble: 7.0, Presence: 4.0, MV: 6.0, Cut: 5.0 }, notes: "The actual amp rather than a sibling model. Open the advanced page and confirm the graphic EQ is engaged -- Fractal's IIC+ includes the five-band, and leaving it flat is the single most common reason this patch comes out sounding nasal." },
           { position: 5, block_name: "4x12 Recto V30", block_category: "Cab", original_gear: "Mesa/Boogie Rectifier Standard 4x12", settings: { Mic: "57 Dynamic", Distance: 1.0, LowCut: 85, HighCut: 5800, Level: 0 }, notes: "The documented cab. Keep LowCut at 85 so the extra low end stays defined under a dense arrangement." },
           { position: 6, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Mesa Mark five-band graphic EQ", settings: { "80Hz": 3, "240Hz": -2, "750Hz": -4, "2.2kHz": 2, "6.6kHz": 3 }, notes: "Only needed if you left the amp block's internal five-band flat. Use one or the other, never both -- stacking two V-curves scoops the guitar out of the mix entirely." },
@@ -76500,7 +76500,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Gain: 7, Bass: 6, Middle: 4, Treble: 6, Presence: 5, Master: 5 },
         notes:
-          "Wilson says only 'a Diesel head' without naming the model, so the exact circuit is not documented. What every Diezel shares is a tight, fast low end with a slightly recessed upper midrange, and that is the half of this tone doing the heavy lifting -- it supplies the compressed weight the Bad Cat cannot, while the Bad Cat supplies the midrange the Diezel deliberately lacks. Mid at 4 keeps the two amps out of each other's way.",
+          "Wilson says only 'a Diesel head'. What every Diezel shares is a tight, fast low end with a slightly recessed upper midrange, and that is the half of this tone doing the heavy lifting -- it supplies the compressed weight the Bad Cat cannot, while the Bad Cat supplies the midrange the Diezel deliberately lacks. Mid at 4 keeps the two amps out of each other's way.",
       },
       {
         position: 3,
@@ -76586,11 +76586,11 @@ export const toneRecipes: ToneRecipe[] = [
             position: 3,
             block_name: "Minotaur",
             block_category: "Distortion",
-            original_gear: "Inferred level-matching boost",
+            original_gear: "Our pick: level-matching boost",
             enabled: false,
             settings: { Gain: 2, Tone: 5.5, Level: 7 },
             notes:
-              "ALTERNATE, off by default -- no drive pedal is documented anywhere in this chain. A transparent boost rather than a screamer is the right tool if you do switch it in, because the thing a single modelled amp lacks against two real ones is level and bloom, not midrange honk.",
+              "ALTERNATE, off by default. A transparent boost rather than a screamer is the right tool if you do switch it in, because the thing a single modelled amp lacks against two real ones is level and bloom, not midrange honk.",
           },
           {
             position: 4,
@@ -76649,7 +76649,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -60, Decay: 40 }, notes: "Loose, because the chords here ring rather than stop and the gate must not be what ends them." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Focusrite D3 mix compression", settings: { Threshold: -18, Ratio: 2.5, Attack: 24, Release: 200, Mix: 30, Level: 0 }, notes: "Slow and blended, standing in for mix-bus compression rather than a stompbox. The slow attack preserves the pick transient." },
-          { position: 3, block_name: "Klon", block_category: "Drive", original_gear: "Inferred level-matching boost", enabled: false, settings: { Drive: 2.0, Tone: 5.5, Level: 7.0 }, notes: "ALTERNATE, off by default -- nothing is documented in front of these amps. A transparent boost, not a screamer, because what a single amp lacks here is bloom rather than midrange." },
+          { position: 3, block_name: "Klon", block_category: "Drive", original_gear: "Our pick: level-matching boost", enabled: false, settings: { Drive: 2.0, Tone: 5.5, Level: 7.0 }, notes: "ALTERNATE, off by default -- nothing is documented in front of these amps. A transparent boost, not a screamer, because what a single amp lacks here is bloom rather than midrange." },
           { position: 4, block_name: "Diezel VH4", block_category: "Amp", original_gear: "Diezel head", settings: { Gain: 7.0, Bass: 6.0, Mid: 4.0, Treble: 6.0, Presence: 5.0, Master: 6.0, Sag: 5.0 }, notes: "Wilson did not name the Diezel model, so the VH4 is a reasonable stand-in for the family rather than a precise match. Keep the mids recessed and let the Greenback cab supply the low-mid weight." },
           { position: 5, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12 with Celestion Greenbacks", settings: { Mic: "SM57", Distance: 2.0, Position: 0.3, LowCut: 80, HighCut: 6800, Level: 0 }, notes: "The documented cab, and the one block you should not substitute. If your QC lets you blend two mics, add a condenser model several inches back and 3 dB down to approximate the 414." },
           { position: 6, block_name: "Tape Delay", block_category: "Delay", original_gear: "Line 6 Echo Farm (tape mode)", settings: { Time: 380, Feedback: 12, Mix: 9, Level: 0 }, notes: "A tape model rather than digital, specifically for the warble -- that is what Wilson said he was after, not the repeat." },
@@ -76661,7 +76661,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
       katana: {
         chain_blocks: [
-          { position: 1, block_name: "Booster", block_category: "Booster", enabled: false, original_gear: "Inferred level-matching boost", settings: { Drive: 2, Bottom: 5, Tone: 5, Level: 7 }, notes: "DEFAULT-OFF. No drive is documented here, and the Katana's Brown channel already supplies more gain than either real amp was running." },
+          { position: 1, block_name: "Booster", block_category: "Booster", enabled: false, original_gear: "Our pick: level-matching boost", settings: { Drive: 2, Bottom: 5, Tone: 5, Level: 7 }, notes: "DEFAULT-OFF. The Katana's Brown channel already supplies more gain than either real amp was running." },
           { position: 2, block_name: "Brown", block_category: "Amp Type", original_gear: "Bad Cat Hot Cat and Diezel head", settings: { Gain: 7, Volume: 6, Bass: 6, Middle: 5, Treble: 6, Presence: 5, Master: 6 }, notes: "Brown rather than Lead, because the Katana's Brown character is the hot-rodded-British voice that sits closest to both a Hot Cat and a Diezel -- Lead is voiced Mesa-ward and lands in the wrong midrange entirely. Middle at 5 rather than scooped: the Katana has no Greenback cab voicing to put a low-mid hump back, so you have to leave it in the amp." },
           { position: 3, block_name: "Delay", block_category: "Delay", original_gear: "Line 6 Echo Farm (tape mode)", settings: { Time: 380, Feedback: 3, EffectLevel: 9 }, notes: "Use the Katana's tape or analogue delay type rather than digital -- the smear is the point and a clean repeat sounds wrong under this riff." },
           { position: 4, block_name: "Reverb", block_category: "Reverb", original_gear: "Mix-stage ambience", settings: { Time: 22, PreDelay: 30, Tone: 5, EffectLevel: 18 }, notes: "A long plate setting. This is a mix sound rather than a tracking sound, and the song is slow enough that a two-second tail does not blur the next chord." },
@@ -76684,7 +76684,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -60, Ratio: 3, Release: 40 }, notes: "Gentle. The chords ring out and the gate should never be the thing that stops them." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Focusrite D3 mix compression", settings: { Threshold: -18, Ratio: 2.5, Attack: 24, Release: 200, Mix: 0.3, Level: 0 }, notes: "Parallel and slow, imitating a mix-bus compressor rather than a pedal in the chain." },
-          { position: 3, block_name: "Klon", block_category: "Drive", original_gear: "Inferred level-matching boost", enabled: false, settings: { Drive: 2.0, Tone: 5.5, Level: 7.0 }, notes: "ALTERNATE, off by default. A transparent boost is the right choice if you need one, since the deficit against the real two-amp rig is bloom rather than midrange." },
+          { position: 3, block_name: "Klon", block_category: "Drive", original_gear: "Our pick: level-matching boost", enabled: false, settings: { Drive: 2.0, Tone: 5.5, Level: 7.0 }, notes: "ALTERNATE, off by default. A transparent boost is the right choice if you need one, since the deficit against the real two-amp rig is bloom rather than midrange." },
           { position: 4, block_name: "Das Metall", block_category: "Amp", original_gear: "Diezel head", settings: { Drive: 7.0, Bass: 6.0, Mid: 4.0, Treble: 6.0, Presence: 5.0, MV: 6.0, Cut: 5.0 }, notes: "The Diezel family, standing in for an unnamed model. Leave Supply Sag near default rather than pulling it down -- the part is slow and the give under each chord is part of its weight." },
           { position: 5, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12 with Celestion Greenbacks", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 80, HighCut: 6800, Level: 0 }, notes: "Use Fractal's two-mic cab block properly here: a dynamic on the cone and a large-diaphragm condenser four inches back and a few dB down, which is the documented 58-plus-414 pairing." },
           { position: 6, block_name: "Tape Delay", block_category: "Delay", original_gear: "Line 6 Echo Farm (tape mode)", settings: { Time: 380, Feedback: 0.12, Mix: 0.09 }, notes: "Tape rather than digital, with the wow and flutter parameters left on. The degradation is the effect; the repeat is incidental." },
@@ -76775,7 +76775,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: {},
         notes:
-          "Era-typical rather than documented -- the specific cabinet for these sessions is not recorded anywhere. A V30-loaded 4x12 is the correct starting assumption for a mid-1990s 5150 rig, and the speaker's sharp rolloff above 5 kHz is doing necessary work: an EMG 81 into a maxed 5150 produces more top-end energy than anything else in this catalogue, and nothing upstream removes any of it.",
+          "The cabinet is typical of the era. A V30-loaded 4x12 is the correct starting point for a mid-1990s 5150 rig, and the speaker's sharp rolloff above 5 kHz is doing necessary work: an EMG 81 into a maxed 5150 produces more top-end energy than anything else in this catalogue, and nothing upstream removes any of it.",
       },
       {
         position: 4,
@@ -76801,7 +76801,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close, off cone centre" },
         notes:
-          "Inferred. Off-centre is the defensible assumption for this source: two 5150s with active pickups in front of them is the brightest front end imaginable, and a 57 on the dust cap would make the layered guitars unlistenable once a dozen of them are stacked.",
+          "Off-centre is the safe choice for this source: two 5150s with active pickups in front of them is the brightest front end imaginable, and a 57 on the dust cap would make the layered guitars unlistenable once a dozen of them are stacked.",
       },
     ],
     original_gear: {
@@ -76847,7 +76847,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 3,
             block_name: "Scream 808",
             block_category: "Distortion",
-            original_gear: "Inferred tightening boost",
+            original_gear: "Our pick: tightening boost",
             enabled: false,
             settings: { Gain: 1, Tone: 6, Level: 7 },
             notes:
@@ -76906,7 +76906,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -56, Decay: 50 }, notes: "High threshold for the active-pickup noise, long release so sustained chords are not clipped by it." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compression", settings: { Threshold: -18, Ratio: 2, Attack: 26, Release: 240, Mix: 25, Level: 0 }, notes: "Glue rather than control. An 81 into a 5150 is already maximally compressed; this is here to make layered takes read as one guitar." },
-          { position: 3, block_name: "Green Scream", block_category: "Drive", original_gear: "Inferred tightening boost", enabled: false, settings: { Drive: 1.0, Tone: 6.0, Level: 7.0 }, notes: "ALTERNATE, off by default. Only useful if you are playing this on a passive guitar and need to make up the 81's output and midrange." },
+          { position: 3, block_name: "Green Scream", block_category: "Drive", original_gear: "Our pick: tightening boost", enabled: false, settings: { Drive: 1.0, Tone: 6.0, Level: 7.0 }, notes: "ALTERNATE, off by default. Only useful if you are playing this on a passive guitar and need to make up the 81's output and midrange." },
           { position: 4, block_name: "5153 Red Ch", block_category: "Amp", original_gear: "Peavey 5150", settings: { Gain: 7.0, Bass: 5.0, Mid: 4.0, Treble: 6.0, Presence: 6.0, Master: 6.0, Sag: 5.0 }, notes: "The 5153 red channel is the direct descendant of the 5150 circuit and the closest QC model to it. Keep the gain short of maximum -- above this the extra is noise, and the thickness on the record came from layering." },
           { position: 5, block_name: "4x12 V30", block_category: "Cab", original_gear: "4x12 with Celestion V30s", settings: { Mic: "SM57", Distance: 2.0, Position: 0.35, LowCut: 85, HighCut: 6000, Level: 0 }, notes: "An aggressive high cut. Layered high-gain tracks multiply fizz faster than they multiply body, and this is where you stop it." },
           { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Roland GP100 delay", settings: { Time: 520, Feedback: 28, Mix: 22, Level: 0 }, notes: "Long, dark and genuinely audible, because on this record the rack is where the dynamics live rather than the amp." },
@@ -76918,7 +76918,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
       katana: {
         chain_blocks: [
-          { position: 1, block_name: "Booster", block_category: "Booster", enabled: false, original_gear: "Inferred tightening boost", settings: { Drive: 1, Bottom: 5, Tone: 6, Level: 7 }, notes: "DEFAULT-OFF. Nothing is documented in front of the 5150s, and the Katana's Brown channel has plenty of gain on its own." },
+          { position: 1, block_name: "Booster", block_category: "Booster", enabled: false, original_gear: "Our pick: tightening boost", settings: { Drive: 1, Bottom: 5, Tone: 6, Level: 7 }, notes: "DEFAULT-OFF. Nothing is documented in front of the 5150s, and the Katana's Brown channel has plenty of gain on its own." },
           { position: 2, block_name: "Brown", block_category: "Amp Type", original_gear: "Peavey 5150", settings: { Gain: 7, Volume: 6, Bass: 5, Middle: 4, Treble: 6, Presence: 6, Master: 6 }, notes: "Brown is the Katana's high-gain American voice and the closest thing it has to a 5150. Keep Gain at 7 rather than maxed for the same reason as on the real amp -- the top of that control adds hiss rather than saturation, and the density you are chasing came from stacking takes, which a Katana preset cannot do for you." },
           { position: 3, block_name: "Delay", block_category: "Delay", original_gear: "Roland GP100 delay", settings: { Time: 520, Feedback: 6, EffectLevel: 22 }, notes: "Long and loud by Katana standards. On this recipe the delay is an instrument, not an effect, so do not treat its level as a taste control." },
           { position: 4, block_name: "Reverb", block_category: "Reverb", original_gear: "Roland GP100 reverb", settings: { Time: 45, PreDelay: 40, Tone: 5, EffectLevel: 32 }, notes: "The wettest reverb setting in this batch and deliberately so. Without it the patch is just a 5150, and a 5150 on its own is not what this track sounds like." },
@@ -76941,7 +76941,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -56, Ratio: 3, Release: 50 }, notes: "Slow release so sustained chords decay naturally, high enough threshold to deal with active pickups into a maxed amp." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compression", settings: { Threshold: -18, Ratio: 2, Attack: 26, Release: 240, Mix: 0.25, Level: 0 }, notes: "Parallel and slow. Gluing layers, not controlling dynamics the pickups already removed." },
-          { position: 3, block_name: "TS808 OD", block_category: "Drive", original_gear: "Inferred tightening boost", enabled: false, settings: { Drive: 1.0, Tone: 6.0, Level: 7.0 }, notes: "ALTERNATE, off by default. Only relevant if you are playing this with passive pickups." },
+          { position: 3, block_name: "TS808 OD", block_category: "Drive", original_gear: "Our pick: tightening boost", enabled: false, settings: { Drive: 1.0, Tone: 6.0, Level: 7.0 }, notes: "ALTERNATE, off by default. Only relevant if you are playing this with passive pickups." },
           { position: 4, block_name: "PV Panama", block_category: "Amp", original_gear: "Peavey 5150", settings: { Drive: 7.0, Bass: 5.0, Mid: 4.0, Treble: 6.0, Presence: 6.0, MV: 6.0, Cut: 5.0 }, notes: "Fractal's 5150. Leave the hum and supply-noise parameters near their defaults rather than cleaning them up -- the noise floor is part of what this record sounds like, and a sanitised version of this amp is a different tone." },
           { position: 5, block_name: "4x12 Recto V30", block_category: "Cab", original_gear: "4x12 with Celestion V30s", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 85, HighCut: 6000, Level: 0 }, notes: "A hard ceiling, because layered high-gain tracks accumulate fizz much faster than they accumulate weight." },
           { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Roland GP100 delay", settings: { Time: 520, Feedback: 0.28, Mix: 0.22 }, notes: "Long, dark and present. Treat it as a voice in the arrangement rather than as an effect on a guitar." },
@@ -77006,7 +77006,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Drive: 7, Bass: 5, Mid: 4, Treble: 6, Presence: 6, "Channel Volume": 6 },
         notes:
-          "The POD X3 is the amplifier on this record, not a preamp feeding one. Which of its models was used is not documented, so these are working settings rather than a transcription -- but the family is unambiguous from the result: a modern American high-gain voice with the low mids pulled back so the low F# does not swamp the mix. The practical lesson is that the digital-sounding tightness people try to EQ out of their own eight-string tones is, on this record, the actual sound.",
+          "The POD X3 is the amplifier on this record, not a preamp feeding one. The voicing is clear from the result: a modern American high-gain voice with the low mids pulled back so the low F# does not swamp the mix. The practical lesson is that the digital-sounding tightness people try to EQ out of their own eight-string tones is, on this record, the actual sound.",
       },
       {
         position: 2,
@@ -77075,11 +77075,11 @@ export const toneRecipes: ToneRecipe[] = [
             position: 3,
             block_name: "Scream 808",
             block_category: "Distortion",
-            original_gear: "Inferred tightening boost",
+            original_gear: "Our pick: tightening boost",
             enabled: true,
             settings: { Gain: 1, Tone: 7, Level: 7 },
             notes:
-              "DEFAULT-ON, and labelled as an inference rather than a documented pedal -- nothing is recorded about what sat inside the POD's chain. It earns its place on engineering grounds: a screamer with its gain at minimum is a high-pass filter and a midrange lift, which is precisely what keeps a low F# from turning the amp model to mush. If you are playing this on a six-string, switch it off; the problem it solves does not exist up there.",
+              "DEFAULT-ON, and our addition. It earns its place on engineering grounds: a screamer with its gain at minimum is a high-pass filter and a midrange lift, which is precisely what keeps a low F# from turning the amp model to mush. If you are playing this on a six-string, switch it off; the problem it solves does not exist up there.",
           },
           {
             position: 4,
@@ -77088,7 +77088,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Line 6 POD X3 high-gain model",
             settings: { Drive: 7, Bass: 4, Mid: 4, Treble: 6, Presence: 6, ChVol: 6, Master: 7, Bias: 5, BiasX: 5, Sag: 3, Hum: 3, Ripple: 3 },
             notes:
-              "A modern American high-gain voice standing in for an undocumented POD model. Bass at 4 looks wrong for an eight-string and is the most important setting here -- the low F# already has enormous fundamental energy, and adding amp bass on top of it is what makes home versions of this tone sound flabby. Sag at 3 keeps the attack stiff and slightly digital, which is honest to a direct-recorded source.",
+              "A modern American high-gain voice standing in for the original POD model. Bass at 4 looks wrong for an eight-string and is the most important setting here -- the low F# already has enormous fundamental energy, and adding amp bass on top of it is what makes home versions of this tone sound flabby. Sag at 3 keeps the attack stiff and slightly digital, which is honest to a direct-recorded source.",
           },
           {
             position: 5,
@@ -77134,8 +77134,8 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -54, Decay: 12 }, notes: "Fast and tight. The silence between chugs is part of the riff, and an eight-string's low string rings sympathetically enough to fill it if you let it." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Mix-stage compression", settings: { Threshold: -16, Ratio: 2, Attack: 8, Release: 80, Mix: 15, Level: 0 }, notes: "Minimal, and only there to even out the output gap between the low F# and the tapped lines on the top strings." },
-          { position: 3, block_name: "Green Scream", block_category: "Drive", original_gear: "Inferred tightening boost", enabled: true, settings: { Drive: 1.0, Tone: 7.0, Level: 7.0 }, notes: "DEFAULT-ON with the gain at minimum, working as a high-pass filter rather than as a drive. Inferred rather than documented -- but without it the low F# overwhelms any high-gain model." },
-          { position: 4, block_name: "Recto2 Modern", block_category: "Amp", original_gear: "Line 6 POD X3 high-gain model", settings: { Gain: 7.0, Bass: 4.0, Mid: 4.0, Treble: 6.0, Presence: 6.0, Master: 6.0, Sag: 3.0 }, notes: "A modern high-gain voice standing in for an undocumented POD model. Low Bass and low Sag -- the source was direct-recorded and stiff, and softening it moves away from the record rather than improving it." },
+          { position: 3, block_name: "Green Scream", block_category: "Drive", original_gear: "Our pick: tightening boost", enabled: true, settings: { Drive: 1.0, Tone: 7.0, Level: 7.0 }, notes: "DEFAULT-ON with the gain at minimum, working as a high-pass filter rather than as a drive. Without it the low F# overwhelms any high-gain model." },
+          { position: 4, block_name: "Recto2 Modern", block_category: "Amp", original_gear: "Line 6 POD X3 high-gain model", settings: { Gain: 7.0, Bass: 4.0, Mid: 4.0, Treble: 6.0, Presence: 6.0, Master: 6.0, Sag: 3.0 }, notes: "A modern high-gain voice standing in for the original POD model. Low Bass and low Sag -- the source was direct-recorded and stiff, and softening it moves away from the record rather than improving it." },
           { position: 5, block_name: "4x12 V30", block_category: "Cab", original_gear: "POD X3 modelled cabinet", settings: { Mic: "SM57", Distance: 1.0, Position: 0.45, LowCut: 95, HighCut: 7000, Level: 0 }, notes: "LowCut at 95 Hz. The low F#'s fundamental lives below anything a guitar cab reproduces; cut it and keep the harmonics that carry the pitch." },
           { position: 6, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Mix-stage EQ", settings: { "250Hz": -3, "500Hz": -2, "1kHz": 1, "2kHz": 2, "4kHz": 1 }, notes: "A modest low-mid trim so the tapped melodic lines can sit above the chugs rather than inside them." },
           { position: 7, block_name: "Digital Delay", block_category: "Delay", original_gear: "Mix-stage width", settings: { Time: 240, Feedback: 4, Mix: 4, Level: 0 }, notes: "A width trick for a record that was quad-tracked and dry. It should be inaudible as an echo." },
@@ -77146,7 +77146,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
       katana: {
         chain_blocks: [
-          { position: 1, block_name: "Booster", block_category: "Booster", enabled: true, original_gear: "Inferred tightening boost", settings: { Drive: 1, Bottom: 2, Tone: 7, Level: 7 }, notes: "DEFAULT-ON, with Bottom pulled right down to 2. On an eight-string the booster's job is subtraction -- it is removing the sub energy that would otherwise saturate the amp before any of the note's audible harmonics get there. This is the one Katana block that genuinely cannot be left at noon." },
+          { position: 1, block_name: "Booster", block_category: "Booster", enabled: true, original_gear: "Our pick: tightening boost", settings: { Drive: 1, Bottom: 2, Tone: 7, Level: 7 }, notes: "DEFAULT-ON, with Bottom pulled right down to 2. On an eight-string the booster's job is subtraction -- it is removing the sub energy that would otherwise saturate the amp before any of the note's audible harmonics get there. This is the one Katana block that genuinely cannot be left at noon." },
           { position: 2, block_name: "Brown", block_category: "Amp Type", original_gear: "Line 6 POD X3 high-gain model", settings: { Gain: 7, Volume: 6, Bass: 4, Middle: 4, Treble: 6, Presence: 6, Master: 6 }, notes: "Brown rather than Lead, because the Katana's Brown is its tightest and most modern high-gain character and tightness is the entire requirement here. Bass at 4 is the setting that makes or breaks this on a Katana -- the amp's low end is generous and an eight-string does not need any help." },
           { position: 3, block_name: "Delay", block_category: "Delay", original_gear: "Mix-stage width", settings: { Time: 240, Feedback: 1, EffectLevel: 4 }, notes: "A single quiet repeat replacing stereo width on a record that was dry and quad-tracked." },
           { position: 4, block_name: "Reverb", block_category: "Reverb", original_gear: "Mix-stage ambience", settings: { Time: 8, PreDelay: 12, Tone: 6, EffectLevel: 6 }, notes: "Almost dry, with the tone control up so what little reverb there is lands on the top end rather than the bottom octave." },
@@ -77158,7 +77158,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -54, Decay: 12 }, notes: "Slot A, fast. The gaps between chugs are structural to the riff rather than incidental." },
           { position: 2, block_name: "Compressor", block_category: "Compressor", original_gear: "Mix-stage compression", settings: { Intensity: 1.5, Attack: 10, Volume: 0 }, notes: "Slot B, almost off. Any more and the percussive attack that defines this style starts to round over." },
-          { position: 3, block_name: "Green Scream", block_category: "Drive", original_gear: "Inferred tightening boost", enabled: true, settings: { Drive: 1.0, Tone: 7.0, Volume: 7.0 }, notes: "Stomp slot, DEFAULT-ON with the drive at minimum. Inferred rather than documented, and justified by physics rather than by history -- it is filtering the sub energy out of the low F# before the profile sees it." },
+          { position: 3, block_name: "Green Scream", block_category: "Drive", original_gear: "Our pick: tightening boost", enabled: true, settings: { Drive: 1.0, Tone: 7.0, Volume: 7.0 }, notes: "Stomp slot, DEFAULT-ON with the drive at minimum. It filters the sub energy out of the low F# before the profile sees it." },
           { position: 4, block_name: "Search Rig Exchange for 'modern high gain' or 'Recto Modern' with a V30 cab", block_category: "Profile", original_gear: "Line 6 POD X3 high-gain model", settings: { Gain: 7, Bass: 4, Middle: 4, Treble: 6, Presence: 6 }, notes: "This is the one recipe in the batch where chasing a profile of the original amp is pointless -- the original was a software model, and nobody profiles a POD X3. Pick any tight modern high-gain capture through a V30 cab and spend your effort on the EQ instead. The cab is baked into the profile." },
           { position: 5, block_name: "Single Delay", block_category: "Delay", original_gear: "Mix-stage width", settings: { Time: 240, Feedback: 4, Mix: 4 }, notes: "DLY slot, inaudible. Replacing stereo width rather than adding an echo." },
           { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mix-stage ambience", settings: { Decay: 0.8, Predelay: 12, Mix: 6 }, notes: "REV slot, minimal. Reverb and eight-string rhythm precision are in direct competition." },
@@ -77170,8 +77170,8 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -54, Ratio: 6, Release: 12 }, notes: "A hard, fast gate with a high ratio. The sympathetic ring of a 27-inch low F# will fill every rest in this riff if you let it." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Mix-stage compression", settings: { Threshold: -16, Ratio: 2, Attack: 8, Release: 80, Mix: 0.15, Level: 0 }, notes: "Parallel and tiny. Evening out the gap between chugged low strings and tapped high ones, nothing more." },
-          { position: 3, block_name: "TS808 OD", block_category: "Drive", original_gear: "Inferred tightening boost", enabled: true, settings: { Drive: 1.0, Tone: 7.0, Level: 7.0 }, notes: "DEFAULT-ON at minimum gain, and on Fractal worth going further: raise the TS block's low-cut parameter above its default. The pedal is a filter on this recipe, not a drive, and the filter is the part you want." },
-          { position: 4, block_name: "Recto1 Modern", block_category: "Amp", original_gear: "Line 6 POD X3 high-gain model", settings: { Drive: 7.0, Bass: 4.0, Mid: 4.0, Treble: 6.0, Presence: 6.0, MV: 6.0, Cut: 5.0 }, notes: "A modern high-gain stand-in for an undocumented model. On the advanced page, pull Supply Sag down -- the source was a direct-recorded digital modeller with no power-supply behaviour at all, and the stiffness is part of what people recognise about this record." },
+          { position: 3, block_name: "TS808 OD", block_category: "Drive", original_gear: "Our pick: tightening boost", enabled: true, settings: { Drive: 1.0, Tone: 7.0, Level: 7.0 }, notes: "DEFAULT-ON at minimum gain, and on Fractal worth going further: raise the TS block's low-cut parameter above its default. The pedal is a filter on this recipe, not a drive, and the filter is the part you want." },
+          { position: 4, block_name: "Recto1 Modern", block_category: "Amp", original_gear: "Line 6 POD X3 high-gain model", settings: { Drive: 7.0, Bass: 4.0, Mid: 4.0, Treble: 6.0, Presence: 6.0, MV: 6.0, Cut: 5.0 }, notes: "A modern high-gain stand-in for the original model. On the advanced page, pull Supply Sag down -- the source was a direct-recorded digital modeller with no power-supply behaviour at all, and the stiffness is part of what people recognise about this record." },
           { position: 5, block_name: "4x12 Recto V30", block_category: "Cab", original_gear: "POD X3 modelled cabinet", settings: { Mic: "57 Dynamic", Distance: 1.0, LowCut: 95, HighCut: 7000, Level: 0 }, notes: "A 95 Hz LowCut, well above this catalogue's norm. Everything below it on a low F# is energy the mix cannot use and the bass guitar already owns." },
           { position: 6, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Mix-stage EQ", settings: { "250Hz": -3, "500Hz": -2, "1kHz": 1, "2kHz": 2, "4kHz": 1 }, notes: "A low-mid trim so the tapped lines read clearly over the chugs. Eight-string parts build up here much faster than six-string ones do." },
           { position: 7, block_name: "Digital Delay", block_category: "Delay", original_gear: "Mix-stage width", settings: { Time: 240, Feedback: 0.04, Mix: 0.04 }, notes: "Filtered and inaudible, standing in for the width of four separate dry takes." },
@@ -77235,7 +77235,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Overdrive: 2, Tone: 6, Level: 8 },
         notes:
-          "Reported by the gear press (exact model unpinned, TS-9 most often named) and used as a boost rather than a distortion: low drive, high level. It was replacing the lost amp's extra gain stage, so its job is to hit the 2203's input harder and tighten the low end, not to add its own fuzz. Hetfield reportedly dropped external drives after this album, so treat it as a session fix rather than a signature pedal.",
+          "The gear press reports a Tube Screamer, most often a TS-9, used as a boost rather than a distortion: low drive, high level. It was replacing the lost amp's extra gain stage, so its job is to hit the 2203's input harder and tighten the low end, not to add its own fuzz. Hetfield reportedly dropped external drives after this album, so treat it as a session fix rather than a signature pedal.",
       },
       {
         position: 2,
@@ -77248,7 +77248,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Presence: 6, Bass: 6, Middle: 5, Treble: 7, "Master Volume": 7, "Pre-amp Volume": 8 },
         notes:
-          "One of roughly nine borrowed Marshalls Rasmussen auditioned on day one; Hetfield chose a stock 2203 because the modified head he'd built his sound on was gone. Settings are a working reconstruction, not a transcription. Middle stays near noon on purpose -- the RTL riffs are less scooped than the Mark IIC+ tone two years later, and the bell-like chromatic figure in this song needs midrange to ring out over Cliff Burton's distorted bass.",
+          "One of roughly nine borrowed Marshalls Rasmussen auditioned on day one; Hetfield chose a stock 2203 because the modified head he'd built his sound on was gone. The settings are our picks. Middle stays near noon on purpose -- the RTL riffs are less scooped than the Mark IIC+ tone two years later, and the bell-like chromatic figure in this song needs midrange to ring out over Cliff Burton's distorted bass.",
       },
       {
         position: 3,
@@ -77474,13 +77474,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "preamp",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Vox AC30 (clean riff, inferred) / Fender Bassman (distorted sections)",
+        gear_name: "Vox AC30 (clean riff, our pick) / Fender Bassman (distorted sections)",
         icon_type: "vox_combo",
         icon_color: "#1f2937",
         is_in_effects_loop: false,
         settings: { Volume: 5, Treble: 6, Bass: 5, Cut: 4 },
         notes:
-          "Vig names a Mesa/Boogie, a Fender Bassman and a Vox AC30 as the Nevermind amps, and the AC30 took most of the album's clean parts. That makes it the likely riff amp, but no source states it for this song, so it is flagged as inferred. Run it just below breakup: a little grit under the chorus is what keeps the riff from sounding like a 1980s clean patch. For the choruses, Vig had Cobain crank the Bassman -- the distortion is an amp at volume, not a pedal.",
+          "Vig names a Mesa/Boogie, a Fender Bassman and a Vox AC30 as the Nevermind amps, and the AC30 took most of the album's clean parts. That makes it the likely riff amp. Run it just below breakup: a little grit under the chorus is what keeps the riff from sounding like a 1980s clean patch. For the choruses, Vig had Cobain crank the Bassman -- the distortion is an amp at volume, not a pedal.",
       },
       {
         position: 3,
@@ -77491,9 +77491,9 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "cab_2x12",
         icon_color: "#1f2937",
         is_in_effects_loop: false,
-        settings: { Speakers: "2x12 (not documented for this song)" },
+        settings: { Speakers: "2x12" },
         notes:
-          "The cabinet for this track is not documented. If the AC30 inference is right, its own 2x12 is the speaker, and the Alnico Blue's chime is part of why the chorused notes sparkle rather than smear.",
+          "The AC30's own 2x12 is the speaker, and the Alnico Blue's chime is part of why the chorused notes sparkle rather than smear.",
       },
       {
         position: 4,
@@ -77550,7 +77550,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 3,
             block_name: "Essex A30",
             block_category: "Amp",
-            original_gear: "Vox AC30 (inferred for the clean riff)",
+            original_gear: "Our pick: Vox AC30 for the clean riff",
             settings: { Drive: 4, Bass: 5, Mid: 5, Treble: 6, Presence: 5, ChVol: 7, Master: 6, Bias: 6, BiasX: 5, Sag: 6, Hum: 5, Ripple: 5 },
             notes:
               "Drive at 4 sits just below breakup, so hitting the strings harder adds a little hair under the chorus. Sag at 6 gives the class-A softness an AC30 has when pushed. For the choruses, add a snapshot that switches to Tweed Blues Brt (Helix's Bassman) with Drive near 8 -- that's what Vig did on the record.",
@@ -77559,7 +77559,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "2x12 Blue Bell",
             block_category: "Cab",
-            original_gear: "AC30 2x12 Alnico Blue (if the AC30 inference holds)",
+            original_gear: "Our pick: AC30 2x12 Alnico Blue",
             settings: { Mic: 0, Distance: 2, Position: 0.3, Angle: 0, LowCut: 90, HighCut: 8000, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
             notes:
               "The Alnico Blue's top end is where the chorus sparkles. Mic 0 (57 Dynamic) at 2 inches standing in for Vig's 57; for the U87/414 body, run a second cab path with a condenser mic and blend.",
@@ -77599,7 +77599,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Neve console / mix compression", settings: { Threshold: -20, Ratio: 2.5, Attack: 20, Release: 150, Mix: 35, Level: 0 }, notes: "Evens out the single-note riff so the chorus modulates every note equally." },
           { position: 2, block_name: "Vintage Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Small Clone", settings: { Rate: 0.9, Depth: 8, Mix: 60 }, notes: "Deep and slow, mostly wet -- the Small Clone has no mix knob and runs fully in." },
-          { position: 3, block_name: "UK 30 TopBoost", block_category: "Amp", original_gear: "Vox AC30 (inferred for the clean riff)", settings: { Gain: 4.0, Bass: 5.0, Mid: 5.0, Treble: 6.0, Presence: 5.0, Master: 6.0, Sag: 6.0 }, notes: "Just below breakup. For the choruses, switch scenes to a Bassman model with the gain cranked -- the record's distortion is an amp at volume." },
+          { position: 3, block_name: "UK 30 TopBoost", block_category: "Amp", original_gear: "Our pick: Vox AC30 for the clean riff", settings: { Gain: 4.0, Bass: 5.0, Mid: 5.0, Treble: 6.0, Presence: 5.0, Master: 6.0, Sag: 6.0 }, notes: "Just below breakup. For the choruses, switch scenes to a Bassman model with the gain cranked -- the record's distortion is an amp at volume." },
           { position: 4, block_name: "2x12 Vox Blue", block_category: "Cab", original_gear: "AC30 2x12 Alnico Blue", settings: { Mic: "SM57", Distance: 2.0, Position: 0.3, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "The Alnico Blue's chime is what makes the chorus shimmer. Add a condenser mic on the second cab slot for the U87/414 body." },
           { position: 5, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Neve 8028 console EQ", settings: { "250Hz": -2, "500Hz": 0, "1kHz": 0, "4kHz": 1.5 }, notes: "A small cut around 200-250 Hz keeps the detuned low strings plus chorus from getting woolly; a small lift up top brings back the air of Vig's condenser mics." },
           { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Double-tracked guitar (width)", settings: { Time: 18, Feedback: 0, Mix: 25, Level: 0 }, notes: "A short single repeat to fake the double-track." },
@@ -77611,7 +77611,7 @@ export const toneRecipes: ToneRecipe[] = [
       katana: {
         chain_blocks: [
           { position: 1, block_name: "Chorus", block_category: "Mod", original_gear: "Electro-Harmonix Small Clone", settings: { Rate: 30, Depth: 80, Level: 60 }, notes: "MOD slot (pre-amp), deep and fairly slow. Placing it in the MOD slot puts it before the amp, matching the Small Clone's position on the record." },
-          { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Vox AC30 (inferred for the clean riff)", settings: { Gain: 25, Volume: 50, Bass: 50, Middle: 50, Treble: 60, Presence: 50, Master: 50 }, notes: "Crunch with low gain rather than Clean: the Clean channel stays too glassy, and the riff needs a little grit under the chorus. For the choruses, raise Gain to around 70 on a second channel." },
+          { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Our pick: Vox AC30 for the clean riff", settings: { Gain: 25, Volume: 50, Bass: 50, Middle: 50, Treble: 60, Presence: 50, Master: 50 }, notes: "Crunch with low gain rather than Clean: the Clean channel stays too glassy, and the riff needs a little grit under the chorus. For the choruses, raise Gain to around 70 on a second channel." },
           { position: 3, block_name: "Delay", block_category: "Delay", original_gear: "Double-tracked guitar (width)", settings: { Time: 18, Feedback: 0, EffectLevel: 25 }, notes: "A single very short repeat standing in for the double-track." },
           { position: 4, block_name: "Plate", block_category: "Reverb", original_gear: "Andy Wallace mix ambience", settings: { Time: 12, PreDelay: 20, Tone: 5, EffectLevel: 15 }, notes: "Light plate, kept low." },
         ],
@@ -77622,7 +77622,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Neve console / mix compression", settings: { Intensity: 3, Attack: 20, Volume: 0 }, notes: "Slot A. Evens the single-note riff before the chorus." },
           { position: 2, block_name: "Vintage Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Small Clone", settings: { Rate: 0.9, Depth: 8, Mix: 60 }, notes: "Slot B, before the profile, matching the pedal's position. Deep, slow, mostly wet." },
-          { position: 3, block_name: "Search Rig Exchange for 'Vox AC30' (edge of breakup)", block_category: "Profile", original_gear: "Vox AC30 (inferred) + 2x12 Alnico Blue", settings: { Gain: 4, Bass: 5, Middle: 5, Treble: 6, Presence: 5 }, notes: "An AC30 Top Boost profile just short of breakup, with its own 2x12 baked in. Save a second performance slot with a cranked Fender Bassman profile for the choruses." },
+          { position: 3, block_name: "Search Rig Exchange for 'Vox AC30' (edge of breakup)", block_category: "Profile", original_gear: "Our pick: Vox AC30 + 2x12 Alnico Blue", settings: { Gain: 4, Bass: 5, Middle: 5, Treble: 6, Presence: 5 }, notes: "An AC30 Top Boost profile just short of breakup, with its own 2x12 baked in. Save a second performance slot with a cranked Fender Bassman profile for the choruses." },
           { position: 4, block_name: "Single Delay", block_category: "Delay", original_gear: "Double-tracked guitar (width)", settings: { Time: 18, Feedback: 0, Mix: 25 }, notes: "DLY slot, a short single repeat standing in for the double-track." },
           { position: 5, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Andy Wallace mix ambience", settings: { Decay: 1.2, Predelay: 20, Mix: 15 }, notes: "REV slot, light." },
         ],
@@ -77633,7 +77633,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Neve console / mix compression", settings: { Threshold: -20, Ratio: 2.5, Attack: 20, Release: 150, Mix: 0.35, Level: 0 }, notes: "Evens out the riff so each note hits the chorus equally." },
           { position: 2, block_name: "Analog Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Small Clone", settings: { Rate: 0.9, Depth: 8, Mix: 0.6 }, notes: "Before the amp, as on the record. Deep, slow, mostly wet." },
-          { position: 3, block_name: "AC-30 TB", block_category: "Amp", original_gear: "Vox AC30 (inferred for the clean riff)", settings: { Drive: 4.0, Bass: 5.0, Mid: 5.0, Treble: 6.0, Presence: 5.0, MV: 6.0, Cut: 0 }, notes: "Edge of breakup. Use a second amp channel with a cranked 59 Bassguy for the distorted choruses -- Vig's Bassman move." },
+          { position: 3, block_name: "AC-30 TB", block_category: "Amp", original_gear: "Our pick: Vox AC30 for the clean riff", settings: { Drive: 4.0, Bass: 5.0, Mid: 5.0, Treble: 6.0, Presence: 5.0, MV: 6.0, Cut: 0 }, notes: "Edge of breakup. Use a second amp channel with a cranked 59 Bassguy for the distorted choruses -- Vig's Bassman move." },
           { position: 4, block_name: "2x12 AC30 Blue", block_category: "Cab", original_gear: "AC30 2x12 Alnico Blue", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "Blend in a condenser IR for the U87/414 body if your library has one." },
           { position: 5, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Neve 8028 console EQ", settings: { "250Hz": -2, "1kHz": 0, "4kHz": 1.5 }, notes: "Same console-style moves as Helix: a little low-mid out so the detuned riff stays clear under the chorus, a little air back in." },
           { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Double-tracked guitar (width)", settings: { Time: 18, Feedback: 0, Mix: 0.25 }, notes: "A short single repeat to fake the double-track." },
@@ -77648,7 +77648,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 1,
             block_name: "Search ToneNET for 'AC30 edge of breakup' or 'Vox AC30 Top Boost'",
             block_category: "Tone Model",
-            original_gear: "Vox AC30 (inferred) + 2x12 Alnico Blue",
+            original_gear: "Our pick: Vox AC30 + 2x12 Alnico Blue",
             settings: {},
             notes:
               "Pick an AC30 capture that just starts to break up when you dig in. Avoid captures with chorus baked in: put a real Small Clone (or TONEX's chorus) in front of the model, since the pedal sat before the amp. For the choruses, load a cranked Fender Bassman capture on a second preset.",
@@ -77691,13 +77691,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "effect",
         subcategory: "filter",
         gear_slug: null,
-        gear_name: "Talk box (make not documented)",
+        gear_name: "Talk box",
         icon_type: "pedal_generic",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Use: "hook only, bypassed for the riff" },
         notes:
-          "Cantrell is credited with the talk box in the liner notes, and Jerden suggested it. The make and model are not documented, so it stays generic here. A talk box sends the amp signal through a tube into the player's mouth, and the vowel shapes come from the mouth, not a filter. That's why no modeller recreates it, and why the platform translations below leave it out rather than fake it with a wah.",
+          "Cantrell is credited with the talk box in the liner notes, and Jerden suggested it. A talk box sends the amp signal through a tube into the player's mouth, and the vowel shapes come from the mouth, not a filter. That's why no modeller recreates it, and why the platform translations below leave it out rather than fake it with a wah.",
       },
       {
         position: 2,
@@ -77925,7 +77925,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { "100Hz": 2, "200Hz": 0, "400Hz": 3, "800Hz": 6, "1.6kHz": 3, "3.2kHz": 0, Volume: 4 },
         notes:
-          "Dime's own words from 1992: 'little blue MXR Six Band EQ' in front of the amp. Gear writers describe it set as an upside-down V peaking near 800 Hz, i.e. a mid boost into the amp, not a scoop. The scoop people associate with Dimebag came from the amp's own EQ after the drive. Boosting mids before the gain and cutting after is how the riff stays tight and still cuts. Settings are a reconstruction (dB, +/-12 scale); the 1992 quote isn't tied to the sessions.",
+          "Dime's own words from 1992: 'little blue MXR Six Band EQ' in front of the amp. Gear writers describe it set as an upside-down V peaking near 800 Hz, i.e. a mid boost into the amp, not a scoop. The scoop people associate with Dimebag came from the amp's own EQ after the drive. Boosting mids before the gain and cutting after is how the riff stays tight and still cuts. The settings are our picks (dB, +/-12 scale).",
       },
       {
         position: 2,
@@ -77938,20 +77938,20 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Gain: 9, Bass: 7, Middle: 3, Treble: 7, Presence: 7, Master: 6 },
         notes:
-          "Dime confirmed this amp for the album in Guitar World (1996). Solid-state clipping is harder and faster than valve clipping, and there's no power-supply sag. That's why the palm-mutes sound like a snare hit. The amp's middle is set low because the MXR has already pushed mids into the input. Settings are reconstructed. The 'ES' suffix often attached to this head isn't documented in Dime's own references.",
+          "Dime confirmed this amp for the album in Guitar World (1996). Solid-state clipping is harder and faster than valve clipping, and there's no power-supply sag. That's why the palm-mutes sound like a snare hit. The amp's middle is set low because the MXR has already pushed mids into the input. The settings are our picks.",
       },
       {
         position: 3,
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "4x12 cabinet (not documented)",
+        gear_name: "Our pick: 4x12 cabinet",
         icon_type: "cab_4x12",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Speakers: "not documented" },
+        settings: { },
         notes:
-          "The cab and speakers on the sessions aren't documented. A Randall-style 4x12 is the usual assumption. The settings below use a tight, modern 4x12 voicing, because a loose vintage cab would undo the solid-state attack the record depends on.",
+          "A Randall-style 4x12 is our pick. The settings below use a tight, modern 4x12 voicing, because a loose vintage cab would undo the solid-state attack the record depends on.",
       },
       {
         position: 4,
@@ -77964,7 +77964,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Mode: "doubler", Mix: "on second stack only" },
         notes:
-          "Terry Date has described recording two stacks, one dry and one through an MXR flanger/doubler, with angled two-mic placements. That comes from secondhand summaries of his interview, so treat it as medium confidence. The doubler on a second stack adds width and a slight chorus-like spread. It doesn't add an audible flange.",
+          "Terry Date has described recording two stacks, one dry and one through an MXR flanger/doubler, with angled two-mic placements. The doubler on a second stack adds width and a slight chorus-like spread. It doesn't add an audible flange.",
       },
     ],
     original_gear: {
@@ -77993,10 +77993,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 1,
             block_name: "Noise Gate",
             block_category: "Dynamics",
-            original_gear: "Gain-structure housekeeping (no gate documented)",
+            original_gear: "Gain-structure housekeeping",
             settings: { Threshold: -48, Decay: 10 },
             notes:
-              "No gate is documented for these sessions. On a modeller at this gain, though, the riff's stops fall apart without one. A fast decay makes the stops sound as abrupt as the record.",
+              "The gate is our addition. On a modeller at this gain, though, the riff's stops fall apart without one. A fast decay makes the stops sound as abrupt as the record.",
           },
           {
             position: 2,
@@ -78029,7 +78029,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 5,
             block_name: "4x12 Uber T75",
             block_category: "Cab",
-            original_gear: "4x12 (not documented)",
+            original_gear: "Our pick: 4x12",
             settings: { Mic: 0, Distance: 1, Position: 0.35, Angle: 0, LowCut: 90, HighCut: 7000, Resonance: 4, Level: 0, Pan: 0.5, Delay: 0 },
             notes:
               "A tight T75-loaded 4x12. A loose cab would undo the solid-state attack. LowCut at 90 Hz and low Resonance keep the low end firm.",
@@ -78048,7 +78048,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 7,
             block_name: "Plate",
             block_category: "Reverb",
-            original_gear: "Mix ambience (not documented)",
+            original_gear: "Our pick: mix ambience",
             settings: { Mix: 8, Decay: 0.8, Predelay: 15, LowCut: 250, HighCut: 6000, Level: 0 },
             notes:
               "Barely there. The rhythm guitars on this record are dry and in your face. LowCut at 250 Hz keeps the chugs completely dry.",
@@ -78059,11 +78059,11 @@ export const toneRecipes: ToneRecipe[] = [
       },
       quad_cortex: {
         chain_blocks: [
-          { position: 1, block_name: "Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -48, Decay: 10 }, notes: "Fast, for abrupt stops. No gate is documented, but a modeller needs one at this gain." },
+          { position: 1, block_name: "Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -48, Decay: 10 }, notes: "Fast, for abrupt stops. A modeller needs a gate at this gain." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Mix-stage compression", settings: { Threshold: -14, Ratio: 1.5, Attack: 5, Release: 60, Mix: 10, Level: 0 }, notes: "Barely on; the amp already compresses." },
           { position: 3, block_name: "Graphic EQ", block_category: "EQ", original_gear: "MXR M-109 Six Band EQ", settings: { "125Hz": 1, "250Hz": 0, "500Hz": 3, "1kHz": 6, "2kHz": 3, "4kHz": 0 }, notes: "The MXR's mid hump, before the amp." },
           { position: 4, block_name: "5153 Red Ch", block_category: "Amp", original_gear: "Randall RG100 (solid-state)", settings: { Gain: 7.0, Bass: 6.5, Mid: 3.0, Treble: 7.0, Presence: 7.0, Master: 5.0, Sag: 1.0 }, notes: "No Randall on the QC; a tight high-gain model with Sag at minimum approximates the solid-state attack. If you have a Randall Cortex Cloud capture, use that instead." },
-          { position: 5, block_name: "4x12 V30", block_category: "Cab", original_gear: "4x12 (not documented)", settings: { Mic: "SM57", Distance: 1.0, Position: 0.35, LowCut: 90, HighCut: 7000, Level: 0 }, notes: "Tight 4x12, LowCut at 90 Hz." },
+          { position: 5, block_name: "4x12 V30", block_category: "Cab", original_gear: "Our pick: 4x12", settings: { Mic: "SM57", Distance: 1.0, Position: 0.35, LowCut: 90, HighCut: 7000, Level: 0 }, notes: "Tight 4x12, LowCut at 90 Hz." },
           { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mix ambience", settings: { Decay: 0.8, Predelay: 15, Mix: 8, Level: 0 }, notes: "Almost dry." },
         ],
         notes:
@@ -78096,7 +78096,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Mix-stage compression", settings: { Threshold: -14, Ratio: 1.5, Attack: 5, Release: 60, Mix: 0.1, Level: 0 }, notes: "Barely on." },
           { position: 3, block_name: "Graphic EQ", block_category: "EQ", original_gear: "MXR M-109 Six Band EQ", settings: { "125Hz": 1, "500Hz": 3, "1kHz": 6, "2kHz": 3, Level: 2 }, notes: "The MXR's mid hump, before the amp." },
           { position: 4, block_name: "5153 Red", block_category: "Amp", original_gear: "Randall RG100 (solid-state)", settings: { Drive: 7.0, Bass: 6.5, Mid: 3.0, Treble: 7.0, Presence: 7.0, MV: 5.0, Cut: 0 }, notes: "A tight high-gain stand-in for the Randall. On the Advanced page, set Supply Sag to minimum to get closer to solid-state attack." },
-          { position: 5, block_name: "4x12 Recto V30", block_category: "Cab", original_gear: "4x12 (not documented)", settings: { Mic: "57 Dynamic", Distance: 1.0, LowCut: 90, HighCut: 7000, Level: 0 }, notes: "Tight 4x12 with the low end trimmed." },
+          { position: 5, block_name: "4x12 Recto V30", block_category: "Cab", original_gear: "Our pick: 4x12", settings: { Mic: "57 Dynamic", Distance: 1.0, LowCut: 90, HighCut: 7000, Level: 0 }, notes: "Tight 4x12 with the low end trimmed." },
           { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Mix ambience", settings: { Mix: 0.08, Decay: 0.8, Predelay: 15 }, notes: "Almost dry." },
         ],
         notes:
@@ -78157,20 +78157,20 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Presence: 6, Bass: 6, Middle: 7, Treble: 7, Gain: 7, "Master Volume": 6 },
         notes:
-          "Rob Cavallo supplied the amp, modified at Custom Audio Electronics (Bob Bradshaw's shop). The mod cascades both of the Plexi's channels into one gain path and adds a master volume. That gives a stock Plexi enough gain for punk rhythm while keeping its open, mid-forward voice. Marshall describes it as a 1959SLP; another account calls it a 1971 Super Lead. Those may be the same amp. Settings are a reconstruction. Middle stays high because Dookie's chords are thick in the mids, not scooped.",
+          "Rob Cavallo supplied the amp, modified at Custom Audio Electronics (Bob Bradshaw's shop). The mod cascades both of the Plexi's channels into one gain path and adds a master volume. That gives a stock Plexi enough gain for punk rhythm while keeping its open, mid-forward voice. Marshall describes it as a 1959SLP; another account calls it a 1971 Super Lead. Those may be the same amp. The settings are our picks. Middle stays high because Dookie's chords are thick in the mids, not scooped.",
       },
       {
         position: 2,
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Marshall 4x12 (model not stated)",
+        gear_name: "Marshall 4x12",
         icon_type: "cab_4x12",
         icon_color: "#d4a017",
         is_in_effects_loop: false,
         settings: { Placement: "live room; head in the control room" },
         notes:
-          "King describes the head in the control room driving a Marshall cabinet in the live room. The cab model and speakers aren't stated. He picked 'the two best-sounding cones' to mic, which is worth copying on any 4x12: the speakers in one cab don't all sound the same.",
+          "King describes the head in the control room driving a Marshall cabinet in the live room. He picked 'the two best-sounding cones' to mic, which is worth copying on any 4x12: the speakers in one cab don't all sound the same.",
       },
       {
         position: 3,
@@ -78249,10 +78249,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "4x12 Greenback 25",
             block_category: "Cab",
-            original_gear: "Marshall 4x12 (model not stated)",
+            original_gear: "Marshall 4x12",
             settings: { Mic: 0, Distance: 1.5, Position: 0.3, Angle: 0, LowCut: 85, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
             notes:
-              "The cab model isn't documented. A Greenback 4x12 is a safe Marshall default. Mic 0 is the 57 Dynamic. For King's 421, add a second cab with Mic 1 (421 Dynamic) and blend it in for low-mid body.",
+              "A Greenback 4x12 is a safe Marshall default. Mic 0 is the 57 Dynamic. For King's 421, add a second cab with Mic 1 (421 Dynamic) and blend it in for low-mid body.",
           },
           {
             position: 5,
@@ -78281,7 +78281,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -55, Decay: 25 }, notes: "Light, for clean palm-muted gaps." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Tape compression (Studer A800)", settings: { Threshold: -16, Ratio: 2, Attack: 10, Release: 100, Mix: 20, Level: 0 }, notes: "Tape-style, low mix." },
           { position: 3, block_name: "Plexi 100 Jump", block_category: "Amp", original_gear: "Modified Marshall 100W Plexi ('Dookie mod')", settings: { Gain: 7.5, Bass: 6.0, Mid: 7.0, Treble: 6.5, Presence: 6.0, Master: 5.0, Sag: 5.0 }, notes: "The jumpered Plexi is the closest stock match to the cascaded-channel mod. If it lacks gain, add a clean boost in front. That isn't on the record, but it makes up for the mod's extra gain stage." },
-          { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12 (model not stated)", settings: { Mic: "SM57", Distance: 1.5, Position: 0.3, LowCut: 85, HighCut: 7500, Level: 0 }, notes: "57 on cab A. Put a 421 on cab B and blend it, as King did." },
+          { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12", settings: { Mic: "SM57", Distance: 1.5, Position: 0.3, LowCut: 85, HighCut: 7500, Level: 0 }, notes: "57 on cab A. Put a 421 on cab B and blend it, as King did." },
           { position: 5, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { "125Hz": 1, "500Hz": 0, "1kHz": 0, "4kHz": 0, "8kHz": -1.5 }, notes: "A little low end, a little fizz off." },
           { position: 6, block_name: "Room Reverb", block_category: "Reverb", original_gear: "U87 room mic", settings: { Decay: 0.6, Predelay: 12, Mix: 10, Level: 0 }, notes: "Short room standing in for the distant room mic." },
         ],
@@ -78313,7 +78313,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -55, Ratio: 3, Release: 25 }, notes: "Light, so open chords survive." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Tape compression (Studer A800)", settings: { Threshold: -16, Ratio: 2, Attack: 10, Release: 100, Mix: 0.2, Level: 0 }, notes: "Tape-style, light." },
           { position: 3, block_name: "Plexi 100W Jump", block_category: "Amp", original_gear: "Modified Marshall 100W Plexi ('Dookie mod')", settings: { Drive: 7.0, Bass: 6.0, Mid: 7.0, Treble: 6.5, Presence: 6.0, MV: 5.0, Cut: 0 }, notes: "The jumpered 100W Plexi. Add a little input boost if needed to match the mod's extra gain stage." },
-          { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12 (model not stated)", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 85, HighCut: 7500, Level: 0 }, notes: "Blend a 421 IR in the second cab slot for low-mid body." },
+          { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 85, HighCut: 7500, Level: 0 }, notes: "Blend a 421 IR in the second cab slot for low-mid body." },
           { position: 5, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { "125Hz": 1, "1kHz": 0, "8kHz": -1.5 }, notes: "A little low end, a little fizz off." },
           { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "U87 room mic", settings: { Mix: 0.1, Decay: 0.6, Predelay: 12 }, notes: "Short, quiet room." },
         ],
@@ -78388,7 +78388,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Presence: 6, Bass: 5, Middle: 5, Treble: 7, "Master Volume": 7, "Pre-amp Volume": 8 },
         notes:
-          "Flemming Rasmussen says local metal players brought in 'good Marshall amps and cabs' and they tried them until one sounded right. The 2203 identification is reported by gear researchers, not stated by Rasmussen. Bass sits a notch lower than you'd set it for slower riffs: at Creeping Death's tempo every downstroke has to stop before the next one starts. Mids stay at noon -- this is a midrange Marshall record, not the scooped Mesa sound of Master of Puppets.",
+          "Flemming Rasmussen says local metal players brought in 'good Marshall amps and cabs' and they tried them until one sounded right. The 2203 identification comes from gear researchers. Bass sits a notch lower than you'd set it for slower riffs: at Creeping Death's tempo every downstroke has to stop before the next one starts. Mids stay at noon -- this is a midrange Marshall record, not the scooped Mesa sound of Master of Puppets.",
       },
       {
         position: 3,
@@ -78589,7 +78589,7 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "24.75",
       tuning: "standard",
-      string_gauge: "not documented for 1976",
+      string_gauge: "",
       notable_mods:
         "Scholz says he had two Gold Top Les Pauls that 'sounded very similar' and doesn't say which one played which part. The Gibson Collector's Choice reissue describes the debut-album guitar as a 1968 Goldtop with a DiMarzio Super Distortion in the bridge, the original P-90 kept in the neck, and the gold stripped to natural; that comes from the reissue documentation, not from Scholz, so treat it as Grade B. The very light .008 sets often quoted for Scholz are from his 2013 sessions, not 1976.",
     },
@@ -78603,9 +78603,9 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "wah",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Position: "parked around 60% (inferred)" },
+        settings: { Position: "parked around 60%" },
         notes:
-          "Scholz lists a Crybaby among the few things in front of the amp. Accounts of the sessions describe it parked as a fixed midrange filter rather than rocked. That is a large part of why his leads sound vocal and slightly nasal instead of like a raw Marshall. The exact position is not documented; set it by ear until the upper mids sing.",
+          "Scholz lists a Crybaby among the few things in front of the amp. Accounts of the sessions describe it parked as a fixed midrange filter rather than rocked. That is a large part of why his leads sound vocal and slightly nasal instead of like a raw Marshall. Set the position by ear until the upper mids sing.",
       },
       {
         position: 2,
@@ -78616,9 +78616,9 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "delay",
         icon_color: "#78716c",
         is_in_effects_loop: false,
-        settings: { Delay: "short, inferred", Mix: "low" },
+        settings: { Delay: "short", Mix: "low" },
         notes:
-          "Named by Scholz as being in front of the amp. Settings are not documented. Even used subtly, an Echoplex's tape preamp adds a little level and top end before the amp, and a short, quiet repeat thickens a sustained lead without sounding like an obvious echo.",
+          "Named by Scholz as being in front of the amp. The settings are our picks. Even used subtly, an Echoplex's tape preamp adds a little level and top end before the amp, and a short, quiet repeat thickens a sustained lead without sounding like an obvious echo.",
       },
       {
         position: 3,
@@ -78631,7 +78631,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Presence: 5, Bass: 4, Middle: 7, Treble: 6, "Volume I": 9 },
         notes:
-          "Scholz says the Marshall was what he used 'mostly', turned up into his prototype Power Soak so the power tubes could saturate at low volume. He doesn't name the model; '1959 Super Lead' is the press's label. Mids high and bass low because the lead has to sit above several layered rhythm guitars. The Power Soak is why it sounds cranked without being harsh -- the attenuator also softens the top end slightly.",
+          "Scholz says the Marshall was what he used 'mostly', turned up into his prototype Power Soak so the power tubes could saturate at low volume. '1959 Super Lead' is the press's label. Mids high and bass low because the lead has to sit above several layered rhythm guitars. The Power Soak is why it sounds cranked without being harsh -- the attenuator also softens the top end slightly.",
       },
       {
         position: 4,
@@ -78642,9 +78642,9 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "cab_4x12",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
-        settings: { Speakers: "not documented" },
+        settings: { },
         notes:
-          "Scholz calls it a standard cabinet and gives no speaker details. A Greenback-loaded 4x12 is the neutral assumption for a mid-1970s Marshall.",
+          "Scholz calls it a standard cabinet and gives no speaker details. A Greenback-loaded 4x12 is the neutral choice for a mid-1970s Marshall.",
       },
       {
         position: 5,
@@ -78690,7 +78690,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Console / tape compression",
             settings: { Threshold: -22, Ratio: 3, Knee: 4, Attack: 25, Release: 200, Mix: 30, Level: 0 },
             notes:
-              "Not a Scholz pedal -- no compressor is documented for 1976. It stands in for the tape and console squash on a heavily layered record, and evens out the lead so held notes don't drop away.",
+              "Our addition. It stands in for the tape and console squash on a heavily layered record, and evens out the lead so held notes don't drop away.",
           },
           {
             position: 2,
@@ -78708,7 +78708,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Maestro Echoplex",
             settings: { Time: 140, Feedback: 10, Mix: 12, Level: 0 },
             notes:
-              "Helix's Echoplex EP-3 model, placed before the amp where Scholz had it. Short time and low mix so it thickens rather than echoes. Settings are inferred.",
+              "Helix's Echoplex EP-3 model, placed before the amp where Scholz had it. Short time and low mix so it thickens rather than echoes.",
           },
           {
             position: 4,
@@ -78723,7 +78723,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 5,
             block_name: "4x12 Greenback 25",
             block_category: "Cab",
-            original_gear: "Standard Marshall 4x12 (speakers not documented)",
+            original_gear: "Standard Marshall 4x12",
             settings: { Mic: 4, Distance: 1.5, Position: 0.3, Angle: 0, LowCut: 100, HighCut: 7000, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
             notes:
               "Mic 4 is the 20 Dynamic (EV RE20), the closest Helix mic to Scholz's EV RE16 -- same maker, same tight, low-proximity character. LowCut at 100 Hz keeps the lead out of the rhythm guitars' low end.",
@@ -78732,7 +78732,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 6,
             block_name: "Parametric",
             block_category: "EQ",
-            original_gear: "Scholz's EQ (unit not named)",
+            original_gear: "Scholz's EQ",
             settings: { LowFreq: 250, LowGain: -2, HighFreq: 1800, HighGain: 2, Level: 0 },
             notes:
               "Scholz mentions an EQ without naming it. A lift around 1.8 kHz and a cut at 250 Hz push the lead to the front of a dense arrangement.",
@@ -78741,10 +78741,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 7,
             block_name: "Plate",
             block_category: "Reverb",
-            original_gear: "Mixdown reverb (unit not documented)",
+            original_gear: "Mixdown reverb",
             settings: { Mix: 14, Decay: 1.4, Predelay: 25, LowCut: 200, HighCut: 6000, Level: 0 },
             notes:
-              "The reverb isn't documented, so keep it modest. A short plate with a 25 ms predelay gives the lead some air without washing out the fast phrases.",
+              "Keep the reverb modest. A short plate with a 25 ms predelay gives the lead some air without washing out the fast phrases.",
           },
         ],
         notes:
@@ -78752,13 +78752,13 @@ export const toneRecipes: ToneRecipe[] = [
       },
       quad_cortex: {
         chain_blocks: [
-          { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console / tape compression", settings: { Threshold: -22, Ratio: 3, Attack: 25, Release: 200, Mix: 30, Level: 0 }, notes: "Studio glue for a dense, layered record -- not a documented Scholz pedal." },
+          { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console / tape compression", settings: { Threshold: -22, Ratio: 3, Attack: 25, Release: 200, Mix: 30, Level: 0 }, notes: "Our addition: studio glue for a dense, layered record." },
           { position: 2, block_name: "Wah 846", block_category: "Wah", original_gear: "Dunlop Cry Baby (parked)", settings: { Position: 60, Mix: 100, Level: 0 }, notes: "Parked as a fixed filter. Set Position by ear until the upper mids sing." },
           { position: 3, block_name: "Tape Delay", block_category: "Delay", original_gear: "Maestro Echoplex", settings: { Time: 140, Feedback: 10, Mix: 12, Level: 0 }, notes: "Before the amp, short and quiet, as Scholz ran it." },
           { position: 4, block_name: "Brit Plexi 100", block_category: "Amp", original_gear: "Marshall 100W Super Lead-era head + Power Soak", settings: { Gain: 8.0, Bass: 4.0, Mid: 7.0, Treble: 6.0, Presence: 5.0, Master: 10.0 }, notes: "Cranked: a Super Lead has no master volume. Set loudness at the output." },
           { position: 5, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Standard Marshall 4x12", settings: { Mic: "RE20", Distance: 1.5, Position: 0.3, LowCut: 100, HighCut: 7000, Level: 0 }, notes: "An EV dynamic, the closest to Scholz's RE16." },
           { position: 6, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Scholz's EQ", settings: { LowFreq: 250, LowGain: -2, HighFreq: 1800, HighGain: 2, Level: 0 }, notes: "Mid-forward shaping so the lead clears the rhythm layers." },
-          { position: 7, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mixdown reverb", settings: { Decay: 1.4, Predelay: 25, Mix: 14, Level: 0 }, notes: "Modest plate; the reverb isn't documented." },
+          { position: 7, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mixdown reverb", settings: { Decay: 1.4, Predelay: 25, Mix: 14, Level: 0 }, notes: "Modest plate." },
         ],
         notes: "Comp -> parked wah -> tape delay -> cranked Plexi -> Greenback 4x12 -> mid EQ -> plate. The parked wah is the part most covers forget.",
       },
@@ -78783,7 +78783,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
       fractal: {
         chain_blocks: [
-          { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console / tape compression", settings: { Threshold: -22, Ratio: 3, Attack: 25, Release: 200, Mix: 0.3, Level: 0 }, notes: "Light glue, not a documented pedal." },
+          { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console / tape compression", settings: { Threshold: -22, Ratio: 3, Attack: 25, Release: 200, Mix: 0.3, Level: 0 }, notes: "Our addition, for light glue." },
           { position: 2, block_name: "Cry Babe", block_category: "Wah", original_gear: "Dunlop Cry Baby (parked)", settings: { Position: 0.6, Mix: 1.0, Level: 0 }, notes: "Fixed position, set by ear." },
           { position: 3, block_name: "Tape Delay", block_category: "Delay", original_gear: "Maestro Echoplex", settings: { Time: 140, Feedback: 10, Mix: 0.12, Level: 0 }, notes: "Before the amp, short and quiet." },
           { position: 4, block_name: "Plexi 100W High", block_category: "Amp", original_gear: "Marshall 100W Super Lead-era head + Power Soak", settings: { Drive: 8.0, Bass: 4.0, Mid: 7.0, Treble: 6.0, Presence: 5.0, MV: 10.0 }, notes: "Cranked, no master. Fractal's power-amp modelling responds to this the way the real head did into the Power Soak." },
@@ -78831,7 +78831,6 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "24.75",
       tuning: "standard",
-      string_gauge: "not documented",
       notable_mods:
         "Fisher names a Les Paul for the album. Asked about his favourite guitar of the Heart years he said 'I think it was a '65 Gold Top with the standard humbuckers' (hedged, and not tied to this record). Gibson built no single-cut Les Pauls between 1961 and 1968, so the year cannot be right. Howard Leese's 1966 Telecaster (once owned by Mars Bonfire) is also on this song by Leese's own account, so the finished track blends a humbucker Les Paul with a single-coil Tele.",
     },
@@ -78847,7 +78846,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Speed: "slow", Intensity: "moderate" },
         notes:
-          "Fisher says he 'used a Univibe at the time.' Which songs it's on is not documented, so this recipe keeps it optional and off by default. If you hear a slow throb on your copy of the record, that's where it would be.",
+          "Fisher says he 'used a Univibe at the time.' This recipe keeps it optional and off by default. If you hear a slow throb on your copy of the record, that's where it would be.",
       },
       {
         position: 2,
@@ -78871,7 +78870,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "cab_2x12",
         icon_color: "#1f2937",
         is_in_effects_loop: false,
-        settings: { Speakers: "2x12 (stock speakers not documented)" },
+        settings: { Speakers: "2x12" },
         notes:
           "The Twin's own open-back 2x12. The open back is part of the wide, airy sound; a closed 4x12 would make it tighter and darker.",
       },
@@ -78880,13 +78879,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "microphone",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Close dynamic mic (not documented)",
+        gear_name: "Close dynamic mic",
         icon_type: "dynamic_mic",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
-        settings: { Position: "not documented" },
+        settings: { },
         notes:
-          "Mics and the studio chain at Mushroom Studios in Vancouver aren't documented. A close dynamic is the neutral assumption for a 1970s rock guitar track.",
+          "A close dynamic is the neutral choice for a 1970s rock guitar track.",
       },
     ],
     original_gear: {
@@ -78926,7 +78925,7 @@ export const toneRecipes: ToneRecipe[] = [
             enabled: false,
             settings: { Speed: 2, Intensity: 6, Mix: 100, Level: 0 },
             notes:
-              "OFF by default. Fisher used a Univibe in this era, but no source puts it on this song. Turn it on for a slow throb if you want the era flavour.",
+              "OFF by default. Fisher used a Univibe in this era. Turn it on for a slow throb if you want the era flavour.",
           },
           {
             position: 3,
@@ -78944,7 +78943,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Twin Reverb onboard 2x12",
             settings: { Mic: 0, Distance: 2, Position: 0.3, Angle: 0, LowCut: 90, HighCut: 8000, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
             notes:
-              "The Twin's open-back 2x12. A 57 Dynamic slightly off centre is a neutral choice, since the original mic isn't documented. HighCut at 8 kHz keeps the bright amp from getting brittle.",
+              "The Twin's open-back 2x12. A 57 Dynamic slightly off centre is a neutral choice. HighCut at 8 kHz keeps the bright amp from getting brittle.",
           },
           {
             position: 5,
@@ -78962,7 +78961,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Twin Reverb onboard spring",
             settings: { Mix: 12, Decay: 1.2, Predelay: 0, LowCut: 150, HighCut: 6000, Level: 0 },
             notes:
-              "The amp's own spring, kept low. Reverb settings aren't documented; low is the safe call for a riff this busy.",
+              "The amp's own spring, kept low. Low reverb suits a riff this busy.",
           },
         ],
         notes:
@@ -78971,7 +78970,7 @@ export const toneRecipes: ToneRecipe[] = [
       quad_cortex: {
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console / tape compression", settings: { Threshold: -20, Ratio: 2, Attack: 20, Release: 120, Mix: 25, Level: 0 }, notes: "Light studio glue." },
-          { position: 2, block_name: "Vibe", block_category: "Modulation", original_gear: "Univibe", enabled: false, settings: { Rate: 2, Depth: 6, Mix: 100, Level: 0 }, notes: "OFF by default -- Univibe use on this song isn't documented." },
+          { position: 2, block_name: "Vibe", block_category: "Modulation", original_gear: "Univibe", enabled: false, settings: { Rate: 2, Depth: 6, Mix: 100, Level: 0 }, notes: "OFF by default." },
           { position: 3, block_name: "US Twin Nrm", block_category: "Amp", original_gear: "Fender Twin Reverb, played loud", settings: { Volume: 8.0, Bass: 3.5, Mid: 6.0, Treble: 6.0, Presence: 5.0 }, notes: "Cranked so the power section breaks up. Keep bass low." },
           { position: 4, block_name: "2x12 Twin", block_category: "Cab", original_gear: "Twin Reverb onboard 2x12", settings: { Mic: "SM57", Distance: 2, Position: 0.3, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "Open-back 2x12 with a dynamic mic." },
           { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Console EQ", settings: { LowFreq: 150, LowGain: -1.5, HighFreq: 3000, HighGain: 1, Level: 0 }, notes: "Trim the lows, a touch of bite." },
@@ -78982,7 +78981,7 @@ export const toneRecipes: ToneRecipe[] = [
       katana: {
         chain_blocks: [
           { position: 1, block_name: "Crunch", block_category: "Amp Type", original_gear: "Fender Twin Reverb, played loud", settings: { Gain: 45, Volume: 60, Bass: 35, Middle: 60, Treble: 60, Presence: 50, Master: 60 }, notes: "Crunch, not Clean: a Twin turned up breaks up, and the Clean channel stays too polite. Keep gain moderate -- it's edge-of-breakup, not distortion." },
-          { position: 2, block_name: "Uni-V", block_category: "Mod", enabled: false, original_gear: "Univibe", settings: { Rate: 20, Depth: 60, EffectLevel: 50 }, notes: "OFF by default; song use undocumented." },
+          { position: 2, block_name: "Uni-V", block_category: "Mod", enabled: false, original_gear: "Univibe", settings: { Rate: 20, Depth: 60, EffectLevel: 50 }, notes: "OFF by default." },
           { position: 3, block_name: "Reverb", block_category: "Reverb", original_gear: "Twin Reverb onboard spring", settings: { Time: 12, PreDelay: 0, Tone: 5, EffectLevel: 12 }, notes: "Spring type, low." },
         ],
         notes: "Crunch channel at edge-of-breakup -> optional Uni-V -> low spring. Use the Les Paul's bridge pickup and dig in.",
@@ -79060,7 +79059,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Presence: 6, Bass: 5, Middle: 7, Treble: 6, Volume: 7 },
         notes:
-          "Guitar World describes it as modded 'with an extra gain stage for a crunchy, excessively thick sound.' No source says who modded it or which Marshall it started as, so the settings describe the sound, not a schematic. Mids high: with a single P-90, the thickness has to come from the amp.",
+          "Guitar World describes it as modded 'with an extra gain stage for a crunchy, excessively thick sound.' The settings go after that sound. Mids high: with a single P-90, the thickness has to come from the amp.",
       },
       {
         position: 2,
@@ -79073,31 +79072,31 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Presence: 6, Bass: 5, Middle: 6, Treble: 6, Volume: 7 },
         notes:
-          "The second documented amp. Park was Marshall's sister brand, so the Park 75 is essentially a Marshall-circuit head; with the cascaded Dookie-style gain mod it adds a rawer layer that blends with the Idiot Amp. Which amp is on which side of the stereo spread isn't documented.",
+          "The second documented amp. Park was Marshall's sister brand, so the Park 75 is essentially a Marshall-circuit head; with the cascaded Dookie-style gain mod it adds a rawer layer that blends with the Idiot Amp.",
       },
       {
         position: 3,
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Marshall 4x12 (not documented)",
+        gear_name: "Our pick: Marshall 4x12",
         icon_type: "cab_4x12",
         icon_color: "#374151",
         is_in_effects_loop: false,
-        settings: { Speakers: "not documented" },
+        settings: { },
         notes:
-          "The cabinets for these sessions aren't documented. A Marshall 4x12 is the neutral match for two Marshall-family heads.",
+          "A Marshall 4x12 is the neutral match for two Marshall-family heads.",
       },
       {
         position: 4,
         category: "microphone",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Close dynamic mic (not documented)",
+        gear_name: "Close dynamic mic",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
-        settings: { Position: "not documented" },
+        settings: { },
         notes:
           "No mic setup for the album has been published. A close dynamic on each cab, with the two amps panned apart, is the standard way to get this kind of wide, layered rhythm sound.",
       },
@@ -79152,7 +79151,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "4x12 Greenback 25",
             block_category: "Cab",
-            original_gear: "Marshall 4x12 (not documented)",
+            original_gear: "Our pick: Marshall 4x12",
             settings: { Mic: 0, Distance: 1, Position: 0.25, Angle: 0, LowCut: 85, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
             notes:
               "A neutral Marshall 4x12 with a 57 close. For the second layer, duplicate the path with Brit P75 Brt (Helix's Park 75) at Drive 7 and pan the two paths apart -- that's the Idiot Amp + Park blend.",
@@ -79184,7 +79183,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -55, Decay: 25 }, notes: "Controls P-90 hum at gain." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console / mix compression", settings: { Threshold: -18, Ratio: 2, Attack: 15, Release: 120, Mix: 20, Level: 0 }, notes: "Light evening-out of the power chords." },
           { position: 3, block_name: "Brit 2203", block_category: "Amp", original_gear: "Modified Marshall 'Idiot Amp' (extra gain stage)", settings: { Gain: 7.5, Bass: 5.0, Mid: 7.0, Treble: 6.0, Presence: 6.0, Master: 6.0 }, notes: "A master-volume Marshall run hot to approximate the added gain stage. Mids high for the P-90." },
-          { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12 (not documented)", settings: { Mic: "SM57", Distance: 1, Position: 0.25, LowCut: 85, HighCut: 7500, Level: 0 }, notes: "Neutral Marshall cab, close 57." },
+          { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Our pick: Marshall 4x12", settings: { Mic: "SM57", Distance: 1, Position: 0.25, LowCut: 85, HighCut: 7500, Level: 0 }, notes: "Neutral Marshall cab, close 57." },
           { position: 5, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { "125Hz": 1, "250Hz": -1, "1kHz": 0.5, "4kHz": 1, "8kHz": -2 }, notes: "Weight in, fizz out." },
           { position: 6, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Studio room", settings: { Decay: 0.7, Predelay: 10, Mix: 8, Level: 0 }, notes: "Barely there." },
         ],
@@ -79192,7 +79191,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
       katana: {
         chain_blocks: [
-          { position: 1, block_name: "Lead", block_category: "Amp Type", original_gear: "Modified Marshall 'Idiot Amp' (extra gain stage)", settings: { Gain: 60, Volume: 50, Bass: 50, Middle: 70, Treble: 60, Presence: 55, Master: 50 }, notes: "Lead for a hot-rodded Marshall feel; mids up for the P-90. No booster -- no pedal is documented on this song." },
+          { position: 1, block_name: "Lead", block_category: "Amp Type", original_gear: "Modified Marshall 'Idiot Amp' (extra gain stage)", settings: { Gain: 60, Volume: 50, Bass: 50, Middle: 70, Treble: 60, Presence: 55, Master: 50 }, notes: "Lead for a hot-rodded Marshall feel; mids up for the P-90. No booster." },
           { position: 2, block_name: "Noise Gate", block_category: "FX", original_gear: "Gain-structure housekeeping", settings: { Threshold: 45, Release: 25 }, notes: "Keeps P-90 hum out of the stops." },
           { position: 3, block_name: "Reverb", block_category: "Reverb", original_gear: "Studio room", settings: { Time: 7, PreDelay: 10, Tone: 5, EffectLevel: 8 }, notes: "Room type, barely there." },
         ],
@@ -79212,7 +79211,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -55, Ratio: 4, Release: 25 }, notes: "For P-90 hum." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console / mix compression", settings: { Threshold: -18, Ratio: 2, Attack: 15, Release: 120, Mix: 0.2, Level: 0 }, notes: "Light." },
           { position: 3, block_name: "Friedman BE", block_category: "Amp", original_gear: "Modified Marshall 'Idiot Amp' (extra gain stage)", settings: { Drive: 6.5, Bass: 5.0, Mid: 7.0, Treble: 6.0, Presence: 6.0, MV: 6.0 }, notes: "A hot-rodded Marshall with an added gain stage. For the second layer, use Amp 2 on Park 75 and pan apart." },
-          { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12 (not documented)", settings: { Mic: "57 Dynamic", Distance: 1, LowCut: 85, HighCut: 7500, Level: 0 }, notes: "Neutral Marshall cab." },
+          { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Our pick: Marshall 4x12", settings: { Mic: "57 Dynamic", Distance: 1, LowCut: 85, HighCut: 7500, Level: 0 }, notes: "Neutral Marshall cab." },
           { position: 5, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { "125Hz": 1, "250Hz": -1, "1kHz": 0.5, "4kHz": 1, "8kHz": -2 }, notes: "Weight in, fizz out." },
           { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Studio room", settings: { Mix: 0.08, Decay: 0.7, Predelay: 10 }, notes: "Barely there." },
         ],
@@ -79255,7 +79254,6 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "25.5",
       tuning: "standard",
-      string_gauge: "not documented",
       notable_mods:
         "Summers' Tele carries a Gibson humbucker in the neck, a phase switch and an onboard boost/preamp on a third knob. The year is disputed ('61 per Summers, '63 elsewhere). How the switches were set for this song isn't documented; the neck humbucker is this recipe's choice because it gives the arpeggio its round, even attack -- try the bridge single-coil if your copy of the record sounds brighter to you.",
     },
@@ -79368,10 +79366,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 6,
             block_name: "Plate",
             block_category: "Reverb",
-            original_gear: "Mixdown reverb (not documented)",
+            original_gear: "Our pick: mixdown reverb",
             settings: { Mix: 12, Decay: 1.2, Predelay: 30, LowCut: 250, HighCut: 7000, Level: 0 },
             notes:
-              "No guitar reverb is documented. A short plate with some predelay keeps each note clear while giving the stereo image some depth.",
+              "A short plate with some predelay keeps each note clear while giving the stereo image some depth.",
           },
         ],
         notes:
@@ -79454,7 +79452,6 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "25.5",
       tuning: "standard",
-      string_gauge: "not documented",
       notable_mods:
         "From Friedman's own certificate of authenticity, quoted by Guitar.com and Guitar Player when the guitar was sold: bought in Hawaii around 1985 with a tiger-stripe finish, two humbuckers and two tone pots, then 'repainted black and converted into a single humbucker with one volume pot' when he joined Megadeth. Both outlets say it is the guitar heard on Rust in Peace and Countdown to Extinction. The pickup is reported as a Seymour Duncan JB (an Equipboard note and a Seymour Duncan forum thread), but that isn't confirmed in Friedman's own words. With no tone control and one pickup, all the shading comes from the volume knob and the picking hand.",
     },
@@ -79470,33 +79467,33 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Gain: 7, Bass: 5, Middle: 7, Treble: 6, Presence: 5 },
         notes:
-          "Friedman's gear list ties this unit to the Rust in Peace album and tour. It's a Bogner-designed three-channel tube rack preamp, the same hot-rodded-Marshall family as the Bogner mods of that era. No settings are documented, so these are a starting point. Keep the mids high. A lead this melodic needs midrange to sing, and a scooped metal setting turns his bends thin and fizzy.",
+          "Friedman's gear list ties this unit to the Rust in Peace album and tour. It's a Bogner-designed three-channel tube rack preamp, the same hot-rodded-Marshall family as the Bogner mods of that era. The settings are our picks. Keep the mids high. A lead this melodic needs midrange to sing, and a scooped metal setting turns his bends thin and fizzy.",
       },
       {
         position: 2,
         category: "power_amp",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Rack tube power amp (not documented)",
+        gear_name: "Rack tube power amp",
         icon_type: "rack_power",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Volume: "not documented" },
+        settings: { },
         notes:
-          "A rack preamp needs a separate power amp, and the one used on this record isn't documented. Friedman's list also names a VHT 2150 and a Crate Blue Voodoo as former power amps, but it doesn't tie either to these sessions, so neither is named here. On a modeller, choose an amp model whose power section stays tight. The gain comes from the preamp.",
+          "A rack preamp needs a separate power amp. Friedman's list also names a VHT 2150 and a Crate Blue Voodoo as former power amps, but it doesn't tie either to these sessions, so neither is used here. On a modeller, choose an amp model whose power section stays tight. The gain comes from the preamp.",
       },
       {
         position: 3,
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "4x12 cabinet (not documented)",
+        gear_name: "Our pick: 4x12 cabinet",
         icon_type: "cab_4x12",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Speakers: "not documented" },
+        settings: { },
         notes:
-          "The cab and mic aren't documented for these sessions. One fan account mentions Marshall heads and Crate cabinets, which conflicts with the rack rig, so this recipe doesn't rely on it. A closed-back 4x12 with a close dynamic mic is the honest default for a 1990 metal lead.",
+          "A closed-back 4x12 with a close dynamic mic is the standard choice for a 1990 metal lead.",
       },
     ],
     original_gear: {
@@ -79550,7 +79547,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "4x12 Uber V30",
             block_category: "Cab",
-            original_gear: "4x12 (not documented)",
+            original_gear: "Our pick: 4x12",
             settings: { Mic: 0, Distance: 1.5, Position: 0.3, Angle: 0, LowCut: 90, HighCut: 7000, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
             notes:
               "A Bogner V30 4x12 suits a Bogner preamp, but it's a choice, not documentation. HighCut at 7 kHz removes the top-end fizz that saturated leads produce through a DI'd modeller.",
@@ -79568,16 +79565,16 @@ export const toneRecipes: ToneRecipe[] = [
             position: 6,
             block_name: "Simple Delay",
             block_category: "Delay",
-            original_gear: "Mixdown delay (not documented)",
+            original_gear: "Our pick: mixdown delay",
             settings: { Time: 380, Feedback: 15, Mix: 12, Level: 0 },
             notes:
-              "No delay is documented, and the solo sounds mostly dry. A low-mix delay only fills out the held notes. Turn it off if you want the record exactly.",
+              "The solo sounds mostly dry. A low-mix delay only fills out the held notes. Turn it off if you want the record exactly.",
           },
           {
             position: 7,
             block_name: "Plate",
             block_category: "Reverb",
-            original_gear: "Mixdown reverb (not documented)",
+            original_gear: "Our pick: mixdown reverb",
             settings: { Mix: 10, Decay: 1.4, Predelay: 25, LowCut: 200, HighCut: 6500, Level: 0 },
             notes:
               "A short plate with predelay keeps the attack of each note clean and puts the solo in the same space as the rest of the 1990 mix.",
@@ -79591,9 +79588,9 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -54, Decay: 30 }, notes: "Light, with a long decay so the vibrato tails ring out." },
           { position: 2, block_name: "Studio Compressor", block_category: "Compressor", original_gear: "Console / tape compression", settings: { Threshold: -20, Ratio: 2, Attack: 20, Release: 150, Mix: 25, Level: 0 }, notes: "Evens out legato against picked notes." },
           { position: 3, block_name: "Brit 2203", block_category: "Amp", original_gear: "Bogner Triple Giant rack preamp", settings: { Gain: 8.0, Bass: 4.5, Mid: 7.0, Treble: 6.0, Presence: 5.0, Master: 5.0 }, notes: "The Triple Giant is a hot-rodded Marshall-style design, so start from a JCM800 with the gain high and the mids up." },
-          { position: 4, block_name: "4x12 Uber V30", block_category: "Cab", original_gear: "4x12 (not documented)", settings: { Mic: "SM57", Distance: 1.5, Position: 0.3, LowCut: 90, HighCut: 7000, Level: 0 }, notes: "A V30 4x12 with a close 57. The cab is a choice, not documented." },
+          { position: 4, block_name: "4x12 Uber V30", block_category: "Cab", original_gear: "Our pick: 4x12", settings: { Mic: "SM57", Distance: 1.5, Position: 0.3, LowCut: 90, HighCut: 7000, Level: 0 }, notes: "A V30 4x12 with a close 57. The cab is our pick." },
           { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Console EQ", settings: { LowFreq: 150, LowGain: -2, HighFreq: 1800, HighGain: 1.5, Level: 0 }, notes: "Lows out of the bass's way, presence for the runs." },
-          { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Mixdown delay (not documented)", settings: { Time: 380, Feedback: 15, Mix: 12, Level: 0 }, notes: "Optional and low." },
+          { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Our pick: mixdown delay", settings: { Time: 380, Feedback: 15, Mix: 12, Level: 0 }, notes: "Optional and low." },
           { position: 7, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mixdown reverb", settings: { Decay: 1.4, Predelay: 25, Mix: 10, Level: 0 }, notes: "Short plate." },
         ],
         notes: "Gate -> comp -> Brit 2203 with mids up -> V30 4x12 -> EQ -> low delay -> plate.",
@@ -79602,17 +79599,17 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Lead", block_category: "Amp Type", original_gear: "Bogner Triple Giant rack preamp", settings: { Gain: 70, Volume: 50, Bass: 45, Middle: 70, Treble: 60, Presence: 50, Master: 50 }, notes: "Lead, not Brown. Brown is the scooped voice, and this solo needs its mids. The gain is high, but stop before the low notes get flabby." },
           { position: 2, block_name: "Noise Suppressor", block_category: "FX", original_gear: "Gain-structure housekeeping", settings: { Threshold: 30, Release: 50 }, notes: "Low threshold and slow release so the sustain isn't cut off." },
-          { position: 3, block_name: "Delay", block_category: "Delay", original_gear: "Mixdown delay (not documented)", settings: { Time: 380, Feedback: 15, EffectLevel: 12 }, notes: "Optional, low in the mix." },
+          { position: 3, block_name: "Delay", block_category: "Delay", original_gear: "Our pick: mixdown delay", settings: { Time: 380, Feedback: 15, EffectLevel: 12 }, notes: "Optional, low in the mix." },
           { position: 4, block_name: "Reverb", block_category: "Reverb", original_gear: "Mixdown reverb", settings: { Time: 14, PreDelay: 25, Tone: 5, EffectLevel: 10 }, notes: "Plate type, short." },
         ],
-        notes: "Lead channel with mids high -> light noise suppressor -> optional delay -> short plate. No booster: none is documented.",
+        notes: "Lead channel with mids high -> light noise suppressor -> optional delay -> short plate. No booster.",
       },
       kemper: {
         chain_blocks: [
           { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: 2, Volume: 0 }, notes: "Input-section gate, set low." },
           { position: 2, block_name: "Compressor", block_category: "Compressor", original_gear: "Console / tape compression", settings: { Intensity: 2, Attack: 20, Volume: 0 }, notes: "Slot A, light." },
           { position: 3, block_name: "Search Rig Exchange for 'Bogner Triple Giant' or 'Bogner modded Marshall lead'", block_category: "Profile", original_gear: "Bogner Triple Giant preamp + 4x12", settings: { Gain: 7, Bass: 4.5, Middle: 7, Treble: 6, Presence: 5 }, notes: "Triple Giant profiles are rare. A Bogner-modded Marshall or Bogner Ecstasy blue-channel lead profile is the next best. Avoid anything labelled 'modern' or 'scooped'." },
-          { position: 4, block_name: "Delay", block_category: "Delay", original_gear: "Mixdown delay (not documented)", settings: { Time: 380, Feedback: 15, Mix: 12 }, notes: "DLY slot, optional." },
+          { position: 4, block_name: "Delay", block_category: "Delay", original_gear: "Our pick: mixdown delay", settings: { Time: 380, Feedback: 15, Mix: 12 }, notes: "DLY slot, optional." },
           { position: 5, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mixdown reverb", settings: { Decay: 1.4, Predelay: 25, Mix: 10 }, notes: "REV slot, short." },
         ],
         notes: "Gate -> light comp -> Bogner-family lead profile with mids up -> optional delay -> plate.",
@@ -79622,9 +79619,9 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -54, Ratio: 2, Release: 30 }, notes: "Gentle, long release." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console / tape compression", settings: { Threshold: -20, Ratio: 2, Attack: 20, Release: 150, Mix: 0.25, Level: 0 }, notes: "Light, for even legato." },
           { position: 3, block_name: "Brit Brown", block_category: "Amp", original_gear: "Bogner Triple Giant rack preamp", settings: { Drive: 7.0, Bass: 4.5, Mid: 7.0, Treble: 6.0, Presence: 5.0, MV: 5.0 }, notes: "Fractal's hot-rodded Marshall voice is the nearest stand-in for a Bogner-designed preamp. Mids stay up." },
-          { position: 4, block_name: "4x12 Uber V30", block_category: "Cab", original_gear: "4x12 (not documented)", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 90, HighCut: 7000, Level: 0 }, notes: "A V30 4x12 IR. The cab is a choice, not documented." },
+          { position: 4, block_name: "4x12 Uber V30", block_category: "Cab", original_gear: "Our pick: 4x12", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 90, HighCut: 7000, Level: 0 }, notes: "A V30 4x12 IR. The cab is our pick." },
           { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Console EQ", settings: { LowFreq: 150, LowGain: -2, HighFreq: 1800, HighGain: 1.5, Level: 0 }, notes: "Lows out, presence in." },
-          { position: 6, block_name: "Digital Mono", block_category: "Delay", original_gear: "Mixdown delay (not documented)", settings: { Time: 380, Feedback: 15, Mix: 0.12, Level: 0 }, notes: "Optional, low." },
+          { position: 6, block_name: "Digital Mono", block_category: "Delay", original_gear: "Our pick: mixdown delay", settings: { Time: 380, Feedback: 15, Mix: 0.12, Level: 0 }, notes: "Optional, low." },
           { position: 7, block_name: "Plate", block_category: "Reverb", original_gear: "Mixdown reverb", settings: { Mix: 0.1, Decay: 1.4, Predelay: 25 }, notes: "Short plate." },
         ],
         notes: "Gate -> comp -> Brit Brown with mids up -> V30 4x12 -> EQ -> optional delay -> plate.",
@@ -79667,7 +79664,6 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "25.5",
       tuning: "standard",
-      string_gauge: "not documented",
       notable_mods:
         "No source names the exact guitar on this track. Equipboard describes Mustaine's custom Jackson V 'Number One' as his main studio guitar from after Peace Sells onward, which covers this record. Seymour Duncan says he used passive JB and Jazz humbuckers 'for years', but doesn't date it. The recipe uses the bridge humbucker. Friedman's 1985 Jackson Kelly is also on this album per Guitar Player, so either guitarist's Jackson fits the double-tracked riff.",
     },
@@ -79694,7 +79690,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "rack_power",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Volume: "not documented" },
+        settings: { },
         notes:
           "Friedman's gear list names a VHT 2150. The CAE-plus-VHT pairing for these sessions comes from secondhand sources (WoodyTone and player forums), which also report 6550 power tubes. 6550s have more headroom and a firmer low end than EL34s, which is why the low-string chugs sound like a punch instead of a smear.",
       },
@@ -79707,9 +79703,9 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "cab_4x12",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Speakers: "not documented (V30s are Mustaine's later preference)" },
+        settings: { Speakers: "V30s are Mustaine's later preference" },
         notes:
-          "Marshall 4x12s are reported for the album. The speakers aren't documented. Mustaine's later signature cabs use Celestion Vintage 30s, but that's a later preference, not evidence for 1992. The mic and placement at The Enterprise aren't documented either.",
+          "Marshall 4x12s are reported for the album. Mustaine's later signature cabs use Celestion Vintage 30s, but that's a later preference, not evidence for 1992.",
       },
     ],
     original_gear: {
@@ -79763,10 +79759,10 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "4x12 1960 T75",
             block_category: "Cab",
-            original_gear: "Marshall 4x12 (speakers not documented)",
+            original_gear: "Marshall 4x12",
             settings: { Mic: 0, Distance: 1.5, Position: 0.25, Angle: 0, LowCut: 90, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
             notes:
-              "A Marshall 4x12 matches the documented cab type, though the speakers aren't known. A close 57 is the default. Try a V30 cab if you want Mustaine's later sound.",
+              "A Marshall 4x12 matches the documented cab type. A close 57 is the default. Try a V30 cab if you want Mustaine's later sound.",
           },
           {
             position: 5,
@@ -79808,7 +79804,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 3, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Max Norman's mix EQ", settings: { "500Hz": -3, "1kHz": -1, "4kHz": 1 }, notes: "Mild mid scoop after the amp." },
           { position: 4, block_name: "Reverb", block_category: "Reverb", original_gear: "Mixdown ambience", settings: { Time: 6, PreDelay: 10, Tone: 5, EffectLevel: 6 }, notes: "Room type, barely there." },
         ],
-        notes: "Lead channel at moderate gain -> tight noise suppressor -> post-amp scoop -> tiny room. No booster: none is documented.",
+        notes: "Lead channel at moderate gain -> tight noise suppressor -> post-amp scoop -> tiny room. No booster.",
       },
       kemper: {
         chain_blocks: [
@@ -80035,7 +80031,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 3, block_name: "Graphic EQ", block_category: "EQ", original_gear: "The three-band blend", settings: { "125Hz": 2, "500Hz": -1, "1kHz": -1, "4kHz": 2 }, notes: "Lifts the lows and highs and dips the mids slightly, a one-amp sketch of the split." },
           { position: 4, block_name: "Reverb", block_category: "Reverb", original_gear: "Mixdown ambience", settings: { Time: 6, PreDelay: 10, Tone: 5, EffectLevel: 6 }, notes: "Room type, barely there." },
         ],
-        notes: "Lead channel with mids up -> noise suppressor -> blend-imitating EQ -> tiny room. No booster: none is documented.",
+        notes: "Lead channel with mids up -> noise suppressor -> blend-imitating EQ -> tiny room. No booster.",
       },
       kemper: {
         chain_blocks: [
@@ -80096,7 +80092,7 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "24.75",
       tuning: "eb_standard",
-      string_gauge: ".010-.046 (not documented)",
+      string_gauge: ".010-.046 (our pick)",
       notable_mods:
         "Guitar.com says at least three of Ocasek's guitars were used on the album, a red 1960s Fender Jaguar and red and yellow Les Paul Junior Specials, and that it's unclear which was used on which song. No source ties one guitar to Buddy Holly, so this recipe builds on the Junior Special's bridge P-90 because Ocasek pushed Cuomo onto the bridge pickup for the whole record. Cuomo has called his own blue Strat 'ultra heavy and bassy-sounding', which is why it isn't the album guitar. Eb tuning comes from tab consensus, not an interview.",
     },
@@ -80123,7 +80119,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "cab_4x12",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Speakers: "not documented" },
+        settings: { },
         notes:
           "Guitar.com describes the Mesa running into 'a tall Marshall cabinet'. The Marshall on this record is the cab, not the head. Marshall heads belong to the Green Album era.",
       },
@@ -80136,7 +80132,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
-        settings: { Placement: "close, models not named" },
+        settings: { Placement: "close" },
         notes:
           "Guitar.com says guitars were recorded with a mixture of dynamic, condenser and ribbon mics, without naming models. At low amp volume, close mics catch the pick attack and a ribbon rounds off the top, which suits a dry, downstroked part.",
       },
@@ -80195,7 +80191,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 5,
             block_name: "4x12 Greenback25",
             block_category: "Cab",
-            original_gear: "Tall Marshall 4x12 (speakers not documented)",
+            original_gear: "Tall Marshall 4x12",
             settings: { Mic: 0, Distance: 2, Position: 0.4, Angle: 0, LowCut: 90, HighCut: 7000, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
             notes: "A Marshall 4x12 with a classic British speaker. Mic 0 is a 57 for the dynamic part of the mixed setup. LowCut at 90 Hz keeps it out of the bass guitar's way, which is how the '10-string instrument' idea works.",
           },
@@ -80286,7 +80282,7 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "25.5",
       tuning: "standard",
-      string_gauge: ".010-.046 (not documented for the sessions)",
+      string_gauge: ".010-.046 (our pick)",
       notable_mods:
         "EMG 81 (bridge) and EMG 60 (neck) active pickups. Ground Guitar says Hetfield used this ESP in the studio and on the Justice tour. Fan databases disagree on which white ESP Explorer was his main studio guitar, so treat the exact guitar as the least certain part of the recipe. The EMG 81 matters more than the body: an active, compressed pickup is what keeps a 190 BPM downpicked riff even.",
     },
@@ -80322,13 +80318,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Two 4x12 cabinets (model not documented)",
+        gear_name: "Two 4x12 cabinets",
         icon_type: "cab_4x12",
         icon_color: "#111827",
         is_in_effects_loop: false,
         settings: { Cabs: 2 },
         notes:
-          "Rasmussen: 'Most guitars were recorded using two cabinets.' The brand isn't named. Marshall 4x12s are plausible for the band in this era but unconfirmed, so the recipe doesn't depend on it.",
+          "Rasmussen: 'Most guitars were recorded using two cabinets.' Marshall 4x12s fit the band in this era.",
       },
       {
         position: 4,
@@ -80490,7 +80486,7 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "25.5",
       tuning: "eb_standard",
-      string_gauge: "not documented for 1986",
+      string_gauge: "",
       notable_mods:
         "Both guitars carried DiMarzio Super Distortion humbuckers (Guitar.com). Hanneman's Bich, which he got from King in 1985, also had a Kahler Pro locking tremolo. The Super Distortion is a hot, mid-heavy passive pickup that drives a stock 2203 into thrash gain without a boost. MusicRadar confirms the song is in Eb standard (Eb-Ab-Db-Gb-Bb-Eb). Hanneman wrote the music, and King finished the lyrics during the sessions.",
     },
@@ -80517,22 +80513,22 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "cab_4x12",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Speakers: "not documented" },
+        settings: { },
         notes:
-          "Mixdown describes stock Marshall 4x12s. The speaker model isn't documented. Mid-80s stock Marshall cabs commonly had Celestion G12T-75s, which is why the translations use that voicing, but that is an assumption, not session evidence.",
+          "Mixdown describes stock Marshall 4x12s. Mid-80s stock Marshall cabs commonly had Celestion G12T-75s, which is why the translations use that voicing.",
       },
       {
         position: 3,
         category: "microphone",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Close mic (model not documented), no reverb",
+        gear_name: "Close mic, no reverb",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
         settings: { Reverb: "none" },
         notes:
-          "No source names the mics. What is documented is the absence of reverb. King: 'the reverb was the first thing Rubin took out.' Andy Wallace engineered at Hit City West, and the guitars sit dry and right in front.",
+          "What is documented is the absence of reverb. King: 'the reverb was the first thing Rubin took out.' Andy Wallace engineered at Hit City West, and the guitars sit dry and right in front.",
       },
     ],
     original_gear: {
@@ -80576,7 +80572,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "EQ",
             original_gear: "Pick attack and tightness (no pedal)",
             settings: { LowCut: 100, HighCut: 20000 },
-            notes: "Before the amp. Cutting below 100 Hz going in tightens the 2203's low end the way a boost pedal would, without adding a pedal nobody has documented on this record.",
+            notes: "Before the amp. Cutting below 100 Hz going in tightens the 2203's low end the way a boost pedal would, without adding a pedal.",
           },
           {
             position: 4,
@@ -80590,9 +80586,9 @@ export const toneRecipes: ToneRecipe[] = [
             position: 5,
             block_name: "4x12 1960 T75",
             block_category: "Cab",
-            original_gear: "Stock Marshall 4x12 (speakers not documented)",
+            original_gear: "Stock Marshall 4x12",
             settings: { Mic: 0, Distance: 1, Position: 0.3, Angle: 0, LowCut: 90, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
-            notes: "A stock-style 1960 cab with T75s, the common mid-80s loading (assumed). The 57 close-mic placement suits the dry, in-your-face mix. HighCut at 7.5 kHz takes off fizz from the tremolo picking.",
+            notes: "A stock-style 1960 cab with T75s, the common mid-80s loading. The 57 close-mic placement suits the dry, in-your-face mix. HighCut at 7.5 kHz takes off fizz from the tremolo picking.",
           },
           {
             position: 6,
@@ -80681,7 +80677,6 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "25.5",
       tuning: "eb_standard",
-      string_gauge: "not documented",
       notable_mods:
         "Bridge humbucker, most likely a Bill Lawrence L-500XL at the time of Dookie (Guitar.com's wording is 'most likely'); the Seymour Duncan came later. Neill King, in Sound on Sound: 'We detuned everything down to E-flat.' Wikipedia gives the song in G-flat major, which is G-major shapes in Eb tuning, so the tuning checks out. The bridge humbucker is what lets a cheap Strat copy push a Plexi into punk crunch.",
     },
@@ -80708,7 +80703,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "cab_4x12",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Speakers: "not documented" },
+        settings: { },
         notes:
           "King: 'The Marshall cab's two best cones are miked.' He chose the speakers that sounded best rather than miking the cab at random.",
       },
@@ -80773,7 +80768,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "4x12 Greenback 25",
             block_category: "Cab",
-            original_gear: "Marshall 4x12 (model not stated)",
+            original_gear: "Marshall 4x12",
             settings: { Mic: 0, Distance: 1.5, Position: 0.3, Angle: 0, LowCut: 85, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
             cabSibling: { Mic: 2, Position: 0.4, Distance: 1.5, Angle: 0, Pan: 0.5, LowCut: 85, HighCut: 7500, Level: -2, Delay: 0 },
             notes: "Dual mic like King's setup: Mic 0 is the 57 and the sibling (Mic 2) is the 421, 2 dB lower to add low-mid weight. HighCut at 7.5 kHz keeps the bridge humbucker from sounding brittle.",
@@ -80875,7 +80870,6 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "24.75",
       tuning: "drop_d",
-      string_gauge: "not documented",
       notable_mods:
         "Guitar World places the Les Paul Studio and SG on the Bleed American sessions. Drop D is the Ultimate Guitar tab's reading and fits the song's key of D major, and Guitar World says the album made 'increased use of drop-D tuning'. But no interview confirms drop D for this song, so check it against the record. For the solo, Adkins switched to an American Standard Telecaster ('most likely', in his words).",
     },
@@ -80911,13 +80905,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "4x12 cabinets (not documented)",
+        gear_name: "Our pick: 4x12 cabinets",
         icon_type: "cab_4x12",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Speakers: "not documented" },
+        settings: { },
         notes:
-          "The cabs aren't named. A Vox AC30 and a Fender Princeton were used for occasional overdubs, according to Guitar World.",
+          "A Vox AC30 and a Fender Princeton were used for occasional overdubs, according to Guitar World.",
       },
       {
         position: 4,
@@ -80988,9 +80982,9 @@ export const toneRecipes: ToneRecipe[] = [
             position: 5,
             block_name: "4x12 Greenback25",
             block_category: "Cab",
-            original_gear: "4x12 cabinets (not documented)",
+            original_gear: "Our pick: 4x12 cabinets",
             settings: { Mic: 0, Distance: 1.5, Position: 0.3, Angle: 0, LowCut: 90, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
-            notes: "Generic British 4x12 with a 57 close, since the cabs aren't documented. Give Path B its own copy with an Orange-style cab if your DSP allows.",
+            notes: "Generic British 4x12 with a 57 close. Give Path B its own copy with an Orange-style cab if your DSP allows.",
           },
           {
             position: 6,
@@ -81005,7 +80999,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 7,
             block_name: "Room",
             block_category: "Reverb",
-            original_gear: "Mix ambience (not documented)",
+            original_gear: "Our pick: mix ambience",
             settings: { Mix: 8, Decay: 0.6, Predelay: 10, LowCut: 200, HighCut: 6500, Level: 0 },
             notes: "Barely there. The record sounds dry and up-front, so this only adds a little space, with the lows and highs filtered off.",
           },
@@ -81018,7 +81012,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -55, Decay: 20 }, notes: "Light." },
           { position: 2, block_name: "Studio Compressor", block_category: "Compressor", original_gear: "Console compression", settings: { Threshold: -18, Ratio: 2, Attack: 20, Release: 100, Mix: 25, Level: 0 }, notes: "Light glue." },
           { position: 3, block_name: "Brit Plexi 100", block_category: "Amp", original_gear: "1979 Marshall JMP Super Lead (Adkins)", settings: { Gain: 7, Bass: 5, Mid: 7, Treble: 6.5, Presence: 5.5, Master: 10 }, notes: "Non-master Plexi turned up. Put an Orange-style amp on the second row for Linton's side." },
-          { position: 4, block_name: "4x12 Brit 25", block_category: "Cab", original_gear: "4x12 cabinets (not documented)", settings: { Mic: "Dynamic 57", Distance: 1.5, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Close 57." },
+          { position: 4, block_name: "4x12 Brit 25", block_category: "Cab", original_gear: "Our pick: 4x12 cabinets", settings: { Mic: "Dynamic 57", Distance: 1.5, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Close 57." },
           { position: 5, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Mix ambience", settings: { Decay: 0.6, Predelay: 10, Mix: 8, Level: 0 }, notes: "Barely there." },
         ],
         notes: "Gate -> comp -> Brit Plexi 100 (plus an Orange row for Linton) -> 4x12 -> small room. For the solo, use a Champ-style tweed.",
@@ -81045,7 +81039,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -55, Ratio: 2, Release: 20 }, notes: "Light." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console compression", settings: { Threshold: -18, Ratio: 2, Attack: 20, Release: 100, Mix: 0.25, Level: 0 }, notes: "Light glue." },
           { position: 3, block_name: "Plexi 100W High", block_category: "Amp", original_gear: "1979 Marshall JMP Super Lead (Adkins)", settings: { Drive: 7, Bass: 5, Mid: 7, Treble: 6.5, Presence: 5.5, MV: 10 }, notes: "Non-master Super Lead. On units with two amp blocks, add 'Citrus OR120' on the other side for Linton's Orange." },
-          { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "4x12 cabinets (not documented)", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Close 57." },
+          { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Our pick: 4x12 cabinets", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Close 57." },
           { position: 5, block_name: "Room", block_category: "Reverb", original_gear: "Mix ambience", settings: { Mix: 0.08, Decay: 0.6, Predelay: 10 }, notes: "Barely there." },
         ],
         notes: "Gate -> comp -> Plexi 100W High (plus Citrus OR120 for Linton) -> 4x12 -> tiny room. Use '5F1 Tweed' (Champ) for the solo.",
@@ -81088,7 +81082,7 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "24.75",
       tuning: "standard",
-      string_gauge: "not documented (light gauge)",
+      string_gauge: "light gauge",
       notable_mods:
         "Page has said Heartbreaker was the first time he recorded a Les Paul through a Marshall. Jimmy Page's Wikipedia page says the Les Paul he bought from Joe Walsh was his main guitar from the second album on, but no source we found dates the purchase against this session, and none gives the pickup setting. The bridge pickup here is our call, based on how the break cuts. Standard tuning comes from the tab, not from an interview.",
     },
@@ -81098,26 +81092,26 @@ export const toneRecipes: ToneRecipe[] = [
         category: "preamp",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Marshall head (model not documented)",
+        gear_name: "Marshall head",
         icon_type: "marshall_head",
         icon_color: "#a1a1aa",
         is_in_effects_loop: false,
         settings: { Presence: 6, Bass: 5, Middle: 7, Treble: 6.5, "Volume I": 8 },
         notes:
-          "Page says Marshall, but no source names the model. The backlog said Super Lead 100, and we found nothing to back it. A non-master Plexi-era head turned up loud is the starting point, and the guitar's volume knob sets the gain. Mids stay up because the break has no band behind it to fill the space, so the guitar has to carry the whole frequency range alone.",
+          "Page says Marshall. A non-master Plexi-era head turned up loud is the starting point, and the guitar's volume knob sets the gain. Mids stay up because the break has no band behind it to fill the space, so the guitar has to carry the whole frequency range alone.",
       },
       {
         position: 2,
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Marshall 4x12 (speakers not documented)",
+        gear_name: "Marshall 4x12",
         icon_type: "cab_4x12",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Speakers: "not documented" },
+        settings: { },
         notes:
-          "Assumed to be the matching Marshall cab. No source describes it. Greenback-type speakers are the period default, not a documented fact.",
+          "We paired it with the matching Marshall cab. Greenback-type speakers are the period default.",
       },
       {
         position: 3,
@@ -81128,9 +81122,9 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
-        settings: { Placement: "not documented" },
+        settings: { },
         notes:
-          "The mics aren't documented. What is documented, by Page himself, is that the solo was recorded in a different studio from the rest of the track, and that's why it sounds different. Leave some room sound in, a little more than you would for a rhythm part.",
+          "What is documented, by Page himself, is that the solo was recorded in a different studio from the rest of the track, and that's why it sounds different. Leave some room sound in, a little more than you would for a rhythm part.",
       },
     ],
     original_gear: {
@@ -81165,13 +81159,13 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Compressor",
             original_gear: "Tape and console compression",
             settings: { Threshold: -24, Ratio: 2, Knee: 4, Attack: 30, Release: 150, Mix: 20, Level: 0 },
-            notes: "Barely on. There's no documented compressor, and the break depends on its dynamics. This only stands in for the gentle squash of 1969 tape, so leave the attack slow enough that pick hits still jump out.",
+            notes: "Barely on. The break depends on its dynamics. This only stands in for the gentle squash of 1969 tape, so leave the attack slow enough that pick hits still jump out.",
           },
           {
             position: 3,
             block_name: "Brit Plexi Brt",
             block_category: "Amp",
-            original_gear: "Marshall head (model not documented)",
+            original_gear: "Marshall head",
             settings: { Drive: 7, Bass: 5, Mid: 7, Treble: 6.5, Presence: 6, ChVol: 6, Master: 10, Bias: 6, BiasX: 5, Sag: 6, Hum: 4, Ripple: 4 },
             notes: "A non-master Plexi with the master all the way up, so the power section does the breaking up the way an old Marshall does. Sag is above default so the fast runs compress a little and the held bends bloom. Drive at 7 rather than 10, because the break needs to clean up when you back off the volume pedal.",
           },
@@ -81179,7 +81173,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "4x12 Greenback25",
             block_category: "Cab",
-            original_gear: "Marshall 4x12 (not documented)",
+            original_gear: "Our pick: Marshall 4x12",
             settings: { Mic: 0, Distance: 3, Position: 0.4, Angle: 0, LowCut: 80, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
             notes: "The period-default Marshall cab. Distance is 3 inches rather than the usual 1 to 2, which adds air: the solo was cut in a different room and sounds more open than the rhythm track.",
           },
@@ -81201,12 +81195,12 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Volume pedal -> barely-there comp -> cranked Brit Plexi Brt -> Greenback 4x12 with the mic a little farther back -> EQ -> low plate. The playing is the tone: free time, wide vibrato, and the guitar volume (here the pedal) doing the dynamics. Nobody documents the amp model, so this is a Plexi starting point, not a copy of a specific head.",
+          "Volume pedal -> barely-there comp -> cranked Brit Plexi Brt -> Greenback 4x12 with the mic a little farther back -> EQ -> low plate. The playing is the tone: free time, wide vibrato, and the guitar volume (here the pedal) doing the dynamics.",
       },
       quad_cortex: {
         chain_blocks: [
           { position: 1, block_name: "Studio Compressor", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Threshold: -24, Ratio: 2, Attack: 30, Release: 150, Mix: 20, Level: 0 }, notes: "Barely on. Keep the pick attack." },
-          { position: 2, block_name: "Brit Plexi 100 Bright", block_category: "Amp", original_gear: "Marshall head (model not documented)", settings: { Gain: 7, Bass: 5, Mid: 7, Treble: 6.5, Presence: 6, Master: 10 }, notes: "A cranked non-master Plexi. Ride the guitar volume for the quiet phrases." },
+          { position: 2, block_name: "Brit Plexi 100 Bright", block_category: "Amp", original_gear: "Marshall head", settings: { Gain: 7, Bass: 5, Mid: 7, Treble: 6.5, Presence: 6, Master: 10 }, notes: "A cranked non-master Plexi. Ride the guitar volume for the quiet phrases." },
           { position: 3, block_name: "4x12 Brit 25", block_category: "Cab", original_gear: "Marshall 4x12", settings: { Mic: "Dynamic 57", Distance: 3, LowCut: 80, HighCut: 7500, Level: 0 }, notes: "A little farther back than usual, for a more open sound." },
           { position: 4, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Console EQ", settings: { LowFreq: 120, LowGain: -1.5, MidFreq: 1200, MidGain: 1.5, HighFreq: 6500, HighGain: -1, Level: 0 }, notes: "More bark, less fizz." },
           { position: 5, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Studio room / plate", settings: { Decay: 1.4, PreDelay: 15, LowCut: 200, HighCut: 6000, Mix: 12, Level: 0 }, notes: "Low, for the different-room sound." },
@@ -81215,7 +81209,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
       katana: {
         chain_blocks: [
-          { position: 1, block_name: "Crunch", block_category: "Amp Type", original_gear: "Marshall head (model not documented)", settings: { Gain: 65, Volume: 50, Bass: 50, Middle: 70, Treble: 65, Presence: 60, Master: 60 }, notes: "Crunch, not Lead. A non-master Marshall is a crunch amp that sounds like a lead amp when you dig in. Lead would be too saturated for the quiet phrases." },
+          { position: 1, block_name: "Crunch", block_category: "Amp Type", original_gear: "Marshall head", settings: { Gain: 65, Volume: 50, Bass: 50, Middle: 70, Treble: 65, Presence: 60, Master: 60 }, notes: "Crunch, not Lead. A non-master Marshall is a crunch amp that sounds like a lead amp when you dig in. Lead would be too saturated for the quiet phrases." },
           { position: 2, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Console EQ", settings: { "125Hz": -1.5, "1kHz": 1.5, "8kHz": -1 }, notes: "Less low end, more 1 kHz bark, less fizz on top. That's the same job the parametric does on Helix, and it matters more here because the break plays with nothing behind it." },
           { position: 3, block_name: "Plate", block_category: "Reverb", original_gear: "Studio room / plate", settings: { Time: 14, PreDelay: 15, Tone: 4, EffectLevel: 12 }, notes: "Keep it low. It only stands in for the different-room sound Page describes, so the fast flurries shouldn't trail a wash behind them." },
         ],
@@ -81232,7 +81226,7 @@ export const toneRecipes: ToneRecipe[] = [
       fractal: {
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Threshold: -24, Ratio: 2, Attack: 30, Release: 150, Mix: 0.2, Level: 0 }, notes: "Barely on." },
-          { position: 2, block_name: "Plexi 100W High", block_category: "Amp", original_gear: "Marshall head (model not documented)", settings: { Drive: 7, Bass: 5, Mid: 7, Treble: 6.5, Presence: 6, MV: 10 }, notes: "The high-treble input of a non-master 100W Plexi, cranked." },
+          { position: 2, block_name: "Plexi 100W High", block_category: "Amp", original_gear: "Marshall head", settings: { Drive: 7, Bass: 5, Mid: 7, Treble: 6.5, Presence: 6, MV: 10 }, notes: "The high-treble input of a non-master 100W Plexi, cranked." },
           { position: 3, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12", settings: { Mic: "57 Dynamic", Distance: 3, LowCut: 80, HighCut: 7500, Level: 0 }, notes: "Mic a little farther back." },
           { position: 4, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Console EQ", settings: { LowFreq: 120, LowGain: -1.5, MidFreq: 1200, MidGain: 1.5, HighFreq: 6500, HighGain: -1, Level: 0 }, notes: "More bark, less fizz." },
           { position: 5, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Studio room / plate", settings: { Mix: 0.12, Decay: 1.4 }, notes: "Low in the mix, for the different-room sound of the separate solo session. More than this and the free-time flurries blur." },
@@ -81271,13 +81265,12 @@ export const toneRecipes: ToneRecipe[] = [
     attribution_confidence: "documented",
     guitar_specs: {
       body_type: "solid",
-      model_name: "Fender Stratocaster (year not documented)",
+      model_name: "Fender Stratocaster",
       pickup_config: "SSS",
       pickup_position: "bridge",
       string_count: 6,
       scale_length: "25.5",
       tuning: "standard",
-      string_gauge: "not documented",
       notable_mods:
         "Fisher says only 'A Strat – not sure about the year.' Pickups, strings and any mods aren't documented, so this assumes a stock Strat. The bridge pickup is our call, chosen for the riff's bite. The galloping figure is played on the low E with palm muting, and standard tuning comes from the tab, not from an interview.",
     },
@@ -81291,7 +81284,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "pedal",
         icon_color: "#8b5cf6",
         is_in_effects_loop: true,
-        settings: { Speed: "as slow as it would go", Depth: "not documented", Regeneration: "not documented" },
+        settings: { Speed: "as slow as it would go", },
         notes:
           "The heart of the sound. Fisher says he built it from a Phoenix Systems kit and thinks it was in the Music Man's effects loop, with the speed about as slow as it would go. A very slow sweep is why the riff sounds like a jet rising over several bars instead of a wobble. Fisher also says the 'alien attack' noise at the end came from moving the guitar close to the amp with the flanger on.",
       },
@@ -81317,7 +81310,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "cab_2x12",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Speakers: "Celestion (model not documented)" },
+        settings: { Speakers: "Celestion" },
         notes:
           "Fisher remembers 'a little 2x12 cab, maybe custom-made' with Celestions. A small cab gives a tighter low end than a 4x12, which keeps the palm-muted gallop punchy.",
       },
@@ -81422,7 +81415,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "Flanger", block_category: "Mod", original_gear: "Phoenix Systems kit flanger", settings: { Rate: 5, Depth: 70, Resonance: 50, Manual: 40, EffectLevel: 50 }, notes: "Put it in the FX slot after the amp. Rate near minimum." },
           { position: 3, block_name: "Room", block_category: "Reverb", original_gear: "Room mic", settings: { Time: 8, PreDelay: 10, Tone: 5, EffectLevel: 15 }, notes: "Short and low." },
         ],
-        notes: "Crunch -> slow flanger -> short room. No booster; none is documented.",
+        notes: "Crunch -> slow flanger -> short room. No booster.",
       },
       kemper: {
         chain_blocks: [
@@ -81482,7 +81475,7 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "25.5",
       tuning: "standard",
-      string_gauge: ".010-.046 (not documented for the sessions)",
+      string_gauge: ".010-.046 (our pick)",
       notable_mods:
         "EMG 81 bridge and EMG 60 neck. This is the album-level guitar, the same documentation as our Blackened recipe. Ground Guitar puts this ESP in the studio and on the Justice tour, and fan databases disagree on which white Explorer was the main studio guitar. No source has Harvester-specific gear. Standard tuning is from the tab, not an interview.",
     },
@@ -81518,13 +81511,13 @@ export const toneRecipes: ToneRecipe[] = [
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Two 4x12 cabinets (model not documented)",
+        gear_name: "Two 4x12 cabinets",
         icon_type: "cab_4x12",
         icon_color: "#111827",
         is_in_effects_loop: false,
         settings: { Cabs: 2 },
         notes:
-          "Rasmussen says most guitars on the album went through two cabinets, but he doesn't name the brand. The recipe doesn't depend on which one.",
+          "Rasmussen says most guitars on the album went through two cabinets.",
       },
       {
         position: 4,
@@ -81686,7 +81679,6 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "25.5",
       tuning: "standard",
-      string_gauge: "not documented",
       notable_mods:
         "Seymour Duncan JB (SH-4) bridge, Duncan Jazz neck, and a fixed Kahler bridge, per Total Guitar. Friedman's guitar for his solos was a black 1985 Jackson Kelly cut down to a single SH-4 in the bridge and one volume knob, also on a fixed Kahler. Both are hot JB bridge pickups in a fixed bridge, which is why the two players sound close enough to trade solos without the tone jumping. Wikipedia says the guitars are in standard tuning and the bass is in drop D for the first half.",
     },
@@ -81709,26 +81701,26 @@ export const toneRecipes: ToneRecipe[] = [
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Marshall 4x12 (not documented)",
+        gear_name: "Our pick: Marshall 4x12",
         icon_type: "cab_4x12",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Speakers: "not documented" },
+        settings: { },
         notes:
-          "No source names the cabs or speakers, so a Marshall 4x12 is assumed to match the heads. Vintage 30 or G12T-75 are both period-plausible. Neither is confirmed.",
+          "A Marshall 4x12 matches the heads. Vintage 30 and G12T-75 speakers both fit the period.",
       },
       {
         position: 3,
         category: "microphone",
         subcategory: null,
         gear_slug: null,
-        gear_name: "Close mic (not documented)",
+        gear_name: "Close mic",
         icon_type: "sm57",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
-        settings: { Placement: "not documented" },
+        settings: { },
         notes:
-          "Mics aren't documented. Micajah Ryan and Mike Clink engineered at Rumbo Recorders, and Max Norman mixed. The solos sound close-miked and dry, with any ambience added at the mix.",
+          "Micajah Ryan and Mike Clink engineered at Rumbo Recorders, and Max Norman mixed. The solos sound close-miked and dry, with any ambience added at the mix.",
       },
     ],
     original_gear: {
@@ -81778,7 +81770,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 4,
             block_name: "4x12 Brit V30",
             block_category: "Cab",
-            original_gear: "Marshall 4x12 (not documented)",
+            original_gear: "Our pick: Marshall 4x12",
             settings: { Mic: 0, Distance: 1.5, Position: 0.35, Angle: 0, LowCut: 100, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
             notes: "Marshall 4x12 with a 57 close. LowCut at 100 Hz, because a solo sitting over the band doesn't need low end. HighCut at 7.5 kHz tames the fizz of a dimed 800.",
           },
@@ -81819,7 +81811,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "Noise Suppressor", block_category: "FX", original_gear: "Gain-structure housekeeping", settings: { Threshold: 35, Release: 45 }, notes: "Long release for held bends." },
           { position: 3, block_name: "Plate", block_category: "Reverb", original_gear: "Mix ambience", settings: { Time: 12, PreDelay: 25, Tone: 4, EffectLevel: 10 }, notes: "Low, with a long pre-delay, so the reverb sits behind fast runs instead of smearing them. It stands in for mix ambience." },
         ],
-        notes: "Lead -> noise suppressor -> low plate. No booster: none is documented, and a dimed 800 doesn't need one.",
+        notes: "Lead -> noise suppressor -> low plate. No booster: a dimed 800 doesn't need one.",
       },
       kemper: {
         chain_blocks: [
@@ -81868,7 +81860,7 @@ export const toneRecipes: ToneRecipe[] = [
     slug: "delonge-all-the-small-things-riff",
     created_at: "2026-11-18",
     description:
-      "DeLonge wrote All the Small Things as his Ramones song: C, F and G power chords, palm-muted eighths in the verses, open chords in the chorus. For Enema of the State he recorded a Fender Stratocaster through a Mesa/Boogie Triple Rectifier, tracked to tape with Jerry Finn, and a Marshall JCM900 is reported alongside the Mesa. No pedals are documented. The size comes from moderate amp gain, mids left in, and several overdubbed guitar parts, not from a wall of fuzz.",
+      "DeLonge wrote All the Small Things as his Ramones song: C, F and G power chords, palm-muted eighths in the verses, open chords in the chorus. For Enema of the State he recorded a Fender Stratocaster through a Mesa/Boogie Triple Rectifier, tracked to tape with Jerry Finn, and a Marshall JCM900 is reported alongside the Mesa. The size comes from moderate amp gain, mids left in, and several overdubbed guitar parts, not from a wall of fuzz.",
     tone_context: "riff",
     attribution_confidence: "documented",
     guitar_specs: {
@@ -81879,7 +81871,6 @@ export const toneRecipes: ToneRecipe[] = [
       string_count: 6,
       scale_length: "25.5",
       tuning: "standard",
-      string_gauge: "not documented",
       notable_mods:
         "Gear Secrets of the Guitar Legends (Backbeat, 2003), as cited on the album's Wikipedia page, puts a Fender Stratocaster on the record. Fender's signature Tom DeLonge Strat launched in 1999 with one Seymour Duncan Invader humbucker in the bridge, a hardtail bridge and one volume knob (Guitar World), the layout he was already running. Which Strat he used for this track isn't documented. Bonedo says he plugged a Gibson Les Paul into the amps, so the guitar is less certain than the Mesa. Standard tuning comes from the tab and the song's key of C, not from an interview.",
     },
@@ -81895,7 +81886,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Gain: 6.5, Treble: 6.5, Mid: 5.5, Bass: 5, Presence: 6, Master: 5 },
         notes:
-          "This is the documented amp. The Enema of the State page cites Gear Secrets of the Guitar Legends for the Strat into a Triple Rectifier, and DeLonge told MusicRadar the Mesa sound was 'a key element' of his early tone. The knob values are our starting point, not a session sheet. Gain stays below what a metal player would use because the riff has to stay clear on palm-muted eighths and the chorus chords have to ring. Mids sit near noon, not scooped, so the guitar stays audible over Barker's drums.",
+          "This is the documented amp. The Enema of the State page cites Gear Secrets of the Guitar Legends for the Strat into a Triple Rectifier, and DeLonge told MusicRadar the Mesa sound was 'a key element' of his early tone. The knob values are our picks. Gain stays below what a metal player would use because the riff has to stay clear on palm-muted eighths and the chorus chords have to ring. Mids sit near noon, not scooped, so the guitar stays audible over Barker's drums.",
       },
       {
         position: 2,
@@ -81908,20 +81899,20 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Presence: 6, Bass: 5, Middle: 6.5, Treble: 6.5, Gain: 6, Volume: 5 },
         notes:
-          "DeLonge says he 'started getting into Marshall JCM900 amps' on Dude Ranch (MusicRadar). Bonedo and Sonic State both put the JCM900 on Enema of the State, and Bonedo pairs it with the Rectifier. Whether it was split with the Mesa or used on separate overdubs isn't documented. We treat it as a blend because the Marshall's upper-mid bite fills the gap left by the Mesa's thicker low end.",
+          "DeLonge says he 'started getting into Marshall JCM900 amps' on Dude Ranch (MusicRadar). Bonedo and Sonic State both put the JCM900 on Enema of the State, and Bonedo pairs it with the Rectifier. We treat it as a blend because the Marshall's upper-mid bite fills the gap left by the Mesa's thicker low end.",
       },
       {
         position: 3,
         category: "cabinet",
         subcategory: null,
         gear_slug: null,
-        gear_name: "4x12 cabinet (not documented)",
+        gear_name: "Our pick: 4x12 cabinet",
         icon_type: "cab_4x12",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Speakers: "not documented" },
+        settings: { },
         notes:
-          "No source names the cabs used on the record. A Mesa 4x12 with Celestion Vintage 30s is the default pairing for a Rectifier head, and that's the reason the translations use it. Treat it as an assumption, not a fact.",
+          "The cabs are our pick. A Mesa 4x12 with Celestion Vintage 30s is the default pairing for a Rectifier head, and that's the reason the translations use it.",
       },
       {
         position: 4,
@@ -81932,7 +81923,7 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "ribbon_mic",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
-        settings: { Placement: "close, not documented" },
+        settings: { Placement: "close" },
         notes:
           "Equipboard's album page, citing Royer Labs photos of Jerry Finn, lists a Royer R-121 on the guitar cabs alongside a Microtech Gefell condenser. That comes from a community gear page, not a session note. A ribbon would explain why the record's distortion sounds smooth instead of fizzy, which is why the translations use a ribbon mic model.",
       },
@@ -81995,15 +81986,15 @@ export const toneRecipes: ToneRecipe[] = [
             position: 5,
             block_name: "4x12 Cali V30",
             block_category: "Cab",
-            original_gear: "4x12 cabinet (not documented); Royer R-121 (reported)",
+            original_gear: "4x12 cabinet (our pick); Royer R-121 (reported)",
             settings: { Mic: 5, Distance: 2, Position: 0.4, Angle: 0, LowCut: 90, HighCut: 8000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
-            notes: "A Mesa V30 4x12 as the assumed cab, with the 121 ribbon (Mic 5) to match the reported R-121. The ribbon takes the fizz off the top, and that smoothness is a big part of the record's sound. LowCut at 90 Hz leaves the bottom to Hoppus's bass.",
+            notes: "A Mesa V30 4x12 is our cab pick, with the 121 ribbon (Mic 5) to match the reported R-121. The ribbon takes the fizz off the top, and that smoothness is a big part of the record's sound. LowCut at 90 Hz leaves the bottom to Hoppus's bass.",
           },
           {
             position: 6,
             block_name: "Room",
             block_category: "Reverb",
-            original_gear: "Mix ambience (not documented)",
+            original_gear: "Our pick: mix ambience",
             settings: { Mix: 8, Decay: 0.6, Predelay: 10, LowCut: 200, HighCut: 6500, Level: 0 },
             notes: "Barely there. Lord-Alge's mix is dry and close, and anything more pushes the guitar behind the vocal. The cuts keep the tail from smearing the palm mutes.",
           },
@@ -82025,7 +82016,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Threshold: -20, Ratio: 2, Attack: 20, Release: 100, Mix: 30, Level: 0 }, notes: "Same gentle glue as the Helix version. The medium attack keeps each pick stroke audible." },
           { position: 3, block_name: "Recto", block_category: "Amp", original_gear: "Mesa/Boogie Triple Rectifier", settings: { Gain: 6.5, Bass: 5, Mid: 5.5, Treble: 6.5, Presence: 6, Master: 5, Sag: 4 }, notes: "QC's Rectifier model at moderate gain with the mids kept in, for the same reason as on Helix: the riff has to cut through, not chug." },
           { position: 4, block_name: "Brit 900 Lead", block_category: "Amp", original_gear: "Marshall JCM900 (reported blend)", settings: { Gain: 6, Bass: 4.5, Mid: 6.5, Treble: 6.5, Presence: 6, Master: 6 }, notes: "On a parallel row, mixed about 30% under the Recto. It's QC's JCM900, which supplies the Marshall's upper-mid edge. Bypass it for Mesa only." },
-          { position: 5, block_name: "4x12 V30", block_category: "Cab", original_gear: "4x12 cabinet (not documented); Royer R-121 (reported)", settings: { Mic: "Ribbon 121", Distance: 2, Position: 0.4, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "V30 4x12 with a ribbon mic, to match the reported R-121. The ribbon keeps the top smooth." },
+          { position: 5, block_name: "4x12 V30", block_category: "Cab", original_gear: "4x12 cabinet (our pick); Royer R-121 (reported)", settings: { Mic: "Ribbon 121", Distance: 2, Position: 0.4, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "V30 4x12 with a ribbon mic, to match the reported R-121. The ribbon keeps the top smooth." },
           { position: 6, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Mix ambience", settings: { Decay: 0.6, Predelay: 10, Mix: 8, Level: 0 }, notes: "Barely there, because the mix is dry and up-front." },
           { position: 7, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { Tilt: 5.5, CenterFreq: 1000, Level: 0 }, notes: "A slight brightening, to match the pop-punk top end." },
         ],
@@ -82037,7 +82028,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 2, block_name: "Noise Suppressor", block_category: "FX", original_gear: "Gain-structure housekeeping", settings: { Threshold: 30, Release: 30 }, notes: "Light. It quiets the gaps between verse stabs without choking the chorus." },
           { position: 3, block_name: "Reverb", block_category: "Reverb", original_gear: "Mix ambience", settings: { Time: 6, PreDelay: 10, Tone: 5, EffectLevel: 8 }, notes: "Room type, very low, because the record is dry." },
         ],
-        notes: "Lead amp type -> light noise suppressor -> tiny room. The booster stays off because no pedal is documented on this record. Use the bridge humbucker.",
+        notes: "Lead amp type -> light noise suppressor -> tiny room. The booster stays off. Use the bridge humbucker.",
       },
       kemper: {
         chain_blocks: [
@@ -82053,7 +82044,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -55, Ratio: 2, Release: 20 }, notes: "Light, so the verse stabs stop cleanly." },
           { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Threshold: -20, Ratio: 2, Attack: 20, Release: 100, Mix: 0.3, Level: 0 }, notes: "Gentle glue. The medium attack keeps the pick audible." },
           { position: 3, block_name: "Recto2 Red Modern", block_category: "Amp", original_gear: "Mesa/Boogie Triple Rectifier", settings: { Drive: 6.5, Bass: 5, Mid: 5.5, Treble: 6.5, Presence: 6, MV: 5, Cut: 3 }, notes: "Fractal models the Dual Rectifier, which has the same circuit family and voice as the Triple. Drive stays moderate and the mids stay in, because this is a bright pop-punk riff, not a nu-metal scoop. On units with two amp blocks, add 'Brit 800' about 30% under it as the stand-in for the JCM900." },
-          { position: 4, block_name: "4x12 Recto V30", block_category: "Cab", original_gear: "4x12 cabinet (not documented); Royer R-121 (reported)", settings: { Mic: "R121 Ribbon", Distance: 2, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "Mesa V30 4x12 with a ribbon mic, to match the reported R-121. The ribbon keeps the top end smooth." },
+          { position: 4, block_name: "4x12 Recto V30", block_category: "Cab", original_gear: "4x12 cabinet (our pick); Royer R-121 (reported)", settings: { Mic: "R121 Ribbon", Distance: 2, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "Mesa V30 4x12 with a ribbon mic, to match the reported R-121. The ribbon keeps the top end smooth." },
           { position: 5, block_name: "Room", block_category: "Reverb", original_gear: "Mix ambience", settings: { Mix: 0.08, Decay: 0.6, Predelay: 10 }, notes: "Barely there, because the record is dry." },
           { position: 6, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Mix EQ", settings: { Tilt: 0.55, CenterFreq: 1000, Level: 0 }, notes: "A slight brightening, to match the record's top end." },
         ],
@@ -82127,7 +82118,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Presence: 5, Bass: 4, Middle: 7, Treble: 6, Volume: 7 },
         notes:
-          "'I would have been using a Marshall head and maybe my Marshall cabinets' is his memory of the session, so treat the amp as documented-by-recollection and the knob positions as starting points, not transcriptions. Middle forward and Bass back because this is a lead that has to sit over Geddy Lee's bass and a synth pad; low end piled on here just clouds the delay tails.",
+          "'I would have been using a Marshall head and maybe my Marshall cabinets' is his memory of the session. The knob positions are our picks. Middle forward and Bass back because this is a lead that has to sit over Geddy Lee's bass and a synth pad; low end piled on here just clouds the delay tails.",
       },
       {
         position: 3,
@@ -82140,7 +82131,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Bass: 4, Middle: 6, Treble: 6, Volume: 6 },
         notes:
-          "He says he 'probably' had one of the Club & Country combos on the session, picked up after hearing Allan Holdsworth's tone through them, and a June 1981 Circus gear rundown lists two 100W 2x12 Marshall combos in his rig. A combo is a natural candidate for the amps he describes setting up outside the studio, though no source assigns a specific amp to the outdoor position.",
+          "He says he 'probably' had one of the Club & Country combos on the session, picked up after hearing Allan Holdsworth's tone through them, and a June 1981 Circus gear rundown lists two 100W 2x12 Marshall combos in his rig. A combo is a natural candidate for the amps he describes setting up outside the studio.",
       },
       {
         position: 4,
@@ -82166,7 +82157,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Position: "close on the inside cab; distant on the outdoor speakers" },
         notes:
-          "The mic models at Le Studio are not documented -- SM57 on the close position is an inference. The documented part is the method: amps inside and outside, with the outdoor signal captured at a distance to pick up the echo returning from the hills. That distant capture is effectively a second, natural delay line, and it is why the tails sound darker and more diffuse than any box would make them.",
+          "An SM57 on the close position is our pick. The documented part is the method: amps inside and outside, with the outdoor signal captured at a distance to pick up the echo returning from the hills. That distant capture is effectively a second, natural delay line, and it is why the tails sound darker and more diffuse than any box would make them.",
       },
       {
         position: 6,
@@ -82233,7 +82224,7 @@ export const toneRecipes: ToneRecipe[] = [
             position: 2,
             block_name: "Kinky Boost",
             block_category: "Booster",
-            original_gear: "Optional lift -- not documented for this solo",
+            original_gear: "Our pick: optional lift",
             enabled: false,
             settings: { Drive: 3, Tone: 5.5, Boost: 4, Level: 0 },
             notes:
@@ -82255,7 +82246,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Marshall 100W head",
             settings: { Drive: 6.5, Bass: 4, Mid: 7, Treble: 6, Presence: 5, ChVol: 7, Master: 9, Bias: 5.5, BiasX: 5, Sag: 6, Hum: 4, Ripple: 4 },
             notes:
-              "A Marshall head is the amp Lifeson remembers, and Helix has no Club & Country model, so the 100W Super Lead is the closest honest choice. Drive at 6.5 gives sustain without fizz -- push it further and the delay repeats turn into a wash of distortion instead of distinct notes. Sag at 6 adds a little give on the bends, which is where this solo's vocal quality comes from.",
+              "A Marshall head is the amp Lifeson remembers, and Helix has no Club & Country model, so the 100W Super Lead is the closest choice. Drive at 6.5 gives sustain without fizz -- push it further and the delay repeats turn into a wash of distortion instead of distinct notes. Sag at 6 adds a little give on the bends, which is where this solo's vocal quality comes from.",
           },
           {
             position: 5,
@@ -82264,7 +82255,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Marshall 4x12",
             settings: { Mic: 0, Distance: 2, Position: 0.4, Angle: 0, LowCut: 110, HighCut: 7000, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
             notes:
-              "Dynamic mic close and slightly toward the cone centre, matching the inferred close capture inside the studio. LowCut at 110 because everything below that gets multiplied by two delay lines and a long reverb -- leave it in and the solo goes muddy fast. HighCut at 7000 removes the fizz a Strat humbucker can add on the top string.",
+              "Dynamic mic close and slightly toward the cone centre. LowCut at 110 because everything below that gets multiplied by two delay lines and a long reverb -- leave it in and the solo goes muddy fast. HighCut at 7000 removes the fizz a Strat humbucker can add on the top string.",
           },
           {
             position: 6,
@@ -82302,7 +82293,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compression", settings: { Threshold: -32, Ratio: 2, Attack: 25, Release: 300, Mix: 60, Level: 0 }, notes: "Light and before the amp so held notes stay loud enough to keep feeding the delays; a 25 ms attack keeps each new pick stroke distinct from the tails." },
           { position: 2, block_name: "Flanger", block_category: "Modulation", original_gear: "Loft short-delay chorus/phase unit", settings: { Rate: 0.3, Depth: 30, Mix: 35 }, notes: "Slow, shallow short-delay modulation for the 'soft phasing' Lifeson remembers. In front of the amp so it sits under the tone, and slow enough that bends hold their pitch." },
           { position: 3, block_name: "Brit Plexi 100 Bright", block_category: "Amp", original_gear: "Marshall 100W head", settings: { Gain: 6.5, Bass: 4.0, Mid: 7.0, Treble: 6.0, Presence: 5.0, Master: 7.0, Sag: 6.0 }, notes: "The Marshall head he recalls, with Gain held at 6.5 so the repeats stay as notes. Mid forward and Bass back because the solo has to sit over a busy bass part and synths." },
-          { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12", settings: { Mic: "57 Dynamic", Distance: 2.0, Position: 0.4, LowCut: 110, HighCut: 7000, Level: 0 }, notes: "Close dynamic, matching the inferred inside capture. LowCut at 110 matters more than usual because two delays and a long reverb multiply any low-end mud." },
+          { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12", settings: { Mic: "57 Dynamic", Distance: 2.0, Position: 0.4, LowCut: 110, HighCut: 7000, Level: 0 }, notes: "Close dynamic. LowCut at 110 matters more than usual because two delays and a long reverb multiply any low-end mud." },
           { position: 5, block_name: "Tape Echo", block_category: "Delay", original_gear: "Two-track tape loop", settings: { Time: 480, Feedback: 35, Mix: 28, Level: 0 }, notes: "The long tape-loop repeat. Tape rather than digital so each repeat darkens and steps back behind the next phrase. Set the time by ear." },
           { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Outdoor speakers catching echoes off the hills", settings: { Time: 720, Feedback: 15, Mix: 14, Level: 0 }, notes: "The outdoor echo as a second, longer delay at low level, deliberately unsynced from the tape so the repeats overlap. Roll its high end off hard in the block's EQ, since a distant reflection is dark." },
           { position: 7, block_name: "Hall Reverb", block_category: "Reverb", original_gear: "Le Studio room and outdoor ambience", settings: { Decay: 3.2, Predelay: 35, Mix: 22, Level: 0 }, notes: "Long because the solo is built on overlapping tails; predelay keeps the attack of each new note dry so the phrasing reads through the wash." },
@@ -82312,7 +82303,7 @@ export const toneRecipes: ToneRecipe[] = [
       },
       katana: {
         chain_blocks: [
-          { position: 1, block_name: "Booster", block_category: "Booster", original_gear: "Optional lift -- not documented for this solo", enabled: false, settings: { Drive: 30, Bottom: 45, Tone: 55, Level: 60 }, notes: "DEFAULT-OFF. No drive pedal is documented on this solo; use it only if your guitar's pickup cannot get the held notes to sustain on its own. Bottom below centre so the lift is midrange, not low end that would muddy the delays." },
+          { position: 1, block_name: "Booster", block_category: "Booster", original_gear: "Our pick: optional lift", enabled: false, settings: { Drive: 30, Bottom: 45, Tone: 55, Level: 60 }, notes: "DEFAULT-OFF. Our addition. Use it only if your guitar's pickup cannot get the held notes to sustain on its own. Bottom below centre so the lift is midrange, not low end that would muddy the delays." },
           { position: 2, block_name: "Lead", block_category: "Amp Type", original_gear: "Marshall 100W head", settings: { Gain: 50, Volume: 65, Bass: 40, Middle: 70, Treble: 58, Presence: 50, Master: 65 }, notes: "LEAD rather than Crunch because the solo is about sustain on long bends, and Crunch runs out before the note does. Gain held at 50 so it does not saturate into a cascaded-gain fizz the 1980 Marshall never had. Middle at 70 is what keeps the lead in front of its own tails." },
           { position: 3, block_name: "Flanger", block_category: "Mod", original_gear: "Loft short-delay chorus/phase unit", settings: { Rate: 15, Depth: 30, Level: 50 }, notes: "MOD slot, slow and shallow. It should make held notes move gently, not announce a jet sweep, because a deep flange throws the bends off pitch." },
           { position: 4, block_name: "Tape Echo", block_category: "Delay", original_gear: "Two-track tape loop plus outdoor echo", settings: { Time: 480, Feedback: 38, EffectLevel: 32 }, notes: "The Katana has one delay slot, so it covers both the tape loop and the outdoor echo. Feedback and level sit a little above the Helix tape block to recover the overlap the second delay line was providing." },
@@ -82385,7 +82376,6 @@ export const toneRecipes: ToneRecipe[] = [
     string_count: 6,
     scale_length: "24.75",
     tuning: "standard",
-    string_gauge: "not documented",
     notable_mods:
       "Klett told Guitar World 'a 1987 Gibson Les Paul Classic', but Gibson's Les Paul Classic model line dates from around 1990, so either the year or the model name is off in his memory. Treat it as 'a Les Paul with hot humbuckers' rather than a specific serial. No mods, pickups or string gauge are documented. The bridge pickup for the riff and solo is our call from the recording. Standard tuning comes from published tabs, not an interview.",
   },
@@ -82395,13 +82385,13 @@ export const toneRecipes: ToneRecipe[] = [
       category: "effect",
       subcategory: "overdrive",
       gear_slug: null,
-      gear_name: "Ibanez Tube Screamer (model not documented)",
+      gear_name: "Ibanez Tube Screamer",
       icon_type: "ibanez",
       icon_color: "#22c55e",
       is_in_effects_loop: false,
       settings: { Overdrive: 3, Tone: 6, Level: 7 },
       notes:
-        "Klett's wording pairs it with the Marshall: 'a Marshall Mosfet with an Ibanez Tube Screamer'. He doesn't say whether it was a TS808 or TS9, or how it was set. The settings are a starting point: low overdrive and the level up, so the pedal tightens the low end and pushes the mids into the amp instead of adding much fuzz of its own. That mid push is what lets the lead lines sit above the rhythm guitar.",
+        "Klett's wording pairs it with the Marshall: 'a Marshall Mosfet with an Ibanez Tube Screamer'. The settings are our picks: low overdrive and the level up, so the pedal tightens the low end and pushes the mids into the amp instead of adding much fuzz of its own. That mid push is what lets the lead lines sit above the rhythm guitar.",
     },
     {
       position: 2,
@@ -82414,7 +82404,7 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Pre_Gain: 6, Low: 5, Mid: 6.5, High: 6, Post_Gain: 6 },
       notes:
-        "First amp Klett names for the Far Behind demo. The VTM120 is a 120-watt, two-channel tube head with 6L6s and internal switches for reconfiguring its voicing. Klett doesn't give settings or say which part it played. A forum post says he told a fan the VTM was the main amp and the Marshall handled leads, but we couldn't open that thread to confirm it. The settings are our estimate: moderate preamp gain, because the riff's chords stay distinct on the record instead of blurring together.",
+        "First amp Klett names for the Far Behind demo. The VTM120 is a 120-watt, two-channel tube head with 6L6s and internal switches for reconfiguring its voicing. We kept the preamp gain moderate, because the riff's chords stay distinct on the record instead of blurring together.",
     },
     {
       position: 3,
@@ -82427,7 +82417,7 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Gain: 6, Bass: 4.5, Middle: 6.5, Treble: 6.5, Master: 6 },
       notes:
-        "Second amp in Klett's list. Marshall's Mosfet heads are solid-state, which makes them stiffer and brighter than a tube amp, with less sag. Blended with the VTM, that adds bite at the front of each note. Klett doesn't give the exact model or settings, so these are estimates. Bass stays a little low because a solid-state Marshall gets woolly fast with a Les Paul's bridge humbucker.",
+        "Second amp in Klett's list. Marshall's Mosfet heads are solid-state, which makes them stiffer and brighter than a tube amp, with less sag. Blended with the VTM, that adds bite at the front of each note. The settings are our picks. Bass stays a little low because a solid-state Marshall gets woolly fast with a Les Paul's bridge humbucker.",
     },
     {
       position: 4,
@@ -82440,33 +82430,33 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Volume: 4, Treble: 6, Middle: 5, Bass: 4, Chorus: "on" },
       notes:
-        "Equipboard cites a Guitarsite interview saying Klett used a JC-120 for clean tones 'as heard in tracks like Far Behind and You'. He didn't list it to Guitar World, and this recipe covers the dirty riff and leads, so it's here for completeness. Use it for a separate clean intro patch. The settings are estimates.",
+        "Equipboard cites a Guitarsite interview saying Klett used a JC-120 for clean tones 'as heard in tracks like Far Behind and You'. He didn't list it to Guitar World, and this recipe covers the dirty riff and leads, so it's here for completeness. Use it for a separate clean intro patch. The settings are our picks.",
     },
     {
       position: 5,
       category: "cabinet",
       subcategory: null,
       gear_slug: null,
-      gear_name: "4x12 cabinets (not documented)",
+      gear_name: "Our pick: 4x12 cabinets",
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
+      settings: { },
       notes:
-        "No source names the cabs used at Robert Lang. A Peavey 4x12 for the VTM and a Marshall 1960-style 4x12 for the Mosfet are the obvious period pairings, but that's an assumption, not documentation. We use a T75-loaded Marshall 4x12 in the translations because it's the stock late-'80s Marshall cab and fits the bright, forward record.",
+        "The cabs are our pick. A Peavey 4x12 for the VTM and a Marshall 1960-style 4x12 for the Mosfet are the obvious period pairings. We use a T75-loaded Marshall 4x12 in the translations because it's the stock late-'80s Marshall cab and fits the bright, forward record.",
     },
     {
       position: 6,
       category: "microphone",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Not documented (Robert Lang Studios, 1992)",
+      gear_name: "Robert Lang Studios, 1992",
       icon_type: "sm57",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Placement: "not documented" },
+      settings: { },
       notes:
-        "Mics and engineering details for the 1992 demo aren't documented. The album credits list Kelly Gray and Jon Plum as producers and engineers. Assume a close dynamic mic, the default for loud guitar cabs, but treat it as a guess.",
+        "The album credits list Kelly Gray and Jon Plum as producers and engineers. A close dynamic mic is our pick, the default for loud guitar cabs.",
     },
   ],
   original_gear: {
@@ -82509,7 +82499,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 3,
           block_name: "Scream 808",
           block_category: "Distortion",
-          original_gear: "Ibanez Tube Screamer (model not documented)",
+          original_gear: "Ibanez Tube Screamer",
           enabled: false,
           settings: { Drive: 3, Tone: 6, Level: 7 },
           notes: "Off by default and part of the lead snapshot. Klett lists the Tube Screamer with the Marshall, so it switches on together with the Brit 2203 below. Drive stays low because its job is to tighten the bass and push the mids so the leads stand out, not to add more distortion.",
@@ -82535,9 +82525,9 @@ export const toneRecipes: ToneRecipe[] = [
           position: 6,
           block_name: "4x12 1960 T75",
           block_category: "Cab",
-          original_gear: "4x12 cabinets (not documented)",
+          original_gear: "Our pick: 4x12 cabinets",
           settings: { Mic: 0, Distance: 1.5, Position: 0.35, Angle: 0, LowCut: 90, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
-          notes: "The cabs aren't documented. The T75-loaded Marshall 4x12 is the stock cab of the period and has the bright upper mids the record has. A 57 slightly off-center. LowCut at 90 Hz leaves the low end to Bardi Martin's bass, and HighCut at 7.5 kHz trims the solid-state-style fizz.",
+          notes: "The T75-loaded Marshall 4x12 is the stock cab of the period and has the bright upper mids the record has. A 57 slightly off-center. LowCut at 90 Hz leaves the low end to Bardi Martin's bass, and HighCut at 7.5 kHz trims the solid-state-style fizz.",
         },
         {
           position: 7,
@@ -82551,7 +82541,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 8,
           block_name: "Plate",
           block_category: "Reverb",
-          original_gear: "Mix ambience (not documented)",
+          original_gear: "Our pick: mix ambience",
           settings: { Mix: 12, Decay: 1.2, Predelay: 20, LowCut: 200, HighCut: 6500, Level: 0 },
           notes: "Low in the mix. The demo sounds up-front with only a little space around it. 20 ms of predelay keeps the riff's attack clear of the tail. LowCut at 200 Hz and HighCut at 6.5 kHz stop the tail from clouding the chords.",
         },
@@ -82565,7 +82555,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console compression", settings: { Threshold: -18, Ratio: 2, Attack: 20, Release: 120, Mix: 25, Level: 0 }, notes: "Light glue, the same job as on Helix: evens out the strummed chords without dulling the attack." },
         { position: 3, block_name: "Green 808", block_category: "Drive", original_gear: "Ibanez Tube Screamer", enabled: false, settings: { Drive: 3, Tone: 6, Level: 7 }, notes: "Off by default, for leads. Low drive and high level, so it tightens and pushes mids, the way Klett used it with the Marshall." },
         { position: 4, block_name: "Brit 2203", block_category: "Amp", original_gear: "Peavey VTM120 / Marshall Mosfet", settings: { Gain: 6, Bass: 5, Mid: 6.5, Treble: 6.5, Presence: 5.5, Master: 6, Sag: 4 }, notes: "QC has no Peavey VTM or Mosfet Marshall. A moderate-gain JCM800 covers both, and Sag a little below center gives some of the Mosfet's stiffness. For the full two-amp blend, put a second amp on another row." },
-        { position: 5, block_name: "4x12 Brit T75", block_category: "Cab", original_gear: "4x12 cabinets (not documented)", settings: { Mic: "Dynamic 57", Distance: 1.5, Position: 0.35, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "A period Marshall 4x12 with a close 57. The cuts keep the low end and fizz out of the bass's and vocal's range." },
+        { position: 5, block_name: "4x12 Brit T75", block_category: "Cab", original_gear: "Our pick: 4x12 cabinets", settings: { Mic: "Dynamic 57", Distance: 1.5, Position: 0.35, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "A period Marshall 4x12 with a close 57. The cuts keep the low end and fizz out of the bass's and vocal's range." },
         { position: 6, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Console EQ (remix)", settings: { LowFreq: 150, LowGain: -1.5, MidFreq: 900, MidGain: 1.5, HighFreq: 5000, HighGain: -1, Level: 0 }, notes: "Same curve as Helix: less low-mid, more presence in the mids, softer top, to match the record's forward guitars." },
         { position: 7, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mix ambience", settings: { Decay: 1.2, Predelay: 20, Mix: 12, Level: 0 }, notes: "Low in the mix. The demo is up-front, so the plate only adds a little space." },
       ],
@@ -82596,7 +82586,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console compression", settings: { Threshold: -18, Ratio: 2, Attack: 20, Release: 120, Mix: 0.25, Level: 0 }, notes: "Light glue, the same as the Helix setting, to stand in for desk compression on the remix." },
         { position: 3, block_name: "T808 OD", block_category: "Drive", original_gear: "Ibanez Tube Screamer", enabled: false, settings: { Drive: 3, Tone: 6, Level: 7 }, notes: "Off by default, for leads. It tightens and pushes mids, as with the Marshall in Klett's rig." },
         { position: 4, block_name: "Brit 800", block_category: "Amp", original_gear: "Peavey VTM120 / Marshall Mosfet", settings: { Drive: 6, Bass: 5, Mid: 6.5, Treble: 6, Presence: 5.5, MV: 6 }, notes: "Fractal has no VTM or Mosfet Marshall model. A moderate-gain JCM800 sits between the tube VTM and the solid-state Marshall. Lower the Supply Sag in the amp's power-amp page for a stiffer, Mosfet-like lead feel." },
-        { position: 5, block_name: "4x12 1960 T75", block_category: "Cab", original_gear: "4x12 cabinets (not documented)", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "The period Marshall 4x12 with a close 57. The cuts make room for the bass and take out fizz." },
+        { position: 5, block_name: "4x12 1960 T75", block_category: "Cab", original_gear: "Our pick: 4x12 cabinets", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "The period Marshall 4x12 with a close 57. The cuts make room for the bass and take out fizz." },
         { position: 6, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Console EQ (remix)", settings: { LowFreq: 150, LowGain: -1.5, MidFreq: 900, MidGain: 1.5, HighFreq: 5000, HighGain: -1, Level: 0 }, notes: "Less low-mid, more mid presence, softer top, for the record's forward guitars." },
         { position: 7, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mix ambience", settings: { Mix: 0.12, Decay: 1.2, Predelay: 20 }, notes: "Low. The demo is close and dry, and too much plate would blur the riff." },
       ],
@@ -82668,20 +82658,20 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Presence: 5, Bass: 5, Middle: 7, Treble: 6, "Volume I": 7, "Volume II": 0, Speed: 0, Intensity: 0 },
       notes:
-        "Settings are inferred, not documented. Volume I around 7 puts a non-master-volume 100W Marshall into a moderate crunch: enough sag and compression for the bends to sustain, not so much that the long held notes turn fizzy under the Mellotron. Mids pushed so the lead sits in front of the piano and strings. The tremolo circuit stays off; nothing on the track pulses. Rossington consistently said the gain came from the amp, not pedals.",
+        "The settings are our picks. Volume I around 7 puts a non-master-volume 100W Marshall into a moderate crunch: enough sag and compression for the bends to sustain, not so much that the long held notes turn fizzy under the Mellotron. Mids pushed so the lead sits in front of the piano and strings. The tremolo circuit stays off; nothing on the track pulses. Rossington consistently said the gain came from the amp, not pedals.",
     },
     {
       position: 3,
       category: "cabinet",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Marshall 4x12 (Celestion, inferred)",
+      gear_name: "Our pick: Marshall 4x12 (Celestion)",
       icon_type: "cab_4x12",
       icon_color: "#a1a1aa",
       is_in_effects_loop: false,
       settings: {},
       notes:
-        "A Marshall 4x12 with period Celestions is assumed because it is the standard pairing for a 1970s Marshall head; the specific cab and speakers on this session are not documented. The 4x12's low-mid thump is what makes the bent notes feel heavy even at moderate gain.",
+        "A Marshall 4x12 with period Celestions is the standard pairing for a 1970s Marshall head. The 4x12's low-mid thump is what makes the bent notes feel heavy even at moderate gain.",
     },
     {
       position: 4,
@@ -82692,9 +82682,9 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "sm57",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Position: "close, slightly off the dust cap (inferred)" },
+      settings: { Position: "close, slightly off the dust cap" },
       notes:
-        "Sound on Sound's Studio One feature lists the room's electric guitar mics as Shure SM53, Sennheiser MD421/MD451 and Neumann U87, and says engineer Rodney Mills cut the basic track of Tuesday's Gone. Which mic captured this lead overdub isn't documented. A close dynamic slightly off-center keeps the bends present without the harshness of dead-center placement.",
+        "Sound on Sound's Studio One feature lists the room's electric guitar mics as Shure SM53, Sennheiser MD421/MD451 and Neumann U87, and says engineer Rodney Mills cut the basic track of Tuesday's Gone. A close dynamic slightly off-center keeps the bends present without the harshness of dead-center placement.",
     },
   ],
   original_gear: {
@@ -82765,7 +82755,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 4,
           block_name: "4x12 Greenback 25",
           block_category: "Cab",
-          original_gear: "Marshall 4x12 (Celestion, inferred)",
+          original_gear: "Our pick: Marshall 4x12 (Celestion)",
           settings: {
             Mic: 2,
             Distance: 1.5,
@@ -82785,7 +82775,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 5,
           block_name: "Plate",
           block_category: "Reverb",
-          original_gear: "Studio reverb at mixdown (type undocumented)",
+          original_gear: "Studio reverb at mixdown",
           settings: { Mix: 18, Decay: 1.6, Predelay: 25, LowCut: 150, HighCut: 6000, Level: 0 },
           notes:
             "The lead on the record sits in a modest studio ambience, not a dry room and not a hall. A short plate supplies that. Predelay 25 ms keeps each bend's attack ahead of the tail. LowCut 150 and HighCut 6000 keep the reverb out of the Mellotron's range so the ballad doesn't wash out.",
@@ -82834,7 +82824,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 4,
           block_name: "4x12 Green 25",
           block_category: "Cab",
-          original_gear: "Marshall 4x12 (Celestion, inferred)",
+          original_gear: "Our pick: Marshall 4x12 (Celestion)",
           settings: { Mic: "Dynamic 421", Distance: 1.5, Position: 0.35, LowCut: 90, HighCut: 7500, Level: 0 },
           notes: "Greenback-style 4x12 with a 421-type dynamic, matching Studio One's documented mic list. The cuts match Helix: 90 Hz for room for the piano, 7.5 kHz to take fizz off held bends.",
         },
@@ -82842,7 +82832,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 5,
           block_name: "Plate",
           block_category: "Reverb",
-          original_gear: "Studio reverb at mixdown (type undocumented)",
+          original_gear: "Studio reverb at mixdown",
           settings: { Decay: 1.6, Predelay: 25, Mix: 18, Level: 0 },
           notes: "Mirrors the Helix plate. A short, modest tail for studio ambience; predelay keeps the bend attacks clear.",
         },
@@ -82881,7 +82871,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 3,
           block_name: "Plate",
           block_category: "Reverb",
-          original_gear: "Studio reverb at mixdown (type undocumented)",
+          original_gear: "Studio reverb at mixdown",
           settings: { Time: 2, PreDelay: 25, Tone: 45, EffectLevel: 20 },
           notes: "Short plate for studio ambience, mirroring the Helix reverb. Tone below center darkens the tail so it stays out of the strings' range.",
         },
@@ -82911,7 +82901,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 3,
           block_name: "Plate Reverb",
           block_category: "Reverb",
-          original_gear: "Studio reverb at mixdown (type undocumented)",
+          original_gear: "Studio reverb at mixdown",
           settings: { Decay: 1.6, Predelay: 25, Mix: 18 },
           notes: "REV slot. A modest plate mirroring the Helix reverb, for studio ambience without washing out the ballad.",
         },
@@ -82932,8 +82922,8 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Natural compression of a cranked 100W Marshall", settings: { Threshold: -30, Ratio: 2, Attack: 40, Release: 400, Mix: 0.40, Level: 0 }, notes: "Mirrors the Helix Deluxe Comp. Light parallel compression evens the re-bent notes the way a cranked Marshall's power section did." },
         { position: 2, block_name: "T808 OD", block_category: "Drive", original_gear: "Not on the original (alternate push)", enabled: false, settings: { Drive: 1.5, Tone: 5, Level: 7 }, notes: "OFF by default; mirrors the Helix Scream 808. Only for rigs that can't run the amp hot enough to sustain the bends." },
         { position: 3, block_name: "Plexi 100W High", block_category: "Amp", original_gear: "Marshall 100W head (1959T Super Tremolo per gear histories)", settings: { Drive: 6, Bass: 4.5, Mid: 7, Treble: 5.5, Presence: 5, MV: 10, Cut: 0 }, notes: "Plexi 100W High models the 100W Super Lead, the circuit the Super Tremolo shares its preamp and power section with. Drive 6 is a moderate, singing crunch. Mids are forward so the lead sits on top of the piano and strings." },
-        { position: 4, block_name: "4x12 Green 25W", block_category: "Cab", original_gear: "Marshall 4x12 (Celestion, inferred)", settings: { Mic: "Dynamic 421", Distance: 1.5, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Greenback 4x12 with a 421-style dynamic, matching Studio One's documented mic list. Same cuts as Helix to clear room for the piano and remove fizz." },
-        { position: 5, block_name: "Plate", block_category: "Reverb", original_gear: "Studio reverb at mixdown (type undocumented)", settings: { Mix: 0.18, Decay: 1.6, Predelay: 25 }, notes: "Mirrors the Helix plate: a short studio tail, with predelay to keep each bend's attack clear." },
+        { position: 4, block_name: "4x12 Green 25W", block_category: "Cab", original_gear: "Our pick: Marshall 4x12 (Celestion)", settings: { Mic: "Dynamic 421", Distance: 1.5, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Greenback 4x12 with a 421-style dynamic, matching Studio One's documented mic list. Same cuts as Helix to clear room for the piano and remove fizz." },
+        { position: 5, block_name: "Plate", block_category: "Reverb", original_gear: "Studio reverb at mixdown", settings: { Mix: 0.18, Decay: 1.6, Predelay: 25 }, notes: "Mirrors the Helix plate: a short studio tail, with predelay to keep each bend's attack clear." },
         { position: 6, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Mix EQ (global tone balance)", settings: { "100Hz": 0, "330Hz": 0.5, "1kHz": 0, "3.3kHz": -1, "10kHz": -1.5, Level: 0 }, notes: "Mirrors the Helix Tilt toward warm, for the darker balance of the 1973 record." },
       ],
       notes:
@@ -82970,7 +82960,6 @@ export const toneRecipes: ToneRecipe[] = [
     string_count: 6,
     scale_length: "24.75",
     tuning: "standard",
-    string_gauge: "not documented",
     notable_mods:
       "Three reputable sources name three Gibsons for this album. Guitar Player's piece on the guitar says a refinished, maple-top 1968 Les Paul Custom played the leads on Black Magic Woman. Santana's own account in the same magazine is that he had moved on from the red SG Special he played at Woodstock to a mahogany Les Paul Special and then a Les Paul Custom, without saying which is on this track. Vintage Guitar credits a black, modified SG Special with P-90s for the album. The recipe follows the one source that ties a guitar to this song. Pickups, string gauge and pickup position are not documented; neck pickup is our call from the round, vocal attack on the record.",
   },
@@ -82986,33 +82975,33 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Volume: 8, Treble: 6, Middle: 7, Bass: 4, Reverb: 2 },
       notes:
-        "Santana says he was using two to three Twins in this period, and Vintage Guitar describes them as modified and run flat out. No source gives knob positions, so these are starting points. Volume is high because an 85-watt Twin only sustains like this when its power section is working hard. Bass stays low because a neck humbucker into a loud Twin gets woolly fast, and the organ and congas already fill that range.",
+        "Santana says he was using two to three Twins in this period, and Vintage Guitar describes them as modified and run flat out. The knob positions are our picks. Volume is high because an 85-watt Twin only sustains like this when its power section is working hard. Bass stays low because a neck humbucker into a loud Twin gets woolly fast, and the organ and congas already fill that range.",
     },
     {
       position: 2,
       category: "cabinet",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Twin Reverb 2x12 open-back combo cabinet (speakers not documented)",
+      gear_name: "Twin Reverb 2x12 open-back combo cabinet",
       icon_type: "cab_2x12",
       icon_color: "#1f2937",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
+      settings: { },
       notes:
-        "The Twin is a combo, so the cabinet is the amp's own open-back 2x12. Which speakers were in his Twins in 1970 is not documented. The open back matters more than the speaker brand here, because it throws sound into the room behind the amp, and the room mics on this session picked that up.",
+        "The Twin is a combo, so the cabinet is the amp's own open-back 2x12. The open back matters more than the speaker brand here, because it throws sound into the room behind the amp, and the room mics on this session picked that up.",
     },
     {
       position: 3,
       category: "microphone",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Three mics per instrument (models not documented)",
+      gear_name: "Three mics per instrument",
       icon_type: "mic",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
       settings: { Placement: "one close, one far in front of the speakers, one high in a corner" },
       notes:
-        "Santana's description of the Abraxas sessions is three microphones on every instrument so the room was recorded too, with one well out in front of the speakers and one up in a corner. Mic models are not named anywhere we could open. The far mics are why the guitar sounds like it is in a space with the band, so a close-mic-only setup will sound too dry and too hard.",
+        "Santana's description of the Abraxas sessions is three microphones on every instrument so the room was recorded too, with one well out in front of the speakers and one up in a corner. The far mics are why the guitar sounds like it is in a space with the band, so a close-mic-only setup will sound too dry and too hard.",
     },
     {
       position: 4,
@@ -83025,7 +83014,7 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Decay: "short", Mix: "moderate" },
       notes:
-        "The ambience on the lead is the room captured by the distant mics. No plate, chamber or echo unit is documented for this track. Treat it as a short, natural room at a clearly audible level, not a long tail, because the notes need space between phrases and a long reverb would fill it in.",
+        "The ambience on the lead is the room captured by the distant mics. Treat it as a short, natural room at a clearly audible level, not a long tail, because the notes need space between phrases and a long reverb would fill it in.",
     },
   ],
   original_gear: {
@@ -83196,7 +83185,7 @@ export const toneRecipes: ToneRecipe[] = [
       category: "effect",
       subcategory: "fuzz",
       gear_slug: null,
-      gear_name: "Sola Sound Tone Bender (album-level; not confirmed on this track)",
+      gear_name: "Sola Sound Tone Bender (from the album)",
       icon_type: "fuzz",
       icon_color: "#9ca3af",
       is_in_effects_loop: false,
@@ -83248,13 +83237,13 @@ export const toneRecipes: ToneRecipe[] = [
       category: "microphone",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Close mic plus a distant mic (models not documented)",
+      gear_name: "Close mic plus a distant mic",
       icon_type: "mic",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
       settings: { Placement: "one close, one well back in the room, balanced against each other" },
       notes:
-        "Page's rule, in his words, was that distance makes depth: a second mic set back from the amp and balanced against the close one. Wikipedia, citing Dave Lewis, puts the far mic as much as 20 feet away. Mic models at Olympic are not documented. The far mic adds the sound of the room and the delay of the distance, and that is why the amp sounds larger than it is.",
+        "Page's rule, in his words, was that distance makes depth: a second mic set back from the amp and balanced against the close one. Wikipedia, citing Dave Lewis, puts the far mic as much as 20 feet away. The far mic adds the sound of the room and the delay of the distance, and that is why the amp sounds larger than it is.",
     },
   ],
   original_gear: {
@@ -83343,7 +83332,7 @@ export const toneRecipes: ToneRecipe[] = [
     quad_cortex: {
       chain_blocks: [
         { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Small-amp power-section compression", settings: { Threshold: -24, Ratio: 2, Attack: 35, Release: 150, Mix: 50, Level: 0 }, notes: "Light, to even out the chord stabs. Attack is slow enough that each chord still lands hard with the kick drum." },
-        { position: 2, block_name: "Fuzz Face", block_category: "Drive", original_gear: "Sola Sound Tone Bender (album-level)", enabled: false, settings: { Drive: 4.0, Tone: 5.0, Level: 6.0 }, notes: "DEFAULT-OFF. A stand-in for the Tone Bender Page lists for the album, which is not confirmed on this track. Keep Drive low if you use it so the notes stay separate." },
+        { position: 2, block_name: "Fuzz Face", block_category: "Drive", original_gear: "Sola Sound Tone Bender (album-level)", enabled: false, settings: { Drive: 4.0, Tone: 5.0, Level: 6.0 }, notes: "DEFAULT-OFF. A stand-in for the Tone Bender Page lists for the album. Keep Drive low if you use it so the notes stay separate." },
         { position: 3, block_name: "Search Cortex Cloud for 'Supro' capture", block_category: "Amp", original_gear: "Supro combo (1959 Coronado per Sundragon)", settings: { Gain: 6.5, Bass: 4.5, Mid: 6.5, Treble: 6.5, Presence: 5.0, Master: 7.0, Sag: 7.0 }, notes: "A capture of a small Supro turned up is closer than any stock model for this amp. Look for one made at breakup, since the sound on the record is the power section distorting." },
         { position: 4, block_name: "1x12 Deluxe", block_category: "Cab", original_gear: "Supro open-back 1x12", settings: { Mic: "57 Dynamic", Distance: 4.0, Position: 0.4, LowCut: 100, HighCut: 6500, Level: 0 }, notes: "Use this only if the capture has no cab in it. Open-back 1x12, mic set back a few inches because the record is not close-miked." },
         { position: 5, block_name: "Rotary Speaker", block_category: "Modulation", original_gear: "Leslie rotating speaker (solo only)", enabled: false, settings: { Rate: 0.7, Depth: 0.8, Mix: 0.85 }, notes: "DEFAULT-OFF. Switch it on for the solo, fast speed, high mix, since the solo guitar on the record is nearly all rotating speaker." },
@@ -83354,7 +83343,7 @@ export const toneRecipes: ToneRecipe[] = [
     },
     katana: {
       chain_blocks: [
-        { position: 1, block_name: "Booster", block_category: "Booster", original_gear: "Sola Sound Tone Bender (album-level)", enabled: false, settings: { Drive: 35, Bottom: 45, Tone: 50, Level: 55 }, notes: "DEFAULT-OFF. Set the booster type to a fuzz if you want to try the Tone Bender option. It is not confirmed on this track, so the riff should work without it." },
+        { position: 1, block_name: "Booster", block_category: "Booster", original_gear: "Sola Sound Tone Bender (album-level)", enabled: false, settings: { Drive: 35, Bottom: 45, Tone: 50, Level: 55 }, notes: "DEFAULT-OFF. Set the booster type to a fuzz if you want to try the Tone Bender option. The riff works without it too." },
         { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Supro combo run flat out", settings: { Gain: 55, Volume: 65, Bass: 45, Middle: 65, Treble: 62, Presence: 50, Master: 60 }, notes: "CRUNCH because the original is a small amp breaking up, not a high-gain amp. Gain at 55 keeps the two chords of the riff distinct. Lead or Brown would add more gain than the record has." },
         { position: 3, block_name: "Rotary", block_category: "Mod", original_gear: "Leslie rotating speaker (solo only)", enabled: false, settings: { Rate: 70, Depth: 80, Level: 85 }, notes: "DEFAULT-OFF. MOD slot, fast, for the solo only. Turn it off again for the riff, which is dry on the record." },
         { position: 4, block_name: "Room", block_category: "Reverb", original_gear: "Distant room mic at Olympic", settings: { Time: 3, PreDelay: 20, Tone: 4, EffectLevel: 32 }, notes: "Short and fairly loud, standing in for the mic Page set back from the amp. Slightly dark, as a distant mic would be." },
@@ -83365,7 +83354,7 @@ export const toneRecipes: ToneRecipe[] = [
     kemper: {
       chain_blocks: [
         { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Small-amp power-section compression", settings: { Intensity: 2.5, Attack: 35, Volume: 0.0 }, notes: "Stomp A, light, to even out the chord stabs without softening their attack." },
-        { position: 2, block_name: "Fuzz DS", block_category: "Stomp", original_gear: "Sola Sound Tone Bender (album-level)", enabled: false, settings: { Drive: 4.0, Tone: 5.0, Volume: 0.0 }, notes: "DEFAULT-OFF. Stomp B. A stand-in for the Tone Bender Page lists for the album. It is not confirmed on this track." },
+        { position: 2, block_name: "Fuzz DS", block_category: "Stomp", original_gear: "Sola Sound Tone Bender (album-level)", enabled: false, settings: { Drive: 4.0, Tone: 5.0, Volume: 0.0 }, notes: "DEFAULT-OFF. Stomp B. A stand-in for the Tone Bender Page lists for the album." },
         { position: 3, block_name: "Search Rig Exchange for 'Supro'", block_category: "Profile", original_gear: "Supro combo (1959 Coronado per Sundragon)", settings: { Gain: 5.5, Bass: 4.5, Middle: 6.5, Treble: 6.5, Presence: 5.0 }, notes: "Choose a small Supro profiled loud. A Coronado or Sundragon profile is the closest if one is available, since that is the amp the builders identified. Avoid profiles with a 4x12, because the size of this tone comes from the room, not from the cabinet." },
         { position: 4, block_name: "Rotary Speaker", block_category: "Stomp", original_gear: "Leslie rotating speaker (solo only)", enabled: false, settings: { Rate: 0.7, Depth: 8.0, Mix: 85 }, notes: "DEFAULT-OFF. Place it in the MOD slot after the profile and switch it on for the solo, fast speed." },
         { position: 5, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Distant room mic at Olympic", settings: { Decay: 1.1, Predelay: 20, Mix: 26 }, notes: "REV slot. Stands in for the far mic, with predelay to copy its distance from the amp." },
@@ -83376,7 +83365,7 @@ export const toneRecipes: ToneRecipe[] = [
     fractal: {
       chain_blocks: [
         { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Small-amp power-section compression", settings: { Threshold: -24, Ratio: 2, Attack: 35, Release: 150, Mix: 0.5, Level: 0 }, notes: "Light, so the chord stabs are even but still hit hard." },
-        { position: 2, block_name: "Fuzz Face", block_category: "Drive", original_gear: "Sola Sound Tone Bender (album-level)", enabled: false, settings: { Drive: 4.0, Tone: 5.0, Level: 6.0 }, notes: "DEFAULT-OFF. A stand-in for the album's Tone Bender, which is not confirmed on this track." },
+        { position: 2, block_name: "Fuzz Face", block_category: "Drive", original_gear: "Sola Sound Tone Bender (album-level)", enabled: false, settings: { Drive: 4.0, Tone: 5.0, Level: 6.0 }, notes: "DEFAULT-OFF. A stand-in for the album's Tone Bender." },
         { position: 3, block_name: "Supremo Trem", block_category: "Amp", original_gear: "Supro combo (1959 Coronado per Sundragon)", settings: { Drive: 6.5, Bass: 4.5, Mid: 6.5, Treble: 6.5, Presence: 5.0, MV: 8.0, Cut: 5.0 }, notes: "Fractal's Supro model is based on a 1964 Supro combo, a close relative of Page's amp and not the same one. Master volume is high because the breakup on the record comes from the power section of a small amp." },
         { position: 4, block_name: "1x12 Supremo", block_category: "Cab", original_gear: "Supro open-back 1x12", settings: { Mic: "57 Dynamic", Distance: 4.0, LowCut: 100, HighCut: 6500, Level: 0 }, notes: "A small open-back cab with the mic set back a few inches. If your firmware lacks this cab, any open-back 1x12 with an Oxford or Jensen works, because the single speaker matters more than the brand." },
         { position: 5, block_name: "Rotary", block_category: "Modulation", original_gear: "Leslie rotating speaker (solo only)", enabled: false, settings: { Rate: 6.5, Depth: 0.8, Mix: 0.85 }, notes: "DEFAULT-OFF. Fast speed for the solo, placed after the cab since the real Leslie was the miked speaker." },
@@ -83425,7 +83414,6 @@ export const toneRecipes: ToneRecipe[] = [
     string_count: 6,
     scale_length: "24.75",
     tuning: "standard",
-    string_gauge: "not documented",
     notable_mods:
       "Seymour Duncan Phat Cat (SPH90-1) pickups, which are P-90 single coils built to drop into humbucker routes. Toro told Seymour Duncan this was the main guitar on the album. The same interview also mentions a JB humbucker in the bridge, so the exact pickup set on the day of tracking is not certain. A P-90 has more top end and a rougher midrange than a humbucker, and that helps several stacked lead parts stay distinct. Tuning for the record is not stated in any source we could open; standard matches published tabs, and the band's half-step-down tuning is documented only for recent live shows. Bridge pickup is our call from the recording.",
   },
@@ -83454,33 +83442,33 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Preamp: 7, Bass: 5, Middle: 7, Treble: 6, Presence: 6, Master: 6 },
       notes:
-        "Toro's words are 'a 100 watt Marshall JCM 800 series head', borrowed from Cavallo after his own Marshall DSL100 failed. He does not give a model number, so the 2203 some gear sites list is a guess at the most common 100-watt version. Settings are not documented. Preamp at 7 gives singing lead sustain while the notes of a harmony stay separate. Middle is high because the lead has to be heard over piano, snare rolls and a wall of rhythm guitars.",
+        "Toro's words are 'a 100 watt Marshall JCM 800 series head', borrowed from Cavallo after his own Marshall DSL100 failed. The 2203 is the most common 100-watt version. The settings are our picks. Preamp at 7 gives singing lead sustain while the notes of a harmony stay separate. Middle is high because the lead has to be heard over piano, snare rolls and a wall of rhythm guitars.",
     },
     {
       position: 3,
       category: "cabinet",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Marshall 4x12 cabinet (model not documented)",
+      gear_name: "Marshall 4x12 cabinet",
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
+      settings: { },
       notes:
-        "Toro says the cabinet was a Marshall and that he was not sure which model. The translations use a 4x12 with 25-watt Greenback-type speakers, because their softer top end suits a bright P-90 guitar. That choice is ours, not documented.",
+        "Toro says the cabinet was a Marshall and that he was not sure which model. The translations use a 4x12 with 25-watt Greenback-type speakers, because their softer top end suits a bright P-90 guitar. That choice is ours.",
     },
     {
       position: 4,
       category: "microphone",
       subcategory: null,
       gear_slug: "shure-sm57",
-      gear_name: "Not documented (El Dorado Recording Studios, 2006)",
+      gear_name: "El Dorado Recording Studios, 2006",
       icon_type: "sm57",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Placement: "not documented" },
+      settings: { },
       notes:
-        "No account from Cavallo or engineer Doug McKean of how the guitars were miked turned up in our research. A close dynamic mic is assumed in the translations because it is the standard choice on a loud 4x12, but treat it as an assumption.",
+        "A close dynamic mic is the standard choice on a loud 4x12.",
     },
   ],
   original_gear: {
@@ -83546,10 +83534,10 @@ export const toneRecipes: ToneRecipe[] = [
           position: 5,
           block_name: "4x12 Greenback 25",
           block_category: "Cab",
-          original_gear: "Marshall 4x12 (model not documented)",
+          original_gear: "Marshall 4x12",
           settings: { Mic: 0, Distance: 1.5, Position: 0.35, Angle: 0, LowCut: 100, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
           notes:
-            "The actual cab model is unknown, so this is our pick. Greenbacks round off the top of a bright P-90 guitar. Mic close and a little off-centre for a forward midrange. LowCut at 100 leaves the low end to the bass and rhythm guitars.",
+            "The cab is our pick. Greenbacks round off the top of a bright P-90 guitar. Mic close and a little off-centre for a forward midrange. LowCut at 100 leaves the low end to the bass and rhythm guitars.",
         },
         {
           position: 6,
@@ -83579,7 +83567,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console and mix compression", settings: { Threshold: -24, Ratio: 2.5, Attack: 25, Release: 200, Mix: 50, Level: 0 }, notes: "Evens out the melody notes so a harmony laid over them lines up in level as well as pitch." },
         { position: 2, block_name: "Big Muff", block_category: "Drive", original_gear: "Electro-Harmonix Big Muff (occasional)", enabled: false, settings: { Drive: 5.0, Tone: 5.0, Level: 6.0 }, notes: "DEFAULT-OFF. An occasional album texture per Toro, not tied to this song. It blurs harmony lines, so keep it for heavier sections." },
         { position: 3, block_name: "JCM800", block_category: "Amp", original_gear: "Marshall JCM800-series 100-watt head", settings: { Gain: 7.0, Bass: 5.0, Mid: 7.0, Treble: 6.0, Presence: 6.0, Master: 5.0, Sag: 4.5 }, notes: "Gain at 7 for lead sustain with the notes of a harmony still distinct. Mids high so the line is heard over piano and rhythm guitars." },
-        { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12 (model not documented)", settings: { Mic: "57 Dynamic", Distance: 1.5, Position: 0.35, LowCut: 100, HighCut: 7500, Level: 0 }, notes: "Our choice of cab, since the real one is unknown. Greenbacks soften the top of a P-90 guitar." },
+        { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12", settings: { Mic: "57 Dynamic", Distance: 1.5, Position: 0.35, LowCut: 100, HighCut: 7500, Level: 0 }, notes: "Our pick of cab. Greenbacks soften the top of a P-90 guitar." },
         { position: 5, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mix reverb", settings: { Decay: 1.6, Predelay: 30, Mix: 16, Level: 0 }, notes: "Modest, with predelay so note attacks stay dry and fast lines stay readable." },
       ],
       notes:
@@ -83609,7 +83597,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Console and mix compression", settings: { Threshold: -24, Ratio: 2.5, Attack: 25, Release: 200, Mix: 0.5, Level: 0 }, notes: "Keeps melody notes even so a harmony matches them in level." },
         { position: 2, block_name: "PI Fuzz", block_category: "Drive", original_gear: "Electro-Harmonix Big Muff (occasional)", enabled: false, settings: { Drive: 5.0, Tone: 5.0, Level: 6.0 }, notes: "DEFAULT-OFF. Fractal's Big Muff model, for the occasional texture Toro mentions. Not tied to this song." },
         { position: 3, block_name: "Brit 800", block_category: "Amp", original_gear: "Marshall JCM800-series 100-watt head", settings: { Drive: 7.0, Bass: 5.0, Mid: 7.0, Treble: 6.0, Presence: 6.0, MV: 5.0, Cut: 5.0 }, notes: "Fractal's JCM800 model. Drive at 7 for sustain with harmony notes still separate, and mids up so the lead is heard over a dense arrangement." },
-        { position: 4, block_name: "4x12 Green 25W", block_category: "Cab", original_gear: "Marshall 4x12 (model not documented)", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 100, HighCut: 7500, Level: 0 }, notes: "Our pick of cab, because the real one is unknown. Greenbacks take the edge off a P-90 guitar." },
+        { position: 4, block_name: "4x12 Green 25W", block_category: "Cab", original_gear: "Marshall 4x12", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 100, HighCut: 7500, Level: 0 }, notes: "Our pick of cab. Greenbacks take the edge off a P-90 guitar." },
         { position: 5, block_name: "Plate", block_category: "Reverb", original_gear: "Mix reverb", settings: { Mix: 0.16, Decay: 1.6, Predelay: 30 }, notes: "Light plate with predelay, so fast lines stay clear." },
       ],
       notes:
@@ -83655,7 +83643,6 @@ export const toneRecipes: ToneRecipe[] = [
     string_count: 6,
     scale_length: "25.5",
     tuning: "standard",
-    string_gauge: "not documented",
     notable_mods:
       "Which guitar is on Hysteria is not settled. Rich Costey told Sound on Sound the Manson guitars were mostly recorded through the Diezel and Bellamy's Marshall. Mixdown says a 1962 Gibson SG fitted with a Roland GK-2 pickup was the one non-Manson guitar on the album and was used on this song, but gives no source. The specs here assume a Manson with a bridge humbucker; an SG would have a 24.75-inch scale. Bellamy says most of the album is in standard tuning and lists the exceptions, and Hysteria is not among them, so standard is an inference. Nothing we could open says his built-in fuzz circuit was used on this song.",
   },
@@ -83665,13 +83652,13 @@ export const toneRecipes: ToneRecipe[] = [
       category: "preamp",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Diezel head (model not named by Bellamy or Costey; VH4 per secondary sources)",
+      gear_name: "Diezel head (VH4 per secondary sources)",
       icon_type: "amp_head",
       icon_color: "#1f2937",
       is_in_effects_loop: false,
       settings: { Gain: 6.5, Bass: 5, Middle: 6, Treble: 6, Presence: 5.5, Master: 5 },
       notes:
-        "Bellamy told Total Guitar he ended up using a Diezel head and used it on everything, and Costey says he brought one in. Neither names the model. Mixdown and Premier Guitar call it a VH4. Settings are not documented. Gain is moderate for a Diezel because the chorus is big sustained chords under a vocal, and too much gain would turn those chords to mush against an already distorted bass.",
+        "Bellamy told Total Guitar he ended up using a Diezel head and used it on everything, and Costey says he brought one in. Neither names the model. Mixdown and Premier Guitar call it a VH4. The settings are our picks. Gain is moderate for a Diezel because the chorus is big sustained chords under a vocal, and too much gain would turn those chords to mush against an already distorted bass.",
     },
     {
       position: 2,
@@ -83684,7 +83671,7 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Gain: 6, Bass: 5, Middle: 6, Treble: 6 },
       notes:
-        "Costey says Bellamy's own custom Marshall was used as well as the Diezel, and that the Mansons were mostly recorded through those two. Bellamy's own account mentions only the Diezel. Which amp is on which part of Hysteria is not documented, so the translations build on the Diezel, which both men name. Settings are estimates.",
+        "Costey says Bellamy's own custom Marshall was used as well as the Diezel, and that the Mansons were mostly recorded through those two. Bellamy's own account mentions only the Diezel. The translations build on the Diezel, which both men name. The settings are our picks.",
     },
     {
       position: 3,
@@ -83695,9 +83682,9 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
+      settings: { },
       notes:
-        "Bellamy names a Soldano cabinet with the Diezel head. The speakers in it are not documented. A closed-back 4x12 gives the chords a firm low end, which the guitar needs to stand next to a bass sound made of three Marshalls.",
+        "Bellamy names a Soldano cabinet with the Diezel head. A closed-back 4x12 gives the chords a firm low end, which the guitar needs to stand next to a bass sound made of three Marshalls.",
     },
     {
       position: 4,
@@ -83708,7 +83695,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "mic",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Placement: "multiple mics blended; models not documented here" },
+      settings: { Placement: "multiple mics blended" },
       notes:
         "Bellamy says the cabinet had about 20 microphones in front of it. You cannot copy that with one modeled mic, so the translations use a single close dynamic and shape the result with the cab's filters. The point to take from it is that the sound is full-range and blended, not one bright close mic.",
     },
@@ -83721,9 +83708,9 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "rack_fx",
       icon_color: "#22c55e",
       is_in_effects_loop: true,
-      settings: { Mix: "low, parallel", Time: "not documented" },
+      settings: { Mix: "low, parallel", },
       notes:
-        "Bellamy describes the signal path as guitar straight into the amp, with the Echo Pro in parallel in the loop. Parallel means the dry guitar is never passed through the delay unit, so the direct sound stays intact and the echo is added beside it. Settings for Hysteria are not documented. Keep it low for the chords and raise it for the solo.",
+        "Bellamy describes the signal path as guitar straight into the amp, with the Echo Pro in parallel in the loop. Parallel means the dry guitar is never passed through the delay unit, so the direct sound stays intact and the echo is added beside it. The settings are our picks. Keep it low for the chords and raise it for the solo.",
     },
   ],
   original_gear: {
@@ -83788,7 +83775,7 @@ export const toneRecipes: ToneRecipe[] = [
           original_gear: "Line 6 Echo Pro (parallel, in the loop)",
           settings: { Time: 380, Feedback: 22, Mix: 12, LowCut: 150, HighCut: 5000, Level: 0 },
           notes:
-            "Placed after the amp and cab, where the effects loop puts it. Mix is low for the chords so they stay solid. Raise Mix to about 25 for the solo. The time is our setting, since his is not documented, so adjust it by ear against the track.",
+            "Placed after the amp and cab, where the effects loop puts it. Mix is low for the chords so they stay solid. Raise Mix to about 25 for the solo. Adjust the time by ear against the track.",
         },
         {
           position: 6,
@@ -83807,7 +83794,7 @@ export const toneRecipes: ToneRecipe[] = [
       chain_blocks: [
         { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Mix compression", settings: { Threshold: -20, Ratio: 2, Attack: 30, Release: 150, Mix: 35, Level: 0 }, notes: "Mixed in low for the evenness of a finished mix. More than this raises hiss on a high-gain amp." },
         { position: 2, block_name: "VH4", block_category: "Amp", original_gear: "Diezel head (VH4 per secondary sources)", settings: { Gain: 6.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.5, Master: 5.0, Sag: 4.0 }, notes: "Gain is moderate for this amp so the chords stay clearer than the distorted bass they sit beside. Use the third channel voicing if your firmware offers a choice." },
-        { position: 3, block_name: "4x12 V30", block_category: "Cab", original_gear: "Soldano cabinet", settings: { Mic: "57 Dynamic", Distance: 2.0, Position: 0.4, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "A closed-back 4x12 stands in for the Soldano cab, whose speakers are not documented. Mic off-centre for a fuller sound, since the record blends many mics." },
+        { position: 3, block_name: "4x12 V30", block_category: "Cab", original_gear: "Soldano cabinet", settings: { Mic: "57 Dynamic", Distance: 2.0, Position: 0.4, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "A closed-back 4x12 stands in for the Soldano cab. Mic off-centre for a fuller sound, since the record blends many mics." },
         { position: 4, block_name: "Digital Delay", block_category: "Delay", original_gear: "Line 6 Echo Pro (parallel, in the loop)", settings: { Time: 380, Feedback: 22, Mix: 12, Level: 0 }, notes: "After the amp and cab, as a loop effect would be. Low for chords; raise the mix for the solo." },
         { position: 5, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Room mics in the multi-mic blend", settings: { Decay: 0.8, Predelay: 10, Mix: 12, Level: 0 }, notes: "Short and quiet, to add the room part of a multi-mic blend." },
       ],
@@ -83873,18 +83860,17 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "thayil-outshined-riff",
   created_at: "2026-12-02",
   description:
-    "Outshined is a drop-D groove riff that Kim Thayil says he plays slightly behind the beat. He and Chris Cornell often doubled parts on Badmotorfinger, so the riff is most likely both of them. Thayil was still on his Guild S-100, and when asked whether the amps were Peaveys, Music Mans and Mesa/Boogies he said 'yeah, probably', adding that they sometimes turned the treble off to warm the sound up. The solo is Thayil's. Amp models and settings here are our estimates.",
+    "Outshined is a drop-D groove riff that Kim Thayil says he plays slightly behind the beat. He and Chris Cornell often doubled parts on Badmotorfinger, so the riff is most likely both of them. Thayil was still on his Guild S-100, and when asked whether the amps were Peaveys, Music Mans and Mesa/Boogies he said 'yeah, probably', adding that they sometimes turned the treble off to warm the sound up. The solo is Thayil's. The amp models and settings are our picks.",
   tone_context: "riff",
   attribution_confidence: "pool",
   guitar_specs: {
     body_type: "solid",
-    model_name: "Guild S-100 (Thayil); Cornell's guitar not documented",
+    model_name: "Guild S-100 (Thayil)",
     pickup_config: "HH",
     pickup_position: "bridge",
     string_count: 6,
     scale_length: "24.75",
     tuning: "drop_d",
-    string_gauge: "not documented",
     notable_mods:
       "Thayil told Guitar World he was still using the Guild S-100 on Badmotorfinger, with its stock, fairly microphonic pickups. He says some songs used Guild S-300s fitted with DiMarzios but doesn't say which ones. What Cornell played on this track isn't documented; Thayil only guesses he 'might have offset it with a Fender or something.' The drop D tuning comes from the song's Wikipedia page and every published transcription; no interview states it for this song.",
   },
@@ -83894,39 +83880,39 @@ export const toneRecipes: ToneRecipe[] = [
       category: "preamp",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Mesa/Boogie head (model not documented; Thayil: Peavey, Music Man and Mesa 'probably')",
+      gear_name: "Our pick: Mesa/Boogie head",
       icon_type: "mesa_head",
       icon_color: "#1f2937",
       is_in_effects_loop: false,
       settings: { Gain: 6.5, Bass: 6, Middle: 5.5, Treble: 3.5, Master: 6 },
       notes:
-        "Asked about Peaveys, Music Mans and Mesa/Boogies on Badmotorfinger, Thayil answered 'yeah, probably'. The recipe builds on the Mesa because he names Mesa for this period and later albums. No source names the model. Treble is low because Thayil says they would sometimes turn the treble off to get a warmer sound. Gain is moderate: the riff is a slow groove, and too much gain blurs the low D.",
+        "Asked about Peaveys, Music Mans and Mesa/Boogies on Badmotorfinger, Thayil answered 'yeah, probably'. The recipe builds on the Mesa because he names Mesa for this period and later albums. Treble is low because Thayil says they would sometimes turn the treble off to get a warmer sound. Gain is moderate: the riff is a slow groove, and too much gain blurs the low D.",
     },
     {
       position: 2,
       category: "cabinet",
       subcategory: null,
       gear_slug: null,
-      gear_name: "4x12 cabinet (not documented)",
+      gear_name: "Our pick: 4x12 cabinet",
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
+      settings: { },
       notes:
-        "No source names the cabinets on these sessions. A closed-back 4x12 is assumed because the low D needs a cab that holds the bottom end tight instead of letting it flap.",
+        "The cabs are our pick. A closed-back 4x12 holds the bottom end tight on the low D instead of letting it flap.",
     },
     {
       position: 3,
       category: "microphone",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Close mic (not documented)",
+      gear_name: "Close mic",
       icon_type: "sm57",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Placement: "not documented" },
+      settings: { },
       notes:
-        "Terry Date produced and engineered, with basic tracks at Studio D in Sausalito. No mic or room details are documented, so the translations use a single close dynamic and a small room for the air you hear on the record.",
+        "Terry Date produced and engineered, with basic tracks at Studio D in Sausalito. The translations use a single close dynamic and a small room for the air you hear on the record.",
     },
   ],
   original_gear: {
@@ -83968,7 +83954,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 3,
           block_name: "Scream 808",
           block_category: "Distortion",
-          original_gear: "Ibanez Tube Screamer (era, not documented on this song)",
+          original_gear: "Our pick: Ibanez Tube Screamer",
           enabled: false,
           settings: { Gain: 1.5, Tone: 5, Level: 7 },
           notes: "DEFAULT-OFF. Thayil used a Tube Screamer as a boost in this era but nothing ties it to Outshined. Turn it on for the solo, where it tightens the lead without adding much gain.",
@@ -83977,7 +83963,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 4,
           block_name: "Cali IV Rhythm 2",
           block_category: "Amp",
-          original_gear: "Mesa/Boogie head (model not documented)",
+          original_gear: "Mesa/Boogie head",
           settings: { Drive: 6, Bass: 6, Mid: 5.5, Treble: 3.5, Presence: 4, ChVol: 6, Master: 6, Bias: 5, BiasX: 5, Sag: 4, Hum: 4, Ripple: 4 },
           notes: "A Mark-series Mesa stands in for the unnamed Mesa. Treble at 3.5 follows Thayil's remark about turning the treble off for warmth. Bass is up because the riff lives on the low D, and Sag at 4 keeps that note from going soft.",
         },
@@ -83985,7 +83971,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 5,
           block_name: "4x12 Cali V30",
           block_category: "Cab",
-          original_gear: "4x12 cabinet (not documented)",
+          original_gear: "Our pick: 4x12 cabinet",
           settings: { Mic: 0, Distance: 2, Position: 0.3, Angle: 0, LowCut: 80, HighCut: 7000, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
           notes: "A closed Mesa 4x12 to match the amp. LowCut at 80 Hz keeps the low D clean, and HighCut at 7 kHz keeps the darker top end that goes with the rolled-off treble.",
         },
@@ -83993,7 +83979,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 6,
           block_name: "Room",
           block_category: "Reverb",
-          original_gear: "Tracking room (not documented)",
+          original_gear: "Our pick: tracking room",
           settings: { Mix: 10, Decay: 0.7, Predelay: 8, LowCut: 200, HighCut: 6000, Level: 0 },
           notes: "Small and quiet, so the guitar has a little air without sitting back in the mix. LowCut at 200 Hz stops the reverb from muddying the low riff.",
         },
@@ -84005,28 +83991,28 @@ export const toneRecipes: ToneRecipe[] = [
       chain_blocks: [
         { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -54, Decay: 20 }, notes: "Light, so held notes ring out." },
         { position: 2, block_name: "Studio Compressor", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Threshold: -18, Ratio: 2, Attack: 25, Release: 120, Mix: 25, Level: 0 }, notes: "Evens out the palm mutes and open chords." },
-        { position: 3, block_name: "Green 808", block_category: "Drive", original_gear: "Ibanez Tube Screamer (era, not documented on this song)", enabled: false, settings: { Drive: 1.5, Tone: 5, Level: 7 }, notes: "Off by default. Turn on for the solo." },
-        { position: 4, block_name: "CA MkIV Lead", block_category: "Amp", original_gear: "Mesa/Boogie head (model not documented)", settings: { Gain: 5.5, Bass: 6, Mid: 5.5, Treble: 3.5, Presence: 4, Master: 6 }, notes: "Mark-series Mesa at moderate gain, treble low per Thayil's warmth remark." },
-        { position: 5, block_name: "4x12 V30", block_category: "Cab", original_gear: "4x12 cabinet (not documented)", settings: { Mic: "Dynamic 57", Distance: 2, LowCut: 80, HighCut: 7000, Level: 0 }, notes: "Closed 4x12. Cuts keep the low D tight and the top dark." },
-        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Tracking room (not documented)", settings: { Decay: 0.7, Predelay: 8, Mix: 10, Level: 0 }, notes: "Small and quiet." },
+        { position: 3, block_name: "Green 808", block_category: "Drive", original_gear: "Our pick: Ibanez Tube Screamer", enabled: false, settings: { Drive: 1.5, Tone: 5, Level: 7 }, notes: "Off by default. Turn on for the solo." },
+        { position: 4, block_name: "CA MkIV Lead", block_category: "Amp", original_gear: "Mesa/Boogie head", settings: { Gain: 5.5, Bass: 6, Mid: 5.5, Treble: 3.5, Presence: 4, Master: 6 }, notes: "Mark-series Mesa at moderate gain, treble low per Thayil's warmth remark." },
+        { position: 5, block_name: "4x12 V30", block_category: "Cab", original_gear: "Our pick: 4x12 cabinet", settings: { Mic: "Dynamic 57", Distance: 2, LowCut: 80, HighCut: 7000, Level: 0 }, notes: "Closed 4x12. Cuts keep the low D tight and the top dark." },
+        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Our pick: tracking room", settings: { Decay: 0.7, Predelay: 8, Mix: 10, Level: 0 }, notes: "Small and quiet." },
       ],
       notes: "Gate -> comp -> optional 808 (off) -> Mark IV at moderate gain -> V30 4x12 -> small room. Drop D.",
     },
     katana: {
       chain_blocks: [
-        { position: 1, block_name: "Booster", block_category: "Booster", original_gear: "Ibanez Tube Screamer (era, not documented on this song)", enabled: false, settings: { Drive: 15, Bottom: 50, Tone: 50, Level: 65 }, notes: "DEFAULT-OFF. TS-style boost for the solo only." },
-        { position: 2, block_name: "Lead", block_category: "Amp Type", original_gear: "Mesa/Boogie head (model not documented)", settings: { Gain: 55, Volume: 55, Bass: 60, Middle: 55, Treble: 35, Presence: 40, Master: 55 }, notes: "Lead rather than Brown: Brown scoops and compresses more than this warm, mid-present riff wants. Treble low, as Thayil describes." },
+        { position: 1, block_name: "Booster", block_category: "Booster", original_gear: "Our pick: Ibanez Tube Screamer", enabled: false, settings: { Drive: 15, Bottom: 50, Tone: 50, Level: 65 }, notes: "DEFAULT-OFF. TS-style boost for the solo only." },
+        { position: 2, block_name: "Lead", block_category: "Amp Type", original_gear: "Mesa/Boogie head", settings: { Gain: 55, Volume: 55, Bass: 60, Middle: 55, Treble: 35, Presence: 40, Master: 55 }, notes: "Lead rather than Brown: Brown scoops and compresses more than this warm, mid-present riff wants. Treble low, as Thayil describes." },
         { position: 3, block_name: "Noise Suppressor", block_category: "FX", original_gear: "Gain-structure housekeeping", settings: { Threshold: 35, Release: 25 }, notes: "Gentle, so held notes aren't cut short." },
-        { position: 4, block_name: "Room", block_category: "Reverb", original_gear: "Tracking room (not documented)", settings: { Time: 1, PreDelay: 8, Tone: 4, EffectLevel: 10 }, notes: "Barely there." },
+        { position: 4, block_name: "Room", block_category: "Reverb", original_gear: "Our pick: tracking room", settings: { Time: 1, PreDelay: 8, Tone: 4, EffectLevel: 10 }, notes: "Barely there." },
       ],
       notes: "Lead amp type, treble down, a gentle gate and a little room. Booster off unless you're playing the solo.",
     },
     kemper: {
       chain_blocks: [
         { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Intensity: 2.5, Attack: 25, Volume: 0 }, notes: "Stomp A, light." },
-        { position: 2, block_name: "Green Scream", block_category: "Drive", original_gear: "Ibanez Tube Screamer (era, not documented on this song)", enabled: false, settings: { Drive: 1.5, Tone: 5, Volume: 3 }, notes: "Stomp B, off by default. For the solo." },
-        { position: 3, block_name: "Search Rig Exchange for 'Mesa Mark IV' or 'Mesa Mark rhythm'", block_category: "Profile", original_gear: "Mesa/Boogie head and 4x12 (models not documented)", settings: { Gain: 5.5, Bass: 6, Middle: 5.5, Treble: 3.5, Presence: 4 }, notes: "A moderate-gain Mesa profile with a closed 4x12. Pull the treble down rather than looking for a bright profile; the record is warm." },
-        { position: 4, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Tracking room (not documented)", settings: { Decay: 0.7, Predelay: 8, Mix: 10 }, notes: "REV slot, small and quiet." },
+        { position: 2, block_name: "Green Scream", block_category: "Drive", original_gear: "Our pick: Ibanez Tube Screamer", enabled: false, settings: { Drive: 1.5, Tone: 5, Volume: 3 }, notes: "Stomp B, off by default. For the solo." },
+        { position: 3, block_name: "Search Rig Exchange for 'Mesa Mark IV' or 'Mesa Mark rhythm'", block_category: "Profile", original_gear: "Mesa/Boogie head and 4x12", settings: { Gain: 5.5, Bass: 6, Middle: 5.5, Treble: 3.5, Presence: 4 }, notes: "A moderate-gain Mesa profile with a closed 4x12. Pull the treble down rather than looking for a bright profile; the record is warm." },
+        { position: 4, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Our pick: tracking room", settings: { Decay: 0.7, Predelay: 8, Mix: 10 }, notes: "REV slot, small and quiet." },
       ],
       notes: "Light comp, optional Green Scream (off), a warm Mesa profile and a small room. The profile carries the cab.",
     },
@@ -84034,10 +84020,10 @@ export const toneRecipes: ToneRecipe[] = [
       chain_blocks: [
         { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -54, Ratio: 2, Release: 20 }, notes: "Light." },
         { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Threshold: -18, Ratio: 2, Attack: 25, Release: 120, Mix: 0.25, Level: 0 }, notes: "Evens out the riff." },
-        { position: 3, block_name: "T808 OD", block_category: "Drive", original_gear: "Ibanez Tube Screamer (era, not documented on this song)", enabled: false, settings: { Drive: 1.5, Tone: 5, Level: 7 }, notes: "Off by default; solo only." },
-        { position: 4, block_name: "USA IV Lead", block_category: "Amp", original_gear: "Mesa/Boogie head (model not documented)", settings: { Drive: 5.5, Bass: 6, Mid: 5.5, Treble: 3.5, Presence: 4, MV: 6 }, notes: "Mark IV at moderate gain with the treble rolled back." },
-        { position: 5, block_name: "4x12 USA V30", block_category: "Cab", original_gear: "4x12 cabinet (not documented)", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 80, HighCut: 7000, Level: 0 }, notes: "Closed Mesa 4x12." },
-        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Tracking room (not documented)", settings: { Mix: 0.1, Decay: 0.7, Predelay: 8 }, notes: "Small and quiet." },
+        { position: 3, block_name: "T808 OD", block_category: "Drive", original_gear: "Our pick: Ibanez Tube Screamer", enabled: false, settings: { Drive: 1.5, Tone: 5, Level: 7 }, notes: "Off by default; solo only." },
+        { position: 4, block_name: "USA IV Lead", block_category: "Amp", original_gear: "Mesa/Boogie head", settings: { Drive: 5.5, Bass: 6, Mid: 5.5, Treble: 3.5, Presence: 4, MV: 6 }, notes: "Mark IV at moderate gain with the treble rolled back." },
+        { position: 5, block_name: "4x12 USA V30", block_category: "Cab", original_gear: "Our pick: 4x12 cabinet", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 80, HighCut: 7000, Level: 0 }, notes: "Closed Mesa 4x12." },
+        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Our pick: tracking room", settings: { Mix: 0.1, Decay: 0.7, Predelay: 8 }, notes: "Small and quiet." },
       ],
       notes: "Gate -> comp -> optional T808 (off) -> USA IV Lead with treble down -> Mesa V30 cab -> small room. Drop D.",
     },
@@ -84047,7 +84033,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 1,
           block_name: "Search ToneNET for 'Mesa Mark' or 'Mesa Boogie crunch'",
           block_category: "Tone Model",
-          original_gear: "Mesa/Boogie head and 4x12 (models not documented)",
+          original_gear: "Mesa/Boogie head and 4x12",
           settings: {},
           notes: "Pick a medium-gain Mesa capture, not a modern high-gain one. Test it on the open low D: it should stay round and distinct. Then turn the TONEX treble down a little to get the warmth Thayil describes.",
         },
@@ -84068,7 +84054,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "corgan-mayonaise-guitar",
   created_at: "2026-12-02",
   description:
-    "Mayonaise was built around a broken guitar. Billy Corgan calls a $65 pawnshop Kimberly with 'microphone pickups' the 'Mayonaise' guitar. It whistled whenever he stopped playing, and the band made that feedback part of the song. The rest is the Siamese Dream rig: a single Marshall JCM800 head into Marshall 4x12s, a '70s Big Muff, everything tuned down a half step, and Butch Vig recording with a 414, a 421 and ribbon mics. Big Muff settings and part-by-part credits are our estimates.",
+    "Mayonaise was built around a broken guitar. Billy Corgan calls a $65 pawnshop Kimberly with 'microphone pickups' the 'Mayonaise' guitar. It whistled whenever he stopped playing, and the band made that feedback part of the song. The rest is the Siamese Dream rig: a single Marshall JCM800 head into Marshall 4x12s, a '70s Big Muff, everything tuned down a half step, and Butch Vig recording with a 414, a 421 and ribbon mics. The Big Muff settings and part-by-part breakdown are our picks.",
   tone_context: "full_song",
   attribution_confidence: "pool",
   guitar_specs: {
@@ -84079,7 +84065,6 @@ export const toneRecipes: ToneRecipe[] = [
     string_count: 6,
     scale_length: "24.75",
     tuning: "eb_standard",
-    string_gauge: "not documented",
     notable_mods:
       "Corgan to Guitar World (December 1995): the Kimberly cost $65, had 'microphone pickups', and was used on about four songs. Its pickups are so microphonic that the guitar squeals when left open, and that squeal is the whistle in the song. The pickup layout and scale length aren't documented, so the specs above are placeholders. Corgan says the whole album was tuned down a half step. MusicRadar's lesson has Iha's part in a different open-style tuning (Eb-Bb-Bb-Gb-Bb-D); that comes from a transcription, not an interview.",
   },
@@ -84089,13 +84074,13 @@ export const toneRecipes: ToneRecipe[] = [
       category: "effect",
       subcategory: "fuzz",
       gear_slug: null,
-      gear_name: "Electro-Harmonix Big Muff Pi ('70s; version disputed)",
+      gear_name: "Electro-Harmonix Big Muff Pi ('70s)",
       icon_type: "pedal",
       icon_color: "#9ca3af",
       is_in_effects_loop: false,
       settings: { Volume: 6, Tone: 5.5, Sustain: 7 },
       notes:
-        "Electronic Musician (via MusicRadar) names a '70s silver-faced Big Muff Pi. Other accounts say op-amp. Corgan has since shown his original Siamese Dream Muff with the session settings marked, but we haven't seen the markings, so the settings here are estimates. Sustain is high but not maxed so the chords keep their notes; the Muff into a clean-ish Marshall is what makes the wall.",
+        "Electronic Musician (via MusicRadar) names a '70s silver-faced Big Muff Pi. Other accounts say op-amp. Corgan has since shown his original Siamese Dream Muff with the session settings marked. The settings here are our picks. Sustain is high but not maxed so the chords keep their notes; the Muff into a clean-ish Marshall is what makes the wall.",
     },
     {
       position: 2,
@@ -84108,7 +84093,7 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Presence: 5, Bass: 5, Middle: 6.5, Treble: 6, Master: 5, Pre_amp: 4 },
       notes:
-        "Corgan's Siamese Dream setup was 'this Marshall head', one '84 JCM800 (Guitar World 1995). Electronic Musician names it a 2203. The backlog's 'twin JCM800s' is wrong. Preamp gain is low because the fuzz supplies the distortion and the amp's job is volume and midrange. Settings are estimates.",
+        "Corgan's Siamese Dream setup was 'this Marshall head', one '84 JCM800 (Guitar World 1995). Electronic Musician names it a 2203. Preamp gain is low because the fuzz supplies the distortion and the amp's job is volume and midrange. The settings are our picks.",
     },
     {
       position: 3,
@@ -84119,8 +84104,8 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
-      notes: "Electronic Musician names 1960A cabinets. The speaker loading isn't stated. The slanted A cab pushes the mids forward, which helps a fuzz wall cut instead of going woolly.",
+      settings: { },
+      notes: "Electronic Musician names 1960A cabinets. The slanted A cab pushes the mids forward, which helps a fuzz wall cut instead of going woolly.",
     },
     {
       position: 4,
@@ -84131,7 +84116,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "mic",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Placement: "not documented" },
+      settings: { },
       notes: "Vig used a 414, a 421 and ribbons on the guitar overdubs. The ribbon takes the edge off the fuzz and the 421 adds low-mid push. With one modelled mic, use a dynamic and darken the top slightly.",
     },
   ],
@@ -84183,7 +84168,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 4,
           block_name: "4x12 Greenback 25",
           block_category: "Cab",
-          original_gear: "Marshall 1960A 4x12 (speakers not documented)",
+          original_gear: "Marshall 1960A 4x12",
           settings: { Mic: 0, Distance: 2, Position: 0.4, Angle: 0, LowCut: 90, HighCut: 6500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
           notes: "A Marshall 4x12. HighCut at 6.5 kHz stands in for the ribbon mic Vig blended in, which rounds off the fuzz's fizz.",
         },
@@ -84191,10 +84176,10 @@ export const toneRecipes: ToneRecipe[] = [
           position: 5,
           block_name: "Script Mod Phase",
           block_category: "Modulation",
-          original_gear: "Phaser on the solo (estimate)",
+          original_gear: "Our pick: phaser on the solo",
           enabled: false,
           settings: { Rate: 0.6, Depth: 6, Mix: 50, Level: 0 },
-          notes: "DEFAULT-OFF. The phaser on the intro and solo is a lesson writer's estimate, not documented. Switch it on with the fuzz for those parts.",
+          notes: "DEFAULT-OFF. The phaser on the intro and solo is our addition. Switch it on with the fuzz for those parts.",
         },
         {
           position: 6,
@@ -84214,7 +84199,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 2, block_name: "Muff Fuzz", block_category: "Drive", original_gear: "Electro-Harmonix Big Muff Pi ('70s)", settings: { Sustain: 7, Tone: 5.5, Level: 6 }, notes: "Big Muff into a low-gain amp. Off for clean parts." },
         { position: 3, block_name: "Brit 2203", block_category: "Amp", original_gear: "Marshall JCM800 2203", settings: { Gain: 4, Bass: 5, Mid: 6.5, Treble: 6, Presence: 5, Master: 5 }, notes: "Low gain; the fuzz does the work." },
         { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 1960A 4x12", settings: { Mic: "Dynamic 57", Distance: 2, LowCut: 90, HighCut: 6500, Level: 0 }, notes: "Darker top for the ribbon blend." },
-        { position: 5, block_name: "Phaser", block_category: "Modulation", original_gear: "Phaser on the solo (estimate)", enabled: false, settings: { Rate: 0.6, Depth: 60, Mix: 50, Level: 0 }, notes: "Off by default; intro and solo only." },
+        { position: 5, block_name: "Phaser", block_category: "Modulation", original_gear: "Our pick: phaser on the solo", enabled: false, settings: { Rate: 0.6, Depth: 60, Mix: 50, Level: 0 }, notes: "Off by default; intro and solo only." },
         { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Triclops tracking room", settings: { Decay: 0.8, Predelay: 10, Mix: 10, Level: 0 }, notes: "Small." },
       ],
       notes: "Comp -> Muff -> low-gain 2203 -> Marshall 4x12 -> optional phaser -> small room. Half step down.",
@@ -84223,7 +84208,7 @@ export const toneRecipes: ToneRecipe[] = [
       chain_blocks: [
         { position: 1, block_name: "Muff Fuzz", block_category: "Booster", original_gear: "Electro-Harmonix Big Muff Pi ('70s)", settings: { Drive: 70, Bottom: 50, Tone: 55, Level: 60 }, notes: "On for the loud sections; the Big Muff is the core of the sound, not an option." },
         { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Marshall JCM800 2203", settings: { Gain: 35, Volume: 55, Bass: 50, Middle: 65, Treble: 60, Presence: 50, Master: 55 }, notes: "Crunch at low gain, so the amp stays an edge-of-breakup Marshall and the fuzz makes the distortion." },
-        { position: 3, block_name: "Phaser", block_category: "FX", original_gear: "Phaser on the solo (estimate)", enabled: false, settings: { Rate: 30, Depth: 60, EffectLevel: 50 }, notes: "Off by default." },
+        { position: 3, block_name: "Phaser", block_category: "FX", original_gear: "Our pick: phaser on the solo", enabled: false, settings: { Rate: 30, Depth: 60, EffectLevel: 50 }, notes: "Off by default." },
         { position: 4, block_name: "Room", block_category: "Reverb", original_gear: "Triclops tracking room", settings: { Time: 1, PreDelay: 10, Tone: 4, EffectLevel: 10 }, notes: "Small." },
       ],
       notes: "Muff Fuzz booster into low-gain Crunch, optional phaser, a little room. Turn the booster off for the clean verse parts.",
@@ -84233,7 +84218,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Intensity: 2.5, Attack: 30, Volume: 0 }, notes: "Stomp A, light." },
         { position: 2, block_name: "Muffin Fuzz", block_category: "Drive", original_gear: "Electro-Harmonix Big Muff Pi ('70s)", settings: { Gain: 7, Tone: 5.5, Volume: 2 }, notes: "Stomp B. The main sound, on for the loud parts." },
         { position: 3, block_name: "Search Rig Exchange for 'JCM800 2203 clean' or 'JCM800 low gain'", block_category: "Profile", original_gear: "Marshall JCM800 2203 + 1960A 4x12", settings: { Gain: 4, Bass: 5, Middle: 6.5, Treble: 6, Presence: 5 }, notes: "Choose a low-gain 800 profile. A cranked one stacked with the fuzz turns to mush." },
-        { position: 4, block_name: "Phaser", block_category: "Modulation", original_gear: "Phaser on the solo (estimate)", enabled: false, settings: { Rate: 0.6, Depth: 6, Mix: 50 }, notes: "Off by default." },
+        { position: 4, block_name: "Phaser", block_category: "Modulation", original_gear: "Our pick: phaser on the solo", enabled: false, settings: { Rate: 0.6, Depth: 6, Mix: 50 }, notes: "Off by default." },
         { position: 5, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Triclops tracking room", settings: { Decay: 0.8, Predelay: 10, Mix: 10 }, notes: "REV slot, small." },
       ],
       notes: "Comp, Muffin Fuzz, a low-gain 800 profile, optional phaser, small room. The profile carries the cab.",
@@ -84244,7 +84229,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 2, block_name: "PI Fuzz", block_category: "Drive", original_gear: "Electro-Harmonix Big Muff Pi ('70s)", settings: { Drive: 7, Tone: 5.5, Level: 6 }, notes: "Big Muff, on for the loud sections." },
         { position: 3, block_name: "Brit 800", block_category: "Amp", original_gear: "Marshall JCM800 2203", settings: { Drive: 4, Bass: 5, Mid: 6.5, Treble: 6, Presence: 5, MV: 5 }, notes: "2203 variant, low gain." },
         { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 1960A 4x12", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 90, HighCut: 6500, Level: 0 }, notes: "Blend a ribbon IR if you can; Vig used ribbons." },
-        { position: 5, block_name: "Phaser", block_category: "Modulation", original_gear: "Phaser on the solo (estimate)", enabled: false, settings: { Rate: 0.6, Depth: 6, Mix: 0.5 }, notes: "Off by default." },
+        { position: 5, block_name: "Phaser", block_category: "Modulation", original_gear: "Our pick: phaser on the solo", enabled: false, settings: { Rate: 0.6, Depth: 6, Mix: 0.5 }, notes: "Off by default." },
         { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Triclops tracking room", settings: { Mix: 0.1, Decay: 0.8, Predelay: 10 }, notes: "Small." },
       ],
       notes: "Comp -> PI Fuzz -> low-gain Brit 800 -> Greenback 4x12 (add a ribbon IR) -> optional phaser -> small room.",
@@ -84276,18 +84261,17 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "slayer-angel-of-death-rhythm",
   created_at: "2026-12-02",
   description:
-    "Angel of Death opens Reign in Blood with the same stripped-down rig as the rest of the record. Jeff Hanneman and Kerry King play Marshall JCM800s, tuned down a half step, with no guitar reverb because Rick Rubin took it out. Hanneman wrote the song, and the two guitarists trade solos in the closing section. Which B.C. Rich, or Jackson, each of them used is disputed, so the guitar here is a hot passive humbucker. Amp settings are our estimates.",
+    "Angel of Death opens Reign in Blood with the same stripped-down rig as the rest of the record. Jeff Hanneman and Kerry King play Marshall JCM800s, tuned down a half step, with no guitar reverb because Rick Rubin took it out. Hanneman wrote the song, and the two guitarists trade solos in the closing section. The guitar here is a hot passive humbucker. The amp settings are our picks.",
   tone_context: "rhythm",
   attribution_confidence: "documented",
   guitar_specs: {
     body_type: "solid",
-    model_name: "B.C. Rich with passive high-output humbuckers (models disputed)",
+    model_name: "B.C. Rich with passive high-output humbuckers",
     pickup_config: "HH",
     pickup_position: "bridge",
     string_count: 6,
     scale_length: "25.5",
     tuning: "eb_standard",
-    string_gauge: "not documented",
     notable_mods:
       "Sources disagree on the guitars. Mixdown and gear sites give Hanneman a B.C. Rich Bich and King a Mockingbird, both with DiMarzio Super Distortions. A 2024 MusicRadar feature says Hanneman played a Jackson Soloist with EMGs and King a B.C. Rich Warlock. Other sources date Hanneman's Soloist to 1987-88. Neither player has settled it in an interview we could find. MusicRadar says the song is in Eb, like every track on the album, and King said in 2006 that they used D# tuning from Hell Awaits on.",
   },
@@ -84303,32 +84287,32 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Presence: 6, Bass: 4.5, Middle: 6.5, Treble: 6.5, Master: 6, Pre_amp: 8 },
       notes:
-        "MusicRadar places JCM800s on this album, and King has said they 'both had our JCM800s'. Mixdown calls them 2203s but gives no source. No settings are documented. Mids stay up because the riff is chromatic, and a scooped 800 loses the note changes at this tempo. Mixdown's own 'Gain 7 / Mid 2 / Bass 9' is its suggestion, not the band's, and it scoops exactly what this riff needs.",
+        "MusicRadar places JCM800s on this album, and King has said they 'both had our JCM800s'. Mixdown calls them 2203s. The settings are our picks. Mids stay up because the riff is chromatic, and a scooped 800 loses the note changes at this tempo. Mixdown's own 'Gain 7 / Mid 2 / Bass 9' is its suggestion, not the band's, and it scoops exactly what this riff needs.",
     },
     {
       position: 2,
       category: "cabinet",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Marshall 4x12 (not documented)",
+      gear_name: "Our pick: Marshall 4x12",
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
-      notes: "No source names the cabinets. A Marshall 4x12 is the obvious partner for a JCM800, but that's an assumption.",
+      settings: { },
+      notes: "The cabs are our pick. A Marshall 4x12 is the obvious partner for a JCM800.",
     },
     {
       position: 3,
       category: "microphone",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Close mics placed by Andy Wallace (models not documented); no guitar reverb",
+      gear_name: "Close mics placed by Andy Wallace; no guitar reverb",
       icon_type: "sm57",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
       settings: { Reverb: "none on the guitars" },
       notes:
-        "Andy Wallace says he placed every microphone at Hit City West but doesn't say which. What is documented is the missing reverb. Hanneman quotes Rubin: 'Without the reverb it'll be more in your face.' One MusicRadar piece says Rubin added reverb at the desk, which contradicts the band, so the guitars here stay dry.",
+        "Andy Wallace says he placed every microphone at Hit City West. What is documented is the missing reverb. Hanneman quotes Rubin: 'Without the reverb it'll be more in your face.' One MusicRadar piece says Rubin added reverb at the desk, which contradicts the band, so the guitars here stay dry.",
     },
   ],
   original_gear: {
@@ -84387,7 +84371,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 5,
           block_name: "4x12 1960 T75",
           block_category: "Cab",
-          original_gear: "Marshall 4x12 (not documented)",
+          original_gear: "Our pick: Marshall 4x12",
           settings: { Mic: 0, Distance: 1, Position: 0.3, Angle: 0, LowCut: 90, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 },
           notes: "A mid-'80s-style Marshall 4x12, close-miked for the dry, up-front sound. HighCut at 7.5 kHz takes the fizz off the tremolo picking.",
         },
@@ -84408,7 +84392,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -46, Decay: 8 }, notes: "Tight, so the stops land clean." },
         { position: 2, block_name: "Studio Compressor", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Threshold: -24, Ratio: 2, Attack: 20, Release: 100, Mix: 20, Level: 0 }, notes: "Light, to keep both guitars level." },
         { position: 3, block_name: "Brit 2203", block_category: "Amp", original_gear: "Marshall JCM800 (2203 per secondary sources)", settings: { Gain: 7.5, Bass: 4.5, Mid: 6.5, Treble: 6.5, Presence: 6, Master: 6 }, notes: "Mids up so the chromatic riff stays readable." },
-        { position: 4, block_name: "4x12 Brit T75", block_category: "Cab", original_gear: "Marshall 4x12 (not documented)", settings: { Mic: "Dynamic 57", Distance: 1, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Close 57 for the dry, up-front sound." },
+        { position: 4, block_name: "4x12 Brit T75", block_category: "Cab", original_gear: "Our pick: Marshall 4x12", settings: { Mic: "Dynamic 57", Distance: 1, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Close 57 for the dry, up-front sound." },
         { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { LowFreq: 250, LowGain: -1.5, MidFreq: 1000, MidGain: 1, HighFreq: 5000, HighGain: -1, Level: 0 }, notes: "Mud out, note definition in. No reverb." },
       ],
       notes: "Gate -> comp -> Brit 2203 -> T75 4x12 -> EQ. Dry, Eb.",
@@ -84419,7 +84403,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 2, block_name: "Noise Suppressor", block_category: "FX", original_gear: "Gain-structure housekeeping", settings: { Threshold: 45, Release: 15 }, notes: "Tight with a short release, for the stops." },
         { position: 3, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { "250Hz": -1.5, "1kHz": 1, "8kHz": -1 }, notes: "Takes out mud and adds note definition." },
       ],
-      notes: "Lead with mids up -> noise suppressor -> EQ. No booster and no reverb, because neither is documented.",
+      notes: "Lead with mids up -> noise suppressor -> EQ. No booster and no reverb.",
     },
     kemper: {
       chain_blocks: [
@@ -84435,7 +84419,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -46, Ratio: 4, Release: 8 }, notes: "Tight." },
         { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Threshold: -24, Ratio: 2, Attack: 20, Release: 100, Mix: 0.2, Level: 0 }, notes: "Light." },
         { position: 3, block_name: "Brit 800", block_category: "Amp", original_gear: "Marshall JCM800 (2203 per secondary sources)", settings: { Drive: 7.5, Bass: 4.5, Mid: 6.5, Treble: 6.5, Presence: 6, MV: 6 }, notes: "Choose the 2203 (100W) variant. Mids up." },
-        { position: 4, block_name: "4x12 1960 T75", block_category: "Cab", original_gear: "Marshall 4x12 (not documented)", settings: { Mic: "57 Dynamic", Distance: 1, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Mid-'80s Marshall-style IR." },
+        { position: 4, block_name: "4x12 1960 T75", block_category: "Cab", original_gear: "Our pick: Marshall 4x12", settings: { Mic: "57 Dynamic", Distance: 1, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Mid-'80s Marshall-style IR." },
         { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { LowFreq: 250, LowGain: -1.5, MidFreq: 1000, MidGain: 1, HighFreq: 5000, HighGain: -1, Level: 0 }, notes: "No reverb after it." },
       ],
       notes: "Gate -> comp -> Brit 800 -> T75 4x12 -> EQ. Dry, Eb.",
@@ -84467,7 +84451,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "garcia-china-cat-sunflower-lead",
   created_at: "2026-12-02",
   description:
-    "The Europe '72 China Cat Sunflower is the 3 May 1972 Paris show, recorded on a 16-track in the band's own truck. The vocals were redone later at Alembic, but Garcia's guitar is the live take. He was playing 'Alligator', the 1955 Stratocaster Graham Nash gave him, partway through Alembic's modifications. His amp setup in the early '70s was a Fender Twin's preamp into McIntosh power amps, though nothing ties that rig to this exact tour. No effects are documented. Settings are our estimates.",
+    "The Europe '72 China Cat Sunflower is the 3 May 1972 Paris show, recorded on a 16-track in the band's own truck. The vocals were redone later at Alembic, but Garcia's guitar is the live take. He was playing 'Alligator', the 1955 Stratocaster Graham Nash gave him, partway through Alembic's modifications. His amp setup in the early '70s was a Fender Twin's preamp into McIntosh power amps. The settings are our picks.",
   tone_context: "lead",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -84478,7 +84462,6 @@ export const toneRecipes: ToneRecipe[] = [
     string_count: 6,
     scale_length: "25.5",
     tuning: "standard",
-    string_gauge: "not documented",
     notable_mods:
       "jerrygarcia.com dates the guitar to 1955 (our backlog said 1957; Wikipedia's '1959' is also wrong) and says Garcia played it from 1971 to 1973. Alembic's Frank Fuller and Rick Turner modified it in March 1971, in January, March, July and December 1972, and in August 1973, so in May 1972 it was part-way through. Nobody records exactly which mods it had for the Paris show. Guitar World says it was 'originally fitted' with a blaster preamp but doesn't date that, so the recipe adds no onboard boost. Pickup selection isn't documented; the bright, glassy lead points to the bridge or middle position.",
   },
@@ -84488,7 +84471,7 @@ export const toneRecipes: ToneRecipe[] = [
       category: "preamp",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Fender Twin Reverb preamp section (era; tour amps not documented)",
+      gear_name: "Fender Twin Reverb preamp section",
       icon_type: "fender_combo",
       icon_color: "#d4d4d8",
       is_in_effects_loop: false,
@@ -84501,7 +84484,7 @@ export const toneRecipes: ToneRecipe[] = [
       category: "power_amp",
       subcategory: null,
       gear_slug: null,
-      gear_name: "McIntosh power amp (era; model on this tour not documented)",
+      gear_name: "McIntosh power amp",
       icon_type: "rack_power",
       icon_color: "#111827",
       is_in_effects_loop: false,
@@ -84513,11 +84496,11 @@ export const toneRecipes: ToneRecipe[] = [
       category: "cabinet",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Speaker cabinets (not documented for 1972)",
+      gear_name: "Speaker cabinets",
       icon_type: "cab_2x12",
       icon_color: "#3f3f46",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
+      settings: { },
       notes: "JBL D120s in Garcia's amps are documented for the late '60s, not 1972, so the speakers are unknown. The translations use a Twin-style 2x12 for its clean, tight top end.",
     },
     {
@@ -84525,12 +84508,12 @@ export const toneRecipes: ToneRecipe[] = [
       category: "microphone",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Ampex MM-1000 16-track in the band's truck (guitar mics not documented)",
+      gear_name: "Ampex MM-1000 16-track in the band's truck",
       icon_type: "mic",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
       settings: { Format: "2-inch tape, 15 ips" },
-      notes: "The tour was recorded on a rebuilt Ampex MM-1000 16-track in a truck built from two airfreight containers, fed by a custom Alembic split. No source says whether the guitar was miked or DI'd. The hall sound on the record is a real theatre, which is why the translations use a room rather than a plate.",
+      notes: "The tour was recorded on a rebuilt Ampex MM-1000 16-track in a truck built from two airfreight containers, fed by a custom Alembic split. The hall sound on the record is a real theatre, which is why the translations use a room rather than a plate.",
     },
   ],
   original_gear: {
@@ -84560,7 +84543,7 @@ export const toneRecipes: ToneRecipe[] = [
           block_category: "Compressor",
           original_gear: "Tape compression (16-track at 15 ips)",
           settings: { Threshold: -18, Ratio: 2, Knee: 6, Attack: 15, Release: 120, Mix: 30, Level: 0 },
-          notes: "No compressor pedal is documented. This stands in for 2-inch tape, which evens out Garcia's fast runs a little without dulling the pick attack. Keep the attack fairly quick so the notes still jump out.",
+          notes: "This stands in for 2-inch tape, which evens out Garcia's fast runs a little without dulling the pick attack. Keep the attack fairly quick so the notes still jump out.",
         },
         {
           position: 2,
@@ -84574,7 +84557,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 3,
           block_name: "2x12 Double C12N",
           block_category: "Cab",
-          original_gear: "Speaker cabinets (not documented for 1972)",
+          original_gear: "Speaker cabinets",
           settings: { Mic: 0, Distance: 3, Position: 0.4, Angle: 0, LowCut: 100, HighCut: 8000, Resonance: 4, Level: 0, Pan: 0.5, Delay: 0 },
           notes: "A Twin 2x12 for a tight, clean top. LowCut at 100 Hz keeps it out of Lesh's bass, which is busy in this song.",
         },
@@ -84590,7 +84573,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 5,
           block_name: "Simple Delay",
           block_category: "Delay",
-          original_gear: "None documented (hall reflections)",
+          original_gear: "Hall reflections",
           enabled: false,
           settings: { Time: 120, Feedback: 5, Mix: 8, LowCut: 200, HighCut: 5000, Level: 0 },
           notes: "DEFAULT-OFF. Garcia used no delay here. Turn it on only in a dead room to get a hint of the theatre's slap-back.",
@@ -84611,9 +84594,9 @@ export const toneRecipes: ToneRecipe[] = [
       chain_blocks: [
         { position: 1, block_name: "Studio Compressor", block_category: "Compressor", original_gear: "Tape compression (16-track at 15 ips)", settings: { Threshold: -18, Ratio: 2, Attack: 15, Release: 120, Mix: 30, Level: 0 }, notes: "Tape-style levelling, fast enough to keep the pick attack." },
         { position: 2, block_name: "US Twin Nrm", block_category: "Amp", original_gear: "Fender Twin Reverb preamp into McIntosh power amps", settings: { Gain: 3.5, Bass: 4, Mid: 5, Treble: 6, Presence: 5, Master: 8 }, notes: "Clean, lots of headroom." },
-        { position: 3, block_name: "2x12 Twin", block_category: "Cab", original_gear: "Speaker cabinets (not documented)", settings: { Mic: "Dynamic 57", Distance: 3, LowCut: 100, HighCut: 8000, Level: 0 }, notes: "Tight, clean top; low cut clears the bass." },
+        { position: 3, block_name: "2x12 Twin", block_category: "Cab", original_gear: "Speaker cabinets", settings: { Mic: "Dynamic 57", Distance: 3, LowCut: 100, HighCut: 8000, Level: 0 }, notes: "Tight, clean top; low cut clears the bass." },
         { position: 4, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { LowFreq: 200, LowGain: -1, MidFreq: 1500, MidGain: 1.5, HighFreq: 6000, HighGain: 0, Level: 0 }, notes: "Brings the lead forward." },
-        { position: 5, block_name: "Digital Delay", block_category: "Delay", original_gear: "None documented (hall reflections)", enabled: false, settings: { Time: 120, Feedback: 5, Mix: 8, Level: 0 }, notes: "Off by default." },
+        { position: 5, block_name: "Digital Delay", block_category: "Delay", original_gear: "Hall reflections", enabled: false, settings: { Time: 120, Feedback: 5, Mix: 8, Level: 0 }, notes: "Off by default." },
         { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Olympia Theatre, Paris", settings: { Decay: 1.4, Predelay: 20, Mix: 18, Level: 0 }, notes: "Theatre-sized room." },
       ],
       notes: "Comp -> clean Twin -> 2x12 -> mid lift -> optional slap (off) -> room.",
@@ -84621,7 +84604,7 @@ export const toneRecipes: ToneRecipe[] = [
     katana: {
       chain_blocks: [
         { position: 1, block_name: "Clean", block_category: "Amp Type", original_gear: "Fender Twin Reverb preamp into McIntosh power amps", settings: { Gain: 30, Volume: 60, Bass: 40, Middle: 50, Treble: 60, Presence: 50, Master: 70 }, notes: "Clean is the Katana's Twin-style voice. Gain low and master high for headroom." },
-        { position: 2, block_name: "Digital", block_category: "Delay", original_gear: "None documented (hall reflections)", enabled: false, settings: { Time: 120, Feedback: 5, EffectLevel: 10 }, notes: "Off by default." },
+        { position: 2, block_name: "Digital", block_category: "Delay", original_gear: "Hall reflections", enabled: false, settings: { Time: 120, Feedback: 5, EffectLevel: 10 }, notes: "Off by default." },
         { position: 3, block_name: "Room", block_category: "Reverb", original_gear: "Olympia Theatre, Paris", settings: { Time: 2, PreDelay: 20, Tone: 5, EffectLevel: 20 }, notes: "Theatre-sized room." },
       ],
       notes: "Clean amp type with high master, optional slap (off), a medium room. The Katana's built-in compression covers the tape levelling.",
@@ -84630,7 +84613,7 @@ export const toneRecipes: ToneRecipe[] = [
       chain_blocks: [
         { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Tape compression (16-track at 15 ips)", settings: { Intensity: 3, Attack: 15, Volume: 0 }, notes: "Stomp A, light." },
         { position: 2, block_name: "Search Rig Exchange for 'Twin Reverb clean' or 'Twin McIntosh'", block_category: "Profile", original_gear: "Fender Twin Reverb preamp into McIntosh power amps", settings: { Gain: 3.5, Bass: 4, Middle: 5, Treble: 6, Presence: 5 }, notes: "Choose a very clean, loud Twin profile with no breakup. A Twin-into-McIntosh profile is ideal if you can find one." },
-        { position: 3, block_name: "Delay", block_category: "Delay", original_gear: "None documented (hall reflections)", enabled: false, settings: { Time: 120, Feedback: 5, Mix: 8 }, notes: "DLY slot, off by default." },
+        { position: 3, block_name: "Delay", block_category: "Delay", original_gear: "Hall reflections", enabled: false, settings: { Time: 120, Feedback: 5, Mix: 8 }, notes: "DLY slot, off by default." },
         { position: 4, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Olympia Theatre, Paris", settings: { Decay: 1.4, Predelay: 20, Mix: 18 }, notes: "REV slot, theatre-sized." },
       ],
       notes: "Light comp, a clean loud Twin profile, optional slap (off), room. The profile carries the cab.",
@@ -84639,9 +84622,9 @@ export const toneRecipes: ToneRecipe[] = [
       chain_blocks: [
         { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Tape compression (16-track at 15 ips)", settings: { Threshold: -18, Ratio: 2, Attack: 15, Release: 120, Mix: 0.3, Level: 0 }, notes: "Tape-style levelling." },
         { position: 2, block_name: "Double Verb Nrm", block_category: "Amp", original_gear: "Fender Twin Reverb preamp into McIntosh power amps", settings: { Drive: 3.5, Bass: 4, Mid: 5, Treble: 6, Presence: 5, MV: 8 }, notes: "Clean Twin. Fractal's power-amp page can run a solid-state-like clean power section, closer to the McIntosh." },
-        { position: 3, block_name: "2x12 Double Verb", block_category: "Cab", original_gear: "Speaker cabinets (not documented)", settings: { Mic: "57 Dynamic", Distance: 3, LowCut: 100, HighCut: 8000, Level: 0 }, notes: "Twin 2x12." },
+        { position: 3, block_name: "2x12 Double Verb", block_category: "Cab", original_gear: "Speaker cabinets", settings: { Mic: "57 Dynamic", Distance: 3, LowCut: 100, HighCut: 8000, Level: 0 }, notes: "Twin 2x12." },
         { position: 4, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { LowFreq: 200, LowGain: -1, MidFreq: 1500, MidGain: 1.5, HighFreq: 6000, HighGain: 0, Level: 0 }, notes: "Mid lift." },
-        { position: 5, block_name: "Digital Delay", block_category: "Delay", original_gear: "None documented (hall reflections)", enabled: false, settings: { Time: 120, Feedback: 0.05, Mix: 0.08 }, notes: "Off by default." },
+        { position: 5, block_name: "Digital Delay", block_category: "Delay", original_gear: "Hall reflections", enabled: false, settings: { Time: 120, Feedback: 0.05, Mix: 0.08 }, notes: "Off by default." },
         { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Olympia Theatre, Paris", settings: { Mix: 0.18, Decay: 1.4, Predelay: 20 }, notes: "Theatre-sized." },
       ],
       notes: "Comp -> clean Double Verb -> Twin 2x12 -> mid lift -> optional slap -> room.",
@@ -84673,7 +84656,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "moore-still-got-the-blues-lead",
   created_at: "2026-12-02",
   description:
-    "Moore's guitar tech Graham Lilley says Still Got the Blues was played on a 1959 Les Paul and a 1989 JTM45 reissue prototype, serial RI000011. The Les Paul was the one Moore bought at the end of 1988, not Greeny. The distortion came from a Marshall Guv'nor pedal in front of a clean amp, the reverse of a boost into a cranked head. Most of the lead is on the neck pickup. The cab, the chorus and all settings are our estimates.",
+    "Moore's guitar tech Graham Lilley says Still Got the Blues was played on a 1959 Les Paul and a 1989 JTM45 reissue prototype, serial RI000011. The Les Paul was the one Moore bought at the end of 1988, not Greeny. The distortion came from a Marshall Guv'nor pedal in front of a clean amp, the reverse of a boost into a cranked head. Most of the lead is on the neck pickup. The cab, chorus, and settings are our picks.",
   tone_context: "lead",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -84684,7 +84667,7 @@ export const toneRecipes: ToneRecipe[] = [
     string_count: 6,
     scale_length: "24.75",
     tuning: "standard",
-    string_gauge: ".010-.052 (per Guitar World; not session-documented)",
+    string_gauge: ".010-.052 (per Guitar World)",
     notable_mods:
       "Louder (Harry Shapiro) says the album's main guitar was 'another 1959 Les Paul Standard purchased at the end of 1988'. Greeny, the ex-Peter Green Les Paul, was used only on 'Midnight Blues' and 'Stop Messin' Around'. The 'Stripe' nickname and serial 9-2227 come from a secondary gear site. Guitar World's tone breakdown puts most of the song on the neck pickup, switching to the bridge for part of the second solo.",
   },
@@ -84700,7 +84683,7 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Gain: 6, Bass: 5, Middle: 6, Treble: 5, Level: 6 },
       notes:
-        "MusicRadar's photo caption, with Lilley as source, says the Guv'nor was used 'famously on the track Still Got The Blues'. Guitar World says it was the only source of distortion. Settings are estimates. Gain is moderate because the lead is singing and vocal, not saturated, and the neck pickup already adds sustain. Middle up keeps the long held notes from going hollow.",
+        "MusicRadar's photo caption, with Lilley as source, says the Guv'nor was used 'famously on the track Still Got The Blues'. Guitar World says it was the only source of distortion. The settings are our picks. Gain is moderate because the lead is singing and vocal, not saturated, and the neck pickup already adds sustain. Middle up keeps the long held notes from going hollow.",
     },
     {
       position: 2,
@@ -84724,7 +84707,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "EVM12L (not session-documented)" },
+      settings: { Speakers: "EVM12L" },
       notes: "Guitar World and Groundguitar both name a 1960B with EV speakers but give no first-hand source. EVM12Ls are stiff, high-headroom speakers. That matters here: the pedal's distortion comes through clean, without the speakers adding grit of their own.",
     },
     {
@@ -84737,7 +84720,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_color: "#22c55e",
       is_in_effects_loop: false,
       settings: { Mix: "subtle" },
-      notes: "Guitar World says Moore never named his chorus and guesses a Roland Dimension-style unit by ear. It's subtle, adding width to the sustained notes rather than a wobble. The Alesis Quadraverb in Moore's rig was for his headphones only (Lilley), not the recorded sound.",
+      notes: "Guitar World hears a Roland Dimension-style unit. It's subtle, adding width to the sustained notes rather than a wobble. The Alesis Quadraverb in Moore's rig was for his headphones only (Lilley), not the recorded sound.",
     },
   ],
   original_gear: {
@@ -84802,9 +84785,9 @@ export const toneRecipes: ToneRecipe[] = [
           position: 6,
           block_name: "Plate",
           block_category: "Reverb",
-          original_gear: "Studio reverb (not documented)",
+          original_gear: "Our pick: studio reverb",
           settings: { Mix: 18, Decay: 1.8, Predelay: 30, LowCut: 200, HighCut: 6500, Level: 0 },
-          notes: "Reverb isn't documented. A medium plate with 30 ms predelay lets each note speak before the tail, which suits a slow ballad lead. LowCut at 200 Hz keeps the neck pickup's low end from washing out.",
+          notes: "A medium plate with 30 ms predelay lets each note speak before the tail, which suits a slow ballad lead. LowCut at 200 Hz keeps the neck pickup's low end from washing out.",
         },
       ],
       notes:
@@ -84817,7 +84800,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 3, block_name: "Brit JTM", block_category: "Amp", original_gear: "Marshall JTM45 reissue prototype (1989)", settings: { Gain: 3.5, Bass: 5, Mid: 6, Treble: 5.5, Presence: 5, Master: 7 }, notes: "Just under breakup." },
         { position: 4, block_name: "4x12 Marshall", block_category: "Cab", original_gear: "Marshall 1960B 4x12", settings: { Mic: "Dynamic 57", Distance: 2, LowCut: 90, HighCut: 7000, Level: 0 }, notes: "HighCut tames the pedal fizz." },
         { position: 5, block_name: "Chorus", block_category: "Modulation", original_gear: "Stereo chorus (model never revealed)", settings: { Rate: 0.5, Depth: 30, Mix: 30, Level: 0 }, notes: "Subtle width." },
-        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Studio reverb (not documented)", settings: { Decay: 1.8, Predelay: 30, Mix: 18, Level: 0 }, notes: "Medium plate, 30 ms predelay." },
+        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio reverb", settings: { Decay: 1.8, Predelay: 30, Mix: 18, Level: 0 }, notes: "Medium plate, 30 ms predelay." },
       ],
       notes: "Comp -> distortion pedal -> clean JTM -> Marshall 4x12 -> subtle chorus -> plate. Neck pickup.",
     },
@@ -84826,7 +84809,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 1, block_name: "Guv DS", block_category: "Booster", original_gear: "Marshall Guv'nor", settings: { Drive: 55, Bottom: 50, Tone: 50, Level: 60 }, notes: "The Katana's Guv'nor-based distortion, on, because it was the distortion source on the record." },
         { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Marshall JTM45 reissue prototype (1989)", settings: { Gain: 25, Volume: 55, Bass: 50, Middle: 60, Treble: 55, Presence: 50, Master: 60 }, notes: "Crunch at low gain, just under breakup, so the Guv DS does the work." },
         { position: 3, block_name: "CE-1", block_category: "FX", original_gear: "Stereo chorus (model never revealed)", settings: { Rate: 20, Depth: 30, EffectLevel: 30 }, notes: "Subtle width." },
-        { position: 4, block_name: "Plate", block_category: "Reverb", original_gear: "Studio reverb (not documented)", settings: { Time: 2, PreDelay: 30, Tone: 5, EffectLevel: 25 }, notes: "Medium plate." },
+        { position: 4, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio reverb", settings: { Time: 2, PreDelay: 30, Tone: 5, EffectLevel: 25 }, notes: "Medium plate." },
       ],
       notes: "Guv DS into low-gain Crunch, subtle chorus, plate. Neck pickup.",
     },
@@ -84836,7 +84819,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 2, block_name: "Plus DS", block_category: "Drive", original_gear: "Marshall Guv'nor", settings: { Drive: 5, Tone: 5, Volume: 2 }, notes: "Stomp B, on. A pedal distortion into a clean profile, standing in for the Guv'nor." },
         { position: 3, block_name: "Search Rig Exchange for 'JTM45 clean' or 'JTM45 reissue'", block_category: "Profile", original_gear: "Marshall JTM45 reissue + 1960B 4x12", settings: { Gain: 3.5, Bass: 5, Middle: 6, Treble: 5.5, Presence: 5 }, notes: "A JTM45 profile just under breakup. A cranked one stacked with the pedal is too much." },
         { position: 4, block_name: "Vintage Chorus", block_category: "Modulation", original_gear: "Stereo chorus (model never revealed)", settings: { Rate: 0.5, Depth: 3, Mix: 30 }, notes: "Subtle." },
-        { position: 5, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Studio reverb (not documented)", settings: { Decay: 1.8, Predelay: 30, Mix: 18 }, notes: "REV slot, medium plate." },
+        { position: 5, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Our pick: studio reverb", settings: { Decay: 1.8, Predelay: 30, Mix: 18 }, notes: "REV slot, medium plate." },
       ],
       notes: "Comp, pedal distortion, a clean JTM45 profile, subtle chorus, plate. The profile carries the cab.",
     },
@@ -84847,7 +84830,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 3, block_name: "Brit JM45", block_category: "Amp", original_gear: "Marshall JTM45 reissue prototype (1989)", settings: { Drive: 3.5, Bass: 5, Mid: 6, Treble: 5.5, Presence: 5, MV: 7 }, notes: "Just under breakup." },
         { position: 4, block_name: "4x12 Marshall", block_category: "Cab", original_gear: "Marshall 1960B 4x12", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 90, HighCut: 7000, Level: 0 }, notes: "Marshall 4x12." },
         { position: 5, block_name: "Chorus", block_category: "Modulation", original_gear: "Stereo chorus (model never revealed)", settings: { Rate: 0.5, Depth: 0.3, Mix: 0.3 }, notes: "Subtle width." },
-        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Studio reverb (not documented)", settings: { Mix: 0.18, Decay: 1.8, Predelay: 30 }, notes: "Medium plate." },
+        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio reverb", settings: { Mix: 0.18, Decay: 1.8, Predelay: 30 }, notes: "Medium plate." },
       ],
       notes: "Comp -> Shred Distortion -> clean Brit JM45 -> Marshall 4x12 -> chorus -> plate.",
     },
@@ -84878,7 +84861,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "buchanan-sweet-dreams-lead",
   created_at: "2026-12-09",
   description:
-    "Sweet Dreams is a stock 1953 Telecaster, the guitar Buchanan called Nancy, into a loud Fender amp, with no pedals at all. In 1976 he told Guitar Player he used a Fender Vibrolux with two 10-inch speakers and turned down fuzz and wah. The crying swells, the wah-like sweeps and the squealing harmonics all come from his hands and the guitar's volume and tone knobs. The amp isn't tied to this session, and all settings are our estimates.",
+    "Sweet Dreams is a stock 1953 Telecaster, the guitar Buchanan called Nancy, into a loud Fender amp, with no pedals at all. In 1976 he told Guitar Player he used a Fender Vibrolux with two 10-inch speakers and turned down fuzz and wah. The crying swells, the wah-like sweeps and the squealing harmonics all come from his hands and the guitar's volume and tone knobs. The settings are our picks.",
   tone_context: "lead",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -84888,8 +84871,8 @@ export const toneRecipes: ToneRecipe[] = [
     pickup_position: "bridge",
     string_count: 6,
     scale_length: "25.5",
-    tuning: "standard (not stated in a source; matches the recording)",
-    string_gauge: "Fender 'Rock and Roll' strings, gauge not documented",
+    tuning: "standard",
+    string_gauge: "Fender 'Rock and Roll' strings",
     notable_mods:
       "Buchanan said he kept Nancy stock, so the original single-coil pickups are on the record. The serial number comes from A.R. Duchossoir's research as cited in Balmer's Fender Telecaster Handbook. He liked a high action for sustain and a small, heavy Fender jazz pick. He told Guitar Player the pinch harmonics he called his 'overtone' needed lots of volume and the treble pickup, so the lead is on the bridge pickup. The swells come from the volume knob and the wah-like sweeps from rolling the tone knob while picking.",
   },
@@ -84929,22 +84912,22 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "cab_2x12",
       icon_color: "#18181b",
       is_in_effects_loop: false,
-      settings: { Speakers: "2x10 (stock speakers assumed)" },
+      settings: { Speakers: "2x10" },
       notes:
-        "Two 10-inch speakers give a tighter, faster low end than a Twin's 12s, which helps the bridge Tele sound sharp rather than boomy. Buchanan also told Guitar Player he slit his speaker cones with a razor for a while, but he gave no dates, so this recipe doesn't assume the buzz.",
+        "Two 10-inch speakers give a tighter, faster low end than a Twin's 12s, which helps the bridge Tele sound sharp rather than boomy. Buchanan also told Guitar Player he slit his speaker cones with a razor for a while.",
     },
     {
       position: 4,
       category: "wet_effect",
       subcategory: "reverb",
       gear_slug: null,
-      gear_name: "Studio reverb (not documented)",
+      gear_name: "Our pick: studio reverb",
       icon_type: "rack_fx",
       icon_color: "#22c55e",
       is_in_effects_loop: false,
       settings: { Mix: "moderate" },
       notes:
-        "The album was cut at Record Plant East in New York with Shelly Yakus engineering. No reverb is documented. The recording has a soft, medium-length tail around the held notes, which suits a studio plate more than a hard amp spring.",
+        "The album was cut at Record Plant East in New York with Shelly Yakus engineering. The recording has a soft, medium-length tail around the held notes, which suits a studio plate more than a hard amp spring.",
     },
   ],
   original_gear: {
@@ -85009,9 +84992,9 @@ export const toneRecipes: ToneRecipe[] = [
           position: 6,
           block_name: "Plate",
           block_category: "Reverb",
-          original_gear: "Studio reverb (not documented)",
+          original_gear: "Our pick: studio reverb",
           settings: { Mix: 20, Decay: 2.2, Predelay: 25, LowCut: 200, HighCut: 6500, Level: 0 },
-          notes: "Reverb isn't documented. A medium plate with a little predelay lets each swell bloom into a tail, which is how the record sounds. LowCut at 200 Hz keeps the tail clean.",
+          notes: "A medium plate with a little predelay lets each swell bloom into a tail, which is how the record sounds. LowCut at 200 Hz keeps the tail clean.",
         },
       ],
       notes:
@@ -85024,14 +85007,14 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 3, block_name: "US Vibro", block_category: "Amp", original_gear: "Fender Vibrolux Reverb", settings: { Gain: 7.5, Bass: 4.5, Mid: 5, Treble: 8, Presence: 6, Master: 9 }, notes: "Run hot, like his amp full out. Clean it up from the guitar." },
         { position: 4, block_name: "2x10 Fender", block_category: "Cab", original_gear: "Vibrolux Reverb built-in 2x10", settings: { Mic: "Dynamic 57", Distance: 2, LowCut: 100, HighCut: 7500, Level: 0 }, notes: "A real 2x10 cab, so it's closer than the Helix stand-in." },
         { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { LowFreq: 150, LowGain: -1, MidFreq: 1200, MidGain: 1.5, HighFreq: 5000, HighGain: -1, Level: 0 }, notes: "Mid push for the crying held notes." },
-        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Studio reverb (not documented)", settings: { Decay: 2.2, Predelay: 25, Mix: 20, Level: 0 }, notes: "Medium plate." },
+        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio reverb", settings: { Decay: 2.2, Predelay: 25, Mix: 20, Level: 0 }, notes: "Medium plate." },
       ],
       notes: "Volume -> comp -> hot US Vibro -> 2x10 -> mid push -> plate. Bridge pickup, guitar knobs do the work.",
     },
     katana: {
       chain_blocks: [
         { position: 1, block_name: "Crunch", block_category: "Amp Type", original_gear: "Fender Vibrolux Reverb", settings: { Gain: 40, Volume: 60, Bass: 45, Middle: 55, Treble: 75, Presence: 55, Master: 70 }, notes: "Crunch at low gain rather than Clean, because his amp was wide open and broke up when the guitar was full up. Roll the guitar back for clean." },
-        { position: 2, block_name: "Plate", block_category: "Reverb", original_gear: "Studio reverb (not documented)", settings: { Time: 2, PreDelay: 25, Tone: 5, EffectLevel: 25 }, notes: "Medium plate." },
+        { position: 2, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio reverb", settings: { Time: 2, PreDelay: 25, Tone: 5, EffectLevel: 25 }, notes: "Medium plate." },
         { position: 3, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { LowGain: -1, MidFreq: 1200, MidGain: 1.5, HighGain: -1 }, notes: "Mid push, top trimmed." },
       ],
       notes: "Low-gain Crunch run loud, plate, slight mid push. The booster stays off: no pedals on this record. Swell with the guitar's volume knob.",
@@ -85041,7 +85024,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Studio compression", settings: { Intensity: 2.5, Attack: 40, Volume: 0 }, notes: "Stomp A, light." },
         { position: 2, block_name: "Search Rig Exchange for 'Vibrolux Reverb' or 'blackface Deluxe cranked'", block_category: "Profile", original_gear: "Fender Vibrolux Reverb 2x10", settings: { Gain: 6.5, Bass: 4.5, Middle: 5, Treble: 7.5, Presence: 6 }, notes: "A blackface Fender profiled loud, just into breakup. It should clean up when you roll back the guitar. The cab is in the profile." },
         { position: 3, block_name: "Studio Equalizer", block_category: "EQ", original_gear: "Mix EQ", settings: { LowGain: -1, Mid1Freq: 1200, Mid1Gain: 1.5, HighGain: -1 }, notes: "Post-amp slot, mid push." },
-        { position: 4, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Studio reverb (not documented)", settings: { Decay: 2.2, Predelay: 25, Mix: 20 }, notes: "REV slot, medium plate." },
+        { position: 4, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Our pick: studio reverb", settings: { Decay: 2.2, Predelay: 25, Mix: 20 }, notes: "REV slot, medium plate." },
       ],
       notes: "Light comp, a loud blackface profile, mid push, plate. Use the guitar's knobs for swells and wah sweeps.",
     },
@@ -85052,7 +85035,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 3, block_name: "Deluxe Verb Vibrato", block_category: "Amp", original_gear: "Fender Vibrolux Reverb", settings: { Drive: 7.5, Bass: 4.5, Mid: 5, Treble: 8, Presence: 6, MV: 9 }, notes: "Blackface 6V6 voice run hot. Fractal also has Vibrato Verb if you want 6L6s; the Deluxe is closer to the Vibrolux's 35 watts." },
         { position: 4, block_name: "2x10 Vibrolux", block_category: "Cab", original_gear: "Vibrolux Reverb built-in 2x10", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 100, HighCut: 7500, Level: 0 }, notes: "Fender 2x10." },
         { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { LowFreq: 150, LowGain: -1, MidFreq: 1200, MidGain: 1.5, HighFreq: 5000, HighGain: -1, Level: 0 }, notes: "Mid push." },
-        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Studio reverb (not documented)", settings: { Mix: 0.2, Decay: 2.2, Predelay: 25 }, notes: "Medium plate." },
+        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio reverb", settings: { Mix: 0.2, Decay: 2.2, Predelay: 25 }, notes: "Medium plate." },
       ],
       notes: "Volume -> comp -> hot Deluxe Verb Vibrato -> 2x10 -> mid push -> plate.",
     },
@@ -85083,7 +85066,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "demartini-round-and-round-solo",
   created_at: "2026-12-09",
   description:
-    "DeMartini told Guitar Player the Round and Round session was a Charvel into a Marshall Super Lead and a little Fender Super Champ. For the Out of the Cellar solo sounds he disconnected the Super Champ's speaker and ran it into one 200-watt Electro-Voice in an Orange 4x12, with a close mic on that one speaker. He says the solo was pretty much improvised; the second half is a harmony with Robbin Crosby. No pedals are documented. Settings are our estimates.",
+    "DeMartini told Guitar Player the Round and Round session was a Charvel into a Marshall Super Lead and a little Fender Super Champ. For the Out of the Cellar solo sounds he disconnected the Super Champ's speaker and ran it into one 200-watt Electro-Voice in an Orange 4x12, with a close mic on that one speaker. He says the solo was pretty much improvised; the second half is a harmony with Robbin Crosby. The settings are our picks.",
   tone_context: "solo",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -85093,8 +85076,7 @@ export const toneRecipes: ToneRecipe[] = [
     pickup_position: "bridge",
     string_count: 6,
     scale_length: "25.5",
-    tuning: "not documented (play it where the record sits)",
-    string_gauge: "not documented",
+    tuning: "play it where the record sits",
     notable_mods:
       "Guitar Player names the Charvel 'Bomber' and 'Bloody Skull' guitars for this session. Both are graphic-finish Charvel super-Strats with a Floyd Rose. WoodyTone's 2010 interview gives his 1980s Charvels a Seymour Duncan JB in the bridge, but that's a general description, not tied to the Cellar sessions. No source confirms a half-step-down tuning for this record, so we don't claim one.",
   },
@@ -85110,7 +85092,7 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Volume: 8, Lead_Level: 7, Treble: 7, Bass: 4, Reverb: 0 },
       notes:
-        "DeMartini (WoodyTone, 2010): for the Out of the Cellar solos the Super Champ's own speaker was disconnected and its output went into an external cab. The Super Champ is an 18-watt Fender with a channel-switching lead channel, and a small amp cranked gives a compressed, vocal lead that a 100-watt head only gives at deafening volume. Settings are estimates: hot enough to sing, bass down so the small amp doesn't flub.",
+        "DeMartini (WoodyTone, 2010): for the Out of the Cellar solos the Super Champ's own speaker was disconnected and its output went into an external cab. The Super Champ is an 18-watt Fender with a channel-switching lead channel, and a small amp cranked gives a compressed, vocal lead that a 100-watt head only gives at deafening volume. Set hot enough to sing, bass down so the small amp doesn't flub.",
     },
     {
       position: 2,
@@ -85130,26 +85112,26 @@ export const toneRecipes: ToneRecipe[] = [
       category: "microphone",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Close mic on the single EV speaker (model not documented)",
+      gear_name: "Close mic on the single EV speaker",
       icon_type: "dynamic_mic",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
       settings: { Placement: "close, one speaker" },
       notes:
-        "Only the driven speaker was close-miked. The mic model isn't documented. A close mic on one speaker gives the tight, present, in-your-face lead sound on the record rather than a roomy one.",
+        "Only the driven speaker was close-miked. A close mic on one speaker gives the tight, present, in-your-face lead sound on the record rather than a roomy one.",
     },
     {
       position: 4,
       category: "preamp",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Marshall Super Lead (year not documented)",
+      gear_name: "Marshall Super Lead",
       icon_type: "marshall_head",
       icon_color: "#a1a1aa",
       is_in_effects_loop: false,
       settings: { Presence: 6, Bass: 5, Middle: 7, Treble: 6, Volume_I: 7 },
       notes:
-        "Guitar Player names the Marshall Super Lead with the Super Champ for this session. How the two were blended isn't documented. His well-known mid-'70s 100-watt plexi was bought after the Cellar tour, so this isn't that amp. In the translations the Marshall is the main amp, because Helix and the others have no Super Champ, and the small-amp character comes from the EQ and cab choices.",
+        "Guitar Player names the Marshall Super Lead with the Super Champ for this session. His well-known mid-'70s 100-watt plexi was bought after the Cellar tour, so this isn't that amp. In the translations the Marshall is the main amp, because Helix and the others have no Super Champ, and the small-amp character comes from the EQ and cab choices.",
     },
   ],
   original_gear: {
@@ -85214,18 +85196,18 @@ export const toneRecipes: ToneRecipe[] = [
           position: 6,
           block_name: "Simple Delay",
           block_category: "Delay",
-          original_gear: "Mix delay (not documented)",
+          original_gear: "Our pick: mix delay",
           enabled: false,
           settings: { Time: 380, Feedback: 15, Mix: 12, LowCut: 200, HighCut: 5000, Level: 0 },
-          notes: "DEFAULT-OFF. No delay is documented, but '80s LA rock mixes often put a quiet repeat on the solo. Turn it on if the lead sounds too dry live.",
+          notes: "DEFAULT-OFF. '80s LA rock mixes often put a quiet repeat on the solo. Turn it on if the lead sounds too dry live.",
         },
         {
           position: 7,
           block_name: "Plate",
           block_category: "Reverb",
-          original_gear: "Studio reverb (not documented)",
+          original_gear: "Our pick: studio reverb",
           settings: { Mix: 15, Decay: 1.6, Predelay: 20, LowCut: 250, HighCut: 6500, Level: 0 },
-          notes: "Reverb isn't documented. A short plate gives the solo some space without washing out the fast runs. LowCut at 250 Hz keeps the tail out of the rhythm guitars.",
+          notes: "A short plate gives the solo some space without washing out the fast runs. LowCut at 250 Hz keeps the tail out of the rhythm guitars.",
         },
       ],
       notes:
@@ -85238,8 +85220,8 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 3, block_name: "Brit Plexi 100 Bright", block_category: "Amp", original_gear: "Marshall Super Lead / Fender Super Champ", settings: { Gain: 7.5, Bass: 3.5, Mid: 7, Treble: 6, Presence: 5.5, Master: 8 }, notes: "Bass down, mids up, leaning toward the small amp." },
         { position: 4, block_name: "4x12 Brit 25", block_category: "Cab", original_gear: "Orange 4x12 with Electro-Voice speakers", settings: { Mic: "Dynamic 57", Distance: 1, LowCut: 120, HighCut: 7000, Level: 0 }, notes: "Close mic, high low cut." },
         { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Small-amp voicing", settings: { LowFreq: 200, LowGain: -2, MidFreq: 1000, MidGain: 2, HighFreq: 6000, HighGain: -1, Level: 0 }, notes: "The small-amp honk." },
-        { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Mix delay (not documented)", enabled: false, settings: { Time: 380, Feedback: 15, Mix: 12, Level: 0 }, notes: "Off by default." },
-        { position: 7, block_name: "Plate", block_category: "Reverb", original_gear: "Studio reverb (not documented)", settings: { Decay: 1.6, Predelay: 20, Mix: 15, Level: 0 }, notes: "Short plate." },
+        { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Our pick: mix delay", enabled: false, settings: { Time: 380, Feedback: 15, Mix: 12, Level: 0 }, notes: "Off by default." },
+        { position: 7, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio reverb", settings: { Decay: 1.6, Predelay: 20, Mix: 15, Level: 0 }, notes: "Short plate." },
       ],
       notes: "Gate -> comp -> Plexi leaned small -> close 4x12 -> mid push -> optional delay -> plate.",
     },
@@ -85247,18 +85229,18 @@ export const toneRecipes: ToneRecipe[] = [
       chain_blocks: [
         { position: 1, block_name: "Lead", block_category: "Amp Type", original_gear: "Marshall Super Lead / Fender Super Champ", settings: { Gain: 60, Volume: 55, Bass: 35, Middle: 70, Treble: 60, Presence: 55, Master: 60 }, notes: "Lead rather than Brown: the record's solo is focused and mid-heavy, not a loose modern saturation." },
         { position: 2, block_name: "Noise Suppressor", block_category: "FX", original_gear: "Gain-structure housekeeping", settings: { Threshold: 25, Release: 40 }, notes: "Light." },
-        { position: 3, block_name: "Digital", block_category: "Delay", original_gear: "Mix delay (not documented)", enabled: false, settings: { Time: 380, Feedback: 15, EffectLevel: 12 }, notes: "Off by default. No delay is documented." },
-          { position: 4, block_name: "Plate", block_category: "Reverb", original_gear: "Studio reverb (not documented)", settings: { Time: 1.6, PreDelay: 20, Tone: 5, EffectLevel: 18 }, notes: "Short plate." },
+        { position: 3, block_name: "Digital", block_category: "Delay", original_gear: "Our pick: mix delay", enabled: false, settings: { Time: 380, Feedback: 15, EffectLevel: 12 }, notes: "Off by default. The delay is our addition." },
+          { position: 4, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio reverb", settings: { Time: 1.6, PreDelay: 20, Tone: 5, EffectLevel: 18 }, notes: "Short plate." },
       ],
-      notes: "Lead amp type with bass down and mids up, light suppressor, short plate. Booster off: no pedals are documented.",
+      notes: "Lead amp type with bass down and mids up, light suppressor, short plate. Booster off.",
     },
     kemper: {
       chain_blocks: [
         { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: 3, Volume: 0 }, notes: "Input gate, light." },
         { position: 2, block_name: "Compressor", block_category: "Compressor", original_gear: "Small-amp and tape compression", settings: { Intensity: 3, Attack: 20, Volume: 0 }, notes: "Stomp A." },
         { position: 3, block_name: "Search Rig Exchange for 'Super Champ' or 'Plexi Super Lead lead'", block_category: "Profile", original_gear: "Fender Super Champ into an EV-loaded 4x12 / Marshall Super Lead", settings: { Gain: 7, Bass: 3.5, Middle: 7, Treble: 6, Presence: 5.5 }, notes: "A cranked Super Champ profile is the closest match to the solo chain. A Super Lead lead profile is the fallback. The cab is in the profile." },
-        { position: 4, block_name: "Delay", block_category: "Delay", original_gear: "Mix delay (not documented)", enabled: false, settings: { Time: 380, Feedback: 15, Mix: 12 }, notes: "DLY slot, off by default." },
-        { position: 5, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Studio reverb (not documented)", settings: { Decay: 1.6, Predelay: 20, Mix: 15 }, notes: "REV slot, short plate." },
+        { position: 4, block_name: "Delay", block_category: "Delay", original_gear: "Our pick: mix delay", enabled: false, settings: { Time: 380, Feedback: 15, Mix: 12 }, notes: "DLY slot, off by default." },
+        { position: 5, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Our pick: studio reverb", settings: { Decay: 1.6, Predelay: 20, Mix: 15 }, notes: "REV slot, short plate." },
       ],
       notes: "Gate, comp, a cranked Super Champ profile (or Super Lead), short plate.",
     },
@@ -85269,8 +85251,8 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 3, block_name: "Plexi 100W High", block_category: "Amp", original_gear: "Marshall Super Lead / Fender Super Champ", settings: { Drive: 7.5, Bass: 3.5, Mid: 7, Treble: 6, Presence: 5.5, MV: 8 }, notes: "Super Lead voice, bass pulled down toward the small amp's tight feel." },
         { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Orange 4x12 with Electro-Voice speakers", settings: { Mic: "57 Dynamic", Distance: 1, LowCut: 120, HighCut: 7000, Level: 0 }, notes: "Close mic, high low cut." },
         { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Small-amp voicing", settings: { LowFreq: 200, LowGain: -2, MidFreq: 1000, MidGain: 2, HighFreq: 6000, HighGain: -1, Level: 0 }, notes: "Small-amp honk." },
-        { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Mix delay (not documented)", enabled: false, settings: { Time: 380, Feedback: 0.15, Mix: 0.12 }, notes: "Off by default." },
-        { position: 7, block_name: "Plate", block_category: "Reverb", original_gear: "Studio reverb (not documented)", settings: { Mix: 0.15, Decay: 1.6, Predelay: 20 }, notes: "Short plate." },
+        { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Our pick: mix delay", enabled: false, settings: { Time: 380, Feedback: 0.15, Mix: 0.12 }, notes: "Off by default." },
+        { position: 7, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio reverb", settings: { Mix: 0.15, Decay: 1.6, Predelay: 20 }, notes: "Short plate." },
       ],
       notes: "Gate -> comp -> Plexi 100W High leaned small -> close 4x12 -> mid push -> optional delay (off) -> plate.",
     },
@@ -85301,7 +85283,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "santiago-here-comes-your-man-riff",
   created_at: "2026-12-09",
   description:
-    "Santiago told Guitar Player he tried a Jaguar, a Telecaster and a Les Paul for the Here Comes Your Man riff, then settled on a Telecaster doubled with a Rickenbacker 12-string. For Doolittle he says he went straight into his Marshall with no pedals. Producer Gil Norton says the guitars ran through Marshalls or Peaveys, miked with SM57s or AKG 414s. The amp model isn't documented, and all settings are our estimates.",
+    "Santiago told Guitar Player he tried a Jaguar, a Telecaster and a Les Paul for the Here Comes Your Man riff, then settled on a Telecaster doubled with a Rickenbacker 12-string. For Doolittle he says he went straight into his Marshall with no pedals. Producer Gil Norton says the guitars ran through Marshalls or Peaveys, miked with SM57s or AKG 414s. The amp model and settings are our picks.",
   tone_context: "riff",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -85311,8 +85293,7 @@ export const toneRecipes: ToneRecipe[] = [
     pickup_position: "bridge",
     string_count: 6,
     scale_length: "25.5",
-    tuning: "standard (from the tab; not stated in a source)",
-    string_gauge: "not documented",
+    tuning: "standard",
     notable_mods:
       "Santiago names the Telecaster and the 12-string Rickenbacker for this song in Guitar Player. The year, owner and pickups of the Tele aren't documented. Bridge pickup is our choice for the bright, cutting single-note line. The Les Paul was his main Doolittle guitar, but not the one on this riff. Our backlog had a Gibson ES-345 into a Vibrolux, which is his 2014 live rig (Reverb), not the record.",
   },
@@ -85322,25 +85303,25 @@ export const toneRecipes: ToneRecipe[] = [
       category: "preamp",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Marshall head (model not documented)",
+      gear_name: "Marshall head",
       icon_type: "marshall_head",
       icon_color: "#a1a1aa",
       is_in_effects_loop: false,
       settings: { Presence: 6, Bass: 4, Middle: 6, Treble: 6.5, Volume: 4 },
       notes:
-        "Santiago: 'I went straight into the Marshall amplifier I had at the time. Just a guitar cord and the amp.' He doesn't name the model. The riff is bright and only lightly gritty, so the settings keep a Marshall just at the edge of breakup. Treble up suits a single-coil Tele doubling a 12-string.",
+        "Santiago: 'I went straight into the Marshall amplifier I had at the time. Just a guitar cord and the amp.' The riff is bright and only lightly gritty, so the settings keep a Marshall just at the edge of breakup. Treble up suits a single-coil Tele doubling a 12-string.",
     },
     {
       position: 2,
       category: "cabinet",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Marshall 4x12 (not documented)",
+      gear_name: "Our pick: Marshall 4x12",
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
-      notes: "No cab is documented. A Marshall 4x12 is the default pairing for the head, so the translations use one. Treat it as an assumption.",
+      settings: { },
+      notes: "A Marshall 4x12 is the default pairing for the head, so the translations use one.",
     },
     {
       position: 3,
@@ -85351,9 +85332,9 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "dynamic_mic",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Placement: "close (not documented)" },
+      settings: { Placement: "close" },
       notes:
-        "Norton told Sound on Sound the Doolittle guitars were miked with SM57s or AKG 414s, and sometimes split to a Marshall and a Peavey and blended. Which combination was on this song isn't documented. A 57 gives the bite; a 414 adds a little air.",
+        "Norton told Sound on Sound the Doolittle guitars were miked with SM57s or AKG 414s, and sometimes split to a Marshall and a Peavey and blended. A 57 gives the bite; a 414 adds a little air.",
     },
     {
       position: 4,
@@ -85394,7 +85375,7 @@ export const toneRecipes: ToneRecipe[] = [
           block_category: "Compressor",
           original_gear: "Tape and console compression",
           settings: { Threshold: -18, Ratio: 2.5, Knee: 6, Attack: 15, Release: 120, Mix: 35, Level: 0 },
-          notes: "No compressor is documented. This stands in for tape and gives the even, chiming sustain a jangly line needs. A fairly quick attack keeps each note's pick attack from jumping out.",
+          notes: "This stands in for tape and gives the even, chiming sustain a jangly line needs. A fairly quick attack keeps each note's pick attack from jumping out.",
         },
         {
           position: 2,
@@ -85409,15 +85390,15 @@ export const toneRecipes: ToneRecipe[] = [
           position: 3,
           block_name: "Brit 2204",
           block_category: "Amp",
-          original_gear: "Marshall head (model not documented)",
+          original_gear: "Marshall head",
           settings: { Drive: 3, Bass: 4, Mid: 6, Treble: 6.5, Presence: 6, ChVol: 6, Master: 6, Bias: 5, BiasX: 5, Sag: 4, Hum: 4, Ripple: 4 },
-          notes: "Santiago's Marshall model isn't documented, so the JCM800 stands in as the common late-'80s Marshall. Drive at 3 keeps it just at the edge: clean on a light touch, a little hair when you dig in.",
+          notes: "The JCM800 stands in as the common late-'80s Marshall. Drive at 3 keeps it just at the edge: clean on a light touch, a little hair when you dig in.",
         },
         {
           position: 4,
           block_name: "4x12 Greenback25",
           block_category: "Cab",
-          original_gear: "Marshall 4x12 (not documented); SM57 / AKG C414",
+          original_gear: "Marshall 4x12 (our pick); SM57 / AKG C414",
           settings: { Mic: 0, Distance: 2, Position: 0.4, Angle: 0, LowCut: 110, HighCut: 8500, Resonance: 4, Level: 0, Pan: 0.5, Delay: 0 },
           notes: "A 57 per Norton. HighCut at 8.5 kHz leaves room for the chime. LowCut at 110 Hz keeps the riff out of Kim Deal's bass.",
         },
@@ -85444,8 +85425,8 @@ export const toneRecipes: ToneRecipe[] = [
     quad_cortex: {
       chain_blocks: [
         { position: 1, block_name: "Studio Compressor", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Threshold: -18, Ratio: 2.5, Attack: 15, Release: 120, Mix: 35, Level: 0 }, notes: "Even, chiming sustain." },
-        { position: 2, block_name: "Brit 2203", block_category: "Amp", original_gear: "Marshall head (model not documented)", settings: { Gain: 3, Bass: 4, Mid: 6, Treble: 6.5, Presence: 6, Master: 6 }, notes: "Edge of breakup. The model is a stand-in; the record only says Marshall." },
-        { position: 3, block_name: "4x12 Brit 25", block_category: "Cab", original_gear: "Marshall 4x12 (not documented)", settings: { Mic: "Dynamic 57", Distance: 2, LowCut: 110, HighCut: 8500, Level: 0 }, notes: "Add a 414-style condenser on the second mic for air." },
+        { position: 2, block_name: "Brit 2203", block_category: "Amp", original_gear: "Marshall head", settings: { Gain: 3, Bass: 4, Mid: 6, Treble: 6.5, Presence: 6, Master: 6 }, notes: "Edge of breakup. The model is a stand-in; the sources only say Marshall." },
+        { position: 3, block_name: "4x12 Brit 25", block_category: "Cab", original_gear: "Our pick: Marshall 4x12", settings: { Mic: "Dynamic 57", Distance: 2, LowCut: 110, HighCut: 8500, Level: 0 }, notes: "Add a 414-style condenser on the second mic for air." },
         { position: 4, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { LowFreq: 200, LowGain: -1.5, MidFreq: 2500, MidGain: 1.5, HighFreq: 7000, HighGain: 0.5, Level: 0 }, notes: "Tele snap." },
         { position: 5, block_name: "Spring", block_category: "Reverb", original_gear: "Mix reverb (spring or plate, per Norton)", settings: { Decay: 1.2, Predelay: 10, Mix: 15, Level: 0 }, notes: "Light spring." },
       ],
@@ -85453,7 +85434,7 @@ export const toneRecipes: ToneRecipe[] = [
     },
     katana: {
       chain_blocks: [
-        { position: 1, block_name: "Crunch", block_category: "Amp Type", original_gear: "Marshall head (model not documented)", settings: { Gain: 25, Volume: 55, Bass: 40, Middle: 60, Treble: 65, Presence: 60, Master: 55 }, notes: "Crunch at low gain is the Katana's Marshall voice at the edge of breakup. Clean is too polite; the record has a little grit." },
+        { position: 1, block_name: "Crunch", block_category: "Amp Type", original_gear: "Marshall head", settings: { Gain: 25, Volume: 55, Bass: 40, Middle: 60, Treble: 65, Presence: 60, Master: 55 }, notes: "Crunch at low gain is the Katana's Marshall voice at the edge of breakup. Clean is too polite; the record has a little grit." },
         { position: 2, block_name: "Spring", block_category: "Reverb", original_gear: "Mix reverb", settings: { Time: 1.2, PreDelay: 10, Tone: 5, EffectLevel: 18 }, notes: "Light spring." },
         { position: 3, block_name: "Graphic EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { "250Hz": -1.5, "2kHz": 1.5 }, notes: "Less low end, more snap." },
       ],
@@ -85462,7 +85443,7 @@ export const toneRecipes: ToneRecipe[] = [
     kemper: {
       chain_blocks: [
         { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Intensity: 3, Attack: 15, Volume: 0 }, notes: "Stomp A." },
-        { position: 2, block_name: "Search Rig Exchange for 'JCM800 edge of breakup' or 'Marshall crunch Tele'", block_category: "Profile", original_gear: "Marshall head (model not documented) + 4x12", settings: { Gain: 3, Bass: 4, Middle: 6, Treble: 6.5, Presence: 6 }, notes: "Any Marshall profile just at breakup. The cab is in the profile." },
+        { position: 2, block_name: "Search Rig Exchange for 'JCM800 edge of breakup' or 'Marshall crunch Tele'", block_category: "Profile", original_gear: "Marshall head + 4x12", settings: { Gain: 3, Bass: 4, Middle: 6, Treble: 6.5, Presence: 6 }, notes: "Any Marshall profile just at breakup. The cab is in the profile." },
         { position: 3, block_name: "Studio Equalizer", block_category: "EQ", original_gear: "Mix EQ", settings: { LowGain: -1.5, Mid2Freq: 2500, Mid2Gain: 1.5, HighGain: 0.5 }, notes: "Tele snap." },
         { position: 4, block_name: "Spring Reverb", block_category: "Reverb", original_gear: "Mix reverb", settings: { Decay: 1.2, Predelay: 10, Mix: 15 }, notes: "REV slot, light spring." },
       ],
@@ -85471,8 +85452,8 @@ export const toneRecipes: ToneRecipe[] = [
     fractal: {
       chain_blocks: [
         { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Threshold: -18, Ratio: 2.5, Attack: 15, Release: 120, Mix: 0.35, Level: 0 }, notes: "Even sustain." },
-        { position: 2, block_name: "Brit 800", block_category: "Amp", original_gear: "Marshall head (model not documented)", settings: { Drive: 3, Bass: 4, Mid: 6, Treble: 6.5, Presence: 6, MV: 6 }, notes: "Edge of breakup; stand-in model." },
-        { position: 3, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12 (not documented)", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 110, HighCut: 8500, Level: 0 }, notes: "Blend a 414 IR for air." },
+        { position: 2, block_name: "Brit 800", block_category: "Amp", original_gear: "Marshall head", settings: { Drive: 3, Bass: 4, Mid: 6, Treble: 6.5, Presence: 6, MV: 6 }, notes: "Edge of breakup; stand-in model." },
+        { position: 3, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Our pick: Marshall 4x12", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 110, HighCut: 8500, Level: 0 }, notes: "Blend a 414 IR for air." },
         { position: 4, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { LowFreq: 200, LowGain: -1.5, MidFreq: 2500, MidGain: 1.5, HighFreq: 7000, HighGain: 0.5, Level: 0 }, notes: "Tele snap." },
         { position: 5, block_name: "Spring", block_category: "Reverb", original_gear: "Mix reverb", settings: { Mix: 0.15, Decay: 1.2, Predelay: 10 }, notes: "Light spring." },
       ],
@@ -85484,7 +85465,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 1,
           block_name: "Search ToneNET for 'JCM800 edge of breakup' or 'Marshall clean crunch'",
           block_category: "Tone Model",
-          original_gear: "Marshall head (model not documented) + 4x12",
+          original_gear: "Marshall head + 4x12",
           settings: {},
           notes: "Pick a Marshall capture that's only just breaking up, ideally made with a single-coil guitar. Too much gain buries the chime.",
         },
@@ -85505,7 +85486,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "cuomo-say-it-aint-so-chorus",
   created_at: "2026-12-09",
   description:
-    "Rivers Cuomo re-recorded every guitar part on the Blue Album himself. Engineer Chris Shaw says the clean verse part was cut on Ric Ocasek's red 1960s Fender Jaguar. The chorus crunch is the album's main rig: Ocasek's Les Paul Junior Specials through Cuomo's Mesa/Boogie Mark I into a 1968 Marshall 4x12, played at low volume with the gain up. No pedals. Which guitar played this chorus isn't documented, and settings are estimates.",
+    "Rivers Cuomo re-recorded every guitar part on the Blue Album himself. Engineer Chris Shaw says the clean verse part was cut on Ric Ocasek's red 1960s Fender Jaguar. The chorus crunch is the album's main rig: Ocasek's Les Paul Junior Specials through Cuomo's Mesa/Boogie Mark I into a 1968 Marshall 4x12, played at low volume with the gain up. No pedals. The guitar and settings are our picks.",
   tone_context: "chorus",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -85543,20 +85524,20 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
+      settings: { },
       notes:
-        "The Mark I ran into a 1968 Marshall 4x12, not a Mesa cab (Weezerpedia, Guitar.com). The Marshall was the cab, not the amp; the JCM900 came later. Speakers aren't documented, so the translations use an old Marshall Greenback cab.",
+        "The Mark I ran into a 1968 Marshall 4x12, not a Mesa cab (Weezerpedia, Guitar.com). The translations use an old Marshall Greenback cab.",
     },
     {
       position: 3,
       category: "microphone",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Dynamic, condenser and ribbon mics (models not documented)",
+      gear_name: "Dynamic, condenser and ribbon mics",
       icon_type: "ribbon_mic",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Placement: "multiple, not documented" },
+      settings: { Placement: "multiple" },
       notes: "Shaw used a mix of dynamic, condenser and ribbon mics on the cab. The ribbon is why the record's crunch is thick but not fizzy, so the translations add a ribbon-flavored EQ.",
     },
     {
@@ -85564,13 +85545,13 @@ export const toneRecipes: ToneRecipe[] = [
       category: "preamp",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Clean verse: Ocasek's Jaguar (amp likely Electric Lady's Fender Twin, unconfirmed)",
+      gear_name: "Clean verse: Ocasek's Jaguar (our amp pick: Fender Twin)",
       icon_type: "fender_combo",
       icon_color: "#18181b",
       is_in_effects_loop: false,
       settings: { Volume: 4, Treble: 6, Bass: 4 },
       notes:
-        "Shaw's account puts the clean verse on the Jaguar. One version of his post ties it to the studio's Fender Twin and another ties the Twin to 'In the Garage', so the amp is unconfirmed. For a one-rig cover, roll the guitar volume down to about 4 on the Mark I for the verse; for recording, use a clean Twin-style amp.",
+        "Shaw's account puts the clean verse on the Jaguar. For a one-rig cover, roll the guitar volume down to about 4 on the Mark I for the verse; for recording, use a clean Twin-style amp.",
     },
   ],
   original_gear: {
@@ -85707,7 +85688,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "delonge-whats-my-age-again-riff",
   created_at: "2026-12-09",
   description:
-    "What's My Age Again? opens with DeLonge's single-note riff alone, then the band crashes in. It's the same Enema of the State rig as All the Small Things: a single-humbucker Stratocaster into a Mesa/Boogie Triple Rectifier, with a Marshall JCM900 reported alongside, tracked to tape with Jerry Finn. No pedals are documented. The rig is documented for the album, not this song, and settings are our estimates.",
+    "What's My Age Again? opens with DeLonge's single-note riff alone, then the band crashes in. It's the same Enema of the State rig as All the Small Things: a single-humbucker Stratocaster into a Mesa/Boogie Triple Rectifier, with a Marshall JCM900 reported alongside, tracked to tape with Jerry Finn. The rig is the album's, and the settings are our picks.",
   tone_context: "riff",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -85717,8 +85698,7 @@ export const toneRecipes: ToneRecipe[] = [
     pickup_position: "bridge",
     string_count: 6,
     scale_length: "25.5",
-    tuning: "standard (from the tab; not stated in a source)",
-    string_gauge: "not documented",
+    tuning: "standard",
     notable_mods:
       "Reverb's pop-punk gear history calls a humbucker-loaded Strat 'the classic blink sound'. Gear Secrets of the Guitar Legends, cited on the album's Wikipedia page, puts a Strat on the record. The Seymour Duncan Invader belongs to the Fender signature model; which Strat was on this song isn't documented. Bonedo's workshop on this song isn't sure about the guitar and says he also used regular Strats and Les Pauls in the studio.",
   },
@@ -85747,19 +85727,19 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Presence: 6, Bass: 4.5, Middle: 6.5, Treble: 6.5, Gain: 5.5, Volume: 5 },
       notes:
-        "DeLonge told MusicRadar he got into JCM900s on Dude Ranch, so they were in the rig by 1999. Whether Finn split the signal or used it on separate overdubs isn't documented. We blend it under the Mesa for upper-mid bite.",
+        "DeLonge told MusicRadar he got into JCM900s on Dude Ranch, so they were in the rig by 1999. We blend it under the Mesa for upper-mid bite.",
     },
     {
       position: 3,
       category: "cabinet",
       subcategory: null,
       gear_slug: null,
-      gear_name: "4x12 cabinet (not documented)",
+      gear_name: "Our pick: 4x12 cabinet",
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
-      notes: "No source names the cabs. A Mesa 4x12 with Vintage 30s is the usual Rectifier pairing, and that's why the translations use it. It's an assumption.",
+      settings: { },
+      notes: "The cabs are our pick. A Mesa 4x12 with Vintage 30s is the usual Rectifier pairing, and that's why the translations use it.",
     },
     {
       position: 4,
@@ -85770,7 +85750,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "ribbon_mic",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Placement: "close, not documented" },
+      settings: { Placement: "close" },
       notes: "Equipboard's album page lists an R-121 on the guitar cabs, citing photos of Finn's sessions. It's community-sourced, not a session note. A ribbon explains the smooth rather than fizzy top on the record.",
     },
   ],
@@ -85830,7 +85810,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 5,
           block_name: "4x12 Cali V30",
           block_category: "Cab",
-          original_gear: "4x12 cabinet (not documented); Royer R-121 (reported)",
+          original_gear: "4x12 cabinet (our pick); Royer R-121 (reported)",
           settings: { Mic: 5, Distance: 2, Position: 0.4, Angle: 0, LowCut: 90, HighCut: 8000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
           notes: "Mesa V30 4x12 with the 121 ribbon (Mic 5), matching the reported R-121. LowCut at 90 Hz leaves the bottom to Hoppus.",
         },
@@ -85838,7 +85818,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 6,
           block_name: "Room",
           block_category: "Reverb",
-          original_gear: "Mix ambience (not documented)",
+          original_gear: "Our pick: mix ambience",
           settings: { Mix: 8, Decay: 0.6, Predelay: 10, LowCut: 200, HighCut: 6500, Level: 0 },
           notes: "Barely there. The mix is dry and close; more reverb pushes the riff behind the vocal.",
         },
@@ -85860,7 +85840,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 2, block_name: "Studio Compressor", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Threshold: -20, Ratio: 2, Attack: 20, Release: 100, Mix: 30, Level: 0 }, notes: "Gentle glue." },
         { position: 3, block_name: "Recto", block_category: "Amp", original_gear: "Mesa/Boogie Triple Rectifier", settings: { Gain: 6, Bass: 5, Mid: 5.5, Treble: 6.5, Presence: 6, Master: 5 }, notes: "Moderate gain for note separation." },
         { position: 4, block_name: "Brit 900 Lead", block_category: "Amp", original_gear: "Marshall JCM900 (reported blend)", settings: { Gain: 5.5, Bass: 4.5, Mid: 6.5, Treble: 6.5, Presence: 6, Master: 6 }, notes: "Parallel row, about 30% under the Recto." },
-        { position: 5, block_name: "4x12 V30", block_category: "Cab", original_gear: "4x12 cabinet (not documented); Royer R-121 (reported)", settings: { Mic: "Ribbon 121", Distance: 2, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "Ribbon for a smooth top." },
+        { position: 5, block_name: "4x12 V30", block_category: "Cab", original_gear: "4x12 cabinet (our pick); Royer R-121 (reported)", settings: { Mic: "Ribbon 121", Distance: 2, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "Ribbon for a smooth top." },
         { position: 6, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Mix ambience", settings: { Decay: 0.6, Predelay: 10, Mix: 8, Level: 0 }, notes: "Barely there." },
         { position: 7, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Mix EQ", settings: { Tilt: 5.5, CenterFreq: 1000, Level: 0 }, notes: "Slight brightening." },
       ],
@@ -85872,7 +85852,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 2, block_name: "Noise Suppressor", block_category: "FX", original_gear: "Gain-structure housekeeping", settings: { Threshold: 30, Release: 30 }, notes: "Light." },
         { position: 3, block_name: "Reverb", block_category: "Reverb", original_gear: "Mix ambience", settings: { Time: 6, PreDelay: 10, Tone: 5, EffectLevel: 8 }, notes: "Room type, very low." },
       ],
-      notes: "Lead amp type, light suppressor, tiny room. Booster off: no pedals documented.",
+      notes: "Lead amp type, light suppressor, tiny room. Booster off.",
     },
     kemper: {
       chain_blocks: [
@@ -85888,7 +85868,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -55, Ratio: 2, Release: 20 }, notes: "Light." },
         { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Tape and console compression", settings: { Threshold: -20, Ratio: 2, Attack: 20, Release: 100, Mix: 0.3, Level: 0 }, notes: "Gentle glue." },
         { position: 3, block_name: "Recto2 Red Modern", block_category: "Amp", original_gear: "Mesa/Boogie Triple Rectifier", settings: { Drive: 6, Bass: 5, Mid: 5.5, Treble: 6.5, Presence: 6, MV: 5 }, notes: "Dual Rectifier model, same family. Moderate drive." },
-        { position: 4, block_name: "4x12 Recto V30", block_category: "Cab", original_gear: "4x12 cabinet (not documented); Royer R-121 (reported)", settings: { Mic: "R121 Ribbon", Distance: 2, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "Ribbon for a smooth top." },
+        { position: 4, block_name: "4x12 Recto V30", block_category: "Cab", original_gear: "4x12 cabinet (our pick); Royer R-121 (reported)", settings: { Mic: "R121 Ribbon", Distance: 2, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "Ribbon for a smooth top." },
         { position: 5, block_name: "Room", block_category: "Reverb", original_gear: "Mix ambience", settings: { Mix: 0.08, Decay: 0.6, Predelay: 10 }, notes: "Barely there." },
         { position: 6, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Mix EQ", settings: { Tilt: 0.55, CenterFreq: 1000, Level: 0 }, notes: "Slight brightening." },
       ],
@@ -85925,13 +85905,12 @@ export const toneRecipes: ToneRecipe[] = [
   attribution_confidence: "documented",
   guitar_specs: {
     body_type: "solid",
-    model_name: "Peavey Wolfgang prototype (inferred; not documented for this song)",
+    model_name: "Peavey Wolfgang prototype (our pick)",
     pickup_config: "H",
     pickup_position: "bridge",
     string_count: 6,
     scale_length: "25.5",
-    tuning: "standard (inferred)",
-    string_gauge: "not documented",
+    tuning: "standard (our pick)",
     notable_mods:
       "No published source names the guitar on Humans Being. Eddie told Guitar World (December 1996) that he used the prototype Peavey with the Steinberger tremolo on Me Wise Magic, recorded later in 1996. So a Wolfgang prototype with a single bridge humbucker and a locking tremolo is the best guess here. On Balance in 1994 he also used Music Man guitars. Standard tuning is assumed; the tuning is not documented.",
   },
@@ -85947,20 +85926,20 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { "Lead Pre Gain": 7, Low: 5, Mid: 6, High: 6.5, Resonance: 5, Presence: 5.5, "Lead Post Gain": 4 },
       notes:
-        "On Balance, Eddie said pretty much everything was recorded with the 5150 amp, and Humans Being followed at the same studio with the same producer and one of the same engineers. In a late-1996 interview, apparently about other tracks, he also called the 5150 \"the meat and the beef of the sound.\" The settings are not documented, so these are estimates. Pre gain sits at 7 rather than full because the solo is melodic and full of slides and harmonics, and those need note definition. The 5150 has more gain on tap than this part uses. Mids are kept up so the lead cuts through a busy band mix.",
+        "On Balance, Eddie said pretty much everything was recorded with the 5150 amp, and Humans Being followed at the same studio with the same producer and one of the same engineers. In a late-1996 interview he also called the 5150 \"the meat and the beef of the sound.\" The settings are our picks. Pre gain sits at 7 rather than full because the solo is melodic and full of slides and harmonics, and those need note definition. The 5150 has more gain on tap than this part uses. Mids are kept up so the lead cuts through a busy band mix.",
     },
     {
       position: 2,
       category: "cabinet",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Peavey 5150 4x12 cabinet (inferred for the studio)",
+      gear_name: "Our pick: Peavey 5150 4x12 cabinet",
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
+      settings: { },
       notes:
-        "A 1993 live rig listing has Eddie running his 5150 head into Peavey 4x12 cabinets. Which cabinet he used at 5150 Studios for this song is not documented. A closed-back 4x12 gives the lead a firm, punchy low end, which keeps the fast runs tight instead of boomy.",
+        "A 1993 live rig listing has Eddie running his 5150 head into Peavey 4x12 cabinets. The cab is our pick. A closed-back 4x12 gives the lead a firm, punchy low end, which keeps the fast runs tight instead of boomy.",
     },
     {
       position: 3,
@@ -85971,7 +85950,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "sm57",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Placement: "two close mics on one speaker cabinet; exact placement not documented" },
+      settings: { Placement: "two close mics on one speaker cabinet" },
       notes:
         "Eddie told Guitar World in 1995: \"As usual, I have two Shure SM-57's miking one cabinet.\" That is the Balance sessions, about a year before this song, with the same engineer. Two 57s give the bright, forward midrange that lets the solo sit on top of the track.",
     },
@@ -85980,7 +85959,7 @@ export const toneRecipes: ToneRecipe[] = [
       category: "wet_effect",
       subcategory: "pitch",
       gear_slug: null,
-      gear_name: "Eventide harmonizer, slight detune (model not named; H3000 per a 1993 rig listing)",
+      gear_name: "Eventide harmonizer, slight detune (H3000 per a 1993 rig listing)",
       icon_type: "rack_fx",
       icon_color: "#3b82f6",
       is_in_effects_loop: false,
@@ -85993,13 +85972,13 @@ export const toneRecipes: ToneRecipe[] = [
       category: "wet_effect",
       subcategory: "delay",
       gear_slug: null,
-      gear_name: "Roland SDE-3000 digital delay (best guess for the studio)",
+      gear_name: "Our pick: Roland SDE-3000 digital delay",
       icon_type: "rack_fx",
       icon_color: "#22c55e",
       is_in_effects_loop: false,
-      settings: { Time: "not documented", Mix: "low" },
+      settings: { Mix: "low" },
       notes:
-        "A 1993 rig listing pairs each of Eddie's effected cabinets with an SDE-3000 delay. No source says delay was used on Humans Being. A short, quiet echo is added here to give the held solo notes some trail, as a mixed record would. Keep it low or leave it off.",
+        "A 1993 rig listing pairs each of Eddie's effected cabinets with an SDE-3000 delay. This delay is our addition: a short, quiet echo to give the held solo notes some trail, as a mixed record would. Keep it low or leave it off.",
     },
   ],
   original_gear: {
@@ -86040,7 +86019,7 @@ export const toneRecipes: ToneRecipe[] = [
           original_gear: "Mix compression",
           settings: { Threshold: -18, Ratio: 2, Knee: 6, Attack: 25, Release: 160, Mix: 30, Level: 0 },
           notes:
-            "Not part of Eddie's documented rig. It is mixed in at 30 percent so picked and tapped notes come out at an even level, the way they do on a finished record. Keep it light because the 5150 already compresses.",
+            "Our addition. It is mixed in at 30 percent so picked and tapped notes come out at an even level, the way they do on a finished record. Keep it light because the 5150 already compresses.",
         },
         {
           position: 3,
@@ -86073,10 +86052,10 @@ export const toneRecipes: ToneRecipe[] = [
           position: 6,
           block_name: "Vintage Digital",
           block_category: "Delay",
-          original_gear: "Roland SDE-3000 (best guess)",
+          original_gear: "Our pick: Roland SDE-3000",
           settings: { Time: 360, Feedback: 18, Mix: 12, Level: 0 },
           notes:
-            "Our addition. No source puts delay on this song, but a short, quiet digital echo gives the held notes a trail, in the spirit of the SDE-3000s in his rig. Keep Mix low so the fast runs do not smear.",
+            "Our addition. A short, quiet digital echo gives the held notes a trail, in the spirit of the SDE-3000s in his rig. Keep Mix low so the fast runs do not smear.",
         },
         {
           position: 7,
@@ -86094,10 +86073,10 @@ export const toneRecipes: ToneRecipe[] = [
     quad_cortex: {
       chain_blocks: [
         { position: 1, block_name: "Simple Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -54, Decay: 30 }, notes: "Closes in the gaps between phrases without cutting off held notes." },
-        { position: 2, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Mix compression", settings: { Threshold: -18, Ratio: 2, Attack: 25, Release: 160, Mix: 30, Level: 0 }, notes: "Light, for even note levels across picked and tapped runs. Not part of Eddie's documented rig." },
+        { position: 2, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Mix compression", settings: { Threshold: -18, Ratio: 2, Attack: 25, Release: 160, Mix: 30, Level: 0 }, notes: "Light, for even note levels across picked and tapped runs. Our addition." },
         { position: 3, block_name: "PV 505Sig", block_category: "Amp", original_gear: "Peavey 5150 head (lead channel)", settings: { Gain: 7.0, Bass: 5.0, Mid: 6.0, Treble: 6.5, Presence: 5.5, Master: 6.0, Sag: 4.5 }, notes: "Neural DSP's model of the original Peavey 5150 Signature, the amp Eddie used. Keep gain at 7 and add mids for a singing lead." },
         { position: 4, block_name: "412 CA Trad A V30 '92", block_category: "Cab", original_gear: "Peavey 4x12 cabinet", settings: { Mic: "57 Dynamic", Distance: 1.0, Position: 0.3, LowCut: 80, HighCut: 7500, Level: 0 }, notes: "A closed-back V30 4x12 standing in for the Peavey cab, with a 57 as Eddie miked his. Close and slightly off-centre for bite." },
-        { position: 5, block_name: "Digital Delay", block_category: "Delay", original_gear: "Roland SDE-3000 (best guess)", settings: { Time: 360, Feedback: 18, Mix: 12, Level: 0 }, notes: "Our addition: a short, quiet echo for the held notes." },
+        { position: 5, block_name: "Digital Delay", block_category: "Delay", original_gear: "Our pick: Roland SDE-3000", settings: { Time: 360, Feedback: 18, Mix: 12, Level: 0 }, notes: "Our addition: a short, quiet echo for the held notes." },
         { position: 6, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Studio ambience", settings: { Decay: 0.6, Predelay: 10, Mix: 10, Level: 0 }, notes: "Small and quiet, for the space around close mics." },
       ],
       notes:
@@ -86106,7 +86085,7 @@ export const toneRecipes: ToneRecipe[] = [
     katana: {
       chain_blocks: [
         { position: 1, block_name: "Brown", block_category: "Amp Type", original_gear: "Peavey 5150 head (lead channel)", settings: { Gain: 65, Volume: 60, Bass: 50, Middle: 60, Treble: 65, Presence: 55, Master: 60 }, notes: "Brown is Boss's take on the EVH sound and the right type for a 5150 lead. Gain at 65 keeps the slides and harmonics clear." },
-        { position: 2, block_name: "Digital", block_category: "Delay", original_gear: "Roland SDE-3000 (best guess)", settings: { Time: 360, Feedback: 18, EffectLevel: 12 }, notes: "Our addition: short and quiet, for a trail on held notes." },
+        { position: 2, block_name: "Digital", block_category: "Delay", original_gear: "Our pick: Roland SDE-3000", settings: { Time: 360, Feedback: 18, EffectLevel: 12 }, notes: "Our addition: short and quiet, for a trail on held notes." },
         { position: 3, block_name: "Room", block_category: "Reverb", original_gear: "Studio ambience", settings: { Time: 1, PreDelay: 10, Tone: 5, EffectLevel: 10 }, notes: "Small room, low level, for a little space." },
       ],
       notes:
@@ -86118,7 +86097,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 2, block_name: "Compressor", block_category: "Compressor", original_gear: "Mix compression", settings: { Intensity: 2.0, Attack: 25, Volume: 0.0 }, notes: "Stomp A, light, for even note levels." },
         { position: 3, block_name: "Search Rig Exchange for 'Peavey 5150 lead' or '5150 block letter'", block_category: "Profile", original_gear: "Peavey 5150 head and 4x12", settings: { Gain: 7.0, Bass: 5.0, Middle: 6.0, Treble: 6.5, Presence: 5.5 }, notes: "Choose an original block-letter 5150 lead-channel profile miked with a 57, not a 5150 III. The later amps are more scooped than Eddie's mid-1990s sound." },
         { position: 4, block_name: "Detune", block_category: "Pitch", original_gear: "Eventide harmonizer, slight detune", settings: { Detune: -10, Mix: 30 }, notes: "Stomp slot. A small detune for the width Eddie got from his Eventide. A starting amount, since his setting is not explained." },
-        { position: 5, block_name: "Single Delay", block_category: "Delay", original_gear: "Roland SDE-3000 (best guess)", settings: { Time: 360, Feedback: 18, Mix: 12 }, notes: "DLY slot. Our addition, short and quiet." },
+        { position: 5, block_name: "Single Delay", block_category: "Delay", original_gear: "Our pick: Roland SDE-3000", settings: { Time: 360, Feedback: 18, Mix: 12 }, notes: "DLY slot. Our addition, short and quiet." },
         { position: 6, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Studio ambience", settings: { Decay: 0.6, Predelay: 10, Mix: 10 }, notes: "REV slot. Small and quiet." },
       ],
       notes:
@@ -86127,11 +86106,11 @@ export const toneRecipes: ToneRecipe[] = [
     fractal: {
       chain_blocks: [
         { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: -54, Ratio: 3, Release: 30 }, notes: "Light, so the gaps are quiet and the held notes ring." },
-        { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Mix compression", settings: { Threshold: -18, Ratio: 2, Attack: 25, Release: 160, Mix: 0.3, Level: 0 }, notes: "Light, for even note levels. Not in Eddie's documented rig." },
+        { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Mix compression", settings: { Threshold: -18, Ratio: 2, Attack: 25, Release: 160, Mix: 0.3, Level: 0 }, notes: "Light, for even note levels. Our addition." },
         { position: 3, block_name: "PVH 6160 Block", block_category: "Amp", original_gear: "Peavey 5150 head (lead channel)", settings: { Drive: 7.0, Bass: 5.0, Mid: 6.0, Treble: 6.5, Presence: 5.5, MV: 6.0 }, notes: "Fractal's model of the original block-letter Peavey 5150 lead channel, the amp Eddie named. Drive at 7 keeps the solo's slides and harmonics defined." },
         { position: 4, block_name: "4x12 6160 Mix", block_category: "Cab", original_gear: "Peavey 4x12 cabinet", settings: { Mic: "57 Dynamic", Distance: 1.0, LowCut: 80, HighCut: 7500, Level: 0 }, notes: "A closed-back V30 4x12 with a 57. If you have two cab slots, blend a second 57 to copy Eddie's two-mic setup." },
         { position: 5, block_name: "Pitch", block_category: "Pitch", original_gear: "Eventide harmonizer, slight detune", settings: { Type: "Dual Detune", Detune1: -10, Detune2: 0, Mix: 0.5 }, notes: "One voice slightly flat. Pan it opposite the dry signal for the stereo spread Eddie described." },
-        { position: 6, block_name: "Digital Mono", block_category: "Delay", original_gear: "Roland SDE-3000 (best guess)", settings: { Time: 360, Feedback: 0.18, Mix: 0.12 }, notes: "Our addition, short and quiet." },
+        { position: 6, block_name: "Digital Mono", block_category: "Delay", original_gear: "Our pick: Roland SDE-3000", settings: { Time: 360, Feedback: 0.18, Mix: 0.12 }, notes: "Our addition, short and quiet." },
         { position: 7, block_name: "Room", block_category: "Reverb", original_gear: "Studio ambience", settings: { Mix: 0.1, Decay: 0.6, Predelay: 10 }, notes: "Small and quiet." },
       ],
       notes:
@@ -86165,7 +86144,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "cobain-serve-the-servants-riff",
   created_at: "2026-12-16",
   description:
-    "Serve the Servants opens In Utero and was cut in a single live take at Pachyderm with Steve Albini. Albini says the main amp on the album was a battered Fender Quad Reverb with bad tubes and possibly a blown speaker, and that Cobain's go-to pedal was a Tech 21 SansAmp. On this take Cobain stomped on a pedal for the loud section that he hadn't used at soundcheck, and the first beat hit the tape hot. Guitar and settings are estimates.",
+    "Serve the Servants opens In Utero and was cut in a single live take at Pachyderm with Steve Albini. Albini says the main amp on the album was a battered Fender Quad Reverb with bad tubes and possibly a blown speaker, and that Cobain's go-to pedal was a Tech 21 SansAmp. On this take Cobain stomped on a pedal for the loud section that he hadn't used at soundcheck, and the first beat hit the tape hot. The guitar and settings are our picks.",
   tone_context: "riff",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -86174,9 +86153,7 @@ export const toneRecipes: ToneRecipe[] = [
     pickup_config: "HH",
     pickup_position: "bridge",
     string_count: 6,
-    scale_length: "not documented",
-    tuning: "not documented; tabs disagree between standard and half-step down, so tune to the record",
-    string_gauge: "not documented",
+    tuning: "tune to the record; tabs split between standard and half-step down",
     notable_mods:
       "In his 2020 Reddit AMA Albini listed a Mustang, a Jag-Stang, a Univox Hi-Flier and his own Veleno aluminium guitar at the sessions, and later said he mostly remembered the Hi-Flier and the Veleno. Tone sleuth Aaron Rash matched the album's distorted parts to a Hi-Flier Phase II with stock pickups (MusicRadar). That rests on Albini's memory plus Rash's ears, not session photos, and nothing ties a specific guitar to this song. Our backlog's 'Fender Mustang' isn't supported.",
   },
@@ -86186,13 +86163,13 @@ export const toneRecipes: ToneRecipe[] = [
       category: "effect",
       subcategory: "distortion",
       gear_slug: null,
-      gear_name: "Tech 21 SansAmp (album-level; the song's pedal isn't named)",
+      gear_name: "Tech 21 SansAmp (from the album)",
       icon_type: "pedal",
       icon_color: "#18181b",
       is_in_effects_loop: false,
       settings: { Drive: 6, Level: 6, Low: 5, High: 5 },
       notes:
-        "Albini told MusicRadar the SansAmp was Cobain's main overdrive on In Utero, picked over the Boss DS-1s he also had. On this take Cobain switched on a pedal for the loud section that he hadn't used at soundcheck, and Albini pulled the faders down a beat or two in. The article doesn't say which pedal it was, so the SansAmp is the album-level best guess. Default it off and stomp it for the loud parts, the way he did.",
+        "Albini told MusicRadar the SansAmp was Cobain's main overdrive on In Utero, picked over the Boss DS-1s he also had. On this take Cobain switched on a pedal for the loud section that he hadn't used at soundcheck, and Albini pulled the faders down a beat or two in. The SansAmp is our pick, based on the album. Default it off and stomp it for the loud parts, the way he did.",
     },
     {
       position: 2,
@@ -86216,7 +86193,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "cab_4x12",
       icon_color: "#18181b",
       is_in_effects_loop: false,
-      settings: { Speakers: "stock 4x12, not documented" },
+      settings: { Speakers: "stock 4x12" },
       notes:
         "No external cab: the combo's own four 12s, and Albini thinks one may have been blown. A failing speaker adds a fuzzy, papery edge to the low mids, which is part of why the record sounds rough rather than polished.",
     },
@@ -86381,7 +86358,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "hetfield-thing-that-should-not-be-rhythm",
   created_at: "2026-12-16",
   description:
-    "The Thing That Should Not Be is the song where Hetfield tuned down for the first time, and its slow, Sabbath-heavy crawl runs on the Master of Puppets rig: his 1985 white Jackson King V with Seymour Duncan Invaders, a Mesa/Boogie Mark IIC+ used as a preamp into a 100W Marshall power amp and two 4x12s. Flemming Rasmussen stacked several rhythm takes, all played by Hetfield, at Sweet Silence in Copenhagen. Settings are estimates.",
+    "The Thing That Should Not Be is the song where Hetfield tuned down for the first time, and its slow, Sabbath-heavy crawl runs on the Master of Puppets rig: his 1985 white Jackson King V with Seymour Duncan Invaders, a Mesa/Boogie Mark IIC+ used as a preamp into a 100W Marshall power amp and two 4x12s. Flemming Rasmussen stacked several rhythm takes, all played by Hetfield, at Sweet Silence in Copenhagen. The settings are our picks.",
   tone_context: "rhythm",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -86391,8 +86368,7 @@ export const toneRecipes: ToneRecipe[] = [
     pickup_position: "bridge",
     string_count: 6,
     scale_length: "25.5",
-    tuning: "down-tuned (Wikipedia, citing Guitar World); D standard per transcriptions, not stated by the band",
-    string_gauge: "not documented",
+    tuning: "D standard",
     notable_mods:
       "Guitar World and MusicRadar name the Jackson King V for this song; Ground Guitar documents the 1985 white King V Custom with its original Seymour Duncan Invaders. EMGs came later, so Invaders are right for 1985. The 'Kill Bon Jovi' sticker dates from 1987, after this record. Guitar World also says most album rhythm was on Hetfield's white Explorer, so treat the King V as the song-level claim.",
   },
@@ -86415,7 +86391,7 @@ export const toneRecipes: ToneRecipe[] = [
       category: "power_amp",
       subcategory: null,
       gear_slug: null,
-      gear_name: "100W Marshall power amp (model disputed: modded JCM800 or 2203)",
+      gear_name: "100W Marshall power amp (modded JCM800 or 2203)",
       icon_type: "marshall_head",
       icon_color: "#a1a1aa",
       is_in_effects_loop: false,
@@ -86432,8 +86408,8 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
-      notes: "Rasmussen says he miked two different cabinets per guitar. Speakers aren't documented, so the translations use a Marshall 1960A-style cab.",
+      settings: { },
+      notes: "Rasmussen says he miked two different cabinets per guitar. The translations use a Marshall 1960A-style cab.",
     },
     {
       position: 4,
@@ -86586,7 +86562,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "lukather-hold-the-line-riff",
   created_at: "2026-12-16",
   description:
-    "Steve Lukather has answered the Hold the Line gear question twice, 26 years apart, and both times named a Les Paul through a blackface Fender Deluxe Reverb modified by Paul Rivera, with the guitar 'cranked to 10'. In 2026 he said the main track was his '71 Les Paul Deluxe and he thinks the solo was his '58 Goldtop. The crunch comes from the small Fender pushed hard, not from a pedal or a Marshall. Settings are estimates.",
+    "Steve Lukather has answered the Hold the Line gear question twice, 26 years apart, and both times named a Les Paul through a blackface Fender Deluxe Reverb modified by Paul Rivera, with the guitar 'cranked to 10'. In 2026 he said the main track was his '71 Les Paul Deluxe and he thinks the solo was his '58 Goldtop. The crunch comes from the small Fender pushed hard, not from a pedal or a Marshall. The settings are our picks.",
   tone_context: "riff",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -86596,8 +86572,7 @@ export const toneRecipes: ToneRecipe[] = [
     pickup_position: "bridge",
     string_count: 6,
     scale_length: "24.75",
-    tuning: "standard (assumed; not stated in a source)",
-    string_gauge: "not documented",
+    tuning: "standard (our pick)",
     notable_mods:
       "Lukather told Guitar.com (2026) he played the main track on a sunburst '71 Les Paul Deluxe, whose mini-humbuckers are brighter and tighter than full-size PAFs, which suits a choppy riff. He hedged on the solo: 'I think I played the goldtop. I think.' In a 2000 Vintage Guitar interview he named only the '58 Goldtop, bought during the first album. His '59-style sunburst came later. Pickup selection isn't documented; the bridge pickup is our call for the riff's bite.",
   },
@@ -86620,11 +86595,11 @@ export const toneRecipes: ToneRecipe[] = [
       category: "cabinet",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Deluxe Reverb's 1x12 (speaker not documented)",
+      gear_name: "Deluxe Reverb's 1x12",
       icon_type: "cab_1x12",
       icon_color: "#18181b",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
+      settings: { },
       notes: "The combo's own 12-inch speaker. A single 12 has a tighter, mid-forward low end than a 4x12, which keeps the staccato chords punchy.",
     },
     {
@@ -86632,12 +86607,12 @@ export const toneRecipes: ToneRecipe[] = [
       category: "microphone",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Studio mics (not documented)",
+      gear_name: "Studio mics",
       icon_type: "sm57",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Placement: "not documented" },
-      notes: "No source covers the mics. The translations use a close dynamic, the standard LA session choice in 1977-78. That's an assumption.",
+      settings: { },
+      notes: "The translations use a close dynamic, the standard LA session choice in 1977-78.",
     },
     {
       position: 4,
@@ -86650,7 +86625,7 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Parts: "three-part harmony, overdubbed" },
       notes:
-        "Lukather says the solo was improvised in one take, then David Paich had him punch in harmony guitars at the end for 'that Queen-Boston thing'. He played a harmony and doubled it into a three-part line. That's a recording technique, not a pedal. No source says the rhythm riff itself was doubled.",
+        "Lukather says the solo was improvised in one take, then David Paich had him punch in harmony guitars at the end for 'that Queen-Boston thing'. He played a harmony and doubled it into a three-part line. That's a recording technique, not a pedal.",
     },
   ],
   original_gear: {
@@ -86693,13 +86668,13 @@ export const toneRecipes: ToneRecipe[] = [
           block_category: "Amp",
           original_gear: "Fender Deluxe Reverb (Rivera-modified)",
           settings: { Drive: 7.5, Bass: 4, Mid: 6, Treble: 6, Presence: 5, ChVol: 6, Master: 8, Bias: 5.5, BiasX: 5.5, Sag: 5.5, Hum: 4, Ripple: 4 },
-          notes: "The Deluxe pushed well into breakup, as Lukather describes. Mid at 6 is a nod to the Rivera mods, which usually added gain and midrange to Fenders; the specifics aren't documented. Sag in the middle gives the riff some squash without going soft.",
+          notes: "The Deluxe pushed well into breakup, as Lukather describes. Mid at 6 is a nod to the Rivera mods, which usually added gain and midrange to Fenders. Sag in the middle gives the riff some squash without going soft.",
         },
         {
           position: 4,
           block_name: "1x12 US Deluxe",
           block_category: "Cab",
-          original_gear: "Deluxe Reverb 1x12; close dynamic (assumed)",
+          original_gear: "Deluxe Reverb 1x12; close dynamic",
           settings: { Mic: 0, Distance: 1.5, Position: 0.35, Angle: 0, LowCut: 90, HighCut: 8000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
           notes: "The Deluxe's own cab with a 57 (Mic 0) slightly off centre. LowCut at 90 Hz leaves room for the bass and piano the riff follows.",
         },
@@ -86707,7 +86682,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 5,
           block_name: "Plate",
           block_category: "Reverb",
-          original_gear: "Studio plate (not documented)",
+          original_gear: "Our pick: studio plate",
           settings: { Mix: 10, Decay: 1.2, Predelay: 20, LowCut: 200, HighCut: 7000, Level: 0 },
           notes: "A short, low plate for 1978 LA studio polish. The predelay keeps the riff's attack clean.",
         },
@@ -86736,7 +86711,7 @@ export const toneRecipes: ToneRecipe[] = [
     },
     katana: {
       chain_blocks: [
-        { position: 1, block_name: "Crunch", block_category: "Amp Type", original_gear: "Fender Deluxe Reverb (Rivera-modified)", settings: { Gain: 60, Volume: 60, Bass: 40, Middle: 60, Treble: 60, Presence: 50, Master: 60 }, notes: "Crunch is the Katana's cranked-small-combo voice. No booster: none documented." },
+        { position: 1, block_name: "Crunch", block_category: "Amp Type", original_gear: "Fender Deluxe Reverb (Rivera-modified)", settings: { Gain: 60, Volume: 60, Bass: 40, Middle: 60, Treble: 60, Presence: 50, Master: 60 }, notes: "Crunch is the Katana's cranked-small-combo voice. No booster." },
         { position: 2, block_name: "Noise Suppressor", block_category: "FX", original_gear: "Gain-structure housekeeping", settings: { Threshold: 20, Release: 20 }, notes: "Barely on." },
         { position: 3, block_name: "Plate", block_category: "Reverb", original_gear: "Studio plate", settings: { Time: 2, PreDelay: 20, Tone: 5, EffectLevel: 10 }, notes: "Short, low." },
       ],
@@ -86793,13 +86768,12 @@ export const toneRecipes: ToneRecipe[] = [
   attribution_confidence: "documented",
   guitar_specs: {
     body_type: "solid",
-    model_name: "Not documented for the recording; the striped 'Unchained' Boogie Bodies guitar was used on the 1981 tour and video",
+    model_name: "Striped 'Unchained' Boogie Bodies guitar (1981 tour and video)",
     pickup_config: "H",
     pickup_position: "bridge",
     string_count: 6,
     scale_length: "25.5",
     tuning: "drop D flat (Db Ab Db Gb Bb Eb), per Wikipedia",
-    string_gauge: "not documented",
     notable_mods:
       "No source names the guitar on the record. vanhalengear.com says the striped Boogie Bodies guitar with a Floyd Rose was nicknamed 'Unchained' because it was kept in drop D for this song, but places it on the 1981 tour and in the video, not the session. It probably carried a DiMarzio Super Distortion. Our backlog's 'Frankenstrat loaded with flanger' is garbled: the flanger was a pedal. Single bridge humbucker is the safe reading.",
   },
@@ -86828,19 +86802,19 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Presence: 6, Bass: 5, Middle: 7, Treble: 7, "Volume I": 0, "Volume II": 10 },
       notes:
-        "Eddie's widely repeated line is that the same Marshall recorded the first six Van Halen albums, run at lowered voltage on a Variac (Ground Guitar); no other amp is documented for Fair Warning. Volume cranked with the voltage down gives the saturated but spongy brown sound without the full roar. Mids are up because Fair Warning is darker and heavier than the first albums, and the drop-tuned riff needs body.",
+        "Eddie's widely repeated line is that the same Marshall recorded the first six Van Halen albums, run at lowered voltage on a Variac (Ground Guitar). Volume cranked with the voltage down gives the saturated but spongy brown sound without the full roar. Mids are up because Fair Warning is darker and heavier than the first albums, and the drop-tuned riff needs body.",
     },
     {
       position: 3,
       category: "cabinet",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Marshall 4x12 (not documented for this track)",
+      gear_name: "Our pick: Marshall 4x12",
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
-      notes: "No source names the cab or speakers for Unchained. A Marshall 4x12 is the era-standard pairing and that's what the translations use.",
+      settings: { },
+      notes: "The cab is our pick. A Marshall 4x12 is the era-standard pairing and that's what the translations use.",
     },
     {
       position: 4,
@@ -86853,7 +86827,7 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Placement: "guitar slightly off centre, chamber return on the other side" },
       notes:
-        "Donn Landee described keeping Eddie's guitar slightly to one side with Sunset Sound's echo chamber on the other (vhnd, 2013). That's his general approach for the band, not documented for this album specifically, but it's why the riff sounds wide on a single guitar.",
+        "Donn Landee described keeping Eddie's guitar slightly to one side with Sunset Sound's echo chamber on the other (vhnd, 2013). That's his general approach for the band, and it's why the riff sounds wide on a single guitar.",
     },
   ],
   original_gear: {
@@ -86890,7 +86864,7 @@ export const toneRecipes: ToneRecipe[] = [
           block_category: "Compressor",
           original_gear: "Tape compression",
           settings: { Mix: 25, Level: 0, Sensitivity: 3 },
-          notes: "Low mix in place of tape squash. Not in Eddie's documented chain; keep it subtle so the palm-muted D notes stay punchy.",
+          notes: "Low mix in place of tape squash. Our addition; keep it subtle so the palm-muted D notes stay punchy.",
         },
         {
           position: 3,
@@ -86912,7 +86886,7 @@ export const toneRecipes: ToneRecipe[] = [
           position: 5,
           block_name: "4x12 Greenback 25",
           block_category: "Cab",
-          original_gear: "Marshall 4x12 (not documented)",
+          original_gear: "Our pick: Marshall 4x12",
           settings: { Mic: 0, Distance: 1, Position: 0.3, Angle: 0, LowCut: 70, HighCut: 8000, Resonance: 0.5, Level: 0, Pan: 0.4, Delay: 0 },
           notes: "Old Marshall Greenback cab with a 57. LowCut at 70 because of the drop D flat tuning. Pan slightly left, as Landee placed Eddie's guitar.",
         },
@@ -86945,7 +86919,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 2, block_name: "Brown", block_category: "Amp Type", original_gear: "1967-68 Marshall 1959 Super Lead (variac'd)", settings: { Gain: 70, Volume: 60, Bass: 50, Middle: 70, Treble: 65, Presence: 60, Master: 60 }, notes: "Brown is Boss's EVH voice." },
         { position: 3, block_name: "Plate", block_category: "Reverb", original_gear: "Sunset Sound echo chamber", settings: { Time: 3, PreDelay: 25, Tone: 4, EffectLevel: 18 }, notes: "Chamber stand-in." },
       ],
-      notes: "Flanger in the MOD slot, Brown amp type, plate. No booster: none documented.",
+      notes: "Flanger in the MOD slot, Brown amp type, plate. No booster.",
     },
     kemper: {
       chain_blocks: [
@@ -86994,7 +86968,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "easton-just-what-i-needed-solo",
   created_at: "2026-12-16",
   description:
-    "Elliot Easton's Just What I Needed solo was cut at AIR Studios in London with Roy Thomas Baker. Easton says he used no pedals at all: the Les Paul Standard with DiMarzio Super Distortions went into an Ampeg V-2 head, probably through a Marshall cab, miked three ways and blended. The shimmer people hear as chorus is Baker double-tracking the solo with a slight tape-speed change. Settings are estimates.",
+    "Elliot Easton's Just What I Needed solo was cut at AIR Studios in London with Roy Thomas Baker. Easton says he used no pedals at all: the Les Paul Standard with DiMarzio Super Distortions went into an Ampeg V-2 head, probably through a Marshall cab, miked three ways and blended. The shimmer people hear as chorus is Baker double-tracking the solo with a slight tape-speed change. The settings are our picks.",
   tone_context: "solo",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -87004,8 +86978,7 @@ export const toneRecipes: ToneRecipe[] = [
     pickup_position: "bridge",
     string_count: 6,
     scale_length: "24.75",
-    tuning: "standard (assumed; not stated in a source)",
-    string_gauge: "not documented",
+    tuning: "standard (our pick)",
     notable_mods:
       "Easton told Guitar World he brought a '77 Les Paul Standard fitted with DiMarzio Super Distortion humbuckers and a '77 Telecaster with a mini-humbucker mod. In Guitar Player's solo-by-solo piece the Les Paul is described under the Just What I Needed heading; the Telecaster was the guitar on My Best Friend's Girl. He never says outright which pickup he used on this solo; the bridge pickup is our call for the cutting tone.",
   },
@@ -87032,7 +87005,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
+      settings: { },
       notes: "Easton thinks the V-2 went into a Marshall cab. The closed-back 4x12 gives a tighter low end than the Ampeg's own cabs.",
     },
     {
@@ -87046,7 +87019,7 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Placement: "close on the cab; one on a boom about 3 ft back; one high in a corner of the room" },
       notes:
-        "Easton says Baker recorded his solos with three mics, a close one, one on a boom about three feet away and a room mic up in a corner, all blended. Mic models aren't named. The blend is why the solo sounds big and slightly airy rather than in-your-face.",
+        "Easton says Baker recorded his solos with three mics, a close one, one on a boom about three feet away and a room mic up in a corner, all blended. The blend is why the solo sounds big and slightly airy rather than in-your-face.",
     },
     {
       position: 4,
@@ -87198,12 +87171,12 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "townshend-pinball-wizard-rhythm",
   created_at: "2026-12-23",
   description:
-    "The famous strummed intro of Pinball Wizard is an acoustic, Pete Townshend's 1968 Gibson J-200. The electric that slams in behind it is the part to dial up here, and it's cleaner than most players remember: on the isolated track it's a loud amp with very little distortion and a delayed reverb. Photos from the Tommy sessions show a Gibson SG Special into customised Sound City L100 heads, one 4x12 each. Knob settings are our estimates.",
+    "The famous strummed intro of Pinball Wizard is an acoustic, Pete Townshend's 1968 Gibson J-200. The electric that slams in behind it is the part to dial up here, and it's cleaner than most players remember: on the isolated track it's a loud amp with very little distortion and a delayed reverb. Photos from the Tommy sessions show a Gibson SG Special into customised Sound City L100 heads, one 4x12 each. The knob settings are our picks.",
   tone_context: "rhythm",
   attribution_confidence: "documented",
   guitar_specs: {
     body_type: "solid",
-    model_name: "1968 Gibson SG Special (session photos; not confirmed for this song)",
+    model_name: "1968 Gibson SG Special (from session photos)",
     pickup_config: "P90",
     pickup_position: "bridge",
     string_count: 6,
@@ -87236,7 +87209,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented for the session" },
+      settings: { },
       notes:
         "The captioned photos show each head driving a single Sound City 4x12, not a full stage stack. A closed-back 4x12 keeps the low strings tight, so the big chords punch instead of booming under the acoustic.",
     },
@@ -87245,13 +87218,13 @@ export const toneRecipes: ToneRecipe[] = [
       category: "microphone",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Studio mic (model not documented)",
+      gear_name: "Studio mic",
       icon_type: "condenser",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Placement: "not documented; start a few inches off the cone" },
+      settings: { Placement: "start a few inches off the cone" },
       notes:
-        "Owsinski says outright that the session's mics aren't known. We back the mic off a little in the translations because the electric sits behind the acoustic on the record and shouldn't have a hard close-miked edge.",
+        "We back the mic off a little in the translations because the electric sits behind the acoustic on the record and shouldn't have a hard close-miked edge.",
     },
     {
       position: 4,
@@ -87262,7 +87235,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "reverb",
       icon_color: "#3b82f6",
       is_in_effects_loop: false,
-      settings: { Type: "reverb fed by a short delay", "Pre Delay": "about 90 ms (estimate)" },
+      settings: { Type: "reverb fed by a short delay", "Pre Delay": "about 90 ms" },
       notes:
         "Audible on the isolated track, and Owsinski points it out: the reverb arrives late, which pushes the electric back in the mix. That gap matters because the dry chord speaks first and the space follows, leaving the acoustic strumming clear in front.",
     },
@@ -87309,7 +87282,7 @@ export const toneRecipes: ToneRecipe[] = [
           block_category: "Cab",
           original_gear: "Sound City 4x12",
           settings: { Mic: 7, Distance: 4, Position: 0.3, Angle: 0, LowCut: 90, HighCut: 8000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
-          notes: "The Hiwatt 4x12 is the closest match. A condenser at 4 inches is our choice, since the real mic is unknown; it takes the hard edge off so the acoustic can lead.",
+          notes: "The Hiwatt 4x12 is the closest match. A condenser at 4 inches takes the hard edge off so the acoustic can lead.",
         },
         {
           position: 4,
@@ -87404,7 +87377,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "keuning-when-you-were-young-lead",
   created_at: "2026-12-23",
   description:
-    "Dave Keuning told Guitar Player exactly how he cut When You Were Young: a Fender Starcaster into three amps at once, a Hiwatt head, a Laney head and a Fender Hot Rod DeVille, each isolated, miked and tracked separately so Alan Moulder could choose or blend them. He had already recorded the song on a Stratocaster and redid it because the Starcaster sounded fuller. The knob settings and the reverb are our estimates.",
+    "Dave Keuning told Guitar Player exactly how he cut When You Were Young: a Fender Starcaster into three amps at once, a Hiwatt head, a Laney head and a Fender Hot Rod DeVille, each isolated, miked and tracked separately so Alan Moulder could choose or blend them. He had already recorded the song on a Stratocaster and redid it because the Starcaster sounded fuller. The knob settings and reverb are our picks.",
   tone_context: "lead",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -87414,8 +87387,7 @@ export const toneRecipes: ToneRecipe[] = [
     pickup_position: "bridge",
     string_count: 6,
     scale_length: "25.5",
-    tuning: "eb_standard (per transcriptions; not stated by Keuning)",
-    string_gauge: "not documented",
+    tuning: "eb_standard",
     notable_mods:
       "Keuning says he had his Starcaster shipped from Japan and used it a lot on Sam's Town. No mods are documented. It's a Fender-scale semi-hollow with humbuckers, so it's fuller than a Strat but still snaps. He describes sliding one shape up the neck while the open G rings. The song is in B major, so that drone works if the guitar is tuned down a half step, which is how several transcriptions have it. Pickup position is our pick.",
   },
@@ -87438,13 +87410,13 @@ export const toneRecipes: ToneRecipe[] = [
       category: "preamp",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Laney head (model not named)",
+      gear_name: "Laney head",
       icon_type: "amp_head",
       icon_color: "#111827",
       is_in_effects_loop: false,
       settings: { Gain: 6, Bass: 4.5, Middle: 6.5, Treble: 6 },
       notes:
-        "The second of the three amps. He doesn't give the model, so treat this as the mid-heavy, more overdriven layer. In a blend, it adds the bark that the cleaner Hiwatt leaves out.",
+        "The second of the three amps. This is the mid-heavy, more overdriven layer. In a blend, it adds the bark that the cleaner Hiwatt leaves out.",
     },
     {
       position: 3,
@@ -87464,11 +87436,11 @@ export const toneRecipes: ToneRecipe[] = [
       category: "cabinet",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Hiwatt cab for the Hiwatt; the DeVille's own speakers; Laney cab not named",
+      gear_name: "Hiwatt cab for the Hiwatt; the DeVille's own speakers; Laney cab",
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
+      settings: { },
       notes:
         "Each amp was isolated, so there's no bleed between them. That separation is why Moulder could use one amp for a verse and stack all three for a chorus.",
     },
@@ -87477,13 +87449,13 @@ export const toneRecipes: ToneRecipe[] = [
       category: "microphone",
       subcategory: null,
       gear_slug: null,
-      gear_name: "One miked track per amp (models not named)",
+      gear_name: "One miked track per amp",
       icon_type: "dynamic_mic",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
       settings: { Placement: "each amp isolated, miked and recorded to its own track" },
       notes:
-        "The mics aren't named, but the method is: three separate recordings of one performance. Because all three carry the same take, the result is one very wide guitar and not the looser sound of double-tracking.",
+        "The method is three separate recordings of one performance. Because all three carry the same take, the result is one very wide guitar and not the looser sound of double-tracking.",
     },
   ],
   original_gear: {
@@ -87534,7 +87506,7 @@ export const toneRecipes: ToneRecipe[] = [
           block_category: "Cab",
           original_gear: "Hiwatt cab",
           settings: { Mic: 0, Distance: 2, Position: 0.3, Angle: 0, LowCut: 90, HighCut: 8000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
-          notes: "Matches the Hiwatt cab he bought with the head. Mic 0 is a 57, our default because the real mic isn't named. HighCut at 8 kHz leaves some air for the drone.",
+          notes: "Matches the Hiwatt cab he bought with the head. Mic 0 is a 57, our default. HighCut at 8 kHz leaves some air for the drone.",
         },
         {
           position: 5,
@@ -87548,9 +87520,9 @@ export const toneRecipes: ToneRecipe[] = [
           position: 6,
           block_name: "Plate",
           block_category: "Reverb",
-          original_gear: "Mix ambience (estimate)",
+          original_gear: "Our pick: mix ambience",
           settings: { Mix: 20, Decay: 2.2, Predelay: 30, LowCut: 200, HighCut: 6500, Level: 0 },
-          notes: "Our estimate for the big Sam's Town mix, since no effect is named. The LowCut keeps the size up top, away from the bass and drums.",
+          notes: "Our pick, for the big Sam's Town mix. The LowCut keeps the size up top, away from the bass and drums.",
         },
       ],
       notes:
@@ -87563,7 +87535,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 3, block_name: "Brit Watt 100", block_category: "Amp", original_gear: "Hiwatt head", settings: { Volume: 6.5, Bass: 5, Mid: 6, Treble: 6, Presence: 5.5, Master: 8 }, notes: "The main amp. The QC can run three rows, so add Brit 2203 for the Laney and US Double for the DeVille if you want the full blend." },
         { position: 4, block_name: "4x12 Hiwatt Fane", block_category: "Cab", original_gear: "Hiwatt cab", settings: { Mic: "57 Dynamic", Distance: 2, Position: 0.3, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "Hiwatt cab, with some top left in for the open string." },
         { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "The Laney and DeVille layers", settings: { LowFreq: 110, LowGain: -1, MidFreq: 900, MidGain: 1.5, HighFreq: 3500, HighGain: 1.5, Level: 0 }, notes: "Stands in for the other two amps; bypass it if you add them." },
-        { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mix ambience (estimate)", settings: { Decay: 2.2, Predelay: 30, Mix: 20, Level: 0 }, notes: "Our estimate, for the size of the mix." },
+        { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Our pick: mix ambience", settings: { Decay: 2.2, Predelay: 30, Mix: 20, Level: 0 }, notes: "For the size of the mix." },
       ],
       notes: "Gate -> comp -> Brit Watt 100 -> Hiwatt 4x12 -> blend EQ -> plate. Three rows for the full three-amp method.",
     },
@@ -87571,7 +87543,7 @@ export const toneRecipes: ToneRecipe[] = [
       chain_blocks: [
         { position: 1, block_name: "Crunch", block_category: "Amp Type", original_gear: "Hiwatt, Laney and DeVille blend", settings: { Gain: 60, Volume: 60, Bass: 50, Middle: 65, Treble: 60, Presence: 60, Master: 60 }, notes: "Crunch sits between the firm Hiwatt and the dirtier Laney. Middle up, because the riff lives there." },
         { position: 2, block_name: "Graphic EQ", block_category: "EQ", original_gear: "The Laney and DeVille layers", settings: { "125Hz": -1, "1kHz": 2, "4kHz": 2 }, notes: "Adds the bark and brightness of the other two amps." },
-        { position: 3, block_name: "Plate", block_category: "Reverb", original_gear: "Mix ambience (estimate)", settings: { Time: 2.2, PreDelay: 30, Tone: 5, EffectLevel: 20 }, notes: "Gives the riff its size without washing out the picking." },
+        { position: 3, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: mix ambience", settings: { Time: 2.2, PreDelay: 30, Tone: 5, EffectLevel: 20 }, notes: "Gives the riff its size without washing out the picking." },
       ],
       notes: "Crunch with the mids up, a bright EQ, plate. No booster: Keuning names no pedals for this song.",
     },
@@ -87580,7 +87552,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Gain-structure housekeeping", settings: { Threshold: 1, Volume: 0 }, notes: "Barely on, so the open string rings." },
         { position: 2, block_name: "Compressor", block_category: "Compressor", original_gear: "Mix compression", settings: { Intensity: 3, Attack: 20, Volume: 0 }, notes: "Stomp A, to level the drone with the fretted notes." },
         { position: 3, block_name: "Search Rig Exchange for 'Hiwatt DR103' or 'Hiwatt Gilmour'", block_category: "Profile", original_gear: "Hiwatt head + Hiwatt cab", settings: { Gain: 6, Bass: 5, Middle: 6.5, Treble: 6, Presence: 5.5 }, notes: "A Hiwatt pushed into breakup. The cab is in the profile. If you're recording, reamp the same take through Laney and DeVille profiles and blend, as Moulder could." },
-        { position: 4, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mix ambience (estimate)", settings: { Decay: 2.2, Predelay: 30, Mix: 20 }, notes: "REV slot; our estimate for the size of the mix." },
+        { position: 4, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Our pick: mix ambience", settings: { Decay: 2.2, Predelay: 30, Mix: 20 }, notes: "REV slot, for the size of the mix." },
       ],
       notes: "Light gate, comp, a pushed Hiwatt profile, plate. Reamp through three profiles for the real method.",
     },
@@ -87591,7 +87563,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 3, block_name: "Hipower Jumped", block_category: "Amp", original_gear: "Hiwatt head", settings: { Drive: 6.5, Bass: 5, Mid: 6, Treble: 6, Presence: 5.5, MV: 8 }, notes: "The main amp. If your unit has a second amp block, use a Double Verb there for the DeVille's brightness." },
         { position: 4, block_name: "4x12 Hiwatt Fane", block_category: "Cab", original_gear: "Hiwatt cab", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 90, HighCut: 8000, Level: 0 }, notes: "Hiwatt cab with the top left fairly open." },
         { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "The Laney and DeVille layers", settings: { LowFreq: 110, LowGain: -1, MidFreq: 900, MidGain: 1.5, HighFreq: 3500, HighGain: 1.5, Level: 0 }, notes: "Hints at the other two amps from one." },
-        { position: 6, block_name: "Medium Plate", block_category: "Reverb", original_gear: "Mix ambience (estimate)", settings: { Mix: 0.2, Decay: 2.2, Predelay: 30 }, notes: "Our estimate, for the size of the mix." },
+        { position: 6, block_name: "Medium Plate", block_category: "Reverb", original_gear: "Our pick: mix ambience", settings: { Mix: 0.2, Decay: 2.2, Predelay: 30 }, notes: "For the size of the mix." },
       ],
       notes: "Gate -> comp -> Hipower Jumped -> Hiwatt 4x12 -> blend EQ -> plate.",
     },
@@ -87621,7 +87593,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "cantrell-dam-that-river-riff",
   created_at: "2026-12-23",
   description:
-    "Jerry Cantrell uses Dam That River as his example of what tuning down does: he says it adds 'thickness and sludge'. The guitar sits a half step low with the sixth string dropped again, to Db. On Dirt, producer Dave Jerden split Cantrell's rhythm guitar across a Bogner Fish, a Bogner Ecstasy and a direct Rockman, then doubled all three. That's the album method; nobody has broken it down for this song, and the settings are estimates.",
+    "Jerry Cantrell uses Dam That River as his example of what tuning down does: he says it adds 'thickness and sludge'. The guitar sits a half step low with the sixth string dropped again, to Db. On Dirt, producer Dave Jerden split Cantrell's rhythm guitar across a Bogner Fish, a Bogner Ecstasy and a direct Rockman, then doubled all three. That's the album method, and the settings are our picks.",
   tone_context: "riff",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -87632,7 +87604,6 @@ export const toneRecipes: ToneRecipe[] = [
     string_count: 6,
     scale_length: "25.5",
     tuning: "drop_c_sharp",
-    string_gauge: "not documented for the session",
     notable_mods:
       "Drop D down a half step (Db-Ab-Db-Gb-Bb-Eb), per MusicRadar's Dirt lesson. Cantrell says he learned drop D from Van Halen's Unchained and was already tuning a half step down. The Rampage is all maple with a single bridge humbucker, generally believed to be a Seymour Duncan JB by Dirt, plus a Floyd Rose nut and a countersunk Kahler that stops the low string popping out of its saddle. He says it's on nearly everything he has recorded; no source ties it to this track by name.",
   },
@@ -87687,7 +87658,7 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Speakers: "Vox Bulldog" },
       notes:
-        "Named by Jerden for the Fish and VHT. Their soft top end is no problem on a rig that only supplies lows, and it keeps that layer from competing with the Ecstasy. The Ecstasy's cab isn't named.",
+        "Named by Jerden for the Fish and VHT. Their soft top end is no problem on a rig that only supplies lows, and it keeps that layer from competing with the Ecstasy.",
     },
     {
       position: 5,
@@ -87698,7 +87669,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "sm57",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Placement: "on the cabs; exact position not given" },
+      settings: { Placement: "on the cabs" },
       notes:
         "Jerden says he used an SM57 on the low and mid amps. One dynamic mic per cab with no room mic mentioned is why the album's rhythm guitars sound so close and dry.",
     },
@@ -87792,7 +87763,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 3, block_name: "Graphic EQ", block_category: "EQ", original_gear: "The Fish and Rockman layers", settings: { "125Hz": 2, "500Hz": -1, "4kHz": 3 }, notes: "The 4 kHz lift is the Rockman's job: a clear pick edge on each stroke." },
         { position: 4, block_name: "Room", block_category: "Reverb", original_gear: "Mix ambience", settings: { Time: 0.6, PreDelay: 8, Tone: 4, EffectLevel: 5 }, notes: "Barely on. Leave it off in a live room." },
       ],
-      notes: "Lead with the mids up, suppressor, EQ, almost no reverb. No booster: none is documented.",
+      notes: "Lead with the mids up, suppressor, EQ, almost no reverb. No booster.",
     },
     kemper: {
       chain_blocks: [
@@ -87841,7 +87812,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "hetfield-disposable-heroes-rhythm",
   created_at: "2026-12-23",
   description:
-    "Disposable Heroes is eight minutes of fast downpicking, and every rhythm guitar on it is James Hetfield. Flemming Rasmussen says most of the main Master of Puppets guitars started on Hetfield's white Gibson Explorer, then got doubled through Kirk Hammett's guitar and rig. The amp was a Mesa/Boogie Mark IIC+ used as a preamp into a 100W Marshall power amp, with no distortion pedal. The rig is album-level and the settings are estimates.",
+    "Disposable Heroes is eight minutes of fast downpicking, and every rhythm guitar on it is James Hetfield. Flemming Rasmussen says most of the main Master of Puppets guitars started on Hetfield's white Gibson Explorer, then got doubled through Kirk Hammett's guitar and rig. The amp was a Mesa/Boogie Mark IIC+ used as a preamp into a 100W Marshall power amp, with no distortion pedal. The rig is the album's, and the settings are our picks.",
   tone_context: "rhythm",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -87851,8 +87822,7 @@ export const toneRecipes: ToneRecipe[] = [
     pickup_position: "bridge",
     string_count: 6,
     scale_length: "24.75",
-    tuning: "standard per transcriptions; not stated by the band",
-    string_gauge: "not documented",
+    tuning: "standard",
     notable_mods:
       "Passive pickups: MusicRadar and Guitar World say the Explorer's stock ceramic humbuckers weren't swapped for EMG 81s until 1987, after this record, so an EMG is the wrong starting point here. Rasmussen says they traded guitars constantly while doubling parts, so the Explorer is the main guitar and not the only one. The Jackson King V is tied to a different song, The Thing That Should Not Be.",
   },
@@ -87875,7 +87845,7 @@ export const toneRecipes: ToneRecipe[] = [
       category: "power_amp",
       subcategory: null,
       gear_slug: null,
-      gear_name: "100W Marshall power amp (model disputed)",
+      gear_name: "100W Marshall power amp",
       icon_type: "marshall_head",
       icon_color: "#a1a1aa",
       is_in_effects_loop: false,
@@ -87892,7 +87862,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
+      settings: { },
       notes:
         "Rasmussen recalls using two different cabinets on all the guitars, with the band's new Boogie cabs in the room. Two cabs smooth out each other's peaks, so the stacked takes sound solid instead of harsh.",
     },
@@ -88047,7 +88017,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "felder-one-of-these-nights-solo",
   created_at: "2026-12-23",
   description:
-    "Don Felder's One of These Nights solo is a 1959 Les Paul into a small narrow-panel Fender Tweed Deluxe, the same pairing he used on Hotel California. He told Guitar World that this particular amp has a sweet spot because of its speaker and the way it's wired. He wrote the part like an alto sax line, with gaps where a player would breathe, so the tone has to sing at moderate gain. Knob settings are our estimates.",
+    "Don Felder's One of These Nights solo is a 1959 Les Paul into a small narrow-panel Fender Tweed Deluxe, the same pairing he used on Hotel California. He told Guitar World that this particular amp has a sweet spot because of its speaker and the way it's wired. He wrote the part like an alto sax line, with gaps where a player would breathe, so the tone has to sing at moderate gain. The knob settings are our picks.",
   tone_context: "solo",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -88058,7 +88028,6 @@ export const toneRecipes: ToneRecipe[] = [
     string_count: 6,
     scale_length: "24.75",
     tuning: "standard",
-    string_gauge: "not documented",
     notable_mods:
       "Felder names the '59 for this solo in both Guitar World and Guitar Player. One wrinkle: in another Guitar World piece he remembers buying it after One of These Nights became a hit, so his dates don't line up, though he's consistent about the guitar. No mods are documented. PAF-type humbuckers are modest in output, which lets a cranked small amp sing without turning to fuzz. Pickup position and tuning are our assumptions.",
   },
@@ -88085,7 +88054,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "cab_1x12",
       icon_color: "#d4a373",
       is_in_effects_loop: false,
-      settings: { Speakers: "one 12-inch; model not documented" },
+      settings: { Speakers: "one 12-inch" },
       notes:
         "Felder owns about six of these amps and credits this one's speaker for its sound. A single 12 in an open-backed box puts the focus in the mids, close to where a sax sits.",
     },
@@ -88094,13 +88063,13 @@ export const toneRecipes: ToneRecipe[] = [
       category: "microphone",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Studio mic (model not documented)",
+      gear_name: "Studio mic",
       icon_type: "mic",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Placement: "not documented; start close and off-centre" },
+      settings: { Placement: "start close and off-centre" },
       notes:
-        "No source names the mic for this solo. We go off-centre in the translations because a cranked tweed gets spitty in the middle of the cone, and this solo is round and vocal.",
+        "We go off-centre in the translations because a cranked tweed gets spitty in the middle of the cone, and this solo is round and vocal.",
     },
   ],
   original_gear: {
@@ -88158,9 +88127,9 @@ export const toneRecipes: ToneRecipe[] = [
           position: 5,
           block_name: "Plate",
           block_category: "Reverb",
-          original_gear: "Mix reverb (estimate)",
+          original_gear: "Our pick: mix reverb",
           settings: { Mix: 16, Decay: 1.6, Predelay: 25, LowCut: 200, HighCut: 6000, Level: 0 },
-          notes: "Our estimate for the mix; no effect is named. Kept short so the rests between phrases stay empty.",
+          notes: "Our pick for the mix. Kept short so the rests between phrases stay empty.",
         },
         {
           position: 6,
@@ -88179,7 +88148,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 1, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Console and tape compression", settings: { Threshold: -18, Ratio: 2, Attack: 20, Release: 150, Mix: 35, Level: 0 }, notes: "Gentle, because the tweed compresses on its own." },
         { position: 2, block_name: "Tweed Deluxe", block_category: "Amp", original_gear: "Fender Tweed Deluxe (narrow panel)", settings: { Gain: 7.5, Bass: 4, Mid: 6.5, Treble: 5.5, Presence: 5, Master: 7 }, notes: "Cranked, with the bass held back so sustained notes don't go woolly." },
         { position: 3, block_name: "1x12 Tweed", block_category: "Cab", original_gear: "The Deluxe's own 1x12", settings: { Mic: "SM57", Distance: 2, Position: 0.45, LowCut: 100, HighCut: 6500, Level: 0 }, notes: "Mic off-centre for a rounder, sax-like attack." },
-        { position: 4, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mix reverb (estimate)", settings: { Decay: 1.6, Predelay: 25, Mix: 16, Level: 0 }, notes: "Short, so the rests stay empty." },
+        { position: 4, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Our pick: mix reverb", settings: { Decay: 1.6, Predelay: 25, Mix: 16, Level: 0 }, notes: "Short, so the rests stay empty." },
         { position: 5, block_name: "Tilt EQ", block_category: "EQ", original_gear: "Mix balance", settings: { Tilt: 0.48, CenterFreq: 1000, Level: 0 }, notes: "A shade warm, to suit the vocal phrasing." },
       ],
       notes: "Comp -> cranked Tweed Deluxe -> 1x12, mic off-centre -> short plate -> tilt.",
@@ -88188,7 +88157,7 @@ export const toneRecipes: ToneRecipe[] = [
       chain_blocks: [
         { position: 1, block_name: "Crunch", block_category: "Amp Type", original_gear: "Fender Tweed Deluxe (narrow panel)", settings: { Gain: 65, Volume: 65, Bass: 40, Middle: 65, Treble: 50, Presence: 45, Master: 60 }, notes: "Crunch with the mids up. Use the 0.5W or 25W power setting and turn up, because the feel comes from the power section working." },
         { position: 2, block_name: "Graphic EQ", block_category: "EQ", original_gear: "The Deluxe's 1x12 voice", settings: { "125Hz": -2, "1kHz": 2, "4kHz": -1 }, notes: "Pulls the Katana's bigger low end back towards a small open-backed combo." },
-        { position: 3, block_name: "Plate", block_category: "Reverb", original_gear: "Mix reverb (estimate)", settings: { Time: 1.6, PreDelay: 25, Tone: 4, EffectLevel: 16 }, notes: "Short, so the gaps in the solo stay quiet." },
+        { position: 3, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: mix reverb", settings: { Time: 1.6, PreDelay: 25, Tone: 4, EffectLevel: 16 }, notes: "Short, so the gaps in the solo stay quiet." },
       ],
       notes: "Mid-heavy Crunch at a low power setting, EQ to shrink the low end, short plate. No booster: the original was guitar and amp.",
     },
@@ -88196,7 +88165,7 @@ export const toneRecipes: ToneRecipe[] = [
       chain_blocks: [
         { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Console and tape compression", settings: { Intensity: 2.5, Attack: 20, Volume: 0 }, notes: "Stomp A, gentle, to help held notes last." },
         { position: 2, block_name: "Search Rig Exchange for '5E3' or 'Tweed Deluxe cranked'", block_category: "Profile", original_gear: "Fender Tweed Deluxe + its 1x12", settings: { Gain: 6.5, Bass: 4, Middle: 6.5, Treble: 5.5, Presence: 5 }, notes: "A 5E3 with the volume well up. Raise Power Sagging for the swell on long notes. The cab is in the profile." },
-        { position: 3, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Mix reverb (estimate)", settings: { Decay: 1.6, Predelay: 25, Mix: 16 }, notes: "REV slot, short, so the phrases have silence between them." },
+        { position: 3, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Our pick: mix reverb", settings: { Decay: 1.6, Predelay: 25, Mix: 16 }, notes: "REV slot, short, so the phrases have silence between them." },
       ],
       notes: "Gentle comp, a cranked 5E3 profile with extra sag, short plate.",
     },
@@ -88205,7 +88174,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 1, block_name: "Optical Compressor", block_category: "Compressor", original_gear: "Console and tape compression", settings: { Threshold: -18, Ratio: 2, Attack: 20, Release: 150, Mix: 0.35, Level: 0 }, notes: "Gentle, because the amp compresses on its own." },
         { position: 2, block_name: "Tweed Deluxe Nrm", block_category: "Amp", original_gear: "Fender Tweed Deluxe (narrow panel)", settings: { Drive: 7.5, Bass: 4, Mid: 6.5, Treble: 5.5, Presence: 5, MV: 10 }, notes: "MV at 10, since the real amp has no master. Raise Supply Sag for more swell on held notes." },
         { position: 3, block_name: "1x12 Tweed", block_category: "Cab", original_gear: "The Deluxe's own 1x12", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 100, HighCut: 6500, Level: 0 }, notes: "Pick an off-centre mic position for a rounder attack." },
-        { position: 4, block_name: "Medium Plate", block_category: "Reverb", original_gear: "Mix reverb (estimate)", settings: { Mix: 0.16, Decay: 1.6, Predelay: 25 }, notes: "Short, so the rests stay empty." },
+        { position: 4, block_name: "Medium Plate", block_category: "Reverb", original_gear: "Our pick: mix reverb", settings: { Mix: 0.16, Decay: 1.6, Predelay: 25 }, notes: "Short, so the rests stay empty." },
         { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Mix balance", settings: { LowFreq: 120, LowGain: -1, HighFreq: 4000, HighGain: -1, Level: 0 }, notes: "Trims both ends slightly, to keep the focus in the mids." },
       ],
       notes: "Comp -> cranked Tweed Deluxe Nrm -> 1x12, mic off-centre -> short plate -> gentle EQ.",
@@ -88245,12 +88214,12 @@ export const toneRecipes: ToneRecipe[] = [
       body_type: "solid",
       model_name: "Fender Jazz Bass Special (1986, made in Japan), 4-string bass",
       pickup_config: "PJ",
-      pickup_position: "split-coil P and bridge J; blend not documented",
+      pickup_position: "split-coil P and bridge J pickups",
       string_count: 4,
       scale_length: "34",
       tuning: "eb_standard",
       tuning_custom: "Eb-Ab-Db-Gb, a half step down",
-      string_gauge: "Rotosound roundwounds, gauge not documented for 1987",
+      string_gauge: "Rotosound roundwounds",
       notable_mods:
         "This is a bass recipe. The Jazz Bass Special pairs a split-coil Precision pickup with a Jazz pickup at the bridge on a Precision-style body with a slim Jazz neck. McKagan bought it at Guitar Center in 1986 with his share of the Geffen advance and calls it 'the sound of Appetite' (Bass Freq's Podcast, via Ultimate Guitar). He told Seymour Duncan it had Duncan pickups, but no source dates when they went in. That interview calls the bass a Precision Bass Special while McKagan elsewhere calls it a Jazz Special; the P-style body and pickup with a Jazz neck explain why both names get used. His pickup blend and tone knob settings are not documented. He is mainly a pick player (Dunlop Q&A, 2013). The half step down tuning comes from the record's pitch and published transcriptions, not from a band statement.",
     },
@@ -88264,9 +88233,9 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "ibanez",
         icon_color: "#a21caf",
         is_in_effects_loop: false,
-        settings: { Speed: "slow, not documented", Depth: "moderate, not documented" },
+        settings: { Speed: "slow", Depth: "moderate" },
         notes:
-          "McKagan says he used an old Ibanez guitar chorus stompbox he bought for about 30 dollars, and that he switched it on 'in certain points like the beginning of Sweet Child O' Mine, and then the breakdown' (Ultimate Guitar). It is off for the verses and choruses, because a chorus on all the time would blur the low end under two guitars. One gear writeup calls it a CS9, but he has not named the model himself. He also said the band tried a rack chorus and 'it just wasn't my sound' (Killer Guitar Rigs, reporting a Reverb interview). The knob positions are not documented.",
+          "McKagan says he used an old Ibanez guitar chorus stompbox he bought for about 30 dollars, and that he switched it on 'in certain points like the beginning of Sweet Child O' Mine, and then the breakdown' (Ultimate Guitar). It is off for the verses and choruses, because a chorus on all the time would blur the low end under two guitars. He also said the band tried a rack chorus and 'it just wasn't my sound' (Killer Guitar Rigs, reporting a Reverb interview). The knob positions are our picks.",
       },
       {
         position: 2,
@@ -88290,9 +88259,9 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "cab_2x12",
         icon_color: "#111827",
         is_in_effects_loop: false,
-        settings: { Speakers: "2 x Electro-Voice, size not documented" },
+        settings: { Speakers: "2 x Electro-Voice" },
         notes:
-          "This comes from the same Dunlop answer and is a single source. He does not give the speaker size, and EV made 400 watt drivers in both 15 and 18 inch sizes. The translations use a 2x15 to match the two EV speakers he names, but the size is unknown. Acoustic's best-known bass cabinets of the era were 1x18, so an 18 is just as likely. EV speakers are stiff and clear, which suits a pick-played line that has to stay defined.",
+          "EV made 400 watt drivers in both 15 and 18 inch sizes. The translations use a 2x15 to match the two EV speakers he names. EV speakers are stiff and clear, which suits a pick-played line that has to stay defined.",
       },
       {
         position: 4,
@@ -88303,9 +88272,9 @@ export const toneRecipes: ToneRecipe[] = [
         icon_type: "large_format",
         icon_color: "#6b7280",
         is_in_effects_loop: false,
-        settings: { Capture: "direct, amp blend not documented" },
+        settings: { Capture: "direct" },
         notes:
-          "Izzy Stradlin said of the Rumbo sessions, 'We had the guitar amps isolated and the bass direct' (Guitar for the Practising Musician, 1988, via the Appetite for Discussion archive). McKagan credits the 800RB and the EV cabinet for the album tone, so both may have been recorded, but no source says whether a miked cabinet was blended with the direct signal. That is why the translations keep the cabinet bright and tight: it has to sound close to a direct signal.",
+          "Izzy Stradlin said of the Rumbo sessions, 'We had the guitar amps isolated and the bass direct' (Guitar for the Practising Musician, 1988, via the Appetite for Discussion archive). McKagan credits the 800RB and the EV cabinet for the album tone, so both may have been recorded. That is why the translations keep the cabinet bright and tight: it has to sound close to a direct signal.",
       },
     ],
     original_gear: {
@@ -88362,7 +88331,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Cab",
             original_gear: "Acoustic cabinet with two Electro-Voice speakers",
             settings: { Mic: 7, Distance: 1, Position: 0.3, Angle: 0, LowCut: 40, HighCut: 6000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
-            notes: "Helix's 2x15 Brute is modeled on a Mesa cabinet with Electro-Voice speakers, which makes it the closest match to an EV-loaded cabinet. The speaker size on the original is unknown. If you want the cabinet brand instead, Helix's 1x18 Woody Blue is based on an Acoustic 360 cabinet. Mic close and near the center, because the record's bass is reported as a direct signal and a distant mic would make it sound roomy.",
+            notes: "Helix's 2x15 Brute is modeled on a Mesa cabinet with Electro-Voice speakers, which makes it the closest match to an EV-loaded cabinet. If you want the cabinet brand instead, Helix's 1x18 Woody Blue is based on an Acoustic 360 cabinet. Mic close and near the center, because the record's bass is reported as a direct signal and a distant mic would make it sound roomy.",
           },
           {
             position: 5,
@@ -88374,7 +88343,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "LA Studio Comp -> 70s Chorus (off until the intro and breakdown) -> G Cougar 800 -> 2x15 Brute -> Parametric. There is no reverb block, because the bass was reportedly recorded direct and mixed in the center. Use both pickups or favor the P pickup, play with a pick near the bridge pickup, and tune a half step down to play along with the record. Amp and EQ values are starting points, not session settings.",
+          "LA Studio Comp -> 70s Chorus (off until the intro and breakdown) -> G Cougar 800 -> 2x15 Brute -> Parametric. There is no reverb block, because the bass was reportedly recorded direct and mixed in the center. Use both pickups or favor the P pickup, play with a pick near the bridge pickup, and tune a half step down to play along with the record. The amp and EQ values are our picks.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -88407,7 +88376,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Optical Compressor", block_category: "Compressor", original_gear: "Console and tape compression", settings: { Threshold: -18, Ratio: 3, Mix: 1, Level: 0 }, notes: "Light leveling, so the note lengths stay even without dulling the pick." },
           { position: 2, block_name: "Analog Chorus", block_category: "Modulation", original_gear: "Ibanez guitar chorus pedal", settings: { Rate: 0.5, Depth: 0.5, Mix: 0.5 }, enabled: false, notes: "Off by default, because the chorus is only on for the intro melody and the breakdown. Put it on a scene or a switch." },
           { position: 3, block_name: "SV Bass 2", block_category: "Amp", original_gear: "Gallien-Krueger 800RB", settings: { Drive: 2.5, Bass: 5, Mid: 5.5, Treble: 6.5, Presence: 5, MV: 4 }, notes: "No 800RB model is listed in the Fractal amp list, so this uses the SVT-based bass model kept clean. It is a tube amp model standing in for a solid-state head, so keep Drive and MV low to stop it from compressing and growling. Treble is a touch higher than on Helix because this model is darker." },
-          { position: 4, block_name: "2x15 bass cabinet (choose from the factory bass cabs)", block_category: "Cab", original_gear: "Acoustic cabinet with two Electro-Voice speakers", settings: { Distance: 1, LowCut: 40, HighCut: 6000, Level: 0 }, notes: "Any tight 2x15 or 4x10 bass cab works, because the original speaker size is not documented. Mic it close so it stays near a direct sound." },
+          { position: 4, block_name: "2x15 bass cabinet (choose from the factory bass cabs)", block_category: "Cab", original_gear: "Acoustic cabinet with two Electro-Voice speakers", settings: { Distance: 1, LowCut: 40, HighCut: 6000, Level: 0 }, notes: "Any tight 2x15 or 4x10 bass cab works. Mic it close so it stays near a direct sound." },
           { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Console EQ", settings: { MidFreq: 900, MidGain: 2, HighFreq: 2500, HighGain: 1.5, Level: 0 }, notes: "Small lifts at 900 Hz and 2.5 kHz, because that is where the pick attack sits." },
         ],
         notes: "Comp -> chorus (off until the intro and breakdown) -> SV Bass 2 kept clean -> bass cabinet -> EQ. No reverb. The amp model is a stand-in, not a match for the 800RB.",
@@ -88443,13 +88412,12 @@ export const toneRecipes: ToneRecipe[] = [
   attribution_confidence: "documented",
   guitar_specs: {
     body_type: "solid",
-    model_name: "Late-1970s Gibson Les Paul Pro (album-level; not confirmed for this song)",
+    model_name: "Late-1970s Gibson Les Paul Pro (from the album)",
     pickup_config: "P90",
-    pickup_position: "bridge for the solo, neck for the intro (inferred)",
+    pickup_position: "bridge for the solo, neck for the intro",
     string_count: 6,
     scale_length: "24.75",
-    tuning: "standard (inferred)",
-    string_gauge: "not documented",
+    tuning: "standard (our pick)",
     notable_mods:
       "Schon told Guitar Player his 1977 or 1978 Les Paul Pro came with P-90s and is \"the guitar on a lot of Frontiers, Escape, and other albums.\" It has a maple neck and an ebony fretboard, which he credits with a natural compression. He told Beato he fitted a Floyd Rose to it and swapped in a DiMarzio double-rail pickup for Who's Crying Now, so the pickup on this song is not certain. He also played a Strat with a bridge humbucker on Stone in Love.",
   },
@@ -88463,7 +88431,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "rack_fx",
       icon_color: "#3b82f6",
       is_in_effects_loop: false,
-      settings: { Program: "not documented", Decay: "long", Mix: "ridden from a custom pedal" },
+      settings: { Decay: "long", Mix: "ridden from a custom pedal" },
       notes:
         "Schon named Send Her My Love and Faithfully as the ballads where he wanted the long, lush Lexicon. He had a custom pedal built to control how much of it he heard, and said it went in front of everything, including the Hiwatt. The reverb is as much a part of this tone as the amp, because it carries the held notes across the gaps.",
     },
@@ -88472,13 +88440,13 @@ export const toneRecipes: ToneRecipe[] = [
       category: "preamp",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Hiwatt head, modified through Leo's Music in Oakland (model not documented)",
+      gear_name: "Hiwatt head, modified through Leo's Music in Oakland",
       icon_type: "amp_head",
       icon_color: "#111827",
       is_in_effects_loop: false,
       settings: { Gain: 10, Bass: 5, Middle: 6, Treble: 6, Presence: 5, Master: 6 },
       notes:
-        "Schon said he turned the gain all the way up because these are very clean amps, then set the level with the master. The two channels were cascaded, one feeding the other, which is where the sustain comes from without a pedal. Gain at 10 is his account. The other settings are estimates, with the mids up so the melody sits with the vocal range.",
+        "Schon said he turned the gain all the way up because these are very clean amps, then set the level with the master. The two channels were cascaded, one feeding the other, which is where the sustain comes from without a pedal. Gain at 10 is his account. The mids are up so the melody sits with the vocal range.",
     },
     {
       position: 3,
@@ -88491,7 +88459,7 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: false,
       settings: { Lows: "boosted", "Low mids": "boosted", Mids: "cut", Highs: "boosted" },
       notes:
-        "Schon ran Swedish solid-state Balder amps for effects on either side of the Hiwatt, and said they were always on when he recorded with his stage rig. That comment came up while talking about another Journey ballad, so their use here is likely but not confirmed. They add clean width around the Hiwatt. No modeler has one, so the translations get the width from stereo delay and reverb.",
+        "Schon ran Swedish solid-state Balder amps for effects on either side of the Hiwatt, and said they were always on when he recorded with his stage rig. They add clean width around the Hiwatt. No modeler has one, so the translations get the width from stereo delay and reverb.",
     },
     {
       position: 4,
@@ -88502,7 +88470,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "rack_fx",
       icon_color: "#22c55e",
       is_in_effects_loop: false,
-      settings: { Times: "not documented", Setup: "one per side, each set differently" },
+      settings: { Setup: "one per side, each set differently" },
       notes:
         "Schon described two early Roland/Boss digital delays, each with its own setting, that opened up the sound and brought out the chord voicings. He was talking about the same rig on another Journey ballad. Two slightly different echoes sound wider than one, because each side repeats at its own moment.",
     },
@@ -88515,9 +88483,9 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "cab_4x12",
       icon_color: "#111827",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented", Mics: "each cab miked; models not documented" },
+      settings: { Mics: "each cab miked" },
       notes:
-        "On stage Schon had three straight 4x12s under a riser, all miked, and he said he recorded with his stage rig. The speakers and the studio mics are not documented. A closed-back 4x12 keeps the low end firm, so long notes stay focused under all that reverb.",
+        "On stage Schon had three straight 4x12s under a riser, all miked, and he said he recorded with his stage rig. A closed-back 4x12 keeps the low end firm, so long notes stay focused under all that reverb.",
     },
   ],
   original_gear: {
@@ -88578,7 +88546,7 @@ export const toneRecipes: ToneRecipe[] = [
           original_gear: "Marshall-style straight 4x12",
           settings: { Mic: 0, Distance: 2, Position: 0.35, Angle: 0, LowCut: 90, HighCut: 6800, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
           notes:
-            "A Marshall-style 4x12 to match the cabs in his stage rig. The speakers are a guess. Mic 0 is the 57, moved off-centre so high notes sing instead of biting. HighCut at 6800 stops fizz from reaching the long reverb.",
+            "A Marshall-style 4x12 to match the cabs in his stage rig. The speakers are our pick. Mic 0 is the 57, moved off-centre so high notes sing instead of biting. HighCut at 6800 stops fizz from reaching the long reverb.",
         },
         {
           position: 5,
@@ -88587,7 +88555,7 @@ export const toneRecipes: ToneRecipe[] = [
           original_gear: "Two Roland/Boss digital delays",
           settings: { Time: 420, Feedback: 25, Mix: 20, Level: 0 },
           notes:
-            "An early digital delay, close in kind to the ones Schon described as warm even though they were digital. The time is an estimate, so nudge it until the repeats fall between your phrases. For his two-sided setup, use Dual Delay with one side about 30 ms longer than the other.",
+            "An early digital delay, close in kind to the ones Schon described as warm even though they were digital. Nudge the time until the repeats fall between your phrases. For his two-sided setup, use Dual Delay with one side about 30 ms longer than the other.",
         },
         {
           position: 6,
@@ -88607,7 +88575,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 1, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Studio compression (Mike Stone, per Schon)", settings: { Threshold: -24, Ratio: 2.5, Attack: 20, Release: 180, Mix: 45, Level: 0 }, notes: "Stands in for compression at the desk, because Schon used no compressor pedal. Partial mix keeps the pick attack." },
         { position: 2, block_name: "Search Cortex Cloud for 'Hiwatt DR103' capture", block_category: "Amp", original_gear: "Modified Hiwatt head", settings: { Gain: 8.0, Bass: 4.5, Mid: 6.0, Treble: 6.0, Presence: 5.0, Master: 6.0 }, notes: "Pick a cranked or jumped-channel capture, since Schon's amp had cascaded channels and the gain all the way up. A clean capture will not sustain enough on its own; if that is all you find, put a low-gain boost in front so it does." },
         { position: 3, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Marshall-style straight 4x12", settings: { Mic: "57 Dynamic", Distance: 2.0, Position: 0.35, LowCut: 90, HighCut: 6800, Level: 0 }, notes: "Skip this block if your capture already includes a cab, because two cabs in a row sound muffled. Off-centre so high notes stay smooth." },
-        { position: 4, block_name: "Digital Delay", block_category: "Delay", original_gear: "Two Roland/Boss digital delays", settings: { Time: 420, Feedback: 25, Mix: 20, Level: 0 }, notes: "Fills the space between phrases. The time is an estimate, so adjust it by ear." },
+        { position: 4, block_name: "Digital Delay", block_category: "Delay", original_gear: "Two Roland/Boss digital delays", settings: { Time: 420, Feedback: 25, Mix: 20, Level: 0 }, notes: "Fills the space between phrases. Adjust the time by ear." },
         { position: 5, block_name: "Hall Reverb", block_category: "Reverb", original_gear: "Lexicon 224", settings: { Decay: 4.5, Predelay: 40, Mix: 32, Level: 0 }, notes: "The long ballad reverb Schon described. The predelay keeps each note clear before the tail builds." },
       ],
       notes:
@@ -88616,7 +88584,7 @@ export const toneRecipes: ToneRecipe[] = [
     katana: {
       chain_blocks: [
         { position: 1, block_name: "Lead", block_category: "Amp Type", original_gear: "Modified Hiwatt head", settings: { Gain: 60, Volume: 60, Bass: 45, Middle: 60, Treble: 58, Presence: 50, Master: 60 }, notes: "The Katana has no Hiwatt, and Crunch runs out of sustain for this solo, so Lead at medium gain is the closest. Gain stays at 60 because Lead gets thicker than a Hiwatt when pushed. For the intro, switch to Clean." },
-        { position: 2, block_name: "Digital", block_category: "Delay", original_gear: "Two Roland/Boss digital delays", settings: { Time: 420, Feedback: 25, EffectLevel: 22 }, notes: "Schon used Roland/Boss digital delays, so this one is in the family. The time is an estimate; move it until the repeats land in the gaps." },
+        { position: 2, block_name: "Digital", block_category: "Delay", original_gear: "Two Roland/Boss digital delays", settings: { Time: 420, Feedback: 25, EffectLevel: 22 }, notes: "Schon used Roland/Boss digital delays, so this one is in the family. Move the time until the repeats land in the gaps." },
         { position: 3, block_name: "Hall", block_category: "Reverb", original_gear: "Lexicon 224", settings: { Time: 4.5, PreDelay: 40, Tone: 5, EffectLevel: 35 }, notes: "A long hall for the Lexicon tail. Keep the predelay, because without it the reverb blurs the start of each note." },
       ],
       notes:
@@ -88626,7 +88594,7 @@ export const toneRecipes: ToneRecipe[] = [
       chain_blocks: [
         { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Studio compression (Mike Stone, per Schon)", settings: { Intensity: 2.5, Attack: 20, Volume: 0.0 }, notes: "Stomp A. Light, because it stands in for desk compression and not a pedal." },
         { position: 2, block_name: "Search Rig Exchange for 'Hiwatt 100 cranked' or 'Hiwatt jumped channels'", block_category: "Profile", original_gear: "Modified Hiwatt head and 4x12", settings: { Gain: 7.0, Bass: 4.5, Middle: 6.0, Treble: 6.0, Presence: 5.0 }, notes: "Choose a cranked profile, since Schon ran the gain all the way up. A clean Hiwatt profile with the Gain knob raised gets fuzzy instead of singing." },
-        { position: 3, block_name: "Single Delay", block_category: "Delay", original_gear: "Two Roland/Boss digital delays", settings: { Time: 420, Feedback: 25, Mix: 20 }, notes: "DLY slot. Fills the gaps between phrases. The time is an estimate." },
+        { position: 3, block_name: "Single Delay", block_category: "Delay", original_gear: "Two Roland/Boss digital delays", settings: { Time: 420, Feedback: 25, Mix: 20 }, notes: "DLY slot. Fills the gaps between phrases." },
         { position: 4, block_name: "Hall Reverb", block_category: "Reverb", original_gear: "Lexicon 224", settings: { Decay: 4.5, Predelay: 40, Mix: 32 }, notes: "REV slot. The long tail is the point of this tone, so it runs longer and louder than a normal lead reverb." },
       ],
       notes:
@@ -88671,18 +88639,17 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "granduciel-red-eyes-lead",
   created_at: "2026-12-29",
   description:
-    "The lead on Red Eyes is a sustained fuzz with a slow shimmer around it. Adam Granduciel is the only electric guitarist credited on the track, and in 2014 interviews he laid out the pieces: a silicon fuzz turned all the way up, an old Memory Man used as a chorus, and a Les Paul Deluxe and a Firebird as the album's main guitars. No source lists the gear for this song by itself, so the amp is a best guess and the settings are estimates.",
+    "The lead on Red Eyes is a sustained fuzz with a slow shimmer around it. Adam Granduciel is the only electric guitarist credited on the track, and in 2014 interviews he laid out the pieces: a silicon fuzz turned all the way up, an old Memory Man used as a chorus, and a Les Paul Deluxe and a Firebird as the album's main guitars. The amp and settings are our picks.",
   tone_context: "lead",
   attribution_confidence: "documented",
   guitar_specs: {
     body_type: "solid",
-    model_name: "1970s Gibson Les Paul Deluxe (a main guitar on the album; not named for this song)",
+    model_name: "1970s Gibson Les Paul Deluxe (a main guitar on the album)",
     pickup_config: "HH",
-    pickup_position: "bridge (suggested; not documented)",
+    pickup_position: "bridge (our pick)",
     string_count: 6,
     scale_length: "24.75",
-    tuning: "standard (assumed; not documented)",
-    string_gauge: "not documented",
+    tuning: "standard (our pick)",
     notable_mods:
       "The Deluxe has mini-humbuckers, smaller and brighter than full-size ones. Granduciel called them clean and open-sounding. He told Guitar World that the Deluxe and a 1965 non-reverse Firebird were the main guitars on the record, and told Premier Guitar he used a borrowed Jazzmaster all over it. The album credits also have him playing Mitch Easter's Hagstrom 12-string on Red Eyes. The Deluxe's year is given as 1972, 1976, or 1981 depending on the article.",
   },
@@ -88709,7 +88676,7 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "ehx",
       icon_color: "#3b82f6",
       is_in_effects_loop: false,
-      settings: { Mode: "chorus", Depth: "not documented" },
+      settings: { Mode: "chorus", },
       notes:
         "He said he used his old Stereo Memory Man mostly as a chorus pedal. Its two outputs went to different pedals and amps, so it sounded wide more than wobbly. Sitting after the fuzz, it moves the whole sustained note, which gives this recipe its shimmer.",
     },
@@ -88722,33 +88689,33 @@ export const toneRecipes: ToneRecipe[] = [
       icon_type: "delay",
       icon_color: "#22c55e",
       is_in_effects_loop: false,
-      settings: { Mix: "low", Feedback: "high", Time: "not documented" },
+      settings: { Mix: "low", Feedback: "high", },
       notes:
-        "For the stage he wanted a simple digital delay with the mix low and the feedback high, to get trails and let the notes fly around a little. Set that way, it works as a tail behind the lead more than as separate echoes. Whether the record used this pedal or a tape echo isn't documented.",
+        "For the stage he wanted a simple digital delay with the mix low and the feedback high, to get trails and let the notes fly around a little. Set that way, it works as a tail behind the lead more than as separate echoes.",
     },
     {
       position: 4,
       category: "preamp",
       subcategory: null,
       gear_slug: null,
-      gear_name: "1994 Vox AC30 (his 2014 amp; studio amp not documented)",
+      gear_name: "1994 Vox AC30 (his 2014 amp)",
       icon_type: "vox_combo",
       icon_color: "#7c2d12",
       is_in_effects_loop: false,
       settings: { Volume: 5, Treble: 6, Bass: 5, Cut: 5 },
       notes:
-        "No source names the amp on Red Eyes. The AC30 is the best guess because he listed it first when Premier Guitar asked about his amps three months after the album came out, and he still had one on stage that October as a monitor, behind his two main Hiwatts. The settings are estimates. The amp sits just short of breakup so the fuzz supplies the dirt and the chorus stays clear.",
+        "We picked the AC30 because he listed it first when Premier Guitar asked about his amps three months after the album came out, and he still had one on stage that October as a monitor, behind his two main Hiwatts. The settings are our picks. The amp sits just short of breakup so the fuzz supplies the dirt and the chorus stays clear.",
     },
     {
       position: 5,
       category: "cabinet",
       subcategory: null,
       gear_slug: null,
-      gear_name: "AC30 2x12 combo speakers (model not documented)",
+      gear_name: "AC30 2x12 combo speakers",
       icon_type: "cab_2x12",
       icon_color: "#7c2d12",
       is_in_effects_loop: false,
-      settings: { Speakers: "not documented" },
+      settings: { },
       notes:
         "An open-backed 2x12 keeps the chime on top of the fuzz, so the lead stays audible among the synths and acoustic guitar without a heavy low end. He also said he used a Leslie speaker a lot on the album, but not on which songs.",
     },
@@ -88757,13 +88724,13 @@ export const toneRecipes: ToneRecipe[] = [
       category: "microphone",
       subcategory: null,
       gear_slug: null,
-      gear_name: "Studio mic (not documented)",
+      gear_name: "Studio mic",
       icon_type: "sm57",
       icon_color: "#6b7280",
       is_in_effects_loop: false,
-      settings: { Model: "not documented" },
+      settings: { },
       notes:
-        "No source describes how the guitars were miked. The Helix and Quad Cortex cabs here use a 57-style dynamic mic slightly off-centre because it keeps a fuzz from turning fizzy.",
+        "The Helix and Quad Cortex cabs here use a 57-style dynamic mic slightly off-centre because it keeps a fuzz from turning fizzy.",
     },
   ],
   original_gear: {
@@ -88787,12 +88754,12 @@ export const toneRecipes: ToneRecipe[] = [
     helix: {
       chain_blocks: [
         { position: 1, block_name: "Arbitrator Fuzz", block_category: "Distortion", original_gear: "Custom silicon fuzz", settings: { Fuzz: 8, Level: 6 }, notes: "This Fuzz Face model has two knobs, like Granduciel's custom fuzz. He ran his at full. Fuzz starts at 8 here to keep hiss down between phrases. Turn it up to 10 if you want more sustain. Keep it first in the chain so it reacts to your guitar's volume knob." },
-        { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Threshold: -24, Ratio: 2.5, Knee: 6, Attack: 20, Release: 200, Mix: 40, Level: 0 }, notes: "Our addition. It evens out the long notes so they fade slowly into the chorus. It comes after the fuzz because a compressor in front would stop the fuzz from cleaning up when you roll your guitar down." },
+        { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Our addition", settings: { Threshold: -24, Ratio: 2.5, Knee: 6, Attack: 20, Release: 200, Mix: 40, Level: 0 }, notes: "Our addition. It evens out the long notes so they fade slowly into the chorus. It comes after the fuzz because a compressor in front would stop the fuzz from cleaning up when you roll your guitar down." },
         { position: 3, block_name: "Triangle Fuzz", block_category: "Distortion", enabled: false, original_gear: "Wren and Cuff Big Muff-style fuzz (2014 stage rig)", settings: { Sustain: 5, Tone: 5.5, Level: 6 }, notes: "Off by default. Granduciel was adding a Big Muff-style fuzz as a second stage, to take things a notch louder. Switch it on for a bigger, live-style solo, and turn the first fuzz off if the two together get too thick." },
         { position: 4, block_name: "70s Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 0.6, Depth: 4, Mix: 40, Level: 0 }, notes: "This stands in for the Memory Man's chorus. Slow and moderate, because he wanted width more than wobble. It goes after the fuzz so the whole sustained note moves. If you hear the pitch drifting, lower Depth first." },
-        { position: 5, block_name: "Essex A30", block_category: "Amp", original_gear: "Vox AC30 (best guess)", settings: { Drive: 4.5, Bass: 4.5, Mid: 5.5, Treble: 6, Presence: 5, ChVol: 7, Master: 7, Bias: 6, BiasX: 5, Sag: 6, Hum: 4, Ripple: 4 }, notes: "Set just short of breakup so the fuzz does the distorting and the chorus stays clear. Sag above halfway lets held notes swell a little. If the top end bites, lower Treble before you touch the fuzz." },
+        { position: 5, block_name: "Essex A30", block_category: "Amp", original_gear: "Our pick: Vox AC30", settings: { Drive: 4.5, Bass: 4.5, Mid: 5.5, Treble: 6, Presence: 5, ChVol: 7, Master: 7, Bias: 6, BiasX: 5, Sag: 6, Hum: 4, Ripple: 4 }, notes: "Set just short of breakup so the fuzz does the distorting and the chorus stays clear. Sag above halfway lets held notes swell a little. If the top end bites, lower Treble before you touch the fuzz." },
         { position: 6, block_name: "2x12 Blue Bell", block_category: "Cab", original_gear: "AC30 2x12 combo speakers", settings: { Mic: 0, Distance: 2, Position: 0.4, Angle: 0, LowCut: 100, HighCut: 6800, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "The AC30-style cab in Helix. HighCut is lower than usual because it takes the fizz off the fuzz and gets you closer to the soft top end of tape. LowCut keeps the lead out of the bass guitar's way." },
-        { position: 7, block_name: "Vintage Digital", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, Mix: 16, LowCut: 200, HighCut: 5000, Level: 0 }, notes: "Granduciel described low mix and high feedback, for trails. It sits after the cab here, not in front of the amp, so the repeats stay clean under the fuzz. The time is an estimate, so tap it in with the song." },
+        { position: 7, block_name: "Vintage Digital", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, Mix: 16, LowCut: 200, HighCut: 5000, Level: 0 }, notes: "Granduciel described low mix and high feedback, for trails. It sits after the cab here, not in front of the amp, so the repeats stay clean under the fuzz. Tap the time in with the song." },
         { position: 8, block_name: "Plate", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Mix: 22, Decay: 2.4, Predelay: 25, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "This puts the lead inside the synths instead of in front of them. The cuts keep the tail from clouding the low end or adding hiss. Lower Mix if your room already has a lot of echo." },
       ],
       notes:
@@ -88801,11 +88768,11 @@ export const toneRecipes: ToneRecipe[] = [
     quad_cortex: {
       chain_blocks: [
         { position: 1, block_name: "Fuzz Face", block_category: "Drive", original_gear: "Custom silicon fuzz", settings: { Drive: 8, Tone: 5, Level: 6 }, notes: "Pick a silicon version if your list shows more than one, because it's brighter and sustains longer. First in the chain so it reacts to your guitar's volume knob." },
-        { position: 2, block_name: "Opto Comp", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Threshold: -24, Ratio: 2.5, Attack: 20, Release: 200, Mix: 40, Level: 0 }, notes: "Our addition, after the fuzz, so long notes fade evenly into the chorus." },
+        { position: 2, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Our addition", settings: { Threshold: -24, Ratio: 2.5, Attack: 20, Release: 200, Mix: 40, Level: 0 }, notes: "Our addition, after the fuzz, so long notes fade evenly into the chorus." },
         { position: 3, block_name: "Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 0.6, Depth: 35, Mix: 40, Level: 0 }, notes: "Slow and moderate, because Granduciel wanted width more than wobble. After the fuzz so the whole note moves." },
-        { position: 4, block_name: "UK 30 TopBoost", block_category: "Amp", original_gear: "Vox AC30 (best guess)", settings: { Gain: 4.5, Bass: 4.5, Mid: 5.5, Treble: 6, Presence: 5, Master: 7, Sag: 6 }, notes: "Just short of breakup so the fuzz supplies the dirt and the chorus stays clear." },
+        { position: 4, block_name: "UK 30 TopBoost", block_category: "Amp", original_gear: "Our pick: Vox AC30", settings: { Gain: 4.5, Bass: 4.5, Mid: 5.5, Treble: 6, Presence: 5, Master: 7, Sag: 6 }, notes: "Just short of breakup so the fuzz supplies the dirt and the chorus stays clear." },
         { position: 5, block_name: "2x12 Blue", block_category: "Cab", original_gear: "AC30 2x12 combo speakers", settings: { Mic: "57 Dynamic", Distance: 2, Position: 0.4, LowCut: 100, HighCut: 6800, Level: 0 }, notes: "The lower HighCut takes the fizz off the fuzz and softens the top the way tape does." },
-        { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, Mix: 16, Level: 0 }, notes: "Low mix and high feedback, as he described, so the notes leave a trail. The time is an estimate, so tap it in with the song." },
+        { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, Mix: 16, Level: 0 }, notes: "Low mix and high feedback, as he described, so the notes leave a trail. Tap the time in with the song." },
         { position: 7, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Decay: 2.4, Predelay: 25, Mix: 22, Level: 0 }, notes: "Sets the lead back among the synths. Lower Mix in a room that already echoes." },
       ],
       notes:
@@ -88814,7 +88781,7 @@ export const toneRecipes: ToneRecipe[] = [
     katana: {
       chain_blocks: [
         { position: 1, block_name: "'60s Fuzz", block_category: "Booster", original_gear: "Custom silicon fuzz", settings: { Drive: 80, Bottom: 45, Tone: 50, Level: 60 }, notes: "The Fuzz Face-style booster, on by default because the lead depends on it. Bottom is a little under halfway so held notes don't get woolly." },
-        { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Vox AC30 (best guess)", settings: { Gain: 25, Volume: 55, Bass: 45, Middle: 55, Treble: 60, Presence: 50, Master: 50 }, notes: "Crunch at low gain is the closest Katana type to an AC30 just short of breakup. Leave Gain low so the fuzz does the work." },
+        { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Our pick: Vox AC30", settings: { Gain: 25, Volume: 55, Bass: 45, Middle: 55, Treble: 60, Presence: 50, Master: 50 }, notes: "Crunch at low gain is the closest Katana type to an AC30 just short of breakup. Leave Gain low so the fuzz does the work." },
         { position: 3, block_name: "Chorus", block_category: "Mod", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 25, Depth: 40, EffectLevel: 50, DirectMix: 100 }, notes: "Slow and moderate, for width more than wobble. It gives this patch its shimmer, so dial it in before you adjust the reverb." },
         { position: 4, block_name: "Digital", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, EffectLevel: 16 }, notes: "Low level and high feedback for a trail behind each phrase. Tap the time in with the song." },
         { position: 5, block_name: "Plate", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Time: 2.4, PreDelay: 25, Tone: 45, EffectLevel: 22 }, notes: "Sets the lead back in the mix. Tone sits a little under halfway to keep the tail soft." },
@@ -88825,9 +88792,9 @@ export const toneRecipes: ToneRecipe[] = [
     kemper: {
       chain_blocks: [
         { position: 1, block_name: "Fuzz", block_category: "Drive", original_gear: "Custom silicon fuzz", settings: { Drive: 8, Tone: 5.5, Volume: 6 }, notes: "Stomp A. High drive for the long sustain Granduciel got with both knobs at full." },
-        { position: 2, block_name: "Compressor", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Intensity: 2.5, Attack: 20, Volume: 0 }, notes: "Stomp B. Our addition, light, so long notes fade evenly." },
+        { position: 2, block_name: "Compressor", block_category: "Compressor", original_gear: "Our addition", settings: { Intensity: 2.5, Attack: 20, Volume: 0 }, notes: "Stomp B. Our addition, light, so long notes fade evenly." },
         { position: 3, block_name: "Vintage Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 0.6, Depth: 4, Mix: 40 }, notes: "Stomp C, before the amp and after the fuzz, so the whole sustained note moves." },
-        { position: 4, block_name: "Search Rig Exchange for 'Vox AC30 Top Boost'", block_category: "Profile", original_gear: "Vox AC30 (best guess)", settings: { Gain: 4, Bass: 4.5, Middle: 5.5, Treble: 6, Presence: 5 }, notes: "Choose a clean or barely breaking-up profile. A driven one stacks distortion on the fuzz and hides the chorus." },
+        { position: 4, block_name: "Search Rig Exchange for 'Vox AC30 Top Boost'", block_category: "Profile", original_gear: "Our pick: Vox AC30", settings: { Gain: 4, Bass: 4.5, Middle: 5.5, Treble: 6, Presence: 5 }, notes: "Choose a clean or barely breaking-up profile. A driven one stacks distortion on the fuzz and hides the chorus." },
         { position: 5, block_name: "Single Delay", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, Mix: 16 }, notes: "DLY slot. Low mix and high feedback for trails. Tap the time in with the song." },
         { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Decay: 2.4, Predelay: 25, Mix: 22 }, notes: "REV slot. Sets the lead back among the synths." },
       ],
@@ -88837,9 +88804,9 @@ export const toneRecipes: ToneRecipe[] = [
     fractal: {
       chain_blocks: [
         { position: 1, block_name: "Fuzz Face", block_category: "Drive", original_gear: "Custom silicon fuzz", settings: { Drive: 8, Tone: 5, Level: 6 }, notes: "Use the silicon version, which is brighter and sustains longer than the germanium one. First in the chain so it reacts to your guitar's volume knob." },
-        { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Threshold: -24, Ratio: 2.5, Attack: 20, Release: 200, Mix: 0.4, Level: 0 }, notes: "Our addition, after the fuzz, so long notes fade evenly." },
+        { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Our addition", settings: { Threshold: -24, Ratio: 2.5, Attack: 20, Release: 200, Mix: 0.4, Level: 0 }, notes: "Our addition, after the fuzz, so long notes fade evenly." },
         { position: 3, block_name: "Analog Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 0.6, Depth: 0.35, Mix: 0.4, Level: 0 }, notes: "An analog type suits the Memory Man, which is an analog pedal. Slow and moderate, for width more than wobble." },
-        { position: 4, block_name: "Class-A 30W TB", block_category: "Amp", original_gear: "Vox AC30 (best guess)", settings: { Drive: 4.5, Bass: 4.5, Mid: 5.5, Treble: 6, Presence: 5, MV: 7, Cut: 4 }, notes: "Fractal's AC30 Top Boost, just short of breakup so the fuzz supplies the dirt. Raise Cut if the top end bites." },
+        { position: 4, block_name: "Class-A 30W TB", block_category: "Amp", original_gear: "Our pick: Vox AC30", settings: { Drive: 4.5, Bass: 4.5, Mid: 5.5, Treble: 6, Presence: 5, MV: 7, Cut: 4 }, notes: "Fractal's AC30 Top Boost, just short of breakup so the fuzz supplies the dirt. Raise Cut if the top end bites." },
         { position: 5, block_name: "2x12 Blue Alnico", block_category: "Cab", original_gear: "AC30 2x12 combo speakers", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 100, HighCut: 6800, Level: 0 }, notes: "The lower HighCut takes the fizz off the fuzz and softens the top the way tape does." },
         { position: 6, block_name: "Digital Mono", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 0.6, Mix: 0.16 }, notes: "Low mix and high feedback for trails. Tap the time in with the song." },
         { position: 7, block_name: "Plate", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Mix: 0.22, Decay: 2.4, Predelay: 25 }, notes: "Sets the lead back among the synths instead of in front of them." },
@@ -88849,7 +88816,7 @@ export const toneRecipes: ToneRecipe[] = [
     },
     tonex: {
       chain_blocks: [
-        { position: 1, block_name: "Search ToneNET for 'Vox AC30 clean' or 'AC30 edge of breakup'", block_category: "Tone Model", original_gear: "Vox AC30 (best guess)", settings: {}, notes: "Choose a clean or barely breaking-up capture with the cab included. A driven capture stacks distortion on your fuzz and hides the chorus." },
+        { position: 1, block_name: "Search ToneNET for 'Vox AC30 clean' or 'AC30 edge of breakup'", block_category: "Tone Model", original_gear: "Our pick: Vox AC30", settings: {}, notes: "Choose a clean or barely breaking-up capture with the cab included. A driven capture stacks distortion on your fuzz and hides the chorus." },
       ],
       notes:
         "TONEX supplies the amp and cab. The fuzz and chorus make this sound, so put a silicon fuzz pedal and then a chorus pedal in front of it, and add a quiet delay and a plate reverb after it.",

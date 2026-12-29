@@ -45,7 +45,7 @@ The three jobs this kind of pedal does well, with starting points on a clock fac
 | Edge-of-breakup on a clean amp | 11 to 1 o'clock | 11 o'clock | Unity, then a touch more |
 | Tightening a high-gain amp | Minimum | Noon to 1 o'clock | 2 o'clock or higher |
 
-These are the standard starting points for the pedal type, not measurements of this unit, so move them by ear. The reasoning behind each is in our [Tube Screamer settings guide](/blog/tube-screamer-settings-guide), and the third row gets its own piece in [Tube Screamer before a high-gain amp](/blog/tube-screamer-before-high-gain-amp). If you play humbuckers, pull Drive back further than you think, as covered in [overdrive with humbuckers](/blog/overdrive-with-humbuckers-settings).
+These are the standard starting points for this type of pedal. The reasoning behind each is in our [Tube Screamer settings guide](/blog/tube-screamer-settings-guide), and the third row gets its own piece in [Tube Screamer before a high-gain amp](/blog/tube-screamer-before-high-gain-amp). If you play humbuckers, pull Drive back further than you think, as covered in [overdrive with humbuckers](/blog/overdrive-with-humbuckers-settings).
 
 ## Getting the Same Job Done on a Helix or HX Stomp
 
