@@ -1,8 +1,8 @@
 # Recipe Audit Report
 
 **Date:** 2026-12-29
-**Recipes:** 302
-**Clean (no errors, no warns):** 301
+**Recipes:** 303
+**Clean (no errors, no warns):** 302
 **Warn-only:** 1
 **With errors:** 0
 
@@ -16,9 +16,9 @@
 
 | Rule | Severity | Recipes failing | Description |
 | --- | --- | --- | --- |
-| `settings-outside-unverified-range` | info | 302 / 302 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
-| `katana-kemper-multidrive-default-off` | info | 32 / 302 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
-| `helix-block-count` | warn | 1 / 302 | Helix translation has ≥6 blocks |
+| `settings-outside-unverified-range` | info | 303 / 303 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
+| `katana-kemper-multidrive-default-off` | info | 32 / 303 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
+| `helix-block-count` | warn | 1 / 303 | Helix translation has ≥6 blocks |
 
 ---
 
@@ -442,6 +442,12 @@ Passes every rule.
 ### `deville-nothin-but-a-good-time-lead` — ✓ clean
 
 *Poison's Nothin' But a Good Time Lead Guitar Tone*
+
+Passes every rule.
+
+### `deville-ride-the-wind-rhythm` — ✓ clean
+
+*Poison's Ride the Wind Rhythm Guitar Tone*
 
 Passes every rule.
 

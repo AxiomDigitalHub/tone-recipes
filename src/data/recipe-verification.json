@@ -2228,5 +2228,13 @@
     ],
     "droppedCount": 0,
     "substitutedCount": 7
+  },
+  "deville-ride-the-wind-rhythm": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 7
   }
 }
