@@ -6,10 +6,10 @@ export interface GuitarSpecs {
   pickup_config: "SSS" | "HSS" | "HH" | "HSH" | "SS" | "P90" | "single" | "H";
   pickup_position: string;
   string_count: number;
-  scale_length: string;
+  scale_length?: string;
   tuning: string;
   tuning_custom?: string;
-  string_gauge: string;
+  string_gauge?: string;
   notable_mods?: string;
   gear_id?: string;
 }

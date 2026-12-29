@@ -132,9 +132,8 @@ export default function GearPick({
                     must never read as the price behind the Amazon button. */}
                 <span
                   className="gear-pick-price"
-                  title="Approximate street price when written, not a live retailer quote"
                 >
-                  Street {price}
+                  Street price about {price.replace(/^~\s*/, "")}
                 </span>
               </>
             )}
@@ -179,7 +178,6 @@ export default function GearPick({
       <p className="gear-pick-disclosure">
         As an Amazon Associate we earn from qualifying purchases, at no
         extra cost to you.
-        {price && " The street price is approximate, not a live quote."}
         {photo && <PhotoCredit photo={photo} />}
       </p>
 

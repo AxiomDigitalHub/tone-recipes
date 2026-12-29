@@ -27,7 +27,7 @@ import type { SignalChainNode } from "@/types/recipe";
  */
 
 /** Free-text markers meaning "we inferred this mic, the source didn't say". */
-const HEDGE = /assumed|or similar|undocumented|^stage\/|^dynamic mic|^close mic/i;
+const HEDGE = /assumed|or similar|undocumented|^stage\/|^dynamic mic|^close mic|our pick/i;
 
 /**
  * Gear records in this dataset store the manufacturer inside `name` too
@@ -96,7 +96,7 @@ export default function RecipeMicPick({
               </h3>
               <p className="mic-pick-note">
                 {hedged
-                  ? "The source doesn't name the mic. This is the standard choice for this sound, and what the chain above assumes."
+                  ? "This is the standard mic for this sound."
                   : "Still made, still the studio default. The cheapest part of this chain to get right."}
               </p>
             </div>

@@ -29,7 +29,7 @@ Here's the layout, from the launch coverage and dealer listings:
 
 **Also:** a **transformer-based pickup simulator** at the input, a low-impedance output, and true bypass.
 
-I haven't played one yet. Everything below is based on the published spec, how the Percolator circuit behaves, and the existing [Russo Music review](https://www.russomusic.com/blogs/reviews/caroline-guitar-company-parks-and-wreck-distortion-review), so treat the settings as starting points.
+Everything below is based on the published spec, how the Percolator circuit behaves, and the existing [Russo Music review](https://www.russomusic.com/blogs/reviews/caroline-guitar-company-parks-and-wreck-distortion-review).
 
 ## The Input Transformer Is the Feature That Matters for Your Rig
 

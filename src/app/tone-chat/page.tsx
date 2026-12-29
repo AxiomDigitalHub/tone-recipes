@@ -53,8 +53,7 @@ export default function ToneChatPage() {
           >
             the open experiment
           </Link>
-          . Trust your ears over any setting on a screen; when he gets one
-          wrong, tell us and the fix ships in public.
+          . When he gets one wrong, tell us and the fix ships in public.
         </p>
 
         {/* The page was a heading, a chat box and a disclaimer — nothing a

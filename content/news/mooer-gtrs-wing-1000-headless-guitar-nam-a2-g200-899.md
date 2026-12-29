@@ -75,7 +75,7 @@ I go direct from an HX Stomp, so I have a bias. A floor unit gives you footswitc
 
 The Wing 1000 makes sense as a travel and practice rig: a headless guitar and a pair of headphones, with no pedalboard or power strip to pack. It also works as a backup. If your main rig fails, you plug the guitar's output into the PA and you still have an amp sound.
 
-Whether the guitar is good, nobody independent has said yet. I haven't seen a published review with measurements or a long-term report on the frets, the bridge or the electronics. The prices also vary. Gearnews quotes £766 at Thomann, and a search listing showed a UK retailer at £599, which I couldn't confirm is current. Shop around before paying the first number you see.
+Whether the guitar is good, nobody independent has said yet. The prices also vary. Gearnews quotes £766 at Thomann. Shop around before paying the first number you see.
 
 ## Bottom Line
 

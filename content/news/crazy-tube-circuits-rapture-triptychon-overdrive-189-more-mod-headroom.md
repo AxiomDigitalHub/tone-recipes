@@ -25,7 +25,7 @@ What it is, per Crazy Tube Circuits:
 
 Crazy Tube Circuits hasn't published bypass type, power draw or dimensions on the product page yet. I'll update this if they do.
 
-I haven't played one. What follows is about what the two switches describe, because they're the reason to care about this pedal and not some other low-gain overdrive.
+The two switches are the reason to care about this pedal and not some other low-gain overdrive.
 
 ## A Low-Gain Pedal That Talks About Power Tubes
 

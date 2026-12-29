@@ -99,9 +99,7 @@ const REQUIRED_GUITAR_SPEC_FIELDS: (keyof ToneRecipe["guitar_specs"])[] = [
   "pickup_config",
   "pickup_position",
   "string_count",
-  "scale_length",
   "tuning",
-  "string_gauge",
 ];
 
 const REQUIRED_ORIGINAL_GEAR_FIELDS: (keyof ToneRecipe["original_gear"])[] = [

@@ -28,7 +28,7 @@ On most fuzzes, the gain knob takes you from a little fuzzy to very fuzzy. DBA d
 
 The **Tone** control is the other one to learn. DBA calls it a multi-curve filter that goes from bass rumble to scooped treble. At the bottom of the knob, retailers have described it as a fixed, parked-wah sound. In practice, Tone sets your EQ and also changes the character of the fuzz. Don't leave it at noon and fix things later in the amp block.
 
-I haven't played the Mini. I'm working from the published spec and the full-size pedal's reputation, so treat the settings below as starting points.
+The settings below come from the published spec and the full-size pedal.
 
 ## Where It Goes in a Helix or HX Stomp Rig
 

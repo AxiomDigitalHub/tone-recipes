@@ -105,6 +105,7 @@ These positions damage the brand and are rejected at editorial review:
 - **Demographic dismissal.** "This isn't for bedroom players." "Serious musicians don't use headphone amps." If it alienates a reader for who they are rather than challenging what they know, it's out.
 - **Manufacturer sycophancy.** "Line 6 can do no wrong." "Everything Boss makes is cheap garbage." We evaluate products individually, not by brand loyalty.
 - **False authority claims.** "As a professional, I can tell you..." used to shut down discussion rather than share expertise. Credentials support arguments; they don't replace them.
+- **Disclaimers.** "Starting points, not gospel." "Adjust to taste." "I haven't played one." "We couldn't confirm." "Not documented." Cut the line, and if the fact is in doubt, cut the fact too. Gear or settings we chose are "our pick." Legally required lines stay, and so does one shock warning where a step could hurt someone.
 - **Absolutism without nuance.** "There is literally no reason to own a tube amp in 2026." "Digital will never sound as good." Absolute statements close conversations. Our job is to open them.
 
 ### Inside the Window vs. Outside the Window — Examples
@@ -155,7 +156,7 @@ Every post must pass all ten quality gates before publication. An editor works t
 - [ ] Signal chain claims are technically accurate (e.g., if a post says "put the compressor before the drive," the reasoning must be correct)
 - [ ] Knob positions, parameter values, and settings are realistic and testable (e.g., "Drive at 3, Tone at 5, Level at 7" should produce the described sound)
 - [ ] Frequency references are correct (e.g., "the midrange hump around 720 Hz" for a Tube Screamer is accurate)
-- [ ] Price references include a "street price as of [date]" qualifier — prices shift, and stale numbers erode trust
+- [ ] Prices say "about" and nothing more. No line about prices changing
 - [ ] Any claim about how a product works (DSP processing, analog circuit behavior, digital conversion) is verifiable
 
 **Common factual errors to watch for:**

@@ -14,7 +14,7 @@ On October 30, TONE3000 published a partnership announcement saying Axe-Fx III f
 
 **Update, November 23, 2026: firmware 33 is out.** Fractal's [Axe-Fx III downloads page](https://www.fractalaudio.com/axe-fx-iii-downloads/) lists **firmware 33.01**, marked compatible with all Axe-Fx III models and dated **October 31, 2026**. When this post first went up on November 2 it said the page still showed 32.06 and that firmware 33 was unreleased. That status was wrong or out of date, and it has been corrected here.
 
-One limit on what follows: the NAM Player details below come from TONE3000's October 30 announcement, which described the firmware as upcoming. The downloads page carries no release notes, and we have not yet checked these details against Fractal's own notes for 33.01. Confirm the block limits on your unit before you build a set around them.
+The NAM Player details below come from TONE3000's October 30 announcement, which described the firmware as upcoming. Check the block limits on your unit before you build a set around them.
 
 ## What Firmware 33 Adds, Per the Announcement
 

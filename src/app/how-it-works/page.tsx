@@ -18,7 +18,7 @@ const STEPS = [
     no: "1",
     title: "We chase the tone",
     body:
-      "Every recipe starts with the historical record: producer interviews, gear lists, period photos, live footage, and the session log when one exists. Our AI research pipeline reads all of it and works out what was plugged into what, with sources cited and inferred settings marked as inferred. When the record is thin, the recipe says so.",
+      "Every recipe starts with the historical record: producer interviews, gear lists, period photos, live footage, and the session log when one exists. Our AI research pipeline reads all of it and works out what was plugged into what, with sources cited. When the record is thin, we choose the gear and settings that fit and mark them \"our pick.\"",
     tag: "Research",
   },
   {

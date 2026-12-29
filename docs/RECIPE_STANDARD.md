@@ -122,11 +122,12 @@ has established a sources field for everything.
 
 ### B1 · `guitar-specs-required` · error
 `guitar_specs` has: `body_type`, `model_name`, `pickup_config`,
-`pickup_position`, `string_count`, `scale_length`, `tuning`,
-`string_gauge`.
+`pickup_position`, `string_count`, `tuning`. Add `string_gauge` and
+`scale_length` when a source gives them.
 
-**Why:** all eight fields render on the recipe page's GUITAR SPECS
-section. Missing any of them creates a hole in the layout.
+**Why:** the six required fields render on the recipe page's guitar card.
+A gauge or scale length no source gives is left out, never guessed: the
+page drops the row.
 
 ### B2 · `guitar-specs-notable-mods` · warn
 `guitar_specs.notable_mods` is set when the original guitar has
@@ -180,6 +181,12 @@ WHY a setting is what it is — not just describing the setting.
 **Why:** "Volume: 8" without context is data; "Volume: 8 — cranked,
 this amp is on the edge of breakup, the TS in front pushes it over"
 is a recipe.
+
+**No disclaimers in notes.** Don't write "not documented," "inferred," "undocumented,"
+"settings are estimates," or "adjust to taste" in any name, note, or description a page
+shows. When we chose the gear or the setting, say so: `Our pick: Marshall 4x12` in a
+gear field, "The settings are our picks." in a note. If a fact is in doubt, leave it out.
+What the sources do and don't confirm goes in `original_gear.other_notes`, which no page shows.
 
 ### C5 · `signal-chain-real-units` · warn
 Block `settings` use real units when the platform supports them (dB,

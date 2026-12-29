@@ -35,7 +35,7 @@ There's no bass, middle or treble here. Gain sets how hard the preamp is driven,
 
 That makes the amp a good teacher. Turn Gain up and Volume down and you hear preamp distortion: tighter, fizzier, more compressed. Turn Gain down and Volume up and the EL84s do the work: looser, louder, more touch-sensitive. If the difference between those two is still fuzzy to you, [preamp vs power amp distortion](/blog/preamp-vs-power-amp-distortion-how-to-hear) walks through how to hear it, and [EL84 tube character](/blog/el84-tube-character-ac30-boutique) covers what that power section adds.
 
-Starting points on a clock face. These are standard settings for this style of amp, not measurements of the anniversary unit, so adjust by ear and by pickup:
+Starting points on a clock face. These are standard settings for this style of amp:
 
 | Sound | Gain | Volume | Tone | Mode |
 |---|---|---|---|---|

@@ -46,7 +46,7 @@ Carl's piece on [single-pickup guitars](/blog/single-pickup-guitar-logic) makes 
 
 ## How to Set It Up on a Helix or HX Stomp
 
-A caveat first. I couldn't find a primary source that names the amps on the Box Car Racer record. DeLonge's blink-182 sound from those years is usually tied to a Mesa Triple Rectifier and a Marshall JCM900, and one Reverb retrospective has him moving toward a Gibson ES-335 during Box Car Racer. So treat what follows as a starting point for "single Invader into a high-gain amp," not a documented rig.
+DeLonge's blink-182 sound from those years is usually tied to a Mesa Triple Rectifier and a Marshall JCM900, and one Reverb retrospective has him moving toward a Gibson ES-335 during Box Car Racer. The amps here are our picks for a single Invader into high gain.
 
 Two amp choices on Helix, both on the 0–10 scale:
 

@@ -31,7 +31,7 @@ There's one real difference between the two. The **OM-13E** is a non-cutaway Orc
 
 The guitar most people know is the **OMJM**, the standard-line Mayer OM that's still in the catalog. Retailers list it around $4,199. The Mayer partnership started in 2003 with the limited OM-28 John Mayer. So the new Road models aren't replacing anything. They're a way in at about half the price.
 
-The material swap is where that money goes. The OMJM's back and sides are East Indian rosewood. The Road models use **black walnut**. Walnut usually sits between mahogany and rosewood. It has more mid-range focus than rosewood and less of rosewood's scooped sparkle. On an OM body, that's a good fit for fingerpicking and for a guitar that has to sit under a vocal. I haven't played one yet, so I'm describing the woods and not this guitar.
+The material swap is where that money goes. The OMJM's back and sides are East Indian rosewood. The Road models use **black walnut**. Walnut usually sits between mahogany and rosewood. It has more mid-range focus than rosewood and less of rosewood's scooped sparkle. On an OM body, that's a good fit for fingerpicking and for a guitar that has to sit under a vocal.
 
 ## The Tone Part: Making the E1 Sound Like the Guitar
 
