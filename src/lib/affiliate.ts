@@ -14,10 +14,10 @@
  * Tags bake into SSG pages at BUILD time, so they must be present in the
  * image build (Dockerfile ARG + build-image.yml build-arg from the GitHub
  * repo variable), not just runtime env:
- *   AMAZON_ASSOCIATES_TAG="axiomdigital-20"   <- real StoreID since
- *     2026-12-28. Amazon closed the account behind the old
- *     "faderandknob-20", so that tag no longer earns. (Doc examples
- *     become config — keep this one exact.)
+ *   AMAZON_ASSOCIATES_TAG="fktracking-20"   <- this site's own tracking
+ *     ID, under the axiomdigital-20 store, so sales here are counted apart
+ *     from Diagram Wiring's. The old "faderandknob-20" account is closed
+ *     and earns nothing. (Doc examples become config, so keep this exact.)
  *   SWEETWATER_AFFILIATE_ID="<impact id>"
  *   REVERB_AFFILIATE_ID="<impact id>"
  *
