@@ -14,6 +14,11 @@
 --   - everything is skipped if the email has unsubscribed
 --
 -- Keep the step timings in sync with docs/WELCOME_SEQUENCE.md.
+--
+-- Fixed 2026-12-28, before this was ever applied to production: the enqueue
+-- functions now pin search_path and never block the insert that fired them.
+-- Supabase creates users as supabase_auth_admin, whose search_path is `auth`,
+-- so the unqualified table name failed and would have broken every sign-up.
 
 -- ============================================================================
 -- 1. Queue table
@@ -54,15 +59,19 @@ BEGIN
   IF NEW.email IS NULL THEN
     RETURN NEW;
   END IF;
-  INSERT INTO email_sequence_queue (email, user_id, sequence, step, due_at)
+  INSERT INTO public.email_sequence_queue (email, user_id, sequence, step, due_at)
   VALUES
     (lower(NEW.email), NEW.id, 'account', 1, now()),
     (lower(NEW.email), NEW.id, 'account', 2, now() + interval '3 days'),
     (lower(NEW.email), NEW.id, 'account', 3, now() + interval '7 days')
   ON CONFLICT (email, sequence, step) DO NOTHING;
   RETURN NEW;
+EXCEPTION WHEN OTHERS THEN
+  -- A missed welcome email is fine. A failed sign-up is not.
+  RAISE WARNING 'account welcome enqueue failed: %', SQLERRM;
+  RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 DROP TRIGGER IF EXISTS on_auth_user_created_enqueue_welcome ON auth.users;
 CREATE TRIGGER on_auth_user_created_enqueue_welcome
@@ -76,12 +85,16 @@ CREATE TRIGGER on_auth_user_created_enqueue_welcome
 CREATE OR REPLACE FUNCTION enqueue_newsletter_sequence()
 RETURNS TRIGGER AS $$
 BEGIN
-  INSERT INTO email_sequence_queue (email, sequence, step, due_at)
+  INSERT INTO public.email_sequence_queue (email, sequence, step, due_at)
   VALUES (lower(NEW.email), 'newsletter', 2, now() + interval '5 days')
   ON CONFLICT (email, sequence, step) DO NOTHING;
   RETURN NEW;
+EXCEPTION WHEN OTHERS THEN
+  -- A missed welcome email is fine. A failed sign-up is not.
+  RAISE WARNING 'newsletter welcome enqueue failed: %', SQLERRM;
+  RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 DROP TRIGGER IF EXISTS on_newsletter_subscribe_enqueue ON newsletter_subscribers;
 CREATE TRIGGER on_newsletter_subscribe_enqueue
@@ -104,7 +117,7 @@ RETURNS TABLE (has_profile BOOLEAN, user_role TEXT, unsubscribed BOOLEAN) AS $$
   LEFT JOIN auth.users u ON lower(u.email) = q.e
   LEFT JOIN profiles p ON p.id = u.id
   LEFT JOIN newsletter_subscribers ns ON lower(ns.email) = q.e;
-$$ LANGUAGE sql STABLE SECURITY DEFINER;
+$$ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public;
 
 -- Lock it down: only service role should call this.
 REVOKE EXECUTE ON FUNCTION sequence_email_context(TEXT) FROM PUBLIC;
