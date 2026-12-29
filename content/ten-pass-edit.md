@@ -28,8 +28,8 @@ Facts come first. Fact checks and the non-commodity gate happen on the draft, be
 - Every setting, pot value, wire color, lug, and meter reading stays exactly as verified. Never reword a setting or a wiring step in a way that changes what the reader does.
 - No invented first-hand experience ("I tested," "at my church," "on our bench"), no made-up customers, and no promise of what a person will do ("we read every reply"). If a site rule asks for a surprise or a finding, take it from a source.
 - No lines about who or what wrote the piece.
-- No em dashes. Use the Oxford comma. Sentence case, and no all-caps labels.
-- Stay close to the draft's length unless a pass adds a section. The weekly email stays under about 400 words.
+- No em dashes. Use the Oxford comma. Sentence case for new headings, and no all-caps labels. In a refresh, match the page's existing heading style.
+- **Length has a limit.** The finished body is at most 20% longer than the draft, counting any section a pass adds. When something new goes in, something weaker comes out. Count the words before Pass 1 and after Pass 10, and put both numbers in the report. The weekly email stays under about 400 words. A safety warning is the only reason to go over.
 
 ## Fill these in first
 
@@ -116,13 +116,13 @@ Follow this order. Don't recap the article, repeat a step, or put a tip in it.
 4. **Authority:** what qualifies the site, and what that lets the reader do. Use the table above. Claim nothing it doesn't support.
 5. **The offer:** one next step, in its own short paragraph.
 
-Write new lines every time, and check them against the site's last few articles so the closings don't turn into a template. Keep the feeling the right size: a scratchy pot is annoying, not heartbreaking. For articles under about 600 words, two or three sentences plus the offer can cover all five. On Fader & Knob the closing stays in the assigned writer's voice. No "Conclusion" heading.
+Write new lines every time, and check them against the site's last few articles so the closings don't turn into a template. Keep the feeling the right size: a scratchy pot is annoying, not heartbreaking. If a line sounds like an ad, cut it. If the draft ends on a quick "what to do tonight" list the reader would use, keep it as its own section before the closing. For articles under about 600 words, two or three sentences plus the offer can cover all five. On Fader & Knob the closing stays in the assigned writer's voice. No "Conclusion" heading.
 
 ## Pass 9. Check the FAQ, search, and AI answers
 
 - Ask only what the article leaves open, using the worry behind the question. There's no right number, unless the site's validator requires one. If it does, find questions the article really leaves open.
 - Answer each one in a whole first sentence that makes sense on its own.
-- The main phrase is in the title and the first paragraph. A close version is in two section headings, where it reads naturally. The supporting phrases each appear once.
+- The main phrase is in the title and the first paragraph. A close version is in two section headings where it reads naturally, or one when the article is under about 800 words. The supporting phrases each appear once.
 - Replace "this year" with the year, and say when prices, firmware, or rules were checked. Read it as if it's the publish month.
 - Make steps real headings, not bold text. Short numbered wiring steps stay a numbered list.
 - Link to the site's related pages, and name the ones that should link back. Open or check every link.
@@ -130,7 +130,7 @@ Write new lines every time, and check them against the site's last few articles 
 
 ## Pass 10. Read it cold
 
-Give the finished article, and nothing else, to a fresh subagent. Ask it to read from top to bottom as the reader and list every line that makes it stop, reread, or doubt. If subagents aren't available, reread it yourself after the other passes are done, and say so in the report. Fix each line. Then check:
+Give the finished article, and nothing else, to a fresh subagent. Ask it to read from top to bottom as the reader and list every line that makes it stop, reread, or doubt. If subagents aren't available, reread it yourself after the other passes are done, and say so in the report. Fix the lines that would make a reader do the wrong thing or give up. Fix them by rewording or cutting before you add an explanation. Then check:
 
 - Does each paragraph follow from the one before it?
 - Did a change in one place leave an old word somewhere else, including the title, description, takeaways, and FAQ?
