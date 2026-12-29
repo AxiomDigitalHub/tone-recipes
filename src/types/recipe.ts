@@ -3,7 +3,7 @@ export interface GuitarSpecs {
   model_name: string;
   // "H" = a single humbucker (e.g. an ESP with one bridge 'bucker, a Les Paul
   // Junior-style layout). Distinct from "single" (single-coil) and "P90".
-  pickup_config: "SSS" | "HSS" | "HH" | "HSH" | "SS" | "P90" | "single" | "H";
+  pickup_config: "SSS" | "HSS" | "HH" | "HSH" | "SS" | "P90" | "single" | "H" | "PJ";
   pickup_position: string;
   string_count: number;
   scale_length: string;
