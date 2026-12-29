@@ -4,6 +4,12 @@ import { createClient } from "@supabase/supabase-js";
 import { getStripe } from "@/lib/stripe";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { SITE_URL } from "@/lib/constants";
+import {
+  findExistingSubscription,
+  priceIdFor,
+  type Interval,
+  type Tier,
+} from "@/lib/subscription-plans";
 
 /**
  * POST /api/checkout
@@ -24,22 +30,11 @@ import { SITE_URL } from "@/lib/constants";
  *   - Tags every session with metadata.plan = tier so the webhook can
  *     route the upgrade to role='pass'|'pro'. Mirrors set-packs flow.
  *
+ * Someone who already pays for a plan never gets a second subscription:
+ * switching plans changes the existing one through the Stripe billing portal.
+ *
  * Requires authentication via Bearer token.
  */
-
-type Tier = "pass" | "pro";
-type Interval = "annual" | "monthly";
-
-const PRICE_IDS: Record<Tier, Record<Interval, string | undefined>> = {
-  pass: {
-    annual: process.env.STRIPE_PASS_PRICE_ID_ANNUAL,
-    monthly: process.env.STRIPE_PASS_PRICE_ID_MONTHLY,
-  },
-  pro: {
-    annual: process.env.STRIPE_PRO_PRICE_ID_ANNUAL,
-    monthly: process.env.STRIPE_PRO_PRICE_ID_MONTHLY,
-  },
-};
 
 export async function POST(req: NextRequest) {
   // 10 checkout attempts per minute per IP — keeps a stolen anon token
@@ -94,7 +89,7 @@ export async function POST(req: NextRequest) {
     }
 
     // ---- Pricing env config (after auth so we don't leak env state) ----
-    const priceId = PRICE_IDS[tier][interval];
+    const priceId = priceIdFor(tier, interval);
     if (!priceId) {
       // Misconfigured env — this is what you see during a live-mode
       // rollout if STRIPE_{tier}_PRICE_ID_* is missing from the runtime
@@ -109,32 +104,82 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // ---- Already on the requested tier? Short-circuit to dashboard. ----
-    //
-    // Bypasses Stripe entirely so we don't create a duplicate
-    // subscription if the user double-clicks the upgrade button. Only
-    // short-circuits when the user is already on the SAME tier — a Pass
-    // subscriber buying Pro should still proceed (it's a real upgrade).
-    // The webhook is the source of truth for role assignment but this
-    // quick check avoids a needless round trip.
-    const { data: profile } = await supabase
+    // ---- Already a subscriber? Never open a second subscription. ----
+    const { data: profileRow, error: profileError } = await supabase
       .from("profiles")
-      .select("role, stripe_subscription_id")
+      .select("role, stripe_customer_id, stripe_subscription_id")
       .eq("id", user.id)
-      .single();
-    if (
-      profile &&
-      (profile as { role?: string }).role === tier &&
-      (profile as { stripe_subscription_id?: string }).stripe_subscription_id
-    ) {
-      return NextResponse.json({
+      .maybeSingle();
+    if (profileError) {
+      // Without the profile we can't tell whether they already pay us.
+      throw new Error(`profile lookup failed: ${profileError.message}`);
+    }
+    const profile = (profileRow ?? {}) as {
+      role?: string;
+      stripe_customer_id?: string | null;
+      stripe_subscription_id?: string | null;
+    };
+
+    const alreadySubscribed = () =>
+      NextResponse.json({
         already_subscribed: true,
         redirect: "/dashboard?already_subscribed=true",
       });
+
+    // Same tier: skip Stripe entirely (covers double-clicks).
+    if (profile.role === tier && profile.stripe_subscription_id) {
+      return alreadySubscribed();
+    }
+
+    const stripe = getStripe();
+    const { subscription, customerId } = await findExistingSubscription(
+      stripe,
+      profile,
+    );
+
+    if (subscription && customerId) {
+      const item = subscription.items.data[0];
+      // Already paying for exactly this; the webhook just hasn't landed yet.
+      if (item.price.id === priceId) return alreadySubscribed();
+
+      const returnUrl = `${SITE_URL}/dashboard/settings?billing_updated=true`;
+      try {
+        // Stripe shows the price difference and asks the customer to confirm.
+        // The role changes in the customer.subscription.updated webhook.
+        const portal = await stripe.billingPortal.sessions.create({
+          customer: customerId,
+          return_url: returnUrl,
+          // The account's default portal has plan switching off. Create ours
+          // with scripts/stripe-setup-portal.ts.
+          ...(process.env.STRIPE_PORTAL_CONFIGURATION_ID
+            ? { configuration: process.env.STRIPE_PORTAL_CONFIGURATION_ID }
+            : {}),
+          flow_data: {
+            type: "subscription_update_confirm",
+            subscription_update_confirm: {
+              subscription: subscription.id,
+              items: [{ id: item.id, price: priceId, quantity: 1 }],
+            },
+            after_completion: {
+              type: "redirect",
+              redirect: { return_url: returnUrl },
+            },
+          },
+        });
+        return NextResponse.json({ url: portal.url, plan_switch: true });
+      } catch (err) {
+        // Switching isn't available (portal not configured, card past due).
+        // The plain portal is a worse experience but never a second charge.
+        console.error("[checkout] plan switch link failed:", err);
+        const portal = await stripe.billingPortal.sessions.create({
+          customer: customerId,
+          return_url: returnUrl,
+        });
+        return NextResponse.json({ url: portal.url, plan_switch: true });
+      }
     }
 
     // ---- Create Checkout Session ----
-    const stripe = getStripe();
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
       payment_method_types: ["card"],
@@ -142,7 +187,10 @@ export async function POST(req: NextRequest) {
       success_url: `${SITE_URL}/dashboard?upgraded=${tier}&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${SITE_URL}/pricing`,
       client_reference_id: user.id,
-      customer_email: user.email,
+      // Reuse a returning subscriber's customer record.
+      ...(customerId
+        ? { customer: customerId }
+        : { customer_email: user.email }),
       // Allow Stripe's automatic tax calc + promo codes on the hosted
       // checkout. Users who bring an existing promo code (we run them
       // occasionally for affiliate launches) can enter it without us
