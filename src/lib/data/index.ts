@@ -901,6 +901,14 @@ export const artists: Artist[] = [
 },
 
 {
+  name: "Adam Granduciel",
+  slug: "adam-granduciel",
+  bio: "Singer, guitarist, and producer of The War on Drugs. He built Lost in the Dream (2014) over more than a year, layering guitars, synths, and tape. He told Guitar World that a non-reverse Firebird and a Les Paul Deluxe were the main guitars on the record. His fuzz runs through an old Electro-Harmonix Memory Man that he uses mostly as a chorus, which gives his leads their wide shimmer.",
+  genres: ["indie-rock", "heartland-rock"],
+  image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3b/e7/98/3be79889-aea5-5139-5330-3cbe1b364ef3/656605031064.jpg/600x600bb.jpg",
+},
+
+{
   name: "Warren DeMartini",
   slug: "warren-demartini",
   bio: "Ratt's lead guitarist since 1982, and the player behind the band's fast, melodic, legato-heavy solos. On Out of the Cellar (1984) he played graphic-finish Charvel super-Strats through a Marshall Super Lead and a little Fender Super Champ; for the solos he ran the Super Champ into one Electro-Voice speaker in an Orange 4x12 with a close mic. He says the Round and Round solo was pretty much improvised on the spot.",
@@ -4726,6 +4734,18 @@ export const songs: Song[] = [
   difficulty: "beginner",
   external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=blink+182+whats+my+age+again",
   external_video_url: "https://www.youtube.com/results?search_query=whats+my+age+again+blink+182+guitar+lesson",
+},
+{
+  artist_slug: "adam-granduciel",
+  title: "Red Eyes",
+  slug: "red-eyes-the-war-on-drugs",
+  album: "Lost in the Dream",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3b/e7/98/3be79889-aea5-5139-5330-3cbe1b364ef3/656605031064.jpg/600x600bb.jpg",
+  year: 2014,
+  genres: ["indie-rock", "rock"],
+  difficulty: "intermediate",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=war+on+drugs+red+eyes",
+  external_video_url: "https://www.youtube.com/results?search_query=war+on+drugs+red+eyes+guitar+lesson",
 },
 {
   artist_slug: "eddie-van-halen",
@@ -85781,6 +85801,202 @@ export const toneRecipes: ToneRecipe[] = [
         },
       ],
       notes: "Capture-driven. Moderate-gain Rectifier, dry, standard tuning.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+{
+  id: "seed-granduciel-red-eyes",
+  song_slug: "red-eyes-the-war-on-drugs",
+  title: "The War on Drugs' Red Eyes Lead Guitar Tone",
+  slug: "granduciel-red-eyes-lead",
+  created_at: "2026-12-29",
+  description:
+    "The lead on Red Eyes is a sustained fuzz with a slow shimmer around it. Adam Granduciel is the only electric guitarist credited on the track, and in 2014 interviews he laid out the pieces: a silicon fuzz turned all the way up, an old Memory Man used as a chorus, and a Les Paul Deluxe and a Firebird as the album's main guitars. No source lists the gear for this song by itself, so the amp is a best guess and the settings are estimates.",
+  tone_context: "lead",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "1970s Gibson Les Paul Deluxe (a main guitar on the album; not named for this song)",
+    pickup_config: "HH",
+    pickup_position: "bridge (suggested; not documented)",
+    string_count: 6,
+    scale_length: "24.75",
+    tuning: "standard (assumed; not documented)",
+    string_gauge: "not documented",
+    notable_mods:
+      "The Deluxe has mini-humbuckers, smaller and brighter than full-size ones. Granduciel called them clean and open-sounding. He told Guitar World that the Deluxe and a 1965 non-reverse Firebird were the main guitars on the record, and told Premier Guitar he used a borrowed Jazzmaster all over it. The album credits also have him playing Mitch Easter's Hagstrom 12-string on Red Eyes. The Deluxe's year is given as 1972, 1976, or 1981 depending on the article.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "effect",
+      subcategory: "fuzz",
+      gear_slug: null,
+      gear_name: "Custom silicon fuzz (two knobs)",
+      icon_type: "fuzz",
+      icon_color: "#b91c1c",
+      is_in_effects_loop: false,
+      settings: { "Knob 1": 10, "Knob 2": 10 },
+      notes:
+        "In June 2014 Granduciel told Premier Guitar that a custom silicon fuzz came first in his chain, with two knobs he turned all the way up. A silicon fuzz at full gives long sustain with a bright edge, and that edge is what the chorus turns into shimmer. He didn't tie it to this song by name.",
+    },
+    {
+      position: 2,
+      category: "wet_effect",
+      subcategory: "chorus",
+      gear_slug: null,
+      gear_name: "Electro-Harmonix Stereo Memory Man, used as a chorus",
+      icon_type: "ehx",
+      icon_color: "#3b82f6",
+      is_in_effects_loop: false,
+      settings: { Mode: "chorus", Depth: "not documented" },
+      notes:
+        "He said he used his old Stereo Memory Man mostly as a chorus pedal. Its two outputs went to different pedals and amps, so it sounded wide more than wobbly. Sitting after the fuzz, it moves the whole sustained note, which gives this recipe its shimmer.",
+    },
+    {
+      position: 3,
+      category: "wet_effect",
+      subcategory: "delay",
+      gear_slug: null,
+      gear_name: "Digital delay, low mix and high feedback",
+      icon_type: "delay",
+      icon_color: "#22c55e",
+      is_in_effects_loop: false,
+      settings: { Mix: "low", Feedback: "high", Time: "not documented" },
+      notes:
+        "For the stage he wanted a simple digital delay with the mix low and the feedback high, to get trails and let the notes fly around a little. Set that way, it works as a tail behind the lead more than as separate echoes. Whether the record used this pedal or a tape echo isn't documented.",
+    },
+    {
+      position: 4,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "1994 Vox AC30 (his 2014 amp; studio amp not documented)",
+      icon_type: "vox_combo",
+      icon_color: "#7c2d12",
+      is_in_effects_loop: false,
+      settings: { Volume: 5, Treble: 6, Bass: 5, Cut: 5 },
+      notes:
+        "No source names the amp on Red Eyes. The AC30 is the best guess because he listed it first when Premier Guitar asked about his amps three months after the album came out, and he still had one on stage that October as a monitor, behind his two main Hiwatts. The settings are estimates. The amp sits just short of breakup so the fuzz supplies the dirt and the chorus stays clear.",
+    },
+    {
+      position: 5,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "AC30 2x12 combo speakers (model not documented)",
+      icon_type: "cab_2x12",
+      icon_color: "#7c2d12",
+      is_in_effects_loop: false,
+      settings: { Speakers: "not documented" },
+      notes:
+        "An open-backed 2x12 keeps the chime on top of the fuzz, so the lead stays audible among the synths and acoustic guitar without a heavy low end. He also said he used a Leslie speaker a lot on the album, but not on which songs.",
+    },
+    {
+      position: 6,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Studio mic (not documented)",
+      icon_type: "sm57",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Model: "not documented" },
+      notes:
+        "No source describes how the guitars were miked. The Helix and Quad Cortex cabs here use a 57-style dynamic mic slightly off-centre because it keeps a fuzz from turning fizzy.",
+    },
+  ],
+  original_gear: {
+    guitar: "Gibson Les Paul Deluxe with mini-humbuckers or 1965 Gibson Firebird (the album's main guitars, per Granduciel); a Hagstrom 12-string is also credited on this song",
+    effects: ["Custom silicon fuzz, both knobs at full (2014 rig)", "Electro-Harmonix Stereo Memory Man, used mostly as a chorus (2014 rig)", "Digital delay, low mix and high feedback (2014 stage rig)", "HardWire RV-7 stereo reverb (2014 stage rig)", "Leslie speaker (used a lot on the album; songs not named)"],
+    amp: "Not documented for this song; a 1994 Vox AC30 is the best guess (his amp in June 2014, alongside a 1970s Fender Bassman 50)",
+    cabinet: "AC30 2x12 combo; speakers not documented",
+    microphone: "Not documented",
+    other_notes:
+      "Lost in the Dream was recorded between August 2012 and November 2013. Granduciel produced it, and Jeff Zeigler did most of the engineering. At home Granduciel recorded to a 1-inch, 16-track tape machine, which fits the softened top end you hear on the album, though no source says which parts of Red Eyes went to tape. By October 2014 his stage rig had moved to two Hiwatts in stereo, with an AC30 behind him as a monitor. A clean Hiwatt model is a good second choice for the live sound.",
+  },
+  tags: ["indie-rock", "fuzz", "chorus", "lead", "war-on-drugs"],
+  sources: [
+    "https://www.premierguitar.com/artists/the-war-on-drugs-driving-music-for-the-american-dreamscape",
+    "https://www.guitarworld.com/features/lost-dream-war-drugs-adam-granduciel-talks-new-album-gear-and-classic-rock-roots",
+    "https://www.premierguitar.com/gear/rig-rundown-the-war-on-drugs",
+    "https://en.wikipedia.org/wiki/Lost_in_the_Dream",
+    "https://americansongwriter.com/the-story-of-faith-behind-red-eyes-by-the-war-on-drugs/",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        { position: 1, block_name: "Arbitrator Fuzz", block_category: "Distortion", original_gear: "Custom silicon fuzz", settings: { Fuzz: 8, Level: 6 }, notes: "This Fuzz Face model has two knobs, like Granduciel's custom fuzz. He ran his at full. Fuzz starts at 8 here to keep hiss down between phrases. Turn it up to 10 if you want more sustain. Keep it first in the chain so it reacts to your guitar's volume knob." },
+        { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Threshold: -24, Ratio: 2.5, Knee: 6, Attack: 20, Release: 200, Mix: 40, Level: 0 }, notes: "Our addition. It evens out the long notes so they fade slowly into the chorus. It comes after the fuzz because a compressor in front would stop the fuzz from cleaning up when you roll your guitar down." },
+        { position: 3, block_name: "Triangle Fuzz", block_category: "Distortion", enabled: false, original_gear: "Wren and Cuff Big Muff-style fuzz (2014 stage rig)", settings: { Sustain: 5, Tone: 5.5, Level: 6 }, notes: "Off by default. Granduciel was adding a Big Muff-style fuzz as a second stage, to take things a notch louder. Switch it on for a bigger, live-style solo, and turn the first fuzz off if the two together get too thick." },
+        { position: 4, block_name: "70s Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 0.6, Depth: 4, Mix: 40, Level: 0 }, notes: "This stands in for the Memory Man's chorus. Slow and moderate, because he wanted width more than wobble. It goes after the fuzz so the whole sustained note moves. If you hear the pitch drifting, lower Depth first." },
+        { position: 5, block_name: "Essex A30", block_category: "Amp", original_gear: "Vox AC30 (best guess)", settings: { Drive: 4.5, Bass: 4.5, Mid: 5.5, Treble: 6, Presence: 5, ChVol: 7, Master: 7, Bias: 6, BiasX: 5, Sag: 6, Hum: 4, Ripple: 4 }, notes: "Set just short of breakup so the fuzz does the distorting and the chorus stays clear. Sag above halfway lets held notes swell a little. If the top end bites, lower Treble before you touch the fuzz." },
+        { position: 6, block_name: "2x12 Blue Bell", block_category: "Cab", original_gear: "AC30 2x12 combo speakers", settings: { Mic: 0, Distance: 2, Position: 0.4, Angle: 0, LowCut: 100, HighCut: 6800, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "The AC30-style cab in Helix. HighCut is lower than usual because it takes the fizz off the fuzz and gets you closer to the soft top end of tape. LowCut keeps the lead out of the bass guitar's way." },
+        { position: 7, block_name: "Vintage Digital", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, Mix: 16, LowCut: 200, HighCut: 5000, Level: 0 }, notes: "Granduciel described low mix and high feedback, for trails. It sits after the cab here, not in front of the amp, so the repeats stay clean under the fuzz. The time is an estimate, so tap it in with the song." },
+        { position: 8, block_name: "Plate", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Mix: 22, Decay: 2.4, Predelay: 25, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "This puts the lead inside the synths instead of in front of them. The cuts keep the tail from clouding the low end or adding hiss. Lower Mix if your room already has a lot of echo." },
+      ],
+      notes:
+        "Eight blocks, so it fits an HX Stomp with current firmware. The fuzz and chorus together make the sound, and the amp stays mostly clean. For the Leslie colour Granduciel used elsewhere on the album, remove the Triangle Fuzz and add a 145 Rotary between the cab and the delay. Start on the bridge pickup and roll your tone knob back a little if it sounds sharp.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Fuzz Face", block_category: "Drive", original_gear: "Custom silicon fuzz", settings: { Drive: 8, Tone: 5, Level: 6 }, notes: "Pick a silicon version if your list shows more than one, because it's brighter and sustains longer. First in the chain so it reacts to your guitar's volume knob." },
+        { position: 2, block_name: "Opto Comp", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Threshold: -24, Ratio: 2.5, Attack: 20, Release: 200, Mix: 40, Level: 0 }, notes: "Our addition, after the fuzz, so long notes fade evenly into the chorus." },
+        { position: 3, block_name: "Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 0.6, Depth: 35, Mix: 40, Level: 0 }, notes: "Slow and moderate, because Granduciel wanted width more than wobble. After the fuzz so the whole note moves." },
+        { position: 4, block_name: "UK 30 TopBoost", block_category: "Amp", original_gear: "Vox AC30 (best guess)", settings: { Gain: 4.5, Bass: 4.5, Mid: 5.5, Treble: 6, Presence: 5, Master: 7, Sag: 6 }, notes: "Just short of breakup so the fuzz supplies the dirt and the chorus stays clear." },
+        { position: 5, block_name: "2x12 Blue", block_category: "Cab", original_gear: "AC30 2x12 combo speakers", settings: { Mic: "57 Dynamic", Distance: 2, Position: 0.4, LowCut: 100, HighCut: 6800, Level: 0 }, notes: "The lower HighCut takes the fizz off the fuzz and softens the top the way tape does." },
+        { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, Mix: 16, Level: 0 }, notes: "Low mix and high feedback, as he described, so the notes leave a trail. The time is an estimate, so tap it in with the song." },
+        { position: 7, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Decay: 2.4, Predelay: 25, Mix: 22, Level: 0 }, notes: "Sets the lead back among the synths. Lower Mix in a room that already echoes." },
+      ],
+      notes:
+        "Fuzz, light comp, chorus, a mostly clean AC30, delay, and plate. For a stereo rig, let the chorus spread left and right, since Granduciel sent the Memory Man's two outputs to different amps.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "'60s Fuzz", block_category: "Booster", original_gear: "Custom silicon fuzz", settings: { Drive: 80, Bottom: 45, Tone: 50, Level: 60 }, notes: "The Fuzz Face-style booster, on by default because the lead depends on it. Bottom is a little under halfway so held notes don't get woolly." },
+        { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Vox AC30 (best guess)", settings: { Gain: 25, Volume: 55, Bass: 45, Middle: 55, Treble: 60, Presence: 50, Master: 50 }, notes: "Crunch at low gain is the closest Katana type to an AC30 just short of breakup. Leave Gain low so the fuzz does the work." },
+        { position: 3, block_name: "Chorus", block_category: "Mod", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 25, Depth: 40, EffectLevel: 50, DirectMix: 100 }, notes: "Slow and moderate, for width more than wobble. It gives this patch its shimmer, so dial it in before you adjust the reverb." },
+        { position: 4, block_name: "Digital", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, EffectLevel: 16 }, notes: "Low level and high feedback for a trail behind each phrase. Tap the time in with the song." },
+        { position: 5, block_name: "Plate", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Time: 2.4, PreDelay: 25, Tone: 45, EffectLevel: 22 }, notes: "Sets the lead back in the mix. Tone sits a little under halfway to keep the tail soft." },
+      ],
+      notes:
+        "Fuzz booster, low-gain Crunch, chorus, delay, and plate. You need Boss Tone Studio to load the '60s Fuzz. If your panel runs out of colour slots, drop the delay before you drop the chorus.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Fuzz", block_category: "Drive", original_gear: "Custom silicon fuzz", settings: { Drive: 8, Tone: 5.5, Volume: 6 }, notes: "Stomp A. High drive for the long sustain Granduciel got with both knobs at full." },
+        { position: 2, block_name: "Compressor", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Intensity: 2.5, Attack: 20, Volume: 0 }, notes: "Stomp B. Our addition, light, so long notes fade evenly." },
+        { position: 3, block_name: "Vintage Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 0.6, Depth: 4, Mix: 40 }, notes: "Stomp C, before the amp and after the fuzz, so the whole sustained note moves." },
+        { position: 4, block_name: "Search Rig Exchange for 'Vox AC30 Top Boost'", block_category: "Profile", original_gear: "Vox AC30 (best guess)", settings: { Gain: 4, Bass: 4.5, Middle: 5.5, Treble: 6, Presence: 5 }, notes: "Choose a clean or barely breaking-up profile. A driven one stacks distortion on the fuzz and hides the chorus." },
+        { position: 5, block_name: "Single Delay", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, Mix: 16 }, notes: "DLY slot. Low mix and high feedback for trails. Tap the time in with the song." },
+        { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Decay: 2.4, Predelay: 25, Mix: 22 }, notes: "REV slot. Sets the lead back among the synths." },
+      ],
+      notes:
+        "Fuzz, light comp, and chorus in front of a clean AC30 profile, with delay and plate after it. No cab block, because the profile carries the cab.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Fuzz Face", block_category: "Drive", original_gear: "Custom silicon fuzz", settings: { Drive: 8, Tone: 5, Level: 6 }, notes: "Use the silicon version, which is brighter and sustains longer than the germanium one. First in the chain so it reacts to your guitar's volume knob." },
+        { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Threshold: -24, Ratio: 2.5, Attack: 20, Release: 200, Mix: 0.4, Level: 0 }, notes: "Our addition, after the fuzz, so long notes fade evenly." },
+        { position: 3, block_name: "Analog Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 0.6, Depth: 0.35, Mix: 0.4, Level: 0 }, notes: "An analog type suits the Memory Man, which is an analog pedal. Slow and moderate, for width more than wobble." },
+        { position: 4, block_name: "Class-A 30W TB", block_category: "Amp", original_gear: "Vox AC30 (best guess)", settings: { Drive: 4.5, Bass: 4.5, Mid: 5.5, Treble: 6, Presence: 5, MV: 7, Cut: 4 }, notes: "Fractal's AC30 Top Boost, just short of breakup so the fuzz supplies the dirt. Raise Cut if the top end bites." },
+        { position: 5, block_name: "2x12 Blue Alnico", block_category: "Cab", original_gear: "AC30 2x12 combo speakers", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 100, HighCut: 6800, Level: 0 }, notes: "The lower HighCut takes the fizz off the fuzz and softens the top the way tape does." },
+        { position: 6, block_name: "Digital Mono", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 0.6, Mix: 0.16 }, notes: "Low mix and high feedback for trails. Tap the time in with the song." },
+        { position: 7, block_name: "Plate", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Mix: 0.22, Decay: 2.4, Predelay: 25 }, notes: "Sets the lead back among the synths instead of in front of them." },
+      ],
+      notes:
+        "Fuzz, light comp, analog chorus, a mostly clean AC30, delay, and plate. Run the chorus in stereo if you can, since Granduciel sent the Memory Man's two outputs to different amps.",
+    },
+    tonex: {
+      chain_blocks: [
+        { position: 1, block_name: "Search ToneNET for 'Vox AC30 clean' or 'AC30 edge of breakup'", block_category: "Tone Model", original_gear: "Vox AC30 (best guess)", settings: {}, notes: "Choose a clean or barely breaking-up capture with the cab included. A driven capture stacks distortion on your fuzz and hides the chorus." },
+      ],
+      notes:
+        "TONEX supplies the amp and cab. The fuzz and chorus make this sound, so put a silicon fuzz pedal and then a chorus pedal in front of it, and add a quiet delay and a plate reverb after it.",
     },
   },
   is_editorial: true,
