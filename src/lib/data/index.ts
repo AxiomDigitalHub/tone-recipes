@@ -929,6 +929,28 @@ export const artists: Artist[] = [
     genres: ["new-wave", "rock"],
     image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/6b/3c/1d/6b3c1d3e-46a3-d0ac-e386-c2e60c8c8f49/mzm.hdqcumzx.jpg/600x600bb.jpg",
   },
+  {
+    name: "Duff McKagan",
+    slug: "duff-mckagan",
+    bio: "Bassist of Guns N' Roses and a veteran of the Seattle punk scene. McKagan plays mostly with a pick, and his Appetite for Destruction sound is a Fender Jazz Bass Special into a Gallien-Krueger head, with a chorus pedal switched on for melodic passages such as the opening of Sweet Child O' Mine.",
+    genres: ["hard-rock", "rock", "punk"],
+    image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a0/4d/c4/a04dc484-03cc-02aa-fa82-5334fcb4bc16/18UMGIM24878.rgb.jpg/600x600bb.jpg",
+  },
+  {
+    name: "Neal Schon",
+    slug: "neal-schon",
+    bio: "Journey's guitarist and co-founder, who joined Santana as a teenager before starting the band in 1973. On Escape and Frontiers he played modified Hiwatt amps with the gain all the way up and no distortion pedals, often with a late-1970s Les Paul Pro. His solos are built like vocal lines, which is why people can sing them.",
+    genres: ["classic-rock", "aor", "hard-rock"],
+    image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2a/46/80/2a468026-f788-8bce-3fc8-77976ef2e9d6/074646772324.jpg/600x600bb.jpg",
+  },
+{
+  name: "Adam Granduciel",
+  slug: "adam-granduciel",
+  bio: "Singer, guitarist, and producer of The War on Drugs. He built Lost in the Dream (2014) over more than a year, layering guitars, synths, and tape. He told Guitar World that a non-reverse Firebird and a Les Paul Deluxe were the main guitars on the record. His fuzz runs through an old Electro-Harmonix Memory Man that he uses mostly as a chorus, which gives his leads their wide shimmer.",
+  genres: ["indie-rock", "heartland-rock"],
+  image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3b/e7/98/3be79889-aea5-5139-5330-3cbe1b364ef3/656605031064.jpg/600x600bb.jpg",
+},
+
 ];
 
 export const songs: Song[] = [
@@ -4859,6 +4881,45 @@ export const songs: Song[] = [
     external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=eagles+one+of+these+nights",
     external_video_url: "https://www.youtube.com/results?search_query=eagles+one+of+these+nights+guitar+lesson",
   },
+  {
+    artist_slug: "duff-mckagan",
+    title: "Sweet Child O' Mine (Bass)",
+    slug: "sweet-child-o-mine-bass-guns-n-roses",
+    album: "Appetite for Destruction",
+    album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a0/4d/c4/a04dc484-03cc-02aa-fa82-5334fcb4bc16/18UMGIM24878.rgb.jpg/600x600bb.jpg",
+    year: 1987,
+    genres: ["hard-rock", "rock"],
+    difficulty: "intermediate",
+    external_tab_url:
+      "https://www.songsterr.com/a/wsa/guns-n-roses-sweet-child-o-mine-tab-s137",
+    external_video_url:
+      "https://www.youtube.com/results?search_query=sweet+child+o+mine+bass+lesson",
+    spotify_track_id: "7o2CTH4ctstm8TNelqjb51",
+  },
+  {
+    artist_slug: "neal-schon",
+    title: "Send Her My Love",
+    slug: "send-her-my-love-journey",
+    album: "Frontiers",
+    album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2a/46/80/2a468026-f788-8bce-3fc8-77976ef2e9d6/074646772324.jpg/600x600bb.jpg",
+    year: 1983,
+    genres: ["classic-rock", "aor", "rock"],
+    difficulty: "intermediate",
+    external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=journey+send+her+my+love",
+    external_video_url: "https://www.youtube.com/results?search_query=send+her+my+love+journey+guitar+solo+lesson",
+  },
+{
+  artist_slug: "adam-granduciel",
+  title: "Red Eyes",
+  slug: "red-eyes-the-war-on-drugs",
+  album: "Lost in the Dream",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3b/e7/98/3be79889-aea5-5139-5330-3cbe1b364ef3/656605031064.jpg/600x600bb.jpg",
+  year: 2014,
+  genres: ["indie-rock", "rock"],
+  difficulty: "intermediate",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=war+on+drugs+red+eyes",
+  external_video_url: "https://www.youtube.com/results?search_query=war+on+drugs+red+eyes+guitar+lesson",
+},
 ];
 
 export const gearItems: GearItem[] = [
@@ -88097,6 +88158,637 @@ export const toneRecipes: ToneRecipe[] = [
         },
       ],
       notes: "Capture-driven. Cranked small tweed combo, no pedals, short plate.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+
+  // ---- Duff McKagan (Guns N' Roses) - Sweet Child O' Mine (bass) ----
+  {
+    id: "seed-mckagan-sweet-child-o-mine-bass",
+    song_slug: "sweet-child-o-mine-bass-guns-n-roses",
+    title: "Duff McKagan's Sweet Child O' Mine Bass Tone",
+    slug: "mckagan-sweet-child-o-mine-bass",
+    created_at: "2026-11-29",
+    description:
+      "Duff McKagan has named his Appetite for Destruction rig himself: a Japanese-made 1986 Fender Jazz Bass Special, Rotosound strings, a Gallien-Krueger 800RB head and an Acoustic cabinet loaded with two Electro-Voice speakers. The only effect is an old Ibanez guitar chorus pedal, which he switched on for the opening melody and the breakdown. The tone is clean and percussive, with enough top end that every note of the intro line reads clearly.",
+    tone_context: "full_song",
+    attribution_confidence: "documented",
+    guitar_specs: {
+      body_type: "solid",
+      model_name: "Fender Jazz Bass Special (1986, made in Japan), 4-string bass",
+      pickup_config: "SS",
+      pickup_position: "not documented (split-coil P and bridge J pickups)",
+      string_count: 4,
+      scale_length: "34",
+      tuning: "eb_standard",
+      tuning_custom: "Eb-Ab-Db-Gb, a half step down",
+      string_gauge: "Rotosound roundwounds, gauge not documented for 1987",
+      notable_mods:
+        "This is a bass recipe. The Jazz Bass Special pairs a split-coil Precision pickup with a Jazz pickup at the bridge on a Precision-style body with a slim Jazz neck. McKagan bought it at Guitar Center in 1986 with his share of the Geffen advance and calls it 'the sound of Appetite' (Bass Freq's Podcast, via Ultimate Guitar). He told Seymour Duncan it had Duncan pickups, but no source dates when they went in. That interview calls the bass a Precision Bass Special while McKagan elsewhere calls it a Jazz Special; the P-style body and pickup with a Jazz neck explain why both names get used. His pickup blend and tone knob settings are not documented. He is mainly a pick player (Dunlop Q&A, 2013). The half step down tuning comes from the record's pitch and published transcriptions, not from a band statement.",
+    },
+    signal_chain: [
+      {
+        position: 1,
+        category: "effect",
+        subcategory: "chorus",
+        gear_slug: null,
+        gear_name: "Ibanez guitar chorus pedal",
+        icon_type: "ibanez",
+        icon_color: "#a21caf",
+        is_in_effects_loop: false,
+        settings: { Speed: "slow, not documented", Depth: "moderate, not documented" },
+        notes:
+          "McKagan says he used an old Ibanez guitar chorus stompbox he bought for about 30 dollars, and that he switched it on 'in certain points like the beginning of Sweet Child O' Mine, and then the breakdown' (Ultimate Guitar). It is off for the verses and choruses, because a chorus on all the time would blur the low end under two guitars. One gear writeup calls it a CS9, but he has not named the model himself. He also said the band tried a rack chorus and 'it just wasn't my sound' (Killer Guitar Rigs, reporting a Reverb interview). The knob positions are not documented.",
+      },
+      {
+        position: 2,
+        category: "preamp",
+        subcategory: null,
+        gear_slug: null,
+        gear_name: "Gallien-Krueger 800RB",
+        icon_type: "amp_head",
+        icon_color: "#1f2937",
+        is_in_effects_loop: false,
+        settings: { Volume: 4, Treble: 6, "Hi-Mid": 6, "Lo-Mid": 5, Bass: 5, Boost: 3 },
+        notes:
+          "Asked for his Appetite gear, McKagan answered 'A GK 800RB bass head. Two EV 400 watt speakers in an Acoustic cab. Fender Jazz Special bass' (Dunlop Q&A, 2013). No session settings exist, so the numbers here are a starting point. The 800RB is solid state, which helps keep the tone clean and fast instead of sagging like a tube amp. Treble and high mids sit a little above noon because he wanted the attack to come through: 'I didn't want to have a big fuzz-tone bass where you couldn't hear the notes' (Guitar World).",
+      },
+      {
+        position: 3,
+        category: "cabinet",
+        subcategory: null,
+        gear_slug: null,
+        gear_name: "Acoustic cabinet with two Electro-Voice 400 watt speakers",
+        icon_type: "cab_2x12",
+        icon_color: "#111827",
+        is_in_effects_loop: false,
+        settings: { Speakers: "2 x Electro-Voice, size not documented" },
+        notes:
+          "This comes from the same Dunlop answer and is a single source. He does not give the speaker size, and EV made 400 watt drivers in both 15 and 18 inch sizes. The translations use a 2x15 to match the two EV speakers he names, but the size is unknown. Acoustic's best-known bass cabinets of the era were 1x18, so an 18 is just as likely. EV speakers are stiff and clear, which suits a pick-played line that has to stay defined.",
+      },
+      {
+        position: 4,
+        category: "microphone",
+        subcategory: null,
+        gear_slug: null,
+        gear_name: "Direct to the console (reported)",
+        icon_type: "large_format",
+        icon_color: "#6b7280",
+        is_in_effects_loop: false,
+        settings: { Capture: "direct, amp blend not documented" },
+        notes:
+          "Izzy Stradlin said of the Rumbo sessions, 'We had the guitar amps isolated and the bass direct' (Guitar for the Practising Musician, 1988, via the Appetite for Discussion archive). McKagan credits the 800RB and the EV cabinet for the album tone, so both may have been recorded, but no source says whether a miked cabinet was blended with the direct signal. That is why the translations keep the cabinet bright and tight: it has to sound close to a direct signal.",
+      },
+    ],
+    original_gear: {
+      guitar: "1986 Fender Jazz Bass Special (made in Japan, P and J pickups), Rotosound strings, played mostly with a pick, tuned a half step down",
+      effects: ["Ibanez guitar chorus pedal, switched on for the intro melody and the breakdown only"],
+      amp: "Gallien-Krueger 800RB head",
+      cabinet: "Acoustic cabinet with two Electro-Voice 400 watt speakers (speaker size not documented)",
+      microphone: "Bass reported as recorded direct (Izzy Stradlin, 1988); any cabinet mic is not documented",
+      other_notes:
+        "Recorded at Rumbo Recorders with producer Mike Clink for Appetite for Destruction (1987). Bass and drums were tracked live in the same room. McKagan wrote in It's So Easy that 'the bass was the loudest, roundest thing on the recordings' and that Clink put it right in the middle. The gear is documented for the album as a whole. The chorus placement is documented for this song by name. Amp settings, the direct box and any mic are not documented.",
+    },
+    tags: ["bass", "hard-rock", "guns-n-roses", "chorus", "gallien-krueger", "80s", "pick-bass"],
+    sources: [
+      "http://web.archive.org/web/20160208185235/http://www.jimdunlop.com/blog/dunlop-on-the-record-duff-mckagan/",
+      "https://www.ultimate-guitar.com/news/general_music_news/guns_n_roses_bassist_duff_mckagan_speaks_on_his_relationship_with_fender_talks_what_made_him_use_chorus_pedal__no_other_effect.html",
+      "https://www.guitarworld.com/features/duff-mckagan-guns-n-roses-sweet-child-o-mine",
+      "https://www.musicradar.com/news/duff-mckagan-whenever-i-play-live-i-play-in-anger-and-i-dive-in",
+      "https://killerguitarrigs.com/duff-mckagan-important-pedal-guns-n-roses-debut-album/",
+      "https://www.seymourduncan.com/blog/latest-updates/talking-bass-with-duff-mckagan",
+      "https://www.a-4-d.com/t4947-07-1987-appetite-for-destruction",
+      "https://en.wikipedia.org/wiki/Sweet_Child_o%27_Mine",
+    ],
+    platform_translations: {
+      helix: {
+        chain_blocks: [
+          {
+            position: 1,
+            block_name: "LA Studio Comp",
+            block_category: "Compressor",
+            original_gear: "Console and tape compression",
+            settings: { PeakReduction: 4, Gain: 5, Mix: 100, Level: 0 },
+            notes: "A slow optical compressor stands in for the leveling a direct bass gets at the console. Keep the reduction light, because the pick attack is the part of this tone you can't afford to flatten.",
+          },
+          {
+            position: 2,
+            block_name: "70s Chorus",
+            block_category: "Modulation",
+            original_gear: "Ibanez guitar chorus pedal",
+            settings: { Rate: 2.5, Depth: 5, Mix: 50, Level: 0 },
+            enabled: false,
+            notes: "Off by default, because McKagan only used the chorus on the intro melody and the breakdown. Put it on a footswitch or a snapshot. Helix has no Ibanez chorus, so this uses its other analog pedal chorus. Slow rate and medium depth give the wide, watery sound of the opening line without making the pitch wobble.",
+          },
+          {
+            position: 3,
+            block_name: "G Cougar 800",
+            block_category: "Amp",
+            original_gear: "Gallien-Krueger 800RB",
+            settings: { Drive: 3.5, Bass: 5, Mid: 5.5, Treble: 6, Presence: 5, ChVol: 6, Master: 5, Bias: 5, BiasX: 5, Sag: 5, Hum: 5, Ripple: 5 },
+            notes: "This is Helix's model of the 800RB, the amp McKagan names for the album. Drive stays low so the amp is clean, since he wanted every note audible. Treble sits above the bass control so the pick click carries the line through two Marshalls.",
+          },
+          {
+            position: 4,
+            block_name: "2x15 Brute",
+            block_category: "Cab",
+            original_gear: "Acoustic cabinet with two Electro-Voice speakers",
+            settings: { Mic: 7, Distance: 1, Position: 0.3, Angle: 0, LowCut: 40, HighCut: 6000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
+            notes: "Helix's 2x15 Brute is modeled on a Mesa cabinet with Electro-Voice speakers, which makes it the closest match to an EV-loaded cabinet. The speaker size on the original is unknown. If you want the cabinet brand instead, Helix's 1x18 Woody Blue is based on an Acoustic 360 cabinet. Mic close and near the center, because the record's bass is reported as a direct signal and a distant mic would make it sound roomy.",
+          },
+          {
+            position: 5,
+            block_name: "Parametric",
+            block_category: "EQ",
+            original_gear: "Console EQ",
+            settings: { LowFreq: 80, LowGain: 1, MidFreq: 900, MidGain: 2, HighFreq: 2500, HighGain: 1.5, Level: 0 },
+            notes: "A small lift around 900 Hz and 2.5 kHz, because that is where a pick on roundwound strings speaks. This is what lets the intro melody read on small speakers. Pull the mid gain back if you play with fingers and the tone gets nasal.",
+          },
+        ],
+        notes:
+          "LA Studio Comp -> 70s Chorus (off until the intro and breakdown) -> G Cougar 800 -> 2x15 Brute -> Parametric. There is no reverb block, because the bass was reportedly recorded direct and mixed in the center. Use both pickups or favor the P pickup, play with a pick near the bridge pickup, and tune a half step down to play along with the record. Amp and EQ values are starting points, not session settings.",
+      },
+      quad_cortex: {
+        chain_blocks: [
+          { position: 1, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Console and tape compression", settings: { Threshold: -18, Ratio: 3, Mix: 100, Level: 0 }, notes: "Light leveling, so the line sits steady without losing the pick attack." },
+          { position: 2, block_name: "Chorus", block_category: "Modulation", original_gear: "Ibanez guitar chorus pedal", settings: { Rate: 2.5, Depth: 5, Mix: 50 }, enabled: false, notes: "Off by default, because the chorus is only on for the intro melody and the breakdown. Assign it to a footswitch or a scene." },
+          { position: 3, block_name: "Search Cortex Cloud for 'GK 800RB' capture", block_category: "Capture", original_gear: "Gallien-Krueger 800RB", settings: { Gain: 3.5, Bass: 5, Mid: 5.5, Treble: 6 }, notes: "No stock 800RB model is listed for the Quad Cortex, so use a clean capture of the real amp. Pick one without built-in drive, because the tone on the record is clean." },
+          { position: 4, block_name: "Search the cab list for a 2x15 or 4x10 bass cabinet", block_category: "Cab", original_gear: "Acoustic cabinet with two Electro-Voice speakers", settings: { Distance: 1, LowCut: 40, HighCut: 6000, Level: 0 }, notes: "Skip this block if your capture already includes a cabinet. Mic it close so the result stays near a direct sound, which is how the bass was reported as recorded." },
+          { position: 5, block_name: "Parametric-3", block_category: "EQ", original_gear: "Console EQ", settings: { MidFreq: 900, MidGain: 2, HighFreq: 2500, HighGain: 1.5, Level: 0 }, notes: "Small lifts at 900 Hz and 2.5 kHz bring out the pick, so the intro melody stays clear." },
+        ],
+        notes: "Comp -> chorus (off until the intro and breakdown) -> 800RB capture -> bass cabinet -> EQ. No reverb, because the bass was reportedly recorded direct. The capture and cabinet are searches, not stock model names.",
+      },
+      katana: {
+        chain_blocks: [
+          { position: 1, block_name: "Clean", block_category: "Amp Type", original_gear: "Gallien-Krueger 800RB", settings: { Gain: 25, Volume: 50, Bass: 55, Middle: 55, Treble: 60, Presence: 50, Master: 30 }, notes: "The standard Katana is a guitar amp, so this is a practice approximation. Clean is the only amp type that stays undistorted with a bass, which is what this tone needs. Keep the master low, because a guitar speaker is not built for bass at volume. The Katana Bass models are the better tool if you have one." },
+          { position: 2, block_name: "Chorus", block_category: "Mod", original_gear: "Ibanez guitar chorus pedal", settings: { Rate: 25, Depth: 50, EffectLevel: 50 }, enabled: false, notes: "Off by default, because the chorus is only used on the intro melody and the breakdown. Switch it in with the Mod button for those sections." },
+          { position: 3, block_name: "Parametric EQ", block_category: "FX", original_gear: "Console EQ", settings: { LowCut: 40, MidFreq: 900, MidGain: 2, HighMidFreq: 2500, HighMidGain: 2, Level: 0 }, notes: "Set in Tone Studio. The lifts at 900 Hz and 2.5 kHz bring out the pick attack, so the line stays readable through a guitar speaker." },
+        ],
+        notes: "Clean amp type -> chorus (off until the intro and breakdown) -> parametric EQ. No booster and no reverb, because the original is clean and was reportedly recorded direct. This is a guitar amp standing in for a bass rig, so keep the volume moderate.",
+      },
+      kemper: {
+        chain_blocks: [
+          { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Console and tape compression", settings: { Intensity: 3, Attack: 30, Volume: 0 }, notes: "Slot A, light, so the pick attack gets through before the compressor closes." },
+          { position: 2, block_name: "Vintage Chorus", block_category: "Stomp", original_gear: "Ibanez guitar chorus pedal", settings: { Rate: 2.5, Depth: 5, Mix: 50 }, enabled: false, notes: "Off by default, because the chorus belongs only on the intro melody and the breakdown." },
+          { position: 3, block_name: "Search Rig Exchange for 'GK 800RB' or 'Gallien Krueger 800'", block_category: "Profile", original_gear: "Gallien-Krueger 800RB + Acoustic cabinet", settings: { Gain: 2, Bass: 0, Middle: 1, Treble: 1.5, Presence: 0.5 }, notes: "Pick a clean 800RB bass profile. A direct or close-miked one is best, because the record's bass was reported as direct. The cabinet is part of the profile." },
+        ],
+        notes: "Comp -> chorus (off until the intro and breakdown) -> 800RB profile. No reverb, because the bass was reportedly recorded direct.",
+      },
+      fractal: {
+        chain_blocks: [
+          { position: 1, block_name: "Optical Compressor", block_category: "Compressor", original_gear: "Console and tape compression", settings: { Threshold: -18, Ratio: 3, Mix: 1, Level: 0 }, notes: "Light leveling, so the note lengths stay even without dulling the pick." },
+          { position: 2, block_name: "Analog Chorus", block_category: "Modulation", original_gear: "Ibanez guitar chorus pedal", settings: { Rate: 0.5, Depth: 0.5, Mix: 0.5 }, enabled: false, notes: "Off by default, because the chorus is only on for the intro melody and the breakdown. Put it on a scene or a switch." },
+          { position: 3, block_name: "SV Bass 2", block_category: "Amp", original_gear: "Gallien-Krueger 800RB", settings: { Drive: 2.5, Bass: 5, Mid: 5.5, Treble: 6.5, Presence: 5, MV: 4 }, notes: "No 800RB model is listed in the Fractal amp list, so this uses the SVT-based bass model kept clean. It is a tube amp model standing in for a solid-state head, so keep Drive and MV low to stop it from compressing and growling. Treble is a touch higher than on Helix because this model is darker." },
+          { position: 4, block_name: "2x15 bass cabinet (choose from the factory bass cabs)", block_category: "Cab", original_gear: "Acoustic cabinet with two Electro-Voice speakers", settings: { Distance: 1, LowCut: 40, HighCut: 6000, Level: 0 }, notes: "Any tight 2x15 or 4x10 bass cab works, because the original speaker size is not documented. Mic it close so it stays near a direct sound." },
+          { position: 5, block_name: "Parametric EQ", block_category: "EQ", original_gear: "Console EQ", settings: { MidFreq: 900, MidGain: 2, HighFreq: 2500, HighGain: 1.5, Level: 0 }, notes: "Small lifts at 900 Hz and 2.5 kHz, because that is where the pick attack sits." },
+        ],
+        notes: "Comp -> chorus (off until the intro and breakdown) -> SV Bass 2 kept clean -> bass cabinet -> EQ. No reverb. The amp model is a stand-in, not a match for the 800RB.",
+      },
+      tonex: {
+        chain_blocks: [
+          {
+            position: 1,
+            block_name: "Search ToneNET for 'GK 800RB' or 'Gallien Krueger bass clean'",
+            block_category: "Tone Model",
+            original_gear: "Gallien-Krueger 800RB",
+            settings: {},
+            notes: "Look for a clean bass capture of an 800RB, direct or with a tight cabinet. Avoid captures with built-in grit, because this tone is clean. Add a chorus after it for the intro melody and the breakdown only, and turn it off for the rest of the song.",
+          },
+        ],
+        notes: "Capture-driven. A clean 800RB bass capture, a chorus for two sections, and no reverb.",
+      },
+    },
+    is_editorial: true,
+    view_count: 0,
+    rating_avg: 0,
+    rating_count: 0,
+  },
+{
+  id: "seed-schon-send-her-my-love",
+  song_slug: "send-her-my-love-journey",
+  title: "Journey's Send Her My Love Lead Guitar Tone",
+  slug: "schon-send-her-my-love-lead",
+  created_at: "2026-12-23",
+  description:
+    "Send Her My Love is the second track on Journey's Frontiers, recorded in 1982 at Fantasy Studios in Berkeley. Neal Schon told Rick Beato his Escape and Frontiers rig was a modified Hiwatt with the gain all the way up and no distortion pedals, with a Lexicon 224 bringing the long reverb on ballads, and he named this song as one of them. This recipe builds the singing lead tone on that rig, with a cleaner setting for the intro.",
+  tone_context: "lead",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "Late-1970s Gibson Les Paul Pro (album-level; not confirmed for this song)",
+    pickup_config: "P90",
+    pickup_position: "bridge for the solo, neck for the intro (inferred)",
+    string_count: 6,
+    scale_length: "24.75",
+    tuning: "standard (inferred)",
+    string_gauge: "not documented",
+    notable_mods:
+      "Schon told Guitar Player his 1977 or 1978 Les Paul Pro came with P-90s and is \"the guitar on a lot of Frontiers, Escape, and other albums.\" It has a maple neck and an ebony fretboard, which he credits with a natural compression. He told Beato he fitted a Floyd Rose to it and swapped in a DiMarzio double-rail pickup for Who's Crying Now, so the pickup on this song is not certain. He also played a Strat with a bridge humbucker on Stone in Love.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "wet_effect",
+      subcategory: "reverb",
+      gear_slug: null,
+      gear_name: "Lexicon 224 digital reverb",
+      icon_type: "rack_fx",
+      icon_color: "#3b82f6",
+      is_in_effects_loop: false,
+      settings: { Program: "not documented", Decay: "long", Mix: "ridden from a custom pedal" },
+      notes:
+        "Schon named Send Her My Love and Faithfully as the ballads where he wanted the long, lush Lexicon. He had a custom pedal built to control how much of it he heard, and said it went in front of everything, including the Hiwatt. The reverb is as much a part of this tone as the amp, because it carries the held notes across the gaps.",
+    },
+    {
+      position: 2,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Hiwatt head, modified through Leo's Music in Oakland (model not documented)",
+      icon_type: "amp_head",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { Gain: 10, Bass: 5, Middle: 6, Treble: 6, Presence: 5, Master: 6 },
+      notes:
+        "Schon said he turned the gain all the way up because these are very clean amps, then set the level with the master. The two channels were cascaded, one feeding the other, which is where the sustain comes from without a pedal. Gain at 10 is his account. The other settings are estimates, with the mids up so the melody sits with the vocal range.",
+    },
+    {
+      position: 3,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Balder solid-state amps on the sides (effects)",
+      icon_type: "amp_head",
+      icon_color: "#4b5563",
+      is_in_effects_loop: false,
+      settings: { Lows: "boosted", "Low mids": "boosted", Mids: "cut", Highs: "boosted" },
+      notes:
+        "Schon ran Swedish solid-state Balder amps for effects on either side of the Hiwatt, and said they were always on when he recorded with his stage rig. That comment came up while talking about another Journey ballad, so their use here is likely but not confirmed. They add clean width around the Hiwatt. No modeler has one, so the translations get the width from stereo delay and reverb.",
+    },
+    {
+      position: 4,
+      category: "wet_effect",
+      subcategory: "delay",
+      gear_slug: null,
+      gear_name: "Two Roland/Boss digital delays, set differently",
+      icon_type: "rack_fx",
+      icon_color: "#22c55e",
+      is_in_effects_loop: false,
+      settings: { Times: "not documented", Setup: "one per side, each set differently" },
+      notes:
+        "Schon described two early Roland/Boss digital delays, each with its own setting, that opened up the sound and brought out the chord voicings. He was talking about the same rig on another Journey ballad. Two slightly different echoes sound wider than one, because each side repeats at its own moment.",
+    },
+    {
+      position: 5,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Marshall-style straight 4x12 cabinets (stage rig)",
+      icon_type: "cab_4x12",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { Speakers: "not documented", Mics: "each cab miked; models not documented" },
+      notes:
+        "On stage Schon had three straight 4x12s under a riser, all miked, and he said he recorded with his stage rig. The speakers and the studio mics are not documented. A closed-back 4x12 keeps the low end firm, so long notes stay focused under all that reverb.",
+    },
+  ],
+  original_gear: {
+    guitar: "Late-1970s Gibson Les Paul Pro with P-90s, per Schon the guitar on a lot of Frontiers; not confirmed for this song",
+    effects: [
+      "Lexicon 224 reverb on a custom pedal (Schon, naming this song)",
+      "Two Roland/Boss digital delays set differently (Schon, on the same rig for another ballad)",
+    ],
+    amp: "Modified Hiwatt with cascaded channels, gain all the way up, plus solid-state Balder amps on the sides for effects",
+    cabinet: "Straight Marshall-style 4x12s in the stage rig; studio cabinet not documented",
+    microphone: "Not documented",
+    other_notes:
+      "Send Her My Love was written by Jonathan Cain and Steve Perry, produced by Mike Stone and Kevin Elson, and released as a single in September 1983. Schon said he used no compression pedal in this era and thought Stone compressed the guitars on his end. Knob settings, delay times and the reverb program are not documented, so every number here is a starting point to set by ear. Woodytone separately reports Hiwatts modified at Leo's Music for the Escape and Frontiers era.",
+  },
+  tags: ["classic-rock", "journey", "ballad", "lead", "solo", "hiwatt", "reverb"],
+  sources: [
+    "https://www.youtube.com/watch?v=zBfdZW96iD4",
+    "https://rosetta.to/u/rickbeato/the-neal-schon-interview-the-riffs-the-solos-and-the-soul-of-journey",
+    "https://www.guitarplayer.com/players/neal-schon-on-finding-his-voice-as-an-guitar-instrumentalist-learning-groove-with-santana-and-recording-without-an-amplifier",
+    "https://web.archive.org/web/20160424005059/http://www.woodytone.com/2010/08/04/neal-schon-on-rigs-santana-evh-and-salami/",
+    "https://en.wikipedia.org/wiki/Send_Her_My_Love",
+    "https://en.wikipedia.org/wiki/Frontiers_(Journey_album)",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        {
+          position: 1,
+          block_name: "Deluxe Comp",
+          block_category: "Compressor",
+          original_gear: "Studio compression (Mike Stone, per Schon)",
+          settings: { Threshold: -24, Ratio: 2.5, Knee: 6, Attack: 20, Release: 180, Mix: 45, Level: 0 },
+          notes:
+            "Schon used no compressor pedal, but he thought Mike Stone compressed the guitars at the desk. This stands in for that. Mix stays under half so the pick attack comes through and only the tail of each note is held up.",
+        },
+        {
+          position: 2,
+          block_name: "Minotaur",
+          block_category: "Distortion",
+          original_gear: "Extra gain stage from the modified Hiwatt's cascaded channels",
+          settings: { Gain: 3.5, Tone: 5, Level: 7 },
+          notes:
+            "Schon used no drive pedal. The stock Hiwatt model has less gain than his modified amp, so this block fakes the first channel feeding the second. Level does the work and Gain stays low, so it pushes the amp instead of adding its own fuzz. Switch it off for the intro.",
+        },
+        {
+          position: 3,
+          block_name: "WhoWatt 100",
+          block_category: "Amp",
+          original_gear: "Modified Hiwatt head",
+          settings: { Drive: 8, Bass: 4.5, Mid: 6, Treble: 6, Presence: 5, ChVol: 6, Master: 7, Bias: 5.5, BiasX: 5, Sag: 4.5, Hum: 4, Ripple: 4 },
+          notes:
+            "Helix's Hiwatt. Drive is high because Schon ran his all the way up, but it stops at 8 since the boost in front already adds a gain stage. Sag sits just under halfway because he liked how fast a Hiwatt answers the pick. For the intro, drop Drive to about 3.5.",
+        },
+        {
+          position: 4,
+          block_name: "4x12 Greenback25",
+          block_category: "Cab",
+          original_gear: "Marshall-style straight 4x12",
+          settings: { Mic: 0, Distance: 2, Position: 0.35, Angle: 0, LowCut: 90, HighCut: 6800, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 },
+          notes:
+            "A Marshall-style 4x12 to match the cabs in his stage rig. The speakers are a guess. Mic 0 is the 57, moved off-centre so high notes sing instead of biting. HighCut at 6800 stops fizz from reaching the long reverb.",
+        },
+        {
+          position: 5,
+          block_name: "Vintage Digital",
+          block_category: "Delay",
+          original_gear: "Two Roland/Boss digital delays",
+          settings: { Time: 420, Feedback: 25, Mix: 20, Level: 0 },
+          notes:
+            "An early digital delay, close in kind to the ones Schon described as warm even though they were digital. The time is an estimate, so nudge it until the repeats fall between your phrases. For his two-sided setup, use Dual Delay with one side about 30 ms longer than the other.",
+        },
+        {
+          position: 6,
+          block_name: "Hall",
+          block_category: "Reverb",
+          original_gear: "Lexicon 224",
+          settings: { Mix: 32, Decay: 4.5, Predelay: 40, LowCut: 180, HighCut: 6500, Level: 0 },
+          notes:
+            "This is the long Lexicon tail Schon wanted on this ballad. Forty milliseconds of predelay keeps the front of each note clear before the wash arrives. It sits after the cab because a long reverb into a high-gain amp turns to mush. Put Mix on an expression pedal to copy how he controlled it.",
+        },
+      ],
+      notes:
+        "Light comp, a boost standing in for the amp mod, WhoWatt 100, Greenback 4x12, digital delay, long hall. Use two snapshots. Solo: boost on, Drive 8, bridge pickup. Intro: boost off, Drive 3.5, neck pickup, and raise the reverb Mix to about 38.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Studio compression (Mike Stone, per Schon)", settings: { Threshold: -24, Ratio: 2.5, Attack: 20, Release: 180, Mix: 45, Level: 0 }, notes: "Stands in for compression at the desk, because Schon used no compressor pedal. Partial mix keeps the pick attack." },
+        { position: 2, block_name: "Search Cortex Cloud for 'Hiwatt DR103' capture", block_category: "Amp", original_gear: "Modified Hiwatt head", settings: { Gain: 8.0, Bass: 4.5, Mid: 6.0, Treble: 6.0, Presence: 5.0, Master: 6.0 }, notes: "Pick a cranked or jumped-channel capture, since Schon's amp had cascaded channels and the gain all the way up. A clean capture will not sustain enough on its own; if that is all you find, put a low-gain boost in front so it does." },
+        { position: 3, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Marshall-style straight 4x12", settings: { Mic: "57 Dynamic", Distance: 2.0, Position: 0.35, LowCut: 90, HighCut: 6800, Level: 0 }, notes: "Skip this block if your capture already includes a cab, because two cabs in a row sound muffled. Off-centre so high notes stay smooth." },
+        { position: 4, block_name: "Digital Delay", block_category: "Delay", original_gear: "Two Roland/Boss digital delays", settings: { Time: 420, Feedback: 25, Mix: 20, Level: 0 }, notes: "Fills the space between phrases. The time is an estimate, so adjust it by ear." },
+        { position: 5, block_name: "Hall Reverb", block_category: "Reverb", original_gear: "Lexicon 224", settings: { Decay: 4.5, Predelay: 40, Mix: 32, Level: 0 }, notes: "The long ballad reverb Schon described. The predelay keeps each note clear before the tail builds." },
+      ],
+      notes:
+        "Comp, Hiwatt capture, Greenback 4x12, digital delay, long hall. Make two scenes: the solo with Gain at 8, and the intro with Gain near 3.5 and a little more reverb.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Lead", block_category: "Amp Type", original_gear: "Modified Hiwatt head", settings: { Gain: 60, Volume: 60, Bass: 45, Middle: 60, Treble: 58, Presence: 50, Master: 60 }, notes: "The Katana has no Hiwatt, and Crunch runs out of sustain for this solo, so Lead at medium gain is the closest. Gain stays at 60 because Lead gets thicker than a Hiwatt when pushed. For the intro, switch to Clean." },
+        { position: 2, block_name: "Digital", block_category: "Delay", original_gear: "Two Roland/Boss digital delays", settings: { Time: 420, Feedback: 25, EffectLevel: 22 }, notes: "Schon used Roland/Boss digital delays, so this one is in the family. The time is an estimate; move it until the repeats land in the gaps." },
+        { position: 3, block_name: "Hall", block_category: "Reverb", original_gear: "Lexicon 224", settings: { Time: 4.5, PreDelay: 40, Tone: 5, EffectLevel: 35 }, notes: "A long hall for the Lexicon tail. Keep the predelay, because without it the reverb blurs the start of each note." },
+      ],
+      notes:
+        "Lead type at medium gain, digital delay and a long hall. No booster needed, which fits Schon playing with no distortion pedal. Save the intro as a second channel on Clean with the same delay and reverb.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Studio compression (Mike Stone, per Schon)", settings: { Intensity: 2.5, Attack: 20, Volume: 0.0 }, notes: "Stomp A. Light, because it stands in for desk compression and not a pedal." },
+        { position: 2, block_name: "Search Rig Exchange for 'Hiwatt 100 cranked' or 'Hiwatt jumped channels'", block_category: "Profile", original_gear: "Modified Hiwatt head and 4x12", settings: { Gain: 7.0, Bass: 4.5, Middle: 6.0, Treble: 6.0, Presence: 5.0 }, notes: "Choose a cranked profile, since Schon ran the gain all the way up. A clean Hiwatt profile with the Gain knob raised gets fuzzy instead of singing." },
+        { position: 3, block_name: "Single Delay", block_category: "Delay", original_gear: "Two Roland/Boss digital delays", settings: { Time: 420, Feedback: 25, Mix: 20 }, notes: "DLY slot. Fills the gaps between phrases. The time is an estimate." },
+        { position: 4, block_name: "Hall Reverb", block_category: "Reverb", original_gear: "Lexicon 224", settings: { Decay: 4.5, Predelay: 40, Mix: 32 }, notes: "REV slot. The long tail is the point of this tone, so it runs longer and louder than a normal lead reverb." },
+      ],
+      notes:
+        "Light comp, cranked Hiwatt profile, digital delay, long hall. No cab block, because the profile carries the cab. For the intro, use a clean Hiwatt profile in a second Performance slot.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compression (Mike Stone, per Schon)", settings: { Threshold: -24, Ratio: 2.5, Attack: 20, Release: 180, Mix: 0.45, Level: 0 }, notes: "Partial mix, so the notes hold longer without losing the pick attack. Schon had no compressor pedal." },
+        { position: 2, block_name: "Hipower Jumped", block_category: "Amp", original_gear: "Modified Hiwatt head", settings: { Drive: 8.5, Bass: 4.5, Mid: 6.0, Treble: 6.0, Presence: 5.0, MV: 6.5 }, notes: "The jumped-channel Hiwatt model gives the most gain of the family. Schon's channels were cascaded, which has more gain again, so turn on the amp block's input boost if the solo needs more sustain." },
+        { position: 3, block_name: "4x12 Green 25W", block_category: "Cab", original_gear: "Marshall-style straight 4x12", settings: { Mic: "57 Dynamic", Distance: 2.0, LowCut: 90, HighCut: 6800, Level: 0 }, notes: "A Marshall-style 4x12 like his stage cabs. The HighCut keeps fizz out of the reverb." },
+        { position: 4, block_name: "Digital Mono", block_category: "Delay", original_gear: "Two Roland/Boss digital delays", settings: { Time: 420, Feedback: 25, Mix: 20 }, notes: "Swap to Dual Delay with slightly different times per side to copy his two-delay setup, because the mismatch is what makes it wide." },
+        { position: 5, block_name: "Hall", block_category: "Reverb", original_gear: "Lexicon 224", settings: { Mix: 32, Decay: 4.5, Predelay: 40 }, notes: "The long Lexicon-style tail. Put Mix on an expression pedal so you can bring it up on held notes, as Schon did." },
+      ],
+      notes:
+        "Light comp, Hipower Jumped, Greenback 4x12, digital delay, long hall. Use two scenes: solo as written, intro with Drive near 3.5 and a little more reverb.",
+    },
+    tonex: {
+      chain_blocks: [
+        {
+          position: 1,
+          block_name: "Search ToneNET for 'Hiwatt 100 cranked' or 'Hiwatt DR103 crunch'",
+          block_category: "Tone Model",
+          original_gear: "Modified Hiwatt head into a 4x12",
+          settings: {},
+          notes:
+            "Choose a cranked Hiwatt capture with the cab included, because Schon ran his with the gain all the way up. Avoid captures made with a fuzz in front, which are common for this amp and far too thick for this solo.",
+        },
+      ],
+      notes:
+        "TONEX supplies the Hiwatt and cab. The long reverb matters as much as the amp here, so add a hall of about 4.5 seconds and a quiet digital delay near 420 ms after it.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+{
+  id: "seed-granduciel-red-eyes",
+  song_slug: "red-eyes-the-war-on-drugs",
+  title: "The War on Drugs' Red Eyes Lead Guitar Tone",
+  slug: "granduciel-red-eyes-lead",
+  created_at: "2026-12-29",
+  description:
+    "The lead on Red Eyes is a sustained fuzz with a slow shimmer around it. Adam Granduciel is the only electric guitarist credited on the track, and in 2014 interviews he laid out the pieces: a silicon fuzz turned all the way up, an old Memory Man used as a chorus, and a Les Paul Deluxe and a Firebird as the album's main guitars. No source lists the gear for this song by itself, so the amp is a best guess and the settings are estimates.",
+  tone_context: "lead",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "1970s Gibson Les Paul Deluxe (a main guitar on the album; not named for this song)",
+    pickup_config: "HH",
+    pickup_position: "bridge (suggested; not documented)",
+    string_count: 6,
+    scale_length: "24.75",
+    tuning: "standard (assumed; not documented)",
+    string_gauge: "not documented",
+    notable_mods:
+      "The Deluxe has mini-humbuckers, smaller and brighter than full-size ones. Granduciel called them clean and open-sounding. He told Guitar World that the Deluxe and a 1965 non-reverse Firebird were the main guitars on the record, and told Premier Guitar he used a borrowed Jazzmaster all over it. The album credits also have him playing Mitch Easter's Hagstrom 12-string on Red Eyes. The Deluxe's year is given as 1972, 1976, or 1981 depending on the article.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "effect",
+      subcategory: "fuzz",
+      gear_slug: null,
+      gear_name: "Custom silicon fuzz (two knobs)",
+      icon_type: "fuzz",
+      icon_color: "#b91c1c",
+      is_in_effects_loop: false,
+      settings: { "Knob 1": 10, "Knob 2": 10 },
+      notes:
+        "In June 2014 Granduciel told Premier Guitar that a custom silicon fuzz came first in his chain, with two knobs he turned all the way up. A silicon fuzz at full gives long sustain with a bright edge, and that edge is what the chorus turns into shimmer. He didn't tie it to this song by name.",
+    },
+    {
+      position: 2,
+      category: "wet_effect",
+      subcategory: "chorus",
+      gear_slug: null,
+      gear_name: "Electro-Harmonix Stereo Memory Man, used as a chorus",
+      icon_type: "ehx",
+      icon_color: "#3b82f6",
+      is_in_effects_loop: false,
+      settings: { Mode: "chorus", Depth: "not documented" },
+      notes:
+        "He said he used his old Stereo Memory Man mostly as a chorus pedal. Its two outputs went to different pedals and amps, so it sounded wide more than wobbly. Sitting after the fuzz, it moves the whole sustained note, which gives this recipe its shimmer.",
+    },
+    {
+      position: 3,
+      category: "wet_effect",
+      subcategory: "delay",
+      gear_slug: null,
+      gear_name: "Digital delay, low mix and high feedback",
+      icon_type: "delay",
+      icon_color: "#22c55e",
+      is_in_effects_loop: false,
+      settings: { Mix: "low", Feedback: "high", Time: "not documented" },
+      notes:
+        "For the stage he wanted a simple digital delay with the mix low and the feedback high, to get trails and let the notes fly around a little. Set that way, it works as a tail behind the lead more than as separate echoes. Whether the record used this pedal or a tape echo isn't documented.",
+    },
+    {
+      position: 4,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "1994 Vox AC30 (his 2014 amp; studio amp not documented)",
+      icon_type: "vox_combo",
+      icon_color: "#7c2d12",
+      is_in_effects_loop: false,
+      settings: { Volume: 5, Treble: 6, Bass: 5, Cut: 5 },
+      notes:
+        "No source names the amp on Red Eyes. The AC30 is the best guess because he listed it first when Premier Guitar asked about his amps three months after the album came out, and he still had one on stage that October as a monitor, behind his two main Hiwatts. The settings are estimates. The amp sits just short of breakup so the fuzz supplies the dirt and the chorus stays clear.",
+    },
+    {
+      position: 5,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "AC30 2x12 combo speakers (model not documented)",
+      icon_type: "cab_2x12",
+      icon_color: "#7c2d12",
+      is_in_effects_loop: false,
+      settings: { Speakers: "not documented" },
+      notes:
+        "An open-backed 2x12 keeps the chime on top of the fuzz, so the lead stays audible among the synths and acoustic guitar without a heavy low end. He also said he used a Leslie speaker a lot on the album, but not on which songs.",
+    },
+    {
+      position: 6,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Studio mic (not documented)",
+      icon_type: "sm57",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Model: "not documented" },
+      notes:
+        "No source describes how the guitars were miked. The Helix and Quad Cortex cabs here use a 57-style dynamic mic slightly off-centre because it keeps a fuzz from turning fizzy.",
+    },
+  ],
+  original_gear: {
+    guitar: "Gibson Les Paul Deluxe with mini-humbuckers or 1965 Gibson Firebird (the album's main guitars, per Granduciel); a Hagstrom 12-string is also credited on this song",
+    effects: ["Custom silicon fuzz, both knobs at full (2014 rig)", "Electro-Harmonix Stereo Memory Man, used mostly as a chorus (2014 rig)", "Digital delay, low mix and high feedback (2014 stage rig)", "HardWire RV-7 stereo reverb (2014 stage rig)", "Leslie speaker (used a lot on the album; songs not named)"],
+    amp: "Not documented for this song; a 1994 Vox AC30 is the best guess (his amp in June 2014, alongside a 1970s Fender Bassman 50)",
+    cabinet: "AC30 2x12 combo; speakers not documented",
+    microphone: "Not documented",
+    other_notes:
+      "Lost in the Dream was recorded between August 2012 and November 2013. Granduciel produced it, and Jeff Zeigler did most of the engineering. At home Granduciel recorded to a 1-inch, 16-track tape machine, which fits the softened top end you hear on the album, though no source says which parts of Red Eyes went to tape. By October 2014 his stage rig had moved to two Hiwatts in stereo, with an AC30 behind him as a monitor. A clean Hiwatt model is a good second choice for the live sound.",
+  },
+  tags: ["indie-rock", "fuzz", "chorus", "lead", "war-on-drugs"],
+  sources: [
+    "https://www.premierguitar.com/artists/the-war-on-drugs-driving-music-for-the-american-dreamscape",
+    "https://www.guitarworld.com/features/lost-dream-war-drugs-adam-granduciel-talks-new-album-gear-and-classic-rock-roots",
+    "https://www.premierguitar.com/gear/rig-rundown-the-war-on-drugs",
+    "https://en.wikipedia.org/wiki/Lost_in_the_Dream",
+    "https://americansongwriter.com/the-story-of-faith-behind-red-eyes-by-the-war-on-drugs/",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        { position: 1, block_name: "Arbitrator Fuzz", block_category: "Distortion", original_gear: "Custom silicon fuzz", settings: { Fuzz: 8, Level: 6 }, notes: "This Fuzz Face model has two knobs, like Granduciel's custom fuzz. He ran his at full. Fuzz starts at 8 here to keep hiss down between phrases. Turn it up to 10 if you want more sustain. Keep it first in the chain so it reacts to your guitar's volume knob." },
+        { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Threshold: -24, Ratio: 2.5, Knee: 6, Attack: 20, Release: 200, Mix: 40, Level: 0 }, notes: "Our addition. It evens out the long notes so they fade slowly into the chorus. It comes after the fuzz because a compressor in front would stop the fuzz from cleaning up when you roll your guitar down." },
+        { position: 3, block_name: "Triangle Fuzz", block_category: "Distortion", enabled: false, original_gear: "Wren and Cuff Big Muff-style fuzz (2014 stage rig)", settings: { Sustain: 5, Tone: 5.5, Level: 6 }, notes: "Off by default. Granduciel was adding a Big Muff-style fuzz as a second stage, to take things a notch louder. Switch it on for a bigger, live-style solo, and turn the first fuzz off if the two together get too thick." },
+        { position: 4, block_name: "70s Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 0.6, Depth: 4, Mix: 40, Level: 0 }, notes: "This stands in for the Memory Man's chorus. Slow and moderate, because he wanted width more than wobble. It goes after the fuzz so the whole sustained note moves. If you hear the pitch drifting, lower Depth first." },
+        { position: 5, block_name: "Essex A30", block_category: "Amp", original_gear: "Vox AC30 (best guess)", settings: { Drive: 4.5, Bass: 4.5, Mid: 5.5, Treble: 6, Presence: 5, ChVol: 7, Master: 7, Bias: 6, BiasX: 5, Sag: 6, Hum: 4, Ripple: 4 }, notes: "Set just short of breakup so the fuzz does the distorting and the chorus stays clear. Sag above halfway lets held notes swell a little. If the top end bites, lower Treble before you touch the fuzz." },
+        { position: 6, block_name: "2x12 Blue Bell", block_category: "Cab", original_gear: "AC30 2x12 combo speakers", settings: { Mic: 0, Distance: 2, Position: 0.4, Angle: 0, LowCut: 100, HighCut: 6800, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "The AC30-style cab in Helix. HighCut is lower than usual because it takes the fizz off the fuzz and gets you closer to the soft top end of tape. LowCut keeps the lead out of the bass guitar's way." },
+        { position: 7, block_name: "Vintage Digital", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, Mix: 16, LowCut: 200, HighCut: 5000, Level: 0 }, notes: "Granduciel described low mix and high feedback, for trails. It sits after the cab here, not in front of the amp, so the repeats stay clean under the fuzz. The time is an estimate, so tap it in with the song." },
+        { position: 8, block_name: "Plate", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Mix: 22, Decay: 2.4, Predelay: 25, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "This puts the lead inside the synths instead of in front of them. The cuts keep the tail from clouding the low end or adding hiss. Lower Mix if your room already has a lot of echo." },
+      ],
+      notes:
+        "Eight blocks, so it fits an HX Stomp with current firmware. The fuzz and chorus together make the sound, and the amp stays mostly clean. For the Leslie colour Granduciel used elsewhere on the album, remove the Triangle Fuzz and add a 145 Rotary between the cab and the delay. Start on the bridge pickup and roll your tone knob back a little if it sounds sharp.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Fuzz Face", block_category: "Drive", original_gear: "Custom silicon fuzz", settings: { Drive: 8, Tone: 5, Level: 6 }, notes: "Pick a silicon version if your list shows more than one, because it's brighter and sustains longer. First in the chain so it reacts to your guitar's volume knob." },
+        { position: 2, block_name: "Opto Comp", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Threshold: -24, Ratio: 2.5, Attack: 20, Release: 200, Mix: 40, Level: 0 }, notes: "Our addition, after the fuzz, so long notes fade evenly into the chorus." },
+        { position: 3, block_name: "Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 0.6, Depth: 35, Mix: 40, Level: 0 }, notes: "Slow and moderate, because Granduciel wanted width more than wobble. After the fuzz so the whole note moves." },
+        { position: 4, block_name: "UK 30 TopBoost", block_category: "Amp", original_gear: "Vox AC30 (best guess)", settings: { Gain: 4.5, Bass: 4.5, Mid: 5.5, Treble: 6, Presence: 5, Master: 7, Sag: 6 }, notes: "Just short of breakup so the fuzz supplies the dirt and the chorus stays clear." },
+        { position: 5, block_name: "2x12 Blue", block_category: "Cab", original_gear: "AC30 2x12 combo speakers", settings: { Mic: "57 Dynamic", Distance: 2, Position: 0.4, LowCut: 100, HighCut: 6800, Level: 0 }, notes: "The lower HighCut takes the fizz off the fuzz and softens the top the way tape does." },
+        { position: 6, block_name: "Digital Delay", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, Mix: 16, Level: 0 }, notes: "Low mix and high feedback, as he described, so the notes leave a trail. The time is an estimate, so tap it in with the song." },
+        { position: 7, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Decay: 2.4, Predelay: 25, Mix: 22, Level: 0 }, notes: "Sets the lead back among the synths. Lower Mix in a room that already echoes." },
+      ],
+      notes:
+        "Fuzz, light comp, chorus, a mostly clean AC30, delay, and plate. For a stereo rig, let the chorus spread left and right, since Granduciel sent the Memory Man's two outputs to different amps.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "'60s Fuzz", block_category: "Booster", original_gear: "Custom silicon fuzz", settings: { Drive: 80, Bottom: 45, Tone: 50, Level: 60 }, notes: "The Fuzz Face-style booster, on by default because the lead depends on it. Bottom is a little under halfway so held notes don't get woolly." },
+        { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Vox AC30 (best guess)", settings: { Gain: 25, Volume: 55, Bass: 45, Middle: 55, Treble: 60, Presence: 50, Master: 50 }, notes: "Crunch at low gain is the closest Katana type to an AC30 just short of breakup. Leave Gain low so the fuzz does the work." },
+        { position: 3, block_name: "Chorus", block_category: "Mod", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 25, Depth: 40, EffectLevel: 50, DirectMix: 100 }, notes: "Slow and moderate, for width more than wobble. It gives this patch its shimmer, so dial it in before you adjust the reverb." },
+        { position: 4, block_name: "Digital", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, EffectLevel: 16 }, notes: "Low level and high feedback for a trail behind each phrase. Tap the time in with the song." },
+        { position: 5, block_name: "Plate", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Time: 2.4, PreDelay: 25, Tone: 45, EffectLevel: 22 }, notes: "Sets the lead back in the mix. Tone sits a little under halfway to keep the tail soft." },
+      ],
+      notes:
+        "Fuzz booster, low-gain Crunch, chorus, delay, and plate. You need Boss Tone Studio to load the '60s Fuzz. If your panel runs out of colour slots, drop the delay before you drop the chorus.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Fuzz", block_category: "Drive", original_gear: "Custom silicon fuzz", settings: { Drive: 8, Tone: 5.5, Volume: 6 }, notes: "Stomp A. High drive for the long sustain Granduciel got with both knobs at full." },
+        { position: 2, block_name: "Compressor", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Intensity: 2.5, Attack: 20, Volume: 0 }, notes: "Stomp B. Our addition, light, so long notes fade evenly." },
+        { position: 3, block_name: "Vintage Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 0.6, Depth: 4, Mix: 40 }, notes: "Stomp C, before the amp and after the fuzz, so the whole sustained note moves." },
+        { position: 4, block_name: "Search Rig Exchange for 'Vox AC30 Top Boost'", block_category: "Profile", original_gear: "Vox AC30 (best guess)", settings: { Gain: 4, Bass: 4.5, Middle: 5.5, Treble: 6, Presence: 5 }, notes: "Choose a clean or barely breaking-up profile. A driven one stacks distortion on the fuzz and hides the chorus." },
+        { position: 5, block_name: "Single Delay", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, Mix: 16 }, notes: "DLY slot. Low mix and high feedback for trails. Tap the time in with the song." },
+        { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Decay: 2.4, Predelay: 25, Mix: 22 }, notes: "REV slot. Sets the lead back among the synths." },
+      ],
+      notes:
+        "Fuzz, light comp, and chorus in front of a clean AC30 profile, with delay and plate after it. No cab block, because the profile carries the cab.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Fuzz Face", block_category: "Drive", original_gear: "Custom silicon fuzz", settings: { Drive: 8, Tone: 5, Level: 6 }, notes: "Use the silicon version, which is brighter and sustains longer than the germanium one. First in the chain so it reacts to your guitar's volume knob." },
+        { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Threshold: -24, Ratio: 2.5, Attack: 20, Release: 200, Mix: 0.4, Level: 0 }, notes: "Our addition, after the fuzz, so long notes fade evenly." },
+        { position: 3, block_name: "Analog Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 0.6, Depth: 0.35, Mix: 0.4, Level: 0 }, notes: "An analog type suits the Memory Man, which is an analog pedal. Slow and moderate, for width more than wobble." },
+        { position: 4, block_name: "Class-A 30W TB", block_category: "Amp", original_gear: "Vox AC30 (best guess)", settings: { Drive: 4.5, Bass: 4.5, Mid: 5.5, Treble: 6, Presence: 5, MV: 7, Cut: 4 }, notes: "Fractal's AC30 Top Boost, just short of breakup so the fuzz supplies the dirt. Raise Cut if the top end bites." },
+        { position: 5, block_name: "2x12 Blue Alnico", block_category: "Cab", original_gear: "AC30 2x12 combo speakers", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 100, HighCut: 6800, Level: 0 }, notes: "The lower HighCut takes the fizz off the fuzz and softens the top the way tape does." },
+        { position: 6, block_name: "Digital Mono", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 0.6, Mix: 0.16 }, notes: "Low mix and high feedback for trails. Tap the time in with the song." },
+        { position: 7, block_name: "Plate", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Mix: 0.22, Decay: 2.4, Predelay: 25 }, notes: "Sets the lead back among the synths instead of in front of them." },
+      ],
+      notes:
+        "Fuzz, light comp, analog chorus, a mostly clean AC30, delay, and plate. Run the chorus in stereo if you can, since Granduciel sent the Memory Man's two outputs to different amps.",
+    },
+    tonex: {
+      chain_blocks: [
+        { position: 1, block_name: "Search ToneNET for 'Vox AC30 clean' or 'AC30 edge of breakup'", block_category: "Tone Model", original_gear: "Vox AC30 (best guess)", settings: {}, notes: "Choose a clean or barely breaking-up capture with the cab included. A driven capture stacks distortion on your fuzz and hides the chorus." },
+      ],
+      notes:
+        "TONEX supplies the amp and cab. The fuzz and chorus make this sound, so put a silicon fuzz pedal and then a chorus pedal in front of it, and add a quiet delay and a plate reverb after it.",
     },
   },
   is_editorial: true,

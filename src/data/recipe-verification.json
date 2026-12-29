@@ -2180,5 +2180,29 @@
     "completePlatforms": [],
     "droppedCount": 2,
     "substitutedCount": 6
+  },
+  "mckagan-sweet-child-o-mine-bass": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 7
+  },
+  "schon-send-her-my-love-lead": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 7
+  },
+  "granduciel-red-eyes-lead": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 2,
+    "substitutedCount": 9
   }
 }
