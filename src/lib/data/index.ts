@@ -88182,8 +88182,8 @@ export const toneRecipes: ToneRecipe[] = [
     guitar_specs: {
       body_type: "solid",
       model_name: "Fender Jazz Bass Special (1986, made in Japan), 4-string bass",
-      pickup_config: "SS",
-      pickup_position: "not documented (split-coil P and bridge J pickups)",
+      pickup_config: "PJ",
+      pickup_position: "split-coil P and bridge J; blend not documented",
       string_count: 4,
       scale_length: "34",
       tuning: "eb_standard",
