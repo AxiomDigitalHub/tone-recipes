@@ -7634,7 +7634,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Rate: 4, Depth: "deep" },
         notes:
-          "The Small Clone adds an underwater, wobbly quality. It's most noticeable on the clean verse parts, but Cobain left it on during the distorted chorus sections as well, adding a subtle thickening and detune to the wall of distortion. Depth switch set to deep for maximum effect.",
+          "The Small Clone adds an underwater, wobbly quality. Guitar World places it on the clean verses, then together with the DS-1 on the pre-choruses and the solo. Depth switch set to deep for maximum effect.",
       },
       {
         position: 3,
@@ -7681,7 +7681,7 @@ export const toneRecipes: ToneRecipe[] = [
         "Fender Mustang with humbuckers, bridge pickup, standard tuning",
       effects: [
         "Boss DS-1 Distortion (chorus sections)",
-        "Electro-Harmonix Small Clone (always on)",
+        "Electro-Harmonix Small Clone (verses, pre-choruses, and solo)",
       ],
       amp: "Mesa/Boogie Studio .22 Preamp",
       cabinet: "Mesa 1x12",
@@ -7692,6 +7692,8 @@ export const toneRecipes: ToneRecipe[] = [
     tags: ["grunge", "alternative", "distortion", "chorus", "cobain", "punk"],
     sources: [
       "https://equipboard.com/pros/kurt-cobain",
+      "https://www.guitarworld.com/features/the-secrets-behind-kurt-cobains-guitar-tone-on-nirvanas-smells-like-teen-spirit",
+      "https://www.bonedo.de/artikel/einzelansicht/die-besten-gitarrenriffs-in-noten-und-tabs-nirvana-smells-like-teen-spirit.html",
     ],
     platform_translations: {
       helix: {
@@ -7718,8 +7720,8 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Distortion",
             original_gear: "Boss DS-1",
             enabled: true,
-            settings: { Distortion: 8, Tone: 5, Level: 7 },
-            notes: "DEFAULT-ON. The DS-1 is THE Cobain pedal — bright, aggressive, almost ratty distortion that defined In Utero / Bleach. Footswitch this off for clean verses, on for screaming choruses (the iconic quiet/loud dynamic).",
+            settings: { Drive: 8, Tone: 5, Level: 7 },
+            notes: "Bright, aggressive, and almost ratty. Cobain kept his amp clean and used this pedal as his dirty channel, so it's off for the intro and the verses and on for everything loud.",
           },
           {
             position: 4,
@@ -7737,7 +7739,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "EHX Small Clone",
             enabled: true,
             settings: { Rate: 0.40, Depth: 0.70, Mix: 60, Level: 0 },
-            notes: "DEFAULT-ON. The Small Clone wobble is on through the entire song — verses and choruses alike. The deep, slow chorus is half of why Teen Spirit sounds like Teen Spirit.",
+            notes: "On for the verses, the pre-choruses, and the solo, and off for the loud choruses. The deep, slow wobble is what makes the two-note verse part sound underwater.",
           },
           {
             position: 6,
@@ -7813,7 +7815,41 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Quiet/loud Cobain template — DS-1 on for chorus, footswitch off for verse; PlastiChorus stays on the whole song. Russian Muff (Dark Dove Fuzz) as alt drive. Mid=0.30 grunge scoop on the amp is the hidden trick. Snapshots: bypass DS-1 + bypass amp drive for verse cleans.",
+          "The download has four snapshots. Intro: both pedals off. Verse: PlastiChorus on. Chorus: DS-1 on. Solo: both on. A Russian Muff is there as an alternate drive.",
+        snapshots: [
+          {
+            name: "INTRO",
+            notes: "The strummed opening, thin and clean with no pedals on. Switch to the chorus sound when the band comes in.",
+            changes: [
+              { block: "Deez One Vintage", enabled: false },
+              { block: "PlastiChorus", enabled: false },
+            ],
+          },
+          {
+            name: "VERSE",
+            notes: "The same clean amp with the Small Clone on, for the two-note part under the vocal.",
+            changes: [
+              { block: "Deez One Vintage", enabled: false },
+              { block: "PlastiChorus", enabled: true },
+            ],
+          },
+          {
+            name: "CHORUS",
+            notes: "The DS-1 alone, with the Small Clone off, so the power chords stay solid.",
+            changes: [
+              { block: "Deez One Vintage", enabled: true },
+              { block: "PlastiChorus", enabled: false },
+            ],
+          },
+          {
+            name: "SOLO",
+            notes: "The DS-1 and the Small Clone together. This is the pre-chorus sound too.",
+            changes: [
+              { block: "Deez One Vintage", enabled: true },
+              { block: "PlastiChorus", enabled: true },
+            ],
+          },
+        ],
       },
       quad_cortex: {
         chain_blocks: [
@@ -7834,7 +7870,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "EHX Small Clone",
             settings: { Rate: 4.0, Depth: 7.0 },
             notes:
-              "Leave on for the entire song. The QC's Small Clone model captures the lush analog character well.",
+              "On for the verses, the pre-choruses, and the solo. The QC's Small Clone model captures the lush analog character well.",
           },
           {
             position: 4,
@@ -7920,7 +7956,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "EHX Small Clone",
             settings: { Rate: 4, Depth: 60 },
             notes:
-              "CE-1 type chorus adds the underwater Cobain shimmer. Leave on for the entire song.",
+              "CE-1 type chorus adds the underwater Cobain shimmer. On for the verses, the pre-choruses, and the solo.",
           },
           {
             position: 4,
@@ -7961,7 +7997,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "EHX Small Clone",
             settings: { Rate: 4.0, Depth: 7.0, Mix: 60 },
             notes:
-              "Slot B. Leave on for the entire song. Kemper's Vintage Chorus covers the lush, analog bucket-brigade character of the Small Clone. Adds the underwater Cobain shimmer.",
+              "Slot B. On for the verses, the pre-choruses, and the solo. Kemper's Vintage Chorus covers the lush, analog bucket-brigade character of the Small Clone. Adds the underwater Cobain shimmer.",
           },
           {
             position: 4,
@@ -7990,7 +8026,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Attack: 38, Release: 200, Mix: 0.5, Level: 0 }, notes: "Light parallel comp evens out picking dynamics. Mix at 0.5 keeps the natural attack present." },
           { position: 2, block_name: "DS1 Distortion", block_category: "Drive", original_gear: "Boss DS-1", settings: { Dist: 8.0, Tone: 5.0, Level: 7.0 }, notes: "Fractal's DS-1 model. Set up a footswitch to toggle this on for chorus sections and off for clean verses." },
-          { position: 3, block_name: "Analog Mono", block_category: "Modulation", original_gear: "EHX Small Clone", settings: { Speed: 4.0, Depth: 7.0, Mix: 60 }, notes: "Analog Mono chorus for the deep, wobbly Small Clone character. Leave this on for the entire song." },
+          { position: 3, block_name: "Analog Mono", block_category: "Modulation", original_gear: "EHX Small Clone", settings: { Speed: 4.0, Depth: 7.0, Mix: 60 }, notes: "Analog Mono chorus for the deep, wobbly Small Clone character. On for the verses, the pre-choruses, and the solo." },
           { position: 4, block_name: "USA MK IV", block_category: "Amp", original_gear: "Mesa/Boogie Studio .22", settings: { Drive: 6.0, Bass: 6.0, Mid: 3.0, Treble: 5.0, Presence: 5.0, MV: 7.0 }, notes: "USA MK IV approximates the Mesa .22 preamp. Keep the mids low for the grunge scoop." },
           { position: 5, block_name: "1x12 Deluxe", block_category: "Cab", original_gear: "Mesa 1x12", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 80, HighCut: 8500, Level: 0 }, notes: "A 1x12 cab keeps the sound focused and punchy." },
           { position: 6, block_name: "Plate", block_category: "Reverb", enabled: false, original_gear: "Studio plate (Sound City sound)", settings: { Mix: 0.18, Decay: 1.5, Predelay: 20 }, notes: "OFF by default — Nevermind was tracked dry. Flip on for live monitoring." },
@@ -18305,6 +18341,7 @@ export const toneRecipes: ToneRecipe[] = [
     sources: [
       "https://equipboard.com/pros/jonny-greenwood",
       "https://www.premierguitar.com/artists/jonny-greenwood-rig-rundown",
+      "https://mixdownmag.com.au/features/columns/gear-rundown-jonny-greenwood/",
     ],
     platform_translations: {
       helix: {
@@ -18317,7 +18354,19 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 6, block_name: "Spring", block_category: "Reverb", original_gear: "Studio room/spring", settings: { Mix: 18, Decay: 1.0, Predelay: 20, LowCut: 200, HighCut: 6500 }, notes: "Subtle spring reverb adds dimension to the clean arpeggios; survives the chorus distortion without smearing." },
           { position: 7, block_name: "Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Global brightness adjustment at chain end." },
         ],
-        notes: "Volume → comp → Shredmaster (off) → clean Fender → 1x12 → spring → tilt EQ. Toggle the Shredmaster for the clean/heavy dynamic — the contrast is the entire song.",
+        notes: "Volume, comp, Shredmaster stand-in, clean Fender, 1x12, spring, and tilt EQ. The download has two snapshots: the Shredmaster off for the verses, and on for the choruses.",
+        snapshots: [
+          {
+            name: "VERSE",
+            notes: "Clean amp with a little spring reverb, for the intro and the verses.",
+            changes: [{ block: "Vermin Dist", enabled: false }],
+          },
+          {
+            name: "CHORUS",
+            notes: "The Shredmaster stand-in comes on. Step on it early, so the dead-string crunches before the chorus are loud too.",
+            changes: [{ block: "Vermin Dist", enabled: true }],
+          },
+        ],
       },
       quad_cortex: {
         chain_blocks: [
@@ -39791,7 +39840,19 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 7, block_name: "Plateaux", block_category: "Reverb", original_gear: "Boss RV-6 (plate/hall)", settings: { Mix: 38, Decay: 6.5, Predelay: 20, LowCut: 130, HighCut: 7800, Level: 0 }, notes: "Plate/hall bed the swells float on. High mix in the verses; LowCut/HighCut keep the long tail clean under the band." },
         ],
         notes:
-          "Volume pedal → comp → (Klon boost off) → AC30 → Blue Bell → dotted-eighth delay → plate/hall. The volume-pedal swell IS the tone — practice fading notes in with no attack, lock the delay to 68 BPM, and let the reverb bloom. Kick the boost on for the chorus lead.",
+          "Volume pedal, comp, Klon-style boost, AC30, Blue Bell cab, dotted-eighth delay, and plate or hall reverb. Practice fading notes in with no attack, lock the delay to 68 BPM, and let the reverb bloom. The download has two snapshots: the boost off for the verses, and on for the choruses.",
+        snapshots: [
+          {
+            name: "VERSE",
+            notes: "Boost off, for clean swells. Fade each chord in with a volume pedal so the pick attack disappears.",
+            changes: [{ block: "Minotaur", enabled: false }],
+          },
+          {
+            name: "CHORUS",
+            notes: "The Klon-style boost comes on and pushes the AC30 to the edge of breakup, so the lead lines sing.",
+            changes: [{ block: "Minotaur", enabled: true }],
+          },
+        ],
       },
       quad_cortex: {
         chain_blocks: [
@@ -88568,7 +88629,27 @@ export const toneRecipes: ToneRecipe[] = [
         },
       ],
       notes:
-        "Light comp, a boost standing in for the amp mod, WhoWatt 100, Greenback 4x12, digital delay, long hall. Use two snapshots. Solo: boost on, Drive 8, bridge pickup. Intro: boost off, Drive 3.5, neck pickup, and raise the reverb Mix to about 38.",
+        "Light comp, a boost standing in for the amp mod, WhoWatt 100, Greenback 4x12, digital delay, long hall. The download has two snapshots. Intro: boost off, Drive 3.5, reverb Mix 38, neck pickup. Solo: boost on, Drive 8, reverb Mix 32, bridge pickup.",
+      snapshots: [
+        {
+          name: "INTRO",
+          notes: "Neck pickup, boost off, and the amp turned well down. The reverb comes up so the clean notes hang.",
+          changes: [
+            { block: "Minotaur", enabled: false },
+            { block: "WhoWatt 100", settings: { Drive: 3.5 } },
+            { block: "Hall", settings: { Mix: 38 } },
+          ],
+        },
+        {
+          name: "SOLO",
+          notes: "Bridge pickup, boost on, and the amp turned up, so each note sustains into the next one.",
+          changes: [
+            { block: "Minotaur", enabled: true },
+            { block: "WhoWatt 100", settings: { Drive: 8 } },
+            { block: "Hall", settings: { Mix: 32 } },
+          ],
+        },
+      ],
     },
     quad_cortex: {
       chain_blocks: [
@@ -89127,7 +89208,25 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Yamaha REV7 (best guess)", settings: { Mix: 15, Decay: 1.5, Predelay: 20, LowCut: 200, HighCut: 7000, Level: 0 }, notes: "Short, to add shine without pushing the guitar back. Turn it down for the riff if you're the only guitarist." },
       ],
       notes:
-        "Gate, light comp, Soldano, 4x12, quiet delay, and a short plate. Six blocks, so it fits an HX Stomp. Use the bridge pickup. For the solo, save a snapshot with Drive at 7 and the delay Mix at 20.",
+        "Gate, light comp, Soldano, 4x12, quiet delay, and a short plate. Six blocks, so it fits an HX Stomp. Use the bridge pickup. The download has two snapshots. Rhythm: Drive 6 and delay Mix 12. Solo: Drive 7 and delay Mix 20.",
+      snapshots: [
+        {
+          name: "RHYTHM",
+          notes: "For the riff, the verses, and the choruses. The gain stays moderate so the open strings ring clearly.",
+          changes: [
+            { block: "Solo Lead OD", settings: { Drive: 6 } },
+            { block: "Simple Delay", settings: { Mix: 12 } },
+          ],
+        },
+        {
+          name: "SOLO",
+          notes: "A little more gain and a louder delay, so held notes last longer and sound bigger.",
+          changes: [
+            { block: "Solo Lead OD", settings: { Drive: 7 } },
+            { block: "Simple Delay", settings: { Mix: 20 } },
+          ],
+        },
+      ],
     },
     quad_cortex: {
       chain_blocks: [

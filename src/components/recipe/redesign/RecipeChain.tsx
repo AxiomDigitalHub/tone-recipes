@@ -11,6 +11,7 @@ import type { BuyInfo } from "@/lib/gear/retail";
 import { useRig } from "@/lib/gear/use-rig";
 import { track } from "@/lib/analytics";
 import { formatNote } from "@/lib/format-note";
+import type { SnapshotCard } from "@/lib/helix/snapshots";
 import { useRecipePlatform } from "./RecipePlatform";
 
 /**
@@ -92,11 +93,14 @@ export default function RecipeChain({
   slug,
   blocksByPlatform,
   pedalBuy,
+  snapshots = [],
 }: {
   slug: string;
   blocksByPlatform: Partial<Record<Platform, PreviewBlockData[]>>;
   /** Buy info per pedalboard block, same order as blocksByPlatform.pedalboard. */
   pedalBuy: (BuyInfo | null)[];
+  /** Song parts built into the Helix download. Empty when it has none. */
+  snapshots?: SnapshotCard[];
 }) {
   const { platform, platforms, defaultPlatform, active, select } = useRecipePlatform();
   const rig = useRig();
@@ -168,6 +172,36 @@ export default function RecipeChain({
           Signal runs left to right, guitar to output. Every knob is drawn at the recipe&apos;s setting.
         </p>
       </section>
+
+      {platform === "helix" && snapshots.length > 0 && (
+        <section className="fk-recipe-section fk-recipe-section-lg">
+          <div className="fk-recipe-sectionintro">
+            <h2 className="fk-t2">A snapshot for each part of the song</h2>
+            <p className="fk-body fk-muted">
+              The Helix download has these saved in it, in this order. Everything not listed stays where it is.
+            </p>
+          </div>
+          <ol className="fk-snapshots">
+            {snapshots.map((snap, n) => (
+              <li key={snap.name} className="fk-snapshot r-lg">
+                <div className="fk-snapshot-head">
+                  <h3 className="fk-t3">{snap.name.charAt(0) + snap.name.slice(1).toLowerCase()}</h3>
+                  <span className="fk-caption">Snapshot {n + 1}</span>
+                </div>
+                <p className="fk-body-sm">{snap.notes}</p>
+                <dl>
+                  {snap.rows.map((row) => (
+                    <div key={row.label}>
+                      <dt className="fk-body-sm">{row.label}</dt>
+                      <dd className="fk-data">{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section className="fk-recipe-section fk-recipe-section-lg">
         {PB ? (

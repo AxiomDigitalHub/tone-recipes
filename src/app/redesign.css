@@ -1061,6 +1061,44 @@
   text-align: center;
 }
 
+/* Song-part snapshots (Helix) */
+.fk-preview .fk-snapshots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 24px;
+}
+.fk-preview .fk-snapshot {
+  border: 1px solid var(--fk-line);
+  background: var(--fk-paper);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.fk-preview .fk-snapshot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.fk-preview .fk-snapshot-head .fk-caption { white-space: nowrap; }
+.fk-preview .fk-snapshot p { margin: 0; }
+/* The rows sit at the bottom, so they line up from card to card. */
+.fk-preview .fk-snapshot dl { margin: auto 0 0; }
+.fk-preview .fk-snapshot dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--fk-line);
+}
+.fk-preview .fk-snapshot dd { margin: 0; text-align: right; }
+
 /* Block cards */
 .fk-preview .fk-blockcards {
   display: grid;

@@ -25,6 +25,7 @@ import SpotifyEmbed from "@/components/ui/SpotifyEmbed";
 import { recipeJsonLdSet, recipeMediaJsonLd } from "@/lib/seo/jsonld";
 import { isBassRecipe, recipeH1, recipeSeoDescription, recipeSeoTitle } from "@/lib/recipe-seo";
 import { songHref } from "@/lib/song-href";
+import { snapshotCards } from "@/lib/helix/snapshots";
 import audioDemos from "@/data/audio-demos.json";
 import type { RecipeAudioDemo as RecipeAudioDemoData } from "@/types/recipe";
 import type { RatingStats } from "@/types/community";
@@ -354,7 +355,12 @@ export default async function PreviewRecipePage({
         {/* Platform chips, the chain and the per-block cards. All
             platform-dependent, all client-owned so this route stays
             statically rendered. */}
-        <RecipeChain slug={recipe.slug} blocksByPlatform={blocksByPlatform} pedalBuy={pedalBuy} />
+        <RecipeChain
+          slug={recipe.slug}
+          blocksByPlatform={blocksByPlatform}
+          pedalBuy={pedalBuy}
+          snapshots={snapshotCards(recipe.platform_translations?.helix)}
+        />
 
         {/* The "What we checked" QA notes moved to the admin panel
             (/dashboard/admin/recipes/[slug]/checks) on 2026-11-28. */}
