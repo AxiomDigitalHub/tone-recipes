@@ -46,7 +46,7 @@ export const SOURCES = {
   mrDeluxe: { label: "MusicRadar: in praise of the Fender Deluxe Reverb", url: "https://www.musicradar.com/news/guitars/in-praise-of-fender-deluxe-reverb-611884" },
   mrDeluxeHow: { label: "MusicRadar: classic Deluxe Reverb tones", url: "https://www.musicradar.com/how-to/how-to-get-classic-fender-deluxe-reverb-tones-using-guitar-modelling" },
   gwRecto: { label: "Guitar World: how the Dual Rectifier defined the 1990s", url: "https://www.guitarworld.com/features/how-the-mesa-boogie-dual-rectifier-defined-90s-rock-guitar" },
-  wikiRecto: { label: "Wikipedia: Mesa/Boogie Rectifier", url: "https://en.wikipedia.org/wiki/Mesa_Boogie_Rectifier" },
+  wikiRecto: { label: "Wikipedia: Mesa/Boogie Rectifier", url: "https://en.wikipedia.org/wiki/Mesa/Boogie_Rectifier" },
   legHiwatt: { label: "Legendary Tones: Hiwatt Custom 100 DR103", url: "https://legendarytones.com/hiwatt-custom-100-dr103/" },
   pgHiwatt: { label: "Premier Guitar: Hiwatt DR103", url: "https://www.premierguitar.com/articles/19521-trash-or-treasure-hiwatt-dr103" },
   pgTs: { label: "Premier Guitar: Tube Screamer history", url: "https://www.premierguitar.com/gear/tube-screamer-history" },
