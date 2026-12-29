@@ -23,7 +23,7 @@ export const KATANA_GUIDE: GuidePage[] = [
         steps: [
           "Turn Gain, Volume, and Master fully down, and set Power Control to Standby.",
           "Plug your guitar into Input and switch the amp on.",
-          "Turn the effects off, and set Bass, Middle, Treble, and Presence to the middle.",
+          "Turn the effects off, and set Bass, Middle, and Treble to the middle. If your Katana has a Presence knob, set that to the middle too. The Katana-50 doesn't have one.",
           "Choose the Clean amp type.",
           "Set Power Control to 0.5 W for a quiet room.",
           "Set Gain about a quarter of the way up and Volume at the middle.",

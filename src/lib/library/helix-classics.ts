@@ -379,7 +379,7 @@ export const HELIX_CLASSICS: ClassicPage[] = [
       "**The Helix Arbitrator Fuzz is based on the Arbiter Fuzz Face, the round 1966 pedal Jimi Hendrix made famous.** It's raw and lively, and it cleans up when you turn down your guitar's volume knob.",
     about: [
       "The Fuzz Face is one of the simplest pedals ever sold: two transistors and a handful of parts. Ivor Arbiter got the round shape from the base of a microphone stand, and the two knobs and curved logo make it look like a smiling face.",
-      "The early ones used germanium transistors, which sound warmer but change with the temperature. The later ones used silicon, which is brighter, sharper, and more consistent. Line 6's list doesn't say which kind this model is based on.",
+      "The early ones used germanium transistors, which sound warmer but change with the temperature. The later ones used silicon, which is brighter, sharper, and more consistent.",
     ],
     history: [
       { when: "1966", what: "Arbiter Electronics introduces it in London, and Hendrix starts using one." },

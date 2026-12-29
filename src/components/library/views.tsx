@@ -224,6 +224,7 @@ export function ClassicView({ library, page }: { library: LibraryId; page: Class
               />
               <p className="fk-body-sm fk-lib-note">
                 Taken from our song recipes. {knobs.some((k) => /ms|%/.test(k.typical)) ? "" : "Knobs run from 0 to 10."}
+                {library === "katana" && knobs.some((k) => k.label === "Presence") ? " On a Katana-50, skip Presence, because the panel doesn't have that knob." : ""}
               </p>
             </>
           )}
