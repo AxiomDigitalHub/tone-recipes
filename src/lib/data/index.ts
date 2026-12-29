@@ -958,6 +958,13 @@ export const artists: Artist[] = [
   genres: ["glam-metal", "hard-rock"],
   image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/43/50/6a/43506a88-8d52-771b-a3c2-b73f4f3b6c6f/18UMGIM13656.rgb.jpg/600x600bb.jpg",
 },
+{
+  name: "Bones Owens",
+  slug: "bones-owens",
+  bio: "Caleb \"Bones\" Owens is a singer, songwriter, and guitarist from rural Missouri who lives in Tennessee. He spent years playing for other artists, including Yelawolf and Mikky Ekko, before releasing his self-titled debut album in 2021. He mostly plays Gibsons, and Premier Guitar's 2021 look at his rig found Echopark and Hiwatt amps and a floor full of Pete Cornish pedals.",
+  genres: ["blues-rock", "garage-rock"],
+  image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/94/4f/60/944f6063-17d2-325e-aaf6-88ee8a03e13e/196006756048.jpg/600x600bb.jpg",
+},
 ];
 
 export const songs: Song[] = [
@@ -4950,6 +4957,18 @@ export const songs: Song[] = [
   difficulty: "intermediate",
   external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=poison+nothin+but+a+good+time",
   external_video_url: "https://www.youtube.com/results?search_query=nothin+but+a+good+time+poison+guitar+lesson",
+},
+{
+  artist_slug: "bones-owens",
+  title: "Keep It Close",
+  slug: "keep-it-close-bones-owens",
+  album: "Bones Owens",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/94/4f/60/944f6063-17d2-325e-aaf6-88ee8a03e13e/196006756048.jpg/600x600bb.jpg",
+  year: 2021,
+  genres: ["blues-rock", "garage-rock"],
+  difficulty: "intermediate",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=bones+owens+keep+it+close",
+  external_video_url: "https://www.youtube.com/results?search_query=bones+owens+keep+it+close+guitar",
 },
 ];
 
@@ -89181,6 +89200,170 @@ export const toneRecipes: ToneRecipe[] = [
       ],
       notes:
         "TONEX supplies the amp and cab. Set a light noise gate, then add a quiet delay and a short plate reverb after it.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+{
+  id: "seed-owens-keep-it-close",
+  song_slug: "keep-it-close-bones-owens",
+  title: "Bones Owens' Keep It Close Lead Guitar Tone",
+  slug: "bones-owens-keep-it-close-lead",
+  created_at: "2026-12-29",
+  description:
+    "Keep It Close starts slow and bluesy, then builds to a thick, loud guitar sound. No source names the gear on this recording, so the guitar, amp, and pedal here are best guesses from the rig Bones Owens showed Premier Guitar in February 2021, almost three years after the single came out. That rig was a Gibson ES-355 into an Echopark head with a voice like an early Marshall JTM45. The settings are estimates.",
+  tone_context: "lead",
+  attribution_confidence: "pool",
+  guitar_specs: {
+    body_type: "semi_hollow",
+    model_name: "2002 Gibson ES-355 (best guess; his main touring guitar as of 2021)",
+    pickup_config: "HH",
+    pickup_position: "bridge (suggested; not documented)",
+    string_count: 6,
+    scale_length: "24.75",
+    tuning: "not documented (check your guitar against the record)",
+    string_gauge: ".010 set (Ernie Ball Slinky, per the 2021 rig rundown)",
+    notable_mods:
+      "Premier Guitar says this ES-355 has a Lollar Imperial humbucker in the bridge, a Lollar Charlie Christian in the neck, a Bigsby, and a Tune-o-matic bridge. Owens called it his main touring guitar for the last few years, but nobody says it's on this song. He also showed a Les Paul, a Firebird, and a Flying V copy, so any Gibson with humbuckers is a fair place to start.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "effect",
+      subcategory: "overdrive",
+      gear_slug: null,
+      gear_name: "Klon Centaur (best guess; on his 2021 board)",
+      icon_type: "pedal",
+      icon_color: "#a1a1aa",
+      is_in_effects_loop: false,
+      settings: { Gain: 4, Treble: 5, Output: 6 },
+      notes:
+        "Best guess. His 2021 board had a silver Klon next to several Pete Cornish drives and a fuzz, and no source says which was used here. We chose the Klon because it thickens the amp's own breakup instead of replacing it, so the quiet opening and the loud part can share one sound.",
+    },
+    {
+      position: 2,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Echopark Vibramatic 4T5A (best guess; his 2021 amp)",
+      icon_type: "amp_head",
+      icon_color: "#7c2d12",
+      is_in_effects_loop: false,
+      settings: { Volume: 6.5, Bass: 4.5, Middle: 6, Treble: 6, Presence: 5 },
+      notes:
+        "Best guess. This was the main guitar amp in the 2021 rundown. It's loosely based on a brown-panel Fender, with a switch for an earlier, JTM45-style voice. The presets use a JTM45 in its place. Set the volume where the amp cleans up when you pick lightly.",
+    },
+    {
+      position: 3,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Echopark cabinet, two 10s and a 12 (best guess; his 2021 cab)",
+      icon_type: "cab_2x12",
+      icon_color: "#7c2d12",
+      is_in_effects_loop: false,
+      settings: { Speakers: "ceramic Warehouse, two 10-inch and one 12-inch" },
+      notes:
+        "The matching cab from the 2021 rundown. The presets use a Greenback 4x12 because it's a common partner for a JTM45 and its warm midrange suits a thick lead.",
+    },
+    {
+      position: 4,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Studio mic (not documented)",
+      icon_type: "sm57",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Model: "not documented" },
+      notes:
+        "No source describes the miking. The presets use a 57-style dynamic mic slightly off-center, because that keeps a loud lead full instead of sharp.",
+    },
+  ],
+  original_gear: {
+    guitar: "Not documented for this song; his 2002 Gibson ES-355 is the best guess",
+    effects: ["Klon Centaur (best guess; on his 2021 board)"],
+    amp: "Not documented for this song; an Echopark Vibramatic 4T5A is the best guess (his main guitar amp in the 2021 rundown)",
+    cabinet: "Not documented; an Echopark cab with two 10s and a 12 is the best guess",
+    microphone: "Not documented",
+    other_notes:
+      "Owens is the only guitarist in the one album lineup we found, but that list doesn't break down who played what on each song. He told Glide that Keep It Close was the first song written and recorded for the album. It came out as a single in March 2018, and the album was mostly recorded live to tape in late summer 2019. The single and the album version run the same length, so the album most likely uses the 2018 recording. That means the 2019 session details you'll read elsewhere may not apply to this song.",
+  },
+  tags: ["blues-rock", "garage-rock", "lead", "overdrive", "es-355"],
+  sources: [
+    "https://www.premierguitar.com/videos/rig-rundown/bones-owens",
+    "https://glidemagazine.com/253977/bones-owens-brings-rock-stomp-and-swamp-on-bold-s-t-debut-album-review/",
+    "https://americanahighways.org/2021/02/26/interview-with-bones-owens-playing-is-a-big-part-of-what-keeps-me-sane/",
+    "https://www.paperblog.fr/9245018/album-bones-owens-bones-owens/",
+    "https://music.apple.com/us/album/keep-it-close/1528609381?i=1528609764",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        { position: 1, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Threshold: -22, Ratio: 2, Knee: 6, Attack: 30, Release: 200, Mix: 35, Level: 0 }, notes: "Our addition. It's mixed in low so held notes last a little longer and your picking still changes how dirty the amp gets." },
+        { position: 2, block_name: "Minotaur", block_category: "Distortion", original_gear: "Klon Centaur (best guess)", settings: { Gain: 4, Tone: 5, Level: 6.5 }, notes: "Helix's Klon. Switch it off for the slow opening and on when the song gets loud. Level sits above Gain because the push into the amp matters more than the pedal's own dirt." },
+        { position: 3, block_name: "Brit J45 Nrm", block_category: "Amp", original_gear: "Echopark Vibramatic, JTM45-style voice (best guess)", settings: { Drive: 6, Bass: 4.5, Mid: 6, Treble: 6, Presence: 5, ChVol: 7, Master: 8, Bias: 6, BiasX: 5, Sag: 6, Hum: 4, Ripple: 4 }, notes: "Helix's JTM45. Drive at 6 breaks up when you dig in and cleans up when you play softly. Sag above halfway gives held notes a slight swell. Lower Bass first if a semi-hollow guitar booms." },
+        { position: 4, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Echopark 2x10 and 1x12 cab (best guess)", settings: { Mic: 0, Distance: 2, Position: 0.4, Angle: 0, LowCut: 90, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "A warm cab for a JTM45. The mic sits off-center so the lead is full instead of sharp. LowCut keeps it out of the bass guitar's way." },
+        { position: 5, block_name: "Transistor Tape", block_category: "Delay", enabled: false, original_gear: "Skreddy Echo (on his 2021 board; best guess here)", settings: { Time: 340, Feedback: 20, Mix: 14, LowCut: 180, HighCut: 4500, Level: 0 }, notes: "Off by default, because no source mentions delay on this song. His 2021 board had two delay pedals. Switch it on if your lead sounds thin on its own." },
+        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "None documented (our addition)", settings: { Mix: 14, Decay: 0.9, Predelay: 10, LowCut: 180, HighCut: 6000, Level: 0 }, notes: "Our addition. A short room makes the guitar sound like a loud amp in a real space. A longer reverb would push it to the back." },
+      ],
+      notes:
+        "Light comp, a Klon-style drive, a JTM45, a Greenback cab, and a short room. Six blocks, so it fits an HX Stomp. Set the amp first with the drive off, using the slow opening as your guide, then switch the drive on for the loud part.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Threshold: -22, Ratio: 2, Attack: 30, Release: 200, Mix: 35, Level: 0 }, notes: "Our addition, mixed in low so your picking still controls the amp." },
+        { position: 2, block_name: "Myth Drive", block_category: "Drive", original_gear: "Klon Centaur (best guess)", settings: { Gain: 4, Treble: 5, Output: 6.5 }, notes: "The Klon-style drive. Off for the slow opening and on when the song gets loud, so the amp gets pushed instead of replaced." },
+        { position: 3, block_name: "Brit JTM", block_category: "Amp", original_gear: "Echopark Vibramatic, JTM45-style voice (best guess)", settings: { Gain: 6, Bass: 4.5, Mid: 6, Treble: 6, Presence: 5, Master: 8 }, notes: "A JTM45, set to break up when you dig in. Lower Bass first if a semi-hollow guitar booms." },
+        { position: 4, block_name: "4x12 Green 25", block_category: "Cab", original_gear: "Echopark 2x10 and 1x12 cab (best guess)", settings: { Mic: "57 Dynamic", Distance: 2, Position: 0.4, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Mic off-center so the lead is full instead of sharp." },
+        { position: 5, block_name: "Tape Delay", block_category: "Delay", enabled: false, original_gear: "Skreddy Echo (on his 2021 board; best guess here)", settings: { Time: 340, Feedback: 20, Mix: 14, Level: 0 }, notes: "Off by default, because no source mentions delay on this song. Use it if your lead sounds thin on its own." },
+        { position: 6, block_name: "Room Reverb", block_category: "Reverb", original_gear: "None documented (our addition)", settings: { Decay: 0.9, Predelay: 10, Mix: 14, Level: 0 }, notes: "Our addition, kept short so the guitar stays up front." },
+      ],
+      notes:
+        "Comp, Klon-style drive, JTM45, Greenback cab, and a short room. Set up two scenes, one with the drive off for the opening and one with it on.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Centa OD", block_category: "Booster", original_gear: "Klon Centaur (best guess)", settings: { Drive: 40, Bottom: 50, Tone: 50, Level: 65 }, notes: "The Klon-style booster in Boss Tone Studio. Turn it off for the slow opening and on when the song gets loud, so it pushes the amp." },
+        { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Echopark Vibramatic, JTM45-style voice (best guess)", settings: { Gain: 50, Volume: 60, Bass: 45, Middle: 60, Treble: 60, Presence: 50, Master: 60 }, notes: "Crunch is the Katana type nearest to an early Marshall. Leave Gain near halfway so light picking still cleans up." },
+        { position: 3, block_name: "Tape Echo", block_category: "Delay", enabled: false, original_gear: "Skreddy Echo (on his 2021 board; best guess here)", settings: { Time: 340, Feedback: 20, EffectLevel: 14 }, notes: "Off by default, because no source mentions delay on this song. Use it if your lead sounds thin on its own." },
+        { position: 4, block_name: "Room", block_category: "Reverb", original_gear: "None documented (our addition)", settings: { Time: 0.9, PreDelay: 10, Tone: 45, EffectLevel: 14 }, notes: "Our addition, short and quiet so the guitar stays up front." },
+      ],
+      notes:
+        "A Klon-style booster, Crunch, and a short room. If your Katana doesn't list Centa OD, use Blues Drive at the same settings.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Intensity: 2, Attack: 30, Volume: 0 }, notes: "Stomp A. Our addition, light so your picking still controls the amp." },
+        { position: 2, block_name: "Kemper Drive", block_category: "Stomp", original_gear: "Klon Centaur (best guess)", settings: { Drive: 4, Tone: 5, Volume: 6.5 }, notes: "Stomp B. Choose the Klon-style preset if your version has one. Off for the opening, on when the song gets loud." },
+        { position: 3, block_name: "Search Rig Exchange for 'Marshall JTM45'", block_category: "Profile", original_gear: "Echopark Vibramatic, JTM45-style voice (best guess)", settings: { Gain: 5, Bass: 4.5, Middle: 6, Treble: 6, Presence: 5 }, notes: "Choose a profile that's just breaking up, so there's room for the drive to push it." },
+        { position: 4, block_name: "Tape Delay", block_category: "Delay", enabled: false, original_gear: "Skreddy Echo (on his 2021 board; best guess here)", settings: { Time: 340, Feedback: 20, Mix: 14 }, notes: "DLY slot. Off by default, because no source mentions delay on this song." },
+        { position: 5, block_name: "Room Reverb", block_category: "Reverb", original_gear: "None documented (our addition)", settings: { Decay: 0.9, Predelay: 10, Mix: 14 }, notes: "REV slot. Our addition, short so the guitar stays up front." },
+      ],
+      notes:
+        "Light comp and a Klon-style drive into a JTM45 profile, then a short room. No cab block, because the profile carries the cab.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "None documented (our addition)", settings: { Threshold: -22, Ratio: 2, Attack: 30, Release: 200, Mix: 0.35, Level: 0 }, notes: "Our addition, mixed in low so your picking still controls the amp." },
+        { position: 2, block_name: "Klon", block_category: "Drive", original_gear: "Klon Centaur (best guess)", settings: { Drive: 4, Tone: 5, Level: 6.5 }, notes: "Fractal's Klon model. Off for the opening and on for the loud part, so it pushes the amp instead of replacing it." },
+        { position: 3, block_name: "Brit JM45", block_category: "Amp", original_gear: "Echopark Vibramatic, JTM45-style voice (best guess)", settings: { Drive: 6, Bass: 4.5, Mid: 6, Treble: 6, Presence: 5, MV: 8 }, notes: "Fractal's JTM45, set to break up when you dig in. Lower Bass first if a semi-hollow guitar booms." },
+        { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Echopark 2x10 and 1x12 cab (best guess)", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "A warm cab for a JTM45. Move the mic off-center if the lead sounds sharp." },
+        { position: 5, block_name: "Tape Mono", block_category: "Delay", enabled: false, original_gear: "Skreddy Echo (on his 2021 board; best guess here)", settings: { Time: 340, Feedback: 0.2, Mix: 0.14 }, notes: "Off by default, because no source mentions delay on this song." },
+        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "None documented (our addition)", settings: { Mix: 0.14, Decay: 0.9, Predelay: 10 }, notes: "Our addition, short so the guitar stays up front." },
+      ],
+      notes:
+        "Comp, Klon-style drive, JTM45, Greenback cab, and a short room. Use one scene for the opening with the drive off and one for the loud part.",
+    },
+    tonex: {
+      chain_blocks: [
+        { position: 1, block_name: "Search ToneNET for 'Marshall JTM45' or 'JTM45 edge of breakup'", block_category: "Tone Model", original_gear: "Echopark Vibramatic, JTM45-style voice (best guess)", settings: {}, notes: "Choose a capture that's just breaking up, with the cab included, so a drive pedal has room to push it." },
+      ],
+      notes:
+        "TONEX supplies the amp and cab. Put a Klon-style drive in front for the loud part and add a short room reverb after it.",
     },
   },
   is_editorial: true,

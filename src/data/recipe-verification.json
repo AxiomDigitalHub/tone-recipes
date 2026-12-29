@@ -2220,5 +2220,13 @@
     ],
     "droppedCount": 0,
     "substitutedCount": 6
+  },
+  "bones-owens-keep-it-close-lead": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 7
   }
 }

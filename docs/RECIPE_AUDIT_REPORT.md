@@ -1,8 +1,8 @@
 # Recipe Audit Report
 
 **Date:** 2026-12-29
-**Recipes:** 301
-**Clean (no errors, no warns):** 300
+**Recipes:** 302
+**Clean (no errors, no warns):** 301
 **Warn-only:** 1
 **With errors:** 0
 
@@ -16,9 +16,9 @@
 
 | Rule | Severity | Recipes failing | Description |
 | --- | --- | --- | --- |
-| `settings-outside-unverified-range` | info | 301 / 301 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
-| `katana-kemper-multidrive-default-off` | info | 32 / 301 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
-| `helix-block-count` | warn | 1 / 301 | Helix translation has ≥6 blocks |
+| `settings-outside-unverified-range` | info | 302 / 302 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
+| `katana-kemper-multidrive-default-off` | info | 32 / 302 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
+| `helix-block-count` | warn | 1 / 302 | Helix translation has ≥6 blocks |
 
 ---
 
@@ -154,6 +154,12 @@ Passes every rule.
 ### `bonamassa-sloe-gin-blues-rock-lead` — ✓ clean
 
 *Sloe Gin Blues-Rock Lead Tone*
+
+Passes every rule.
+
+### `bones-owens-keep-it-close-lead` — ✓ clean
+
+*Bones Owens' Keep It Close Lead Guitar Tone*
 
 Passes every rule.
 
