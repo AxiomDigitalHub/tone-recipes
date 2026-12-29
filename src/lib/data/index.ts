@@ -951,6 +951,20 @@ export const artists: Artist[] = [
   image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3b/e7/98/3be79889-aea5-5139-5330-3cbe1b364ef3/656605031064.jpg/600x600bb.jpg",
 },
 
+{
+  name: "C.C. DeVille",
+  slug: "cc-deville",
+  bio: "Poison's lead guitarist. He grew up in Brooklyn, moved to Los Angeles in 1981 at 19, and joined Poison after auditioning alongside Slash and Tracii Guns. He told Vintage Guitar that the sound he always heard in his head was Eddie Van Halen's on the first Van Halen record, and that he had the most fun once he dropped his rack gear and plugged straight into an amp.",
+  genres: ["glam-metal", "hard-rock"],
+  image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/43/50/6a/43506a88-8d52-771b-a3c2-b73f4f3b6c6f/18UMGIM13656.rgb.jpg/600x600bb.jpg",
+},
+{
+  name: "Bones Owens",
+  slug: "bones-owens",
+  bio: "Caleb \"Bones\" Owens is a singer, songwriter, and guitarist from rural Missouri who lives in Tennessee. He spent years playing for other artists, including Yelawolf and Mikky Ekko, before releasing his self-titled debut album in 2021. He mostly plays Gibsons, and Premier Guitar's 2021 look at his rig found Echopark and Hiwatt amps and a floor full of Pete Cornish pedals.",
+  genres: ["blues-rock", "garage-rock"],
+  image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/94/4f/60/944f6063-17d2-325e-aaf6-88ee8a03e13e/196006756048.jpg/600x600bb.jpg",
+},
 ];
 
 export const songs: Song[] = [
@@ -4919,6 +4933,54 @@ export const songs: Song[] = [
   difficulty: "intermediate",
   external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=war+on+drugs+red+eyes",
   external_video_url: "https://www.youtube.com/results?search_query=war+on+drugs+red+eyes+guitar+lesson",
+},
+{
+  artist_slug: "jimi-hendrix",
+  title: "All Along the Watchtower",
+  slug: "all-along-the-watchtower-jimi-hendrix",
+  album: "Electric Ladyland",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a6/b8/45/a6b84589-6ff7-a462-9ff9-170b724980d5/dj.wjkdwlks.jpg/600x600bb.jpg",
+  year: 1968,
+  genres: ["rock", "psychedelic", "blues-rock"],
+  difficulty: "advanced",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=jimi+hendrix+all+along+the+watchtower",
+  external_video_url: "https://www.youtube.com/results?search_query=all+along+the+watchtower+hendrix+solo+guitar+lesson",
+},
+{
+  artist_slug: "cc-deville",
+  title: "Nothin' But a Good Time",
+  slug: "nothin-but-a-good-time-poison",
+  album: "Open Up and Say... Ahh!",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/43/50/6a/43506a88-8d52-771b-a3c2-b73f4f3b6c6f/18UMGIM13656.rgb.jpg/600x600bb.jpg",
+  year: 1988,
+  genres: ["glam-metal", "hard-rock"],
+  difficulty: "intermediate",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=poison+nothin+but+a+good+time",
+  external_video_url: "https://www.youtube.com/results?search_query=nothin+but+a+good+time+poison+guitar+lesson",
+},
+{
+  artist_slug: "bones-owens",
+  title: "Keep It Close",
+  slug: "keep-it-close-bones-owens",
+  album: "Bones Owens",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/94/4f/60/944f6063-17d2-325e-aaf6-88ee8a03e13e/196006756048.jpg/600x600bb.jpg",
+  year: 2021,
+  genres: ["blues-rock", "garage-rock"],
+  difficulty: "intermediate",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=bones+owens+keep+it+close",
+  external_video_url: "https://www.youtube.com/results?search_query=bones+owens+keep+it+close+guitar",
+},
+{
+  artist_slug: "cc-deville",
+  title: "Ride the Wind",
+  slug: "ride-the-wind-poison",
+  album: "Flesh & Blood",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/7b/ed/02/7bed0246-9a91-2915-7225-ddc8102e408d/00094634571357.rgb.jpg/600x600bb.jpg",
+  year: 1990,
+  genres: ["glam-metal", "hard-rock"],
+  difficulty: "intermediate",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=poison+ride+the+wind",
+  external_video_url: "https://www.youtube.com/results?search_query=ride+the+wind+poison+guitar+lesson",
 },
 ];
 
@@ -88791,6 +88853,692 @@ export const toneRecipes: ToneRecipe[] = [
       ],
       notes:
         "TONEX supplies the amp and cab. The fuzz and chorus make this sound, so put a silicon fuzz pedal and then a chorus pedal in front of it, and add a quiet delay and a plate reverb after it.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+{
+  id: "seed-hendrix-all-along-the-watchtower",
+  song_slug: "all-along-the-watchtower-jimi-hendrix",
+  title: "Hendrix's All Along the Watchtower Wah Solo Tone",
+  slug: "hendrix-all-along-the-watchtower-lead",
+  created_at: "2026-12-29",
+  description:
+    "This recipe is for the wah part of the solo in All Along the Watchtower. Engineer Eddie Kramer remembers Jimi Hendrix using a Gibson Flying V for the solo, not his usual Strat. Kramer's microphones and his use of compression and reverb are documented too. No source we found names the amp, the fuzz, or the wah model on this song, so the cranked Marshall, the Fuzz Face, and the Vox wah here are best guesses, and the settings are estimates.",
+  tone_context: "solo",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "Gibson Flying V (per Eddie Kramer; year not documented)",
+    pickup_config: "HH",
+    pickup_position: "bridge, suggested",
+    string_count: 6,
+    scale_length: "24.75",
+    tuning: "not documented (check your guitar against the record)",
+    string_gauge: "not documented",
+    notable_mods:
+      "Kramer's memory is the source for the Flying V, and we found no second account. The two-humbucker layout and 24.75-inch scale are the usual Flying V specs, not details from the session. A Les Paul or an SG gets you closer than a Strat. On a Strat, start with the bridge pickup and turn the amp's treble down a little.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "effect",
+      subcategory: "wah",
+      gear_slug: null,
+      gear_name: "Vox wah (best guess; the wah is documented, the model isn't)",
+      icon_type: "wah",
+      icon_color: "#a1a1aa",
+      is_in_effects_loop: false,
+      settings: { Position: "rocked with the phrases" },
+      notes:
+        "Classic Rock's history of the song describes wah-soaked playing in the solo but doesn't name the pedal. A Vox is the best guess because it's the wah most tied to Hendrix in this period. It goes before the fuzz so the sweep stays smooth and vocal.",
+    },
+    {
+      position: 2,
+      category: "effect",
+      subcategory: "fuzz",
+      gear_slug: "dallas-arbiter-fuzz-face",
+      gear_name: "Fuzz Face (best guess)",
+      icon_type: "large_format",
+      icon_color: "#3b82f6",
+      is_in_effects_loop: false,
+      settings: { Volume: 7, Fuzz: 4 },
+      notes:
+        "No source confirms a fuzz on this solo. It's a best guess, based on Hendrix's usual pedals. Fuzz sits below halfway because humbuckers already push the amp hard, and heavy fuzz would blur the wah's sweep.",
+    },
+    {
+      position: 3,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: "marshall-super-lead-1959",
+      gear_name: "Marshall Super Lead (best guess)",
+      icon_type: "marshall_head",
+      icon_color: "#a1a1aa",
+      is_in_effects_loop: false,
+      settings: { Presence: 5, Bass: 4, Middle: 7, Treble: 6, "Volume I": 8, "Volume II": 5 },
+      notes:
+        "No source we found names the amp on this song. A loud Marshall is the best guess because it was Hendrix's main amp. It isn't certain, because Kramer remembers Fender amps on another song from the same album, Voodoo Chile. Bass is low so the humbuckers don't get muddy.",
+    },
+    {
+      position: 4,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: "marshall-4x12-greenback",
+      gear_name: "Marshall 4x12 with Greenbacks (best guess)",
+      icon_type: "cab_4x12",
+      icon_color: "#a1a1aa",
+      is_in_effects_loop: false,
+      settings: { Speakers: "not documented" },
+      notes:
+        "This follows from the amp guess. Greenback speakers have a woody midrange and a soft top end, which keeps the wah from turning harsh when the pedal is all the way down.",
+    },
+    {
+      position: 5,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Neumann U67 (Olympic Studios)",
+      icon_type: "condenser",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Model: "U67", Position: "not documented" },
+      notes:
+        "Sound on Sound says Hendrix's amp was screened off at Olympic and miked with U67s. Kramer says he generally used a U67, a Beyer M160 ribbon mic, or both on Hendrix, and added compression, EQ, and reverb while recording. A large condenser hears more of the low mids than an SM57 up close, so the sound is rounder.",
+    },
+  ],
+  original_gear: {
+    guitar: "Gibson Flying V, per Eddie Kramer (year and pickup not documented)",
+    effects: [
+      "Wah (documented; the Vox model is a best guess)",
+      "Fuzz Face (best guess)",
+      "Compression, EQ, and reverb added while recording (Kramer's usual practice)",
+    ],
+    amp: "Not documented for this song; a loud Marshall Super Lead is the best guess",
+    cabinet: "Not documented; a Marshall 4x12 with Greenbacks is the best guess",
+    microphone: "Neumann U67 at Olympic, per Sound on Sound",
+    other_notes:
+      "Recording began at Olympic Studios in London on January 21, 1968. Sound on Sound says the lead guitar was taped there. Other accounts have Hendrix adding more guitar at the Record Plant in New York that summer, so the solo on the record may come from either studio. For the slide section, Kramer remembers him trying several objects before settling on a Zippo lighter. He also played the bass on this track, and Dave Mason of Traffic played the 12-string acoustic.",
+  },
+  tags: ["rock", "psychedelic", "wah", "solo", "hendrix", "flying-v"],
+  sources: [
+    "https://www.loudersound.com/features/jimi-hendrix-all-along-the-watchtower-story-behind-the-song",
+    "https://www.soundonsound.com/techniques/classic-tracks-jimi-hendrix-experience-all-along-watchtower",
+    "https://www.guitarworld.com/artists/guitarists/inside-the-chaotic-sessions-that-produced-jimi-hendrix-all-along-the-watchtower",
+    "https://en.wikipedia.org/wiki/All_Along_the_Watchtower",
+    "https://archive.org/details/mega-metal-no.-13",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        { position: 1, block_name: "Chrome", block_category: "Wah", original_gear: "Vox wah (best guess)", settings: { Position: "Expression Pedal", Mix: 100, Level: 0 }, notes: "Helix's Vox wah. Assign it to your expression pedal, because the movement is the point of this part. Keep it ahead of the fuzz so the sweep stays smooth." },
+        { position: 2, block_name: "Arbitrator Fuzz", block_category: "Distortion", original_gear: "Fuzz Face (best guess)", settings: { Fuzz: 4, Level: 6 }, notes: "Set below halfway so you can still hear the wah move. If your guitar has single coils, raise Fuzz to about 6, because they push the amp less than a Flying V's humbuckers." },
+        { position: 3, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compression", settings: { Threshold: -24, Ratio: 2.5, Knee: 6, Attack: 25, Release: 200, Mix: 45, Level: 0 }, notes: "Kramer says he added compression while recording. Mixed in at under half, it evens out the loud and quiet ends of the wah's travel. It follows the fuzz so your volume knob still cleans the fuzz up." },
+        { position: 4, block_name: "Brit Plexi Brt", block_category: "Amp", original_gear: "Marshall Super Lead (best guess)", settings: { Drive: 6.5, Bass: 4, Mid: 7, Treble: 6, Presence: 5, ChVol: 6.5, Master: 9, Bias: 6, BiasX: 5, Sag: 6, Hum: 4, Ripple: 4 }, notes: "Master is high because this kind of amp gets much of its distortion from being loud. Drive is lower than on our Voodoo Child recipe so single notes stay clear. If the wah gets sharp, turn Treble down first." },
+        { position: 5, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Marshall 4x12 (best guess)", settings: { Mic: 10, Distance: 4, Position: 0.35, Angle: 0, LowCut: 90, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "Mic 10 stands for a large condenser, close to the U67 used at Olympic. If your cab block shows a different mic, choose the 67 Condenser by name. Four inches back lets the sound round out." },
+        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Studio reverb", settings: { Mix: 20, Decay: 1.8, Predelay: 30, LowCut: 180, HighCut: 6000, Level: 0 }, notes: "Kramer says reverb was part of the recorded sound, but not which kind. A plate is our choice. The high cut stops the wah's brightest notes from splashing in the tail." },
+      ],
+      notes:
+        "Wah, fuzz, light comp, a loud Plexi, a Greenback cab, and plate. Six blocks, so it fits an HX Stomp, though you'll need an expression pedal for the wah. For the slide section, turn the wah off and roll your guitar's volume back a little.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Crying Wah", block_category: "Wah", original_gear: "Vox wah (best guess)", settings: { Position: "Expression Pedal" }, notes: "Assign it to an expression pedal. The Quad Cortex model is a Cry Baby type, a close cousin of the Vox. Keep it first so the sweep stays smooth into the fuzz." },
+        { position: 2, block_name: "Facial Fuzz", block_category: "Drive", original_gear: "Fuzz Face (best guess)", settings: { Fuzz: 4, Volume: 6 }, notes: "Below halfway so the fuzz thickens the notes without hiding the wah." },
+        { position: 3, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compression", settings: { Threshold: -24, Ratio: 2.5, Attack: 25, Release: 200, Mix: 45, Level: 0 }, notes: "Light, to even out the wah's loud and quiet ends the way Kramer's recorded compression would." },
+        { position: 4, block_name: "Brit Plexi 100 Bright", block_category: "Amp", original_gear: "Marshall Super Lead (best guess)", settings: { Gain: 6.5, Bass: 4, Mid: 7, Treble: 6, Presence: 5, Master: 8.5 }, notes: "Loud Master and moderate Gain, so the power section does part of the work and single notes stay clear." },
+        { position: 5, block_name: "4x12 Green 25", block_category: "Cab", original_gear: "Marshall 4x12 (best guess)", settings: { Mic: "67 Condenser", Distance: 4, Position: 0.35, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Choose the U67-style condenser, because that's the mic Sound on Sound names. Back it off a few inches so it doesn't get boomy." },
+        { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Studio reverb", settings: { Decay: 1.8, Predelay: 30, Mix: 20, Level: 0 }, notes: "Reverb is documented, but the plate is our choice. Lower Mix if your room already echoes." },
+      ],
+      notes:
+        "Wah, fuzz, comp, Plexi, Greenback cab, and plate, in the same order as the Helix version. The wah needs an expression pedal to work for this part.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Pedal Wah", block_category: "Pedal FX", original_gear: "Vox wah (best guess)", settings: { Position: "Expression Pedal" }, notes: "Choose a Vox type in Boss Tone Studio if your Katana lists one. You need an expression pedal that works with your model. A regular wah pedal in front of the amp works just as well." },
+        { position: 2, block_name: "'60s Fuzz", block_category: "Booster", original_gear: "Fuzz Face (best guess)", settings: { Drive: 40, Bottom: 40, Tone: 50, Level: 60 }, notes: "Set below halfway so the wah stays clear. Bottom is a little low because humbuckers and fuzz together can get woolly." },
+        { position: 3, block_name: "Crunch", block_category: "Amp Type", original_gear: "Marshall Super Lead (best guess)", settings: { Gain: 60, Volume: 60, Bass: 40, Middle: 70, Treble: 60, Presence: 50, Master: 60 }, notes: "Crunch is the Katana type nearest to an older Marshall. The Brown type has more gain than this part needs and would flatten the wah." },
+        { position: 4, block_name: "Plate", block_category: "Reverb", original_gear: "Studio reverb", settings: { Time: 1.8, PreDelay: 30, Tone: 45, EffectLevel: 20 }, notes: "Kept quiet so it adds depth without blurring fast notes. Tone is a little low so the wah's bright end doesn't splash." },
+      ],
+      notes:
+        "Wah, '60s Fuzz, Crunch, and a quiet plate. Load the fuzz and wah from Boss Tone Studio. If you can only have one of them, keep the wah.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Wah Wah", block_category: "Stomp", original_gear: "Vox wah (best guess)", settings: { Position: "Expression Pedal" }, notes: "Stomp A. Assign it to an expression pedal, and keep it ahead of the fuzz so the sweep stays smooth." },
+        { position: 2, block_name: "Kemper Fuzz", block_category: "Stomp", original_gear: "Fuzz Face (best guess)", settings: { Fuzz: 4, Volume: 6 }, notes: "Stomp B. Below halfway so the wah stays clear through it." },
+        { position: 3, block_name: "Compressor", block_category: "Compressor", original_gear: "Studio compression", settings: { Intensity: 2.5, Attack: 25, Volume: 0 }, notes: "Stomp C. Light, to even out the two ends of the wah's travel." },
+        { position: 4, block_name: "Search Rig Exchange for 'Marshall 1959 Super Lead' or 'Plexi'", block_category: "Profile", original_gear: "Marshall Super Lead (best guess)", settings: { Gain: 6, Bass: 4, Middle: 7, Treble: 6, Presence: 5 }, notes: "Choose a profile made without a pedal in front, because the fuzz is already in the chain. A medium-gain one keeps single notes clear." },
+        { position: 5, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Studio reverb", settings: { Decay: 1.8, Predelay: 30, Mix: 20 }, notes: "REV slot. Quiet, so it adds depth and doesn't blur fast notes." },
+      ],
+      notes:
+        "Wah, fuzz, and light comp into a Plexi profile, then plate. No cab block, because the profile carries the cab.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Cry Baby", block_category: "Wah", original_gear: "Vox wah (best guess)", settings: { Position: "Exp Pedal" }, notes: "If your firmware has a Vox wah type, choose that instead. Put it on an expression pedal, first in the chain, so the sweep stays smooth." },
+        { position: 2, block_name: "Face Fuzz", block_category: "Drive", original_gear: "Fuzz Face (best guess)", settings: { Fuzz: 4, Volume: 6 }, notes: "Below halfway so the wah's movement comes through." },
+        { position: 3, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compression", settings: { Threshold: -24, Ratio: 2.5, Attack: 25, Release: 200, Mix: 0.45, Level: 0 }, notes: "Light, because Kramer's compression was part of the recorded sound and it evens out the wah." },
+        { position: 4, block_name: "Plexi 100W High", block_category: "Amp", original_gear: "Marshall Super Lead (best guess)", settings: { Drive: 6.5, Bass: 4, Mid: 7, Treble: 6, Presence: 5, MV: 8.5 }, notes: "The bright channel of a Super Lead. MV is high so the power section adds its own compression." },
+        { position: 5, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Marshall 4x12 (best guess)", settings: { Mic: "U67 Condenser", Distance: 4, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Pick a U67 impulse response if you have one, because that's the mic Sound on Sound names." },
+        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Studio reverb", settings: { Mix: 0.2, Decay: 1.8, Predelay: 30 }, notes: "The plate is our choice, since Kramer mentions reverb without saying which kind." },
+      ],
+      notes:
+        "Wah, fuzz, comp, Plexi, Greenback cab, and plate. If you use scenes, make a second one with the wah off for the slide section.",
+    },
+    tonex: {
+      chain_blocks: [
+        { position: 1, block_name: "Search ToneNET for 'Marshall Super Lead' or 'Plexi crunch'", block_category: "Tone Model", original_gear: "Marshall Super Lead (best guess)", settings: {}, notes: "Choose a medium-gain capture with the cab included and no fuzz pedal in it, so the wah stays clear." },
+      ],
+      notes:
+        "TONEX supplies the amp and cab. You need a wah pedal in front of it for this part, and a fuzz after the wah if you want more sustain. Add a quiet plate reverb after it.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+{
+  id: "seed-deville-nothin-but-a-good-time",
+  song_slug: "nothin-but-a-good-time-poison",
+  title: "Poison's Nothin' But a Good Time Lead Guitar Tone",
+  slug: "deville-nothin-but-a-good-time-lead",
+  created_at: "2026-12-29",
+  description:
+    "C.C. DeVille's lead tone on Nothin' But a Good Time is bright, tight, and sustained. The amp and guitar here are best guesses, because producer Tom Werman says he doesn't remember what DeVille used. The best clue comes from two years later: in a 1990 interview DeVille named a Crate, a Marshall JTM45, and a Soldano as his studio amps, and mostly Jackson guitars. This recipe builds on the Soldano. The settings are estimates.",
+  tone_context: "lead",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "Jackson or Charvel Strat-style guitar with a tremolo (best guess)",
+    pickup_config: "H",
+    pickup_position: "bridge, assumed",
+    string_count: 6,
+    scale_length: "25.5",
+    tuning: "not documented (check your guitar against the record)",
+    string_gauge: "not documented",
+    notable_mods:
+      "No source names the guitar on this song. Guitar Player says a 1990 interview had DeVille mostly playing Jacksons and an Ibanez JEM. He told Vintage Guitar that after moving to Los Angeles he got a light alder Charvel Strat with one pickup and a tremolo arm. We assume that pickup was a bridge humbucker, and the 25.5-inch scale is the usual one for this kind of guitar.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Soldano head (best guess; model not documented)",
+      icon_type: "amp_head",
+      icon_color: "#1f2937",
+      is_in_effects_loop: false,
+      settings: { Gain: 6.5, Bass: 4.5, Middle: 6, Treble: 6.5, Presence: 6, Master: 6 },
+      notes:
+        "Best guess. DeVille named a Soldano, a Crate, and a Marshall JTM45 as his studio amps in 1990, and he told Vintage Guitar his rack had Soldano preamps. We chose the Soldano because it gives long, tight sustain without a pedal. Nothing places one at the sessions for this album. Gain is moderate so the open strings in the riff stay clear.",
+    },
+    {
+      position: 2,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "4x12 cabinet (best guess; not documented)",
+      icon_type: "cab_4x12",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { Speakers: "not documented" },
+      notes:
+        "DeVille mentions two Marshall cabinets from his early professional years but not the speakers. A closed-back 4x12 is a best guess, because it keeps the low strings tight under a busy riff.",
+    },
+    {
+      position: 3,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Close mic (not documented)",
+      icon_type: "sm57",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Placement: "not documented" },
+      notes:
+        "No source describes the miking at Conway Recording Studios. The settings here use a close dynamic mic because it brings out the pick attack that this lead depends on.",
+    },
+    {
+      position: 4,
+      category: "wet_effect",
+      subcategory: "delay",
+      gear_slug: null,
+      gear_name: "Lexicon PCM 70 delay (from his Bradshaw rack; not confirmed on this song)",
+      icon_type: "rack_fx",
+      icon_color: "#22c55e",
+      is_in_effects_loop: true,
+      settings: { Mix: "low", Time: "not documented" },
+      notes:
+        "DeVille told Vintage Guitar his rack included a PCM 70 for delay. Using a delay on this lead is a best guess. It stays quiet, so held notes sound bigger and fast ones stay clean.",
+    },
+    {
+      position: 5,
+      category: "wet_effect",
+      subcategory: "reverb",
+      gear_slug: null,
+      gear_name: "Yamaha REV7 reverb (from his Bradshaw rack; not confirmed on this song)",
+      icon_type: "rack_fx",
+      icon_color: "#3b82f6",
+      is_in_effects_loop: true,
+      settings: { Mix: "low", Decay: "not documented" },
+      notes:
+        "The same rack had a Yamaha REV7 digital reverb. It's a best guess for this recording. A short plate-style setting adds some shine and leaves the riff dry enough to stay punchy.",
+    },
+  ],
+  original_gear: {
+    guitar: "Not documented for this song; a Jackson or Charvel with a bridge humbucker is the best guess",
+    effects: [
+      "Lexicon PCM 70 delay (his Bradshaw rack; best guess here)",
+      "Yamaha REV7 reverb (his Bradshaw rack; best guess here)",
+    ],
+    amp: "Not documented for this song; a Soldano is the best guess (named in a 1990 interview with a Crate G-60 and a Marshall JTM45)",
+    cabinet: "Not documented; a closed-back 4x12 is the best guess",
+    microphone: "Not documented",
+    other_notes:
+      "Tom Werman produced Open Up and Say... Ahh! at Conway Recording Studios in Los Angeles and recorded it digitally, because he expected a lot of punch-ins. He told Guitar Player that the solo took about six hours and is made from around 20 short pieces, some only three or four notes long. He has also said DeVille played everything you hear. So if the solo feels hard to play in one pass, DeVille had to learn it himself before he could play it on stage. For a second amp choice, try a JTM45-style model with an overdrive in front.",
+  },
+  tags: ["glam-metal", "hard-rock", "lead", "poison", "1980s", "high-gain"],
+  sources: [
+    "https://www.guitarplayer.com/guitarists/c-c-devilles-30-second-solo-on-poisons-breakthrough-hit-took-six-hours-to-piece-together-some-parts-only-had-three-or-four-notes",
+    "https://www.oocities.org/poison_mania/ccinterview1.html",
+    "https://vwmusicrocks.com/an-interview-with-record-producer-tom-werman-part-2/",
+    "https://en.wikipedia.org/wiki/Open_Up_and_Say..._Ahh!",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Noise gate (our addition)", settings: { Threshold: -52, Decay: 0.3, Level: 0 }, notes: "Our addition, to keep the stops in the riff quiet. If it cuts off your held notes, lower Threshold." },
+        { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio-style compressor (our addition)", settings: { Threshold: -22, Ratio: 2, Knee: 6, Attack: 30, Release: 150, Mix: 35, Level: 0 }, notes: "Our addition. It's mixed in low because the amp already compresses, and it evens out the jump between picked and hammered notes." },
+        { position: 3, block_name: "Solo Lead OD", block_category: "Amp", original_gear: "Soldano head (best guess)", settings: { Drive: 6, Bass: 4.5, Mid: 6, Treble: 6.5, Presence: 6, ChVol: 6.5, Master: 6, Bias: 5, BiasX: 5, Sag: 4, Hum: 4, Ripple: 4 }, notes: "Helix's Soldano SLO-100 lead channel. This amp has more gain than you need, so Drive stops at 6 to keep the open strings clear. Raise it to 7 for the solo. If your guitar is dark, turn Presence up before Treble." },
+        { position: 4, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "4x12 cabinet (best guess)", settings: { Mic: 0, Distance: 1.5, Position: 0.3, Angle: 0, LowCut: 100, HighCut: 8500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "A Marshall-style cab, since DeVille mentions Marshall cabinets. HighCut stays fairly high because this is a bright sound. Lower it to about 7000 if it hisses through a full-range speaker." },
+        { position: 5, block_name: "Simple Delay", block_category: "Delay", original_gear: "Lexicon PCM 70 (best guess)", settings: { Time: 360, Feedback: 20, Mix: 12, LowCut: 180, HighCut: 5500, Level: 0 }, notes: "Quiet, so it makes held notes bigger without a clear echo on the riff. The time is an estimate, so tap it in with the song." },
+        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Yamaha REV7 (best guess)", settings: { Mix: 15, Decay: 1.5, Predelay: 20, LowCut: 200, HighCut: 7000, Level: 0 }, notes: "Short, to add shine without pushing the guitar back. Turn it down for the riff if you're the only guitarist." },
+      ],
+      notes:
+        "Gate, light comp, Soldano, 4x12, quiet delay, and a short plate. Six blocks, so it fits an HX Stomp. Use the bridge pickup. For the solo, save a snapshot with Drive at 7 and the delay Mix at 20.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Noise gate (our addition)", settings: { Threshold: -52, Decay: 30 }, notes: "Our addition, set light so the stops are quiet and held notes still ring." },
+        { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio-style compressor (our addition)", settings: { Threshold: -22, Ratio: 2, Attack: 30, Release: 150, Mix: 35, Level: 0 }, notes: "Our addition, mixed in low to even out picked and hammered notes." },
+        { position: 3, block_name: "Solo 100 Lead", block_category: "Amp", original_gear: "Soldano head (best guess)", settings: { Gain: 6, Bass: 4.5, Mid: 6, Treble: 6.5, Presence: 6, Master: 6 }, notes: "The Soldano SLO lead channel. Moderate Gain, so the open strings in the riff stay clear. Raise it a little for the solo." },
+        { position: 4, block_name: "4x12 Green 25", block_category: "Cab", original_gear: "4x12 cabinet (best guess)", settings: { Mic: "57 Dynamic", Distance: 1.5, Position: 0.3, LowCut: 100, HighCut: 8500, Level: 0 }, notes: "A Marshall-style cab with a close dynamic mic, because the pick attack matters here." },
+        { position: 5, block_name: "Digital Delay", block_category: "Delay", original_gear: "Lexicon PCM 70 (best guess)", settings: { Time: 360, Feedback: 20, Mix: 12, Level: 0 }, notes: "Quiet, to make held notes bigger. Tap the time in with the song, because ours is an estimate." },
+        { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Yamaha REV7 (best guess)", settings: { Decay: 1.5, Predelay: 20, Mix: 15, Level: 0 }, notes: "Short, so the guitar gets some shine and stays up front." },
+      ],
+      notes:
+        "Gate, comp, Soldano, 4x12, delay, and plate. Make a second scene for the solo with more Gain and a louder delay.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Lead", block_category: "Amp Type", original_gear: "Soldano head (best guess)", settings: { Gain: 60, Volume: 60, Bass: 45, Middle: 60, Treble: 65, Presence: 60, Master: 55 }, notes: "Lead gets nearest to a tight, bright high-gain head. Gain stops at 60 because more would blur the open strings. Try Brown if you want it thicker." },
+        { position: 2, block_name: "Digital", block_category: "Delay", original_gear: "Lexicon PCM 70 (best guess)", settings: { Time: 360, Feedback: 20, EffectLevel: 12 }, notes: "Quiet for the riff. Turn the level up to about 20 for the solo so the long bends sound bigger." },
+        { position: 3, block_name: "Plate", block_category: "Reverb", original_gear: "Yamaha REV7 (best guess)", settings: { Time: 1.5, PreDelay: 20, Tone: 55, EffectLevel: 15 }, notes: "Short and slightly bright, to add shine and keep the guitar up front." },
+      ],
+      notes:
+        "Lead amp type, a quiet delay, and a short plate. Turn on the Katana's noise suppressor at a low setting if you hear hiss in the stops.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Noise gate (our addition)", settings: { Threshold: 2.5, Volume: 0 }, notes: "The input gate, set light so held notes still ring." },
+        { position: 2, block_name: "Compressor", block_category: "Compressor", original_gear: "Studio-style compressor (our addition)", settings: { Intensity: 2, Attack: 30, Volume: 0 }, notes: "Stomp A. Light, because the amp profile already compresses." },
+        { position: 3, block_name: "Search Rig Exchange for 'Soldano SLO 100'", block_category: "Profile", original_gear: "Soldano head (best guess)", settings: { Gain: 6, Bass: 4.5, Middle: 6, Treble: 6.5, Presence: 6 }, notes: "Choose a lead-channel profile made without a boost pedal. A boosted one has too much gain for the open strings in the riff." },
+        { position: 4, block_name: "Single Delay", block_category: "Delay", original_gear: "Lexicon PCM 70 (best guess)", settings: { Time: 360, Feedback: 20, Mix: 12 }, notes: "DLY slot. Quiet, so held notes sound bigger. Tap the time in with the song." },
+        { position: 5, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Yamaha REV7 (best guess)", settings: { Decay: 1.5, Predelay: 20, Mix: 15 }, notes: "REV slot. Short, so the guitar stays up front." },
+      ],
+      notes:
+        "Gate and light comp into a Soldano profile, then delay and plate. No cab block, because the profile carries the cab.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Noise gate (our addition)", settings: { Threshold: -52, Ratio: 2, Release: 40 }, notes: "Our addition, set light so the stops are quiet and held notes still ring." },
+        { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio-style compressor (our addition)", settings: { Threshold: -22, Ratio: 2, Attack: 30, Release: 150, Mix: 0.35, Level: 0 }, notes: "Our addition, mixed in low to even out picked and hammered notes." },
+        { position: 3, block_name: "Solo 100 Lead", block_category: "Amp", original_gear: "Soldano head (best guess)", settings: { Drive: 6, Bass: 4.5, Mid: 6, Treble: 6.5, Presence: 6, MV: 6 }, notes: "Fractal's SLO-100 lead channel. Moderate Drive, because the riff mixes open strings with fretted notes and needs them clear." },
+        { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "4x12 cabinet (best guess)", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 100, HighCut: 8500, Level: 0 }, notes: "A Marshall-style cab with a close dynamic mic, to bring out the pick attack." },
+        { position: 5, block_name: "Digital Mono", block_category: "Delay", original_gear: "Lexicon PCM 70 (best guess)", settings: { Time: 360, Feedback: 0.2, Mix: 0.12 }, notes: "Quiet, so held notes sound bigger. Tap the time in with the song." },
+        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Yamaha REV7 (best guess)", settings: { Mix: 0.15, Decay: 1.5, Predelay: 20 }, notes: "Short, for shine without distance." },
+      ],
+      notes:
+        "Gate, comp, Soldano, 4x12, delay, and plate. Make a solo scene with Drive at 7 and more delay.",
+    },
+    tonex: {
+      chain_blocks: [
+        { position: 1, block_name: "Search ToneNET for 'Soldano SLO-100' or 'SLO lead'", block_category: "Tone Model", original_gear: "Soldano head (best guess)", settings: {}, notes: "Choose a lead-channel capture at medium-high gain with the cab included. Skip boosted captures, because they blur the open strings in the riff." },
+      ],
+      notes:
+        "TONEX supplies the amp and cab. Set a light noise gate, then add a quiet delay and a short plate reverb after it.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+{
+  id: "seed-owens-keep-it-close",
+  song_slug: "keep-it-close-bones-owens",
+  title: "Bones Owens' Keep It Close Lead Guitar Tone",
+  slug: "bones-owens-keep-it-close-lead",
+  created_at: "2026-12-29",
+  description:
+    "Keep It Close starts slow and bluesy, then builds to a thick, loud guitar sound. No credit we found names the guitarist on this song. We assume it's Bones Owens, the only guitarist in the one album lineup we found. No source names the gear either, so the guitar, amp, and pedal are best guesses from the rig he showed Premier Guitar in February 2021, almost three years after the single came out. That rig was a Gibson ES-355 into an Echopark head with a voice like an early Marshall JTM45. The settings are estimates.",
+  tone_context: "lead",
+  attribution_confidence: "pool",
+  guitar_specs: {
+    body_type: "semi_hollow",
+    model_name: "2002 Gibson ES-355 (best guess)",
+    pickup_config: "HH",
+    pickup_position: "bridge, suggested",
+    string_count: 6,
+    scale_length: "24.75",
+    tuning: "not documented (check your guitar against the record)",
+    string_gauge: ".010 set (Ernie Ball Slinky, per the 2021 rig rundown)",
+    notable_mods:
+      "Premier Guitar says this ES-355 has a Lollar Imperial humbucker in the bridge, a Lollar Charlie Christian in the neck, a Bigsby, and a Tune-o-matic bridge. Owens called it his main touring guitar for the last few years, but nobody says it's on this song. He also showed a Les Paul, a Firebird, and a Flying V copy, so any Gibson with humbuckers is a fair place to start.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "effect",
+      subcategory: "overdrive",
+      gear_slug: null,
+      gear_name: "Klon Centaur (best guess; on his 2021 board)",
+      icon_type: "pedal",
+      icon_color: "#a1a1aa",
+      is_in_effects_loop: false,
+      settings: { Gain: 4, Treble: 5, Output: 6 },
+      notes:
+        "Best guess. His 2021 board had a silver Klon next to several Pete Cornish drives and a fuzz, and no source says which was used here. We chose the Klon because it thickens the amp's own breakup instead of replacing it, so the quiet opening and the loud part can share one sound.",
+    },
+    {
+      position: 2,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Echopark Vibramatic 4T5A (best guess; his 2021 amp)",
+      icon_type: "amp_head",
+      icon_color: "#7c2d12",
+      is_in_effects_loop: false,
+      settings: { Volume: 6.5, Bass: 4.5, Middle: 6, Treble: 6, Presence: 5 },
+      notes:
+        "Best guess. This was the main guitar amp in the 2021 rundown. It's loosely based on a brown-panel Fender, with a switch for an earlier, JTM45-style voice. The presets use a JTM45 in its place. Set the volume where the amp cleans up when you pick lightly.",
+    },
+    {
+      position: 3,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Echopark cabinet, two 10s and a 12 (best guess; his 2021 cab)",
+      icon_type: "cab_2x12",
+      icon_color: "#7c2d12",
+      is_in_effects_loop: false,
+      settings: { Speakers: "ceramic Warehouse" },
+      notes:
+        "The matching cab from the 2021 rundown. The presets use a Greenback 4x12 because it's a common partner for a JTM45 and its warm midrange suits a thick lead.",
+    },
+    {
+      position: 4,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Studio mic (not documented)",
+      icon_type: "sm57",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Model: "not documented" },
+      notes:
+        "No source describes the miking. The presets use a 57-style dynamic mic slightly off-center, because that keeps a loud lead full instead of sharp.",
+    },
+  ],
+  original_gear: {
+    guitar: "Not documented for this song; his 2002 Gibson ES-355 is the best guess",
+    effects: ["Klon Centaur (best guess; on his 2021 board)"],
+    amp: "Not documented for this song; an Echopark Vibramatic 4T5A is the best guess (his main guitar amp in the 2021 rundown)",
+    cabinet: "Not documented; an Echopark cab with two 10s and a 12 is the best guess",
+    microphone: "Not documented",
+    other_notes:
+      "Owens is the only guitarist in the one album lineup we found, but that list doesn't break down who played what on each song, and producer Paul Moak plays several instruments himself. He told Glide that Keep It Close was the first song written and recorded for the album. It came out as a single in March 2018, and the album was mostly recorded live to tape in late summer 2019. The single and the album version run the same length, so the album most likely uses the 2018 recording. That means the 2019 session details you'll read elsewhere may not apply to this song.",
+  },
+  tags: ["blues-rock", "garage-rock", "lead", "overdrive", "es-355"],
+  sources: [
+    "https://www.premierguitar.com/videos/rig-rundown/bones-owens",
+    "https://glidemagazine.com/253977/bones-owens-brings-rock-stomp-and-swamp-on-bold-s-t-debut-album-review/",
+    "https://americanahighways.org/2021/02/26/interview-with-bones-owens-playing-is-a-big-part-of-what-keeps-me-sane/",
+    "https://www.paperblog.fr/9245018/album-bones-owens-bones-owens/",
+    "https://music.apple.com/us/album/keep-it-close/1528609381?i=1528609764",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        { position: 1, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio-style compressor (our addition)", settings: { Threshold: -22, Ratio: 2, Knee: 6, Attack: 30, Release: 200, Mix: 35, Level: 0 }, notes: "Our addition. It's mixed in low so held notes last a little longer and your picking still changes how dirty the amp gets." },
+        { position: 2, block_name: "Minotaur", block_category: "Distortion", original_gear: "Klon Centaur (best guess)", settings: { Gain: 4, Tone: 5, Level: 6.5 }, notes: "Helix's Klon. Switch it off for the slow opening and on when the song gets loud. Level sits above Gain because the push into the amp matters more than the pedal's own dirt." },
+        { position: 3, block_name: "Brit J45 Nrm", block_category: "Amp", original_gear: "Echopark Vibramatic, JTM45-style voice (best guess)", settings: { Drive: 6, Bass: 4.5, Mid: 6, Treble: 6, Presence: 5, ChVol: 7, Master: 8, Bias: 6, BiasX: 5, Sag: 6, Hum: 4, Ripple: 4 }, notes: "Helix's JTM45. Drive at 6 breaks up when you dig in and cleans up when you play softly. Sag above halfway gives held notes a slight swell. Lower Bass first if a semi-hollow guitar booms." },
+        { position: 4, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Echopark 2x10 and 1x12 cab (best guess)", settings: { Mic: 0, Distance: 2, Position: 0.4, Angle: 0, LowCut: 90, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "A warm cab for a JTM45. The mic sits off-center so the lead is full instead of sharp. LowCut keeps it out of the bass guitar's way." },
+        { position: 5, block_name: "Transistor Tape", block_category: "Delay", enabled: false, original_gear: "Skreddy Echo (on his 2021 board; best guess here)", settings: { Time: 340, Feedback: 20, Mix: 14, LowCut: 180, HighCut: 4500, Level: 0 }, notes: "Off by default, because no source mentions delay on this song. His 2021 board had two delay pedals. Switch it on if your lead sounds thin on its own." },
+        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Short room reverb (our addition)", settings: { Mix: 14, Decay: 0.9, Predelay: 10, LowCut: 180, HighCut: 6000, Level: 0 }, notes: "Our addition. A short room makes the guitar sound like a loud amp in a real space. A longer reverb would push it to the back." },
+      ],
+      notes:
+        "Light comp, a Klon-style drive, a JTM45, a Greenback cab, and a short room. Six blocks, so it fits an HX Stomp. Set the amp first with the drive off, using the slow opening as your guide, then switch the drive on for the loud part.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio-style compressor (our addition)", settings: { Threshold: -22, Ratio: 2, Attack: 30, Release: 200, Mix: 35, Level: 0 }, notes: "Our addition, mixed in low so your picking still controls the amp." },
+        { position: 2, block_name: "Myth Drive", block_category: "Drive", original_gear: "Klon Centaur (best guess)", settings: { Gain: 4, Treble: 5, Output: 6.5 }, notes: "The Klon-style drive. Off for the slow opening and on when the song gets loud, so the amp gets pushed instead of replaced." },
+        { position: 3, block_name: "Brit JTM", block_category: "Amp", original_gear: "Echopark Vibramatic, JTM45-style voice (best guess)", settings: { Gain: 6, Bass: 4.5, Mid: 6, Treble: 6, Presence: 5, Master: 8 }, notes: "A JTM45, set to break up when you dig in. Lower Bass first if a semi-hollow guitar booms." },
+        { position: 4, block_name: "4x12 Green 25", block_category: "Cab", original_gear: "Echopark 2x10 and 1x12 cab (best guess)", settings: { Mic: "57 Dynamic", Distance: 2, Position: 0.4, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Mic off-center so the lead is full instead of sharp." },
+        { position: 5, block_name: "Tape Delay", block_category: "Delay", enabled: false, original_gear: "Skreddy Echo (on his 2021 board; best guess here)", settings: { Time: 340, Feedback: 20, Mix: 14, Level: 0 }, notes: "Off by default, because no source mentions delay on this song. Use it if your lead sounds thin on its own." },
+        { position: 6, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Short room reverb (our addition)", settings: { Decay: 0.9, Predelay: 10, Mix: 14, Level: 0 }, notes: "Our addition, kept short so the guitar stays up front." },
+      ],
+      notes:
+        "Comp, Klon-style drive, JTM45, Greenback cab, and a short room. Set up two scenes, one with the drive off for the opening and one with it on.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Centa OD", block_category: "Booster", original_gear: "Klon Centaur (best guess)", settings: { Drive: 40, Bottom: 50, Tone: 50, Level: 65 }, notes: "The Klon-style booster in Boss Tone Studio. Turn it off for the slow opening and on when the song gets loud, so it pushes the amp." },
+        { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Echopark Vibramatic, JTM45-style voice (best guess)", settings: { Gain: 50, Volume: 60, Bass: 45, Middle: 60, Treble: 60, Presence: 50, Master: 60 }, notes: "Crunch is the Katana type nearest to an early Marshall. Leave Gain near halfway so light picking still cleans up." },
+        { position: 3, block_name: "Tape Echo", block_category: "Delay", enabled: false, original_gear: "Skreddy Echo (on his 2021 board; best guess here)", settings: { Time: 340, Feedback: 20, EffectLevel: 14 }, notes: "Off by default, because no source mentions delay on this song. Use it if your lead sounds thin on its own." },
+        { position: 4, block_name: "Room", block_category: "Reverb", original_gear: "Short room reverb (our addition)", settings: { Time: 0.9, PreDelay: 10, Tone: 45, EffectLevel: 14 }, notes: "Our addition, short and quiet so the guitar stays up front." },
+      ],
+      notes:
+        "A Klon-style booster, Crunch, and a short room. If your Katana doesn't list Centa OD, use Blues Drive at the same settings.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Studio-style compressor (our addition)", settings: { Intensity: 2, Attack: 30, Volume: 0 }, notes: "Stomp A. Our addition, light so your picking still controls the amp." },
+        { position: 2, block_name: "Kemper Drive", block_category: "Stomp", original_gear: "Klon Centaur (best guess)", settings: { Drive: 4, Tone: 5, Volume: 6.5 }, notes: "Stomp B. Choose the Klon-style preset if your version has one. Off for the opening, on when the song gets loud." },
+        { position: 3, block_name: "Search Rig Exchange for 'Marshall JTM45'", block_category: "Profile", original_gear: "Echopark Vibramatic, JTM45-style voice (best guess)", settings: { Gain: 5, Bass: 4.5, Middle: 6, Treble: 6, Presence: 5 }, notes: "Choose a profile that's just breaking up, so there's room for the drive to push it." },
+        { position: 4, block_name: "Tape Delay", block_category: "Delay", enabled: false, original_gear: "Skreddy Echo (on his 2021 board; best guess here)", settings: { Time: 340, Feedback: 20, Mix: 14 }, notes: "DLY slot. Off by default, because no source mentions delay on this song." },
+        { position: 5, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Short room reverb (our addition)", settings: { Decay: 0.9, Predelay: 10, Mix: 14 }, notes: "REV slot. Our addition, short so the guitar stays up front." },
+      ],
+      notes:
+        "Light comp and a Klon-style drive into a JTM45 profile, then a short room. No cab block, because the profile carries the cab.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio-style compressor (our addition)", settings: { Threshold: -22, Ratio: 2, Attack: 30, Release: 200, Mix: 0.35, Level: 0 }, notes: "Our addition, mixed in low so your picking still controls the amp." },
+        { position: 2, block_name: "Klon", block_category: "Drive", original_gear: "Klon Centaur (best guess)", settings: { Drive: 4, Tone: 5, Level: 6.5 }, notes: "Fractal's Klon model. Off for the opening and on for the loud part, so it pushes the amp instead of replacing it." },
+        { position: 3, block_name: "Brit JM45", block_category: "Amp", original_gear: "Echopark Vibramatic, JTM45-style voice (best guess)", settings: { Drive: 6, Bass: 4.5, Mid: 6, Treble: 6, Presence: 5, MV: 8 }, notes: "Fractal's JTM45, set to break up when you dig in. Lower Bass first if a semi-hollow guitar booms." },
+        { position: 4, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "Echopark 2x10 and 1x12 cab (best guess)", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "A warm cab for a JTM45. Move the mic off-center if the lead sounds sharp." },
+        { position: 5, block_name: "Tape Mono", block_category: "Delay", enabled: false, original_gear: "Skreddy Echo (on his 2021 board; best guess here)", settings: { Time: 340, Feedback: 0.2, Mix: 0.14 }, notes: "Off by default, because no source mentions delay on this song." },
+        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Short room reverb (our addition)", settings: { Mix: 0.14, Decay: 0.9, Predelay: 10 }, notes: "Our addition, short so the guitar stays up front." },
+      ],
+      notes:
+        "Comp, Klon-style drive, JTM45, Greenback cab, and a short room. Use one scene for the opening with the drive off and one for the loud part.",
+    },
+    tonex: {
+      chain_blocks: [
+        { position: 1, block_name: "Search ToneNET for 'Marshall JTM45' or 'JTM45 edge of breakup'", block_category: "Tone Model", original_gear: "Echopark Vibramatic, JTM45-style voice (best guess)", settings: {}, notes: "Choose a capture that's just breaking up, with the cab included, so a drive pedal has room to push it." },
+      ],
+      notes:
+        "TONEX supplies the amp and cab. Put a Klon-style drive in front for the loud part and add a short room reverb after it.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+{
+  id: "seed-deville-ride-the-wind",
+  song_slug: "ride-the-wind-poison",
+  title: "Poison's Ride the Wind Rhythm Guitar Tone",
+  slug: "deville-ride-the-wind-rhythm",
+  created_at: "2026-12-29",
+  description:
+    "This is a best guess at the rhythm guitar on Ride the Wind. The album credits list both C.C. DeVille and Bret Michaels on guitar, and nothing we found says who played rhythm on this song. No source names the gear on it either. The amp and guitar here come from a 1990 interview, the year the album came out, in which DeVille named a Marshall JTM45 as one of his studio amps and said he mostly played Jacksons. The settings are estimates.",
+  tone_context: "rhythm",
+  attribution_confidence: "pool",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "Jackson with a bridge humbucker (best guess)",
+    pickup_config: "H",
+    pickup_position: "bridge, assumed",
+    string_count: 6,
+    scale_length: "25.5",
+    tuning: "not documented (check your guitar against the record)",
+    string_gauge: "not documented",
+    notable_mods:
+      "No source names the guitar on this song. Guitar Player says DeVille's main electrics in 1990 were Jacksons and an Ibanez JEM, but not which models. The bridge humbucker and the 25.5-inch scale are our assumptions, because both are common on that kind of guitar. If Bret Michaels played this part, we found nothing about what he used.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Marshall JTM45 (best guess)",
+      icon_type: "marshall_head",
+      icon_color: "#a1a1aa",
+      is_in_effects_loop: false,
+      settings: { Presence: 5.5, Bass: 4, Middle: 6, Treble: 6, Volume: 8 },
+      notes:
+        "Best guess. DeVille named a Crate G-60, a Marshall JTM45, and a Soldano as his studio amps in 1990. Nothing says which one is on this song. We chose the Marshall for rhythm because it has less gain than the Soldano, so full chords stay clear.",
+    },
+    {
+      position: 2,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "4x12 cabinet (best guess; not documented)",
+      icon_type: "cab_4x12",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { Speakers: "not documented" },
+      notes:
+        "DeVille mentions two Marshall cabinets from his early professional years but not the speakers. A closed-back 4x12 is a best guess, because it keeps low chords tight.",
+    },
+    {
+      position: 3,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Close mic (not documented)",
+      icon_type: "sm57",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Placement: "not documented" },
+      notes:
+        "No source we found describes the miking at Little Mountain. The presets use a close dynamic mic because it brings out the pick attack on chords.",
+    },
+    {
+      position: 4,
+      category: "wet_effect",
+      subcategory: "reverb",
+      gear_slug: null,
+      gear_name: "Yamaha REV7 reverb (from DeVille's Bradshaw rack; not confirmed on this song)",
+      icon_type: "rack_fx",
+      icon_color: "#3b82f6",
+      is_in_effects_loop: true,
+      settings: { Mix: "low", Decay: "not documented" },
+      notes:
+        "DeVille told Vintage Guitar his rack had a Yamaha REV7 digital reverb. It's a best guess here. A short setting gives the chords some space and keeps them up front.",
+    },
+  ],
+  original_gear: {
+    guitar: "Not documented for this song; a Jackson with a bridge humbucker is the best guess",
+    effects: ["Yamaha REV7 reverb (DeVille's Bradshaw rack; best guess here)"],
+    amp: "Not documented for this song; a Marshall JTM45 is the best guess (named in a 1990 interview with a Crate G-60 and a Soldano)",
+    cabinet: "Not documented; a closed-back 4x12 is the best guess",
+    microphone: "Not documented",
+    other_notes:
+      "Wikipedia's credits for Flesh & Blood give Bret Michaels lead vocals and rhythm guitar, and C.C. DeVille lead guitar. Heavy Harmonies lists only DeVille on guitar. We filed this recipe under DeVille because the gear clues are his, but Michaels may have played some or all of the rhythm part. Bruce Fairbairn produced the album at Little Mountain Sound Studios in Vancouver, and Ride the Wind came out as a single in January 1991. For a second amp choice, try a Soldano-style lead channel with the gain near halfway.",
+  },
+  tags: ["glam-metal", "hard-rock", "rhythm", "poison", "1990s"],
+  sources: [
+    "https://www.guitarplayer.com/guitarists/c-c-devilles-30-second-solo-on-poisons-breakthrough-hit-took-six-hours-to-piece-together-some-parts-only-had-three-or-four-notes",
+    "https://www.oocities.org/poison_mania/ccinterview1.html",
+    "https://en.wikipedia.org/wiki/Flesh_%26_Blood_(Poison_album)",
+    "https://en.wikipedia.org/wiki/Ride_the_Wind_(song)",
+    "https://heavyharmonies.com/cgi-bin/glamcd.cgi?BandNum=290&CDName=Flesh+and+Blood",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Noise gate (our addition)", settings: { Threshold: -54, Decay: 0.3, Level: 0 }, notes: "Our addition, set light so the gaps between chords are quiet. If ringing chords cut off early, lower Threshold." },
+        { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio-style compressor (our addition)", settings: { Threshold: -22, Ratio: 2, Knee: 6, Attack: 35, Release: 150, Mix: 30, Level: 0 }, notes: "Our addition, mixed in low so chords stay even and the pick attack still comes through." },
+        { position: 3, block_name: "Scream 808", block_category: "Distortion", original_gear: "Tube Screamer (our addition)", settings: { Gain: 2, Tone: 5.5, Level: 7.5 }, notes: "Our addition. A JTM45 has less gain than most 1990 hard rock, so this pedal pushes it. Gain is low and Level is high, which tightens the low strings without adding much fuzz of its own." },
+        { position: 4, block_name: "Brit J45 Brt", block_category: "Amp", original_gear: "Marshall JTM45 (best guess)", settings: { Drive: 7, Bass: 4, Mid: 6, Treble: 6, Presence: 5.5, ChVol: 6.5, Master: 8, Bias: 5, BiasX: 5, Sag: 4.5, Hum: 4, Ripple: 4 }, notes: "The bright channel of Helix's JTM45. Bass is low because the pedal and humbuckers already fill that range. If full chords blur together, lower Drive before you touch the pedal." },
+        { position: 5, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "4x12 cabinet (best guess)", settings: { Mic: 0, Distance: 1.5, Position: 0.35, Angle: 0, LowCut: 100, HighCut: 8000, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "A Marshall-style cab, since DeVille mentions Marshall cabinets. LowCut leaves room for the bass guitar." },
+        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Yamaha REV7 (best guess)", settings: { Mix: 12, Decay: 1.3, Predelay: 15, LowCut: 200, HighCut: 6500, Level: 0 }, notes: "Short and quiet, so the chords have some space around them and stay up front." },
+      ],
+      notes:
+        "Gate, light comp, a pushed JTM45, 4x12, and a short plate. Six blocks, so it fits an HX Stomp. To get a wider rhythm sound at home, record the part twice and pan the takes left and right.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Noise gate (our addition)", settings: { Threshold: -54, Decay: 30 }, notes: "Our addition, set light so ringing chords aren't cut off." },
+        { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio-style compressor (our addition)", settings: { Threshold: -22, Ratio: 2, Attack: 35, Release: 150, Mix: 30, Level: 0 }, notes: "Our addition, mixed in low to keep chords even." },
+        { position: 3, block_name: "Green 808", block_category: "Drive", original_gear: "Tube Screamer (our addition)", settings: { Drive: 2, Tone: 5.5, Level: 7.5 }, notes: "Our addition. Low Drive and high Level, so it pushes the amp and tightens the low strings." },
+        { position: 4, block_name: "Brit JTM", block_category: "Amp", original_gear: "Marshall JTM45 (best guess)", settings: { Gain: 7, Bass: 4, Mid: 6, Treble: 6, Presence: 5.5, Master: 8 }, notes: "A JTM45, run hard. Lower Gain first if full chords blur together." },
+        { position: 5, block_name: "4x12 Green 25", block_category: "Cab", original_gear: "4x12 cabinet (best guess)", settings: { Mic: "57 Dynamic", Distance: 1.5, Position: 0.35, LowCut: 100, HighCut: 8000, Level: 0 }, notes: "A Marshall-style cab with a close dynamic mic, because rhythm needs a clear pick attack." },
+        { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Yamaha REV7 (best guess)", settings: { Decay: 1.3, Predelay: 15, Mix: 12, Level: 0 }, notes: "Short and quiet, so the chords stay up front." },
+      ],
+      notes:
+        "Gate, comp, 808, JTM45, 4x12, and a short plate, in the same order as the Helix version.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "T-Scream", block_category: "Booster", original_gear: "Tube Screamer (our addition)", settings: { Drive: 20, Bottom: 45, Tone: 55, Level: 70 }, notes: "Our addition. Low Drive and high Level, so it pushes the amp instead of adding its own fuzz." },
+        { position: 2, block_name: "Crunch", block_category: "Amp Type", original_gear: "Marshall JTM45 (best guess)", settings: { Gain: 65, Volume: 60, Bass: 40, Middle: 60, Treble: 60, Presence: 55, Master: 60 }, notes: "Crunch is the Katana type nearest to an early Marshall. If you want more gain, raise the booster's Level before you switch to Brown." },
+        { position: 3, block_name: "Plate", block_category: "Reverb", original_gear: "Yamaha REV7 (best guess)", settings: { Time: 1.3, PreDelay: 15, Tone: 50, EffectLevel: 12 }, notes: "Short and quiet, so the chords stay up front." },
+      ],
+      notes:
+        "A Tube Screamer-style booster, Crunch, and a short plate. Turn on the noise suppressor at a low setting if you hear hiss between chords.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Noise gate (our addition)", settings: { Threshold: 2, Volume: 0 }, notes: "The input gate, set light so ringing chords aren't cut off." },
+        { position: 2, block_name: "Compressor", block_category: "Compressor", original_gear: "Studio-style compressor (our addition)", settings: { Intensity: 2, Attack: 35, Volume: 0 }, notes: "Stomp A. Our addition, light, to keep chords even." },
+        { position: 3, block_name: "Green Scream", block_category: "Stomp", original_gear: "Tube Screamer (our addition)", settings: { Drive: 2, Tone: 5.5, Volume: 7.5 }, notes: "Stomp B. Our addition. It pushes the amp profile and tightens the low strings." },
+        { position: 4, block_name: "Search Rig Exchange for 'Marshall JTM45'", block_category: "Profile", original_gear: "Marshall JTM45 (best guess)", settings: { Gain: 6.5, Bass: 4, Middle: 6, Treble: 6, Presence: 5.5 }, notes: "Choose a cranked profile made without a boost pedal, because the boost is already in the chain." },
+        { position: 5, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Yamaha REV7 (best guess)", settings: { Decay: 1.3, Predelay: 15, Mix: 12 }, notes: "REV slot. Short and quiet, so the chords stay up front." },
+      ],
+      notes:
+        "Gate, light comp, and a boost into a JTM45 profile, then plate. No cab block, because the profile carries the cab.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Noise gate (our addition)", settings: { Threshold: -54, Ratio: 2, Release: 40 }, notes: "Our addition, set light so ringing chords aren't cut off." },
+        { position: 2, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio-style compressor (our addition)", settings: { Threshold: -22, Ratio: 2, Attack: 35, Release: 150, Mix: 0.3, Level: 0 }, notes: "Our addition, mixed in low to keep chords even." },
+        { position: 3, block_name: "T808 OD", block_category: "Drive", original_gear: "Tube Screamer (our addition)", settings: { Drive: 2, Tone: 5.5, Level: 7.5 }, notes: "Our addition. Low Drive and high Level, so it pushes the amp and tightens the low strings." },
+        { position: 4, block_name: "Brit JM45", block_category: "Amp", original_gear: "Marshall JTM45 (best guess)", settings: { Drive: 7, Bass: 4, Mid: 6, Treble: 6, Presence: 5.5, MV: 8 }, notes: "Fractal's JTM45, run hard. Lower Drive first if full chords blur together." },
+        { position: 5, block_name: "4x12 Greenback", block_category: "Cab", original_gear: "4x12 cabinet (best guess)", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 100, HighCut: 8000, Level: 0 }, notes: "A Marshall-style cab with a close dynamic mic, to bring out the pick attack." },
+        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Yamaha REV7 (best guess)", settings: { Mix: 0.12, Decay: 1.3, Predelay: 15 }, notes: "Short and quiet, so the chords stay up front." },
+      ],
+      notes:
+        "Gate, comp, 808, JTM45, 4x12, and a short plate.",
+    },
+    tonex: {
+      chain_blocks: [
+        { position: 1, block_name: "Search ToneNET for 'Marshall JTM45' or 'JTM45 boosted'", block_category: "Tone Model", original_gear: "Marshall JTM45 (best guess)", settings: {}, notes: "Choose a cranked capture with the cab included. A boosted one works here, because it saves you adding a pedal in front." },
+      ],
+      notes:
+        "TONEX supplies the amp and cab. Set a light noise gate, then add a short, quiet plate reverb after it.",
     },
   },
   is_editorial: true,

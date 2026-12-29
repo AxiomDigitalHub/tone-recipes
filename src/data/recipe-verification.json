@@ -2204,5 +2204,37 @@
     ],
     "droppedCount": 2,
     "substitutedCount": 9
+  },
+  "hendrix-all-along-the-watchtower-lead": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 7
+  },
+  "deville-nothin-but-a-good-time-lead": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 6
+  },
+  "bones-owens-keep-it-close-lead": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 7
+  },
+  "deville-ride-the-wind-rhythm": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 7
   }
 }

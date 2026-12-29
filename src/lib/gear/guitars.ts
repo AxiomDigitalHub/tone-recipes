@@ -125,7 +125,13 @@ const WIRING: Partial<Record<GuitarKey, { slug: string; label: string }>> = {
   rg: { slug: "hsh-on-a-5-way-super-switch", label: "an HSH guitar" },
 };
 
-export function wiringLink(key: GuitarKey): { href: string; label: string } | null {
+export function wiringLink(
+  key: GuitarKey,
+  pickups?: GuitarSpecs["pickup_config"],
+): { href: string; label: string } | null {
+  // The RG shape stands in for every Jackson, Charvel, and Ibanez, but its
+  // wiring diagram only fits the ones with HSH pickups.
+  if (key === "rg" && pickups && pickups !== "HSH") return null;
   const w = WIRING[key];
   return w ? { href: `https://diagramwiring.com/diagrams/${w.slug}`, label: w.label } : null;
 }

@@ -164,7 +164,7 @@ export default async function PreviewRecipePage({
   // Bass recipes: there is no bass drawing, and every guitar drawing and
   // wiring link would be wrong, so the card shows the facts only.
   const isBass = isBassRecipe(recipe);
-  const wiring = isBass ? null : wiringLink(art.key);
+  const wiring = isBass ? null : wiringLink(art.key, guitar?.pickup_config);
   const facts: [string, string][] = guitar
     ? ([
         ["Pickups", guitar.pickup_config ? formatPickups(guitar) : ""],
