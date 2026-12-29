@@ -1,5 +1,7 @@
 import { AMAZON_LEADS, getAffiliateLinks } from "@/lib/affiliate";
+import { productPhoto } from "@/lib/gear/product-photos";
 import AffiliateCta from "@/components/ui/AffiliateCta";
+import { PhotoCredit, ProductPhoto } from "@/components/ui/ProductPhoto";
 
 /**
  * <GearPick> — editor's-pick attribution block for gear roundup posts.
@@ -97,6 +99,7 @@ export default function GearPick({
 }: GearPickProps) {
   const links = getAffiliateLinks(name, manufacturer);
   const slug = pickSlug(name, manufacturer);
+  const photo = productPhoto(name, manufacturer);
 
   const buttons: { label: string; url: string | undefined }[] = (amazonFirst || AMAZON_LEADS) && notOnAmazon !== "yes"
     ? [
@@ -116,31 +119,34 @@ export default function GearPick({
       aria-label={`Editor's pick: ${manufacturer ? manufacturer + " " : ""}${name}`}
     >
       <header className="gear-pick-head">
-        <div className="gear-pick-kicker">
-          <span>Editor&rsquo;s pick</span>
-          {price && (
-            <>
-              <span className="sep">·</span>
-              {/* Labelled "street" on purpose. Amazon's Operating Agreement
-                  bars showing a price as if it were theirs unless it comes
-                  live from PA-API — this is a hand-written ballpark, so it
-                  must never read as the price behind the Amazon button. */}
-              <span
-                className="gear-pick-price"
-                title="Approximate street price when written, not a live retailer quote"
-              >
-                Street {price}
-              </span>
-            </>
-          )}
+        {photo && <ProductPhoto photo={photo} />}
+        <div className="gear-pick-heading">
+          <div className="gear-pick-kicker">
+            <span>Editor&rsquo;s pick</span>
+            {price && (
+              <>
+                <span className="sep">·</span>
+                {/* Labelled "street" on purpose. Amazon's Operating Agreement
+                    bars showing a price as if it were theirs unless it comes
+                    live from PA-API — this is a hand-written ballpark, so it
+                    must never read as the price behind the Amazon button. */}
+                <span
+                  className="gear-pick-price"
+                  title="Approximate street price when written, not a live retailer quote"
+                >
+                  Street {price}
+                </span>
+              </>
+            )}
+          </div>
+          <h3 className="gear-pick-title">
+            {manufacturer && (
+              <span className="gear-pick-mfr">{manufacturer}</span>
+            )}
+            <span className="gear-pick-name">{name}</span>
+          </h3>
+          {verdict && <p className="gear-pick-verdict">{verdict}</p>}
         </div>
-        <h3 className="gear-pick-title">
-          {manufacturer && (
-            <span className="gear-pick-mfr">{manufacturer}</span>
-          )}
-          <span className="gear-pick-name">{name}</span>
-        </h3>
-        {verdict && <p className="gear-pick-verdict">{verdict}</p>}
       </header>
 
       {children && <div className="gear-pick-body">{children}</div>}
@@ -174,6 +180,7 @@ export default function GearPick({
         As an Amazon Associate we earn from qualifying purchases, at no
         extra cost to you.
         {price && " The street price is approximate, not a live quote."}
+        {photo && <PhotoCredit photo={photo} />}
       </p>
 
       <div className="gear-pick-cta-row">

@@ -22,12 +22,16 @@ const PRODUCTS: Record<string, string> = {
   "shure sm57": "B0000AQRST",
 };
 
-/** The item number for a product, or null when we have not matched one. */
-export function amazonProductId(name: string, manufacturer = ""): string | null {
+/** Lower-case "manufacturer model" with punctuation removed. */
+export function gearKey(name: string, manufacturer = ""): string {
   const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const full = clean(name);
   const maker = clean(manufacturer);
   // Some records already carry the maker inside the name ("Shure SM57").
-  const key = maker && !full.startsWith(`${maker} `) ? `${maker} ${full}` : full;
-  return PRODUCTS[key] ?? null;
+  return maker && !full.startsWith(`${maker} `) ? `${maker} ${full}` : full;
+}
+
+/** The item number for a product, or null when we have not matched one. */
+export function amazonProductId(name: string, manufacturer = ""): string | null {
+  return PRODUCTS[gearKey(name, manufacturer)] ?? null;
 }

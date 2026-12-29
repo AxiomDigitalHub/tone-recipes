@@ -1,6 +1,8 @@
 import { gearItems } from "@/lib/data";
 import { getAffiliateLinks } from "@/lib/affiliate";
+import { productPhoto } from "@/lib/gear/product-photos";
 import AffiliateCta from "@/components/ui/AffiliateCta";
+import { PhotoCredit, ProductPhoto } from "@/components/ui/ProductPhoto";
 import type { SignalChainNode } from "@/types/recipe";
 
 /**
@@ -59,7 +61,13 @@ export default function RecipeMicPick({
     const gear = gearItems.find((g) => g.slug === slug);
     if (!gear) return [];
     seen.add(slug);
-    return [{ gear, hedged: HEDGE.test(node.gear_name ?? "") }];
+    return [
+      {
+        gear,
+        hedged: HEDGE.test(node.gear_name ?? ""),
+        photo: productPhoto(gear.name, gear.manufacturer),
+      },
+    ];
   });
   if (mics.length === 0) return null;
 
@@ -72,13 +80,15 @@ export default function RecipeMicPick({
       <p className="mic-pick-disclosure">
         As an Amazon Associate we earn from qualifying purchases, at no extra
         cost to you. The mic is here because the chain uses it.
+        {mics.map(({ gear, photo }) => photo && <PhotoCredit key={gear.slug} photo={photo} />)}
       </p>
 
-      {mics.map(({ gear, hedged }) => {
+      {mics.map(({ gear, hedged, photo }) => {
         const model = bareModelName(gear.name, gear.manufacturer);
         const links = getAffiliateLinks(model, gear.manufacturer);
         return (
           <div key={gear.slug} className="mic-pick-row">
+            {photo && <ProductPhoto photo={photo} />}
             <div className="mic-pick-meta">
               <h3 className="mic-pick-name">
                 <span className="mic-pick-mfr">{gear.manufacturer}</span>{" "}
