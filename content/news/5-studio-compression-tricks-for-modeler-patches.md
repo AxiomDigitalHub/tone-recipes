@@ -1,5 +1,6 @@
 ---
 title: "5 Studio Compression Tricks That Will Transform Your Modeler Patches"
+h1: "Five Studio Compression Techniques for Modeler Patches"
 date: "2026-03-22"
 category: "tips"
 slug: "5-studio-compression-tricks-for-modeler-patches"

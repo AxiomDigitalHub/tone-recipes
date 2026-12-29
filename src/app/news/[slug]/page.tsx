@@ -86,7 +86,7 @@ export default async function PreviewNewsArticle({
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     // Matches the visible H1.
-    headline: post.headline,
+    headline: post.h1,
     description: post.excerpt,
     datePublished: post.date,
     ...(art.kind === "photo" ? { image: [art.src] } : {}),
@@ -125,7 +125,7 @@ export default async function PreviewNewsArticle({
             </Link>
           </nav>
           <div className="fk-newsarticle-head">
-            <h1 className="fk-guide-h1">{post.headline}</h1>
+            <h1 className="fk-guide-h1">{post.h1}</h1>
             <p className="fk-lead">{post.excerpt}</p>
             <p className="fk-caption">
               <span className="fk-data">{formatDate(post.date)}</span>

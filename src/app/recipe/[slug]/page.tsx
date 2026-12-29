@@ -385,7 +385,7 @@ export default async function PreviewRecipePage({
                     <a
                       href={url}
                       target="_blank"
-                      rel="noopener noreferrer nofollow"
+                      rel="noopener noreferrer"
                       className="fk-link fk-body-sm"
                     >
                       {title}
