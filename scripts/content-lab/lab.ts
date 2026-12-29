@@ -26,6 +26,14 @@
  *
  * Search data runs about 3 days behind, and a new post takes days to be
  * indexed, so a blog test takes about 3 to 5 weeks from first post to verdict.
+ *
+ * Traffic floor (2026-12-29, same thinking as social-v3's reach floor): a
+ * test only runs where posts get enough Google impressions to read. Tests on
+ * new or refreshed posts wait until recent new posts in that channel reach
+ * `minMedianImpressionsPerDay` in their first window; tests on live posts
+ * only take pages above the same floor. Below it, a test would only measure
+ * noise. Daily numbers are still recorded either way, so the gate opens on
+ * its own once traffic grows.
  */
 import fs from "fs";
 import path from "path";
@@ -85,6 +93,17 @@ export interface LabRules {
   maxP: number;
   /** ctr only counts posts with at least this many impressions in the window. */
   minImpressionsForCtr: number;
+  /** Traffic floor: median Google impressions per day a post needs before tests on it can read. */
+  minMedianImpressionsPerDay?: number;
+  /** How many recent new posts (with a full window of data) the floor looks at. */
+  floorLookbackPosts?: number;
+}
+
+/** Median impressions per day of a channel's recent new posts, from the recorded numbers. */
+export interface ChannelTraffic {
+  median: number | null;
+  posts: number;
+  measuredOn: string;
 }
 
 export interface LabConfig {
@@ -130,6 +149,8 @@ export interface LabState {
   running: TestRun[];
   decided: Decision[];
   proposed: LabTest[];
+  /** Written by `daily`, read by `assign` the same day. */
+  traffic?: Partial<Record<Channel, ChannelTraffic>>;
 }
 
 export interface PageDay {
@@ -200,14 +221,34 @@ export function testById(cfg: LabConfig, state: LabState, id: string): LabTest |
   return allTests(cfg, state).find((t) => t.id === id);
 }
 
-/** The test now handing out versions for this channel, starting the next one if none is. */
+/** Floor in impressions per day, or 0 when the config sets none. */
+export const floorOf = (rules: LabRules) => rules.minMedianImpressionsPerDay ?? 0;
+
+/**
+ * Can a test of this kind run in this channel now? Live-post tests check each
+ * page at `assign`; new and refresh tests need recent new posts above the floor.
+ */
+export function gateFor(kind: Kind, channel: Channel, state: LabState, rules: LabRules): { open: boolean; reason: string } {
+  const floor = floorOf(rules);
+  if (!floor || kind === "existing") return { open: true, reason: "" };
+  const t = state.traffic?.[channel];
+  if (!t || t.median === null) {
+    return { open: false, reason: `paused: not enough recorded numbers yet to see how ${channel} posts do (floor ${floor} Google impressions a day)` };
+  }
+  if (t.median < floor) {
+    return { open: false, reason: `paused: recent new ${channel} posts get a median ${t.median.toFixed(1)} Google impressions a day (${t.posts} posts); tests need ${floor}` };
+  }
+  return { open: true, reason: "" };
+}
+
+/** The test now handing out versions for this channel, starting the next one whose traffic gate is open. */
 export function currentTest(cfg: LabConfig, state: LabState, channel: Channel, today: string): { test: LabTest; run: TestRun } | null {
   for (const run of state.running) {
     const t = testById(cfg, state, run.id);
     if (t?.channel === channel && run.status === "assigning") return { test: t, run };
   }
   const touched = new Set([...state.running.map((r) => r.id), ...state.decided.map((d) => d.id)]);
-  const next = allTests(cfg, state).find((t) => t.channel === channel && !touched.has(t.id));
+  const next = allTests(cfg, state).find((t) => t.channel === channel && !touched.has(t.id) && gateFor(t.kind, channel, state, cfg.rules).open);
   if (!next) return null;
   const run: TestRun = { id: next.id, startedAt: today, status: "assigning", assignments: [] };
   state.running.push(run);
@@ -239,7 +280,7 @@ export interface AssignResult {
   note: string;
 }
 
-export function assign(cfg: LabConfig, state: LabState, channel: Channel, slug: string, kind: Kind, start: string, today: string): AssignResult {
+export function assign(cfg: LabConfig, state: LabState, channel: Channel, slug: string, kind: Kind, start: string, today: string, impressions28?: number): AssignResult {
   const base = playbook(cfg, state, channel);
   const toList = (over?: { variable: string; spec: ArmSpec }) =>
     Object.entries(base).map(([variable, spec]) =>
@@ -256,9 +297,23 @@ export function assign(cfg: LabConfig, state: LabState, channel: Channel, slug: 
     }
   }
   const cur = currentTest(cfg, state, channel, today);
-  if (!cur) return { testId: null, arm: null, instructions: toList(), note: "No test running for this channel. Follow the playbook." };
+  if (!cur) {
+    const gate = gateFor(kind, channel, state, cfg.rules);
+    return { testId: null, arm: null, instructions: toList(), note: gate.open ? "No test running for this channel. Follow the playbook." : `Tests on ${kind} ${channel} posts are ${gate.reason}. Follow the playbook.` };
+  }
   if (cur.test.kind !== kind) {
-    return { testId: null, arm: null, instructions: toList(), note: `The running test (${cur.test.id}) is for ${cur.test.kind} posts, not ${kind} ones. Follow the playbook for this post.` };
+    const gate = gateFor(kind, channel, state, cfg.rules);
+    const why = gate.open ? "" : ` Tests on ${kind} ${channel} posts are ${gate.reason}.`;
+    return { testId: null, arm: null, instructions: toList(), note: `The running test (${cur.test.id}) is for ${cur.test.kind} posts, not ${kind} ones.${why} Follow the playbook for this post.` };
+  }
+  const floor = floorOf(cfg.rules);
+  if (kind === "existing" && floor && !(impressions28 !== undefined && impressions28 >= floor * 28)) {
+    return {
+      testId: null,
+      arm: null,
+      instructions: toList(),
+      note: `Not added to ${cur.test.id}: a live post needs ${floor * 28}+ Google impressions in the last 28 days (pass --impressions28 from Search Console)${impressions28 !== undefined ? `; this one had ${impressions28}` : ""}. Leave it as it is.`,
+    };
   }
   const arm = nextArm(cur.run, kind);
   cur.run.assignments.push({ slug, arm, kind, start, assignedAt: today });
@@ -295,7 +350,8 @@ type AnyRow = Record<string, unknown>;
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : Number(v) || 0);
 
 /**
- * A daily snapshot, saved by the routine from the OpenSEO tools:
+ * A daily snapshot, saved by the routine from the OpenSEO tools (gscPages may
+ * instead be grouped by ["date","page"] over many days, for a first backfill):
  *   { gscDate, gscPages: <rows of get_search_console_performance, dimensions ["page"]>,
  *     gscQueryPages?: <rows with dimensions ["query","page"]>,
  *     ga4Date, ga4Pages: <rows of get_google_analytics_page_performance> }
@@ -316,16 +372,22 @@ export function snapshotToRows(s: Snapshot): PageDay[] {
     if (!out.has(k)) out.set(k, { date, path: p });
     return out.get(k)!;
   };
-  if (s.gscDate) {
-    for (const r of s.gscPages ?? []) {
-      const p = contentPath(String((r.keys as unknown[] | undefined)?.[0] ?? r.page ?? r.path ?? ""));
-      if (!p) continue;
-      const row = get(s.gscDate, p);
+  for (const r of s.gscPages ?? []) {
+    // Rows grouped by ["date","page"] (a backfill) carry their own date.
+    const keys = ((r.keys as unknown[] | undefined) ?? []).map(String);
+    const dated = keys.length === 2 && /^\d{4}-\d{2}-\d{2}$/.test(keys[0]);
+    const date = dated ? keys[0] : s.gscDate;
+    const p = contentPath(dated ? keys[1] : String(keys[0] ?? r.page ?? r.path ?? ""));
+    if (!p || !date) continue;
+    {
+      const row = get(date, p);
       const impr = num(r.impressions);
       row.clicks = (row.clicks ?? 0) + num(r.clicks);
       row.impressions = (row.impressions ?? 0) + impr;
       row.positionWeighted = (row.positionWeighted ?? 0) + num(r.position) * impr;
     }
+  }
+  if (s.gscDate) {
     if (s.gscQueryPages) {
       for (const r of s.gscQueryPages) {
         const keys = (r.keys as unknown[] | undefined) ?? [r.query, r.page];
@@ -422,6 +484,25 @@ export function metricValue(metric: MetricName, t: Totals, rules: LabRules): num
     case "engaged_seconds_per_view":
       return t.views > 0 ? t.engagedSeconds / t.views : null;
   }
+}
+
+/**
+ * Median impressions per day of the most recent new posts that have a full
+ * window of data. `published` maps "/blog/slug" to its publish date.
+ */
+export function channelTraffic(channel: Channel, rows: PageDay[], published: Record<string, string>, rules: LabRules, dataThrough: string): ChannelTraffic {
+  const lookback = rules.floorLookbackPosts ?? 10;
+  const firstDay = rows.reduce((m, r) => (r.date < m ? r.date : m), "9999-12-31");
+  const posts = Object.entries(published)
+    .filter(([p, d]) => p.startsWith(`/${channel}/`) && addDays(d, rules.offsetDays) >= firstDay && addDays(d, rules.offsetDays + rules.windowDays - 1) <= dataThrough)
+    .sort((a, b) => b[1].localeCompare(a[1]))
+    .slice(0, lookback);
+  const values = posts
+    .map(([p, d]) => totals(rows, p, addDays(d, rules.offsetDays), addDays(d, rules.offsetDays + rules.windowDays - 1)))
+    .map((t) => t.impressions / t.days)
+    .sort((a, b) => a - b);
+  const median = values.length >= 3 ? (values.length % 2 ? values[(values.length - 1) / 2] : (values[values.length / 2 - 1] + values[values.length / 2]) / 2) : null;
+  return { median, posts: values.length, measuredOn: dataThrough };
 }
 
 /** The last day whose data the post needs before it can be scored. */
@@ -558,9 +639,21 @@ export function shouldStopAssigning(run: TestRun, rules: LabRules, today: string
  * Daily review for every test: moves tests along, records decisions, adopts
  * winners into the playbook. Returns plain lines for the log. Mutates state.
  */
-export function review(cfg: LabConfig, state: LabState, rows: PageDay[], today: string): string[] {
+export function review(cfg: LabConfig, state: LabState, rows: PageDay[], today: string, published: Record<string, string> = {}): string[] {
   const lines: string[] = [];
   const dataThrough = addDays(today, -cfg.rules.gscLagDays);
+  if (floorOf(cfg.rules)) {
+    state.traffic = {};
+    for (const channel of ["blog", "news"] as Channel[]) {
+      const t = channelTraffic(channel, rows, published, cfg.rules, dataThrough);
+      state.traffic[channel] = t;
+      lines.push(
+        t.median === null
+          ? `${channel} traffic: not enough recorded numbers yet to judge new posts (needs 3 posts with ${cfg.rules.offsetDays + cfg.rules.windowDays} days of data).`
+          : `${channel} traffic: recent new posts get a median ${t.median.toFixed(1)} Google impressions a day (${t.posts} posts; floor ${floorOf(cfg.rules)}).`,
+      );
+    }
+  }
   for (const run of [...state.running]) {
     const test = testById(cfg, state, run.id);
     if (!test) {
@@ -591,7 +684,17 @@ export function review(cfg: LabConfig, state: LabState, rows: PageDay[], today: 
     const assigning = state.running.some((r) => r.status === "assigning" && testById(cfg, state, r.id)?.channel === channel);
     if (assigning) continue;
     const cur = currentTest(cfg, state, channel, today);
-    lines.push(cur ? `${channel}: next test ${cur.test.id} starts today (${cur.test.kind} posts). ${cur.test.hypothesis}` : `${channel}: the test queue is empty. Research and propose the next test.`);
+    if (cur) {
+      lines.push(`${channel}: next test ${cur.test.id} starts today (${cur.test.kind} posts). ${cur.test.hypothesis}`);
+      continue;
+    }
+    const touched = new Set([...state.running.map((r) => r.id), ...state.decided.map((d) => d.id)]);
+    const waiting = allTests(cfg, state).filter((t) => t.channel === channel && !touched.has(t.id));
+    lines.push(
+      waiting.length
+        ? `${channel}: ${waiting.length} test${waiting.length > 1 ? "s" : ""} waiting, ${gateFor(waiting[0].kind, channel, state, cfg.rules).reason}. Numbers are still recorded; the next test starts when traffic passes the floor.`
+        : `${channel}: the test queue is empty. Research and propose the next test.`,
+    );
   }
   return lines;
 }
@@ -693,6 +796,8 @@ export function renderPlaybook(cfg: LabConfig, state: LabState, today: string): 
       const won = state.decided.filter((d) => d.channel === channel && d.variable === variable && d.result === "winner").pop();
       out.push(`- **${variable}** (${spec.value}${won ? `, won ${won.id} on ${won.decidedAt}` : ""}): ${spec.instruction}`);
     }
+    const gate = gateFor("new", channel, state, cfg.rules);
+    if (!gate.open) out.push(`- Tests on new and refreshed posts are ${gate.reason}.`);
     const running = state.running.filter((r) => testById(cfg, state, r.id)?.channel === channel);
     for (const r of running) {
       const t = testById(cfg, state, r.id)!;

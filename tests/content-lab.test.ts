@@ -5,9 +5,11 @@ import path from "path";
 import {
   addDays,
   assign,
+  channelTraffic,
   contentPath,
   emptyState,
   evaluate,
+  gateFor,
   isQuestion,
   loadState,
   measurePost,
@@ -89,6 +91,16 @@ describe("content lab: snapshots", () => {
     expect(rows.find((r) => r.path === "/news/fender-buys-gl")).toBeTruthy();
     expect(rows.some((r) => r.path.startsWith("/recipe"))).toBe(false);
     expect(rows.find((r) => r.date === "2026-12-06")!.views).toBe(18);
+  });
+
+  it("takes a date-and-page backfill without a gscDate", () => {
+    const rows = snapshotToRows({ gscPages: [
+      { keys: ["2026-12-01", "https://faderandknob.com/blog/a#section"], clicks: 1, impressions: 10, position: 5 },
+      { keys: ["2026-12-01", "https://faderandknob.com/blog/a"], clicks: 0, impressions: 5, position: 8 },
+      { keys: ["2026-12-02", "https://faderandknob.com/blog/a"], clicks: 2, impressions: 20, position: 4 },
+    ] });
+    expect(rows).toHaveLength(2);
+    expect(rows.find((r) => r.date === "2026-12-01")).toMatchObject({ path: "/blog/a", impressions: 15, clicks: 1 });
   });
 
   it("recognises question searches and content paths", () => {
@@ -283,5 +295,67 @@ describe("content lab: measuring a post", () => {
     expect(m.faqItems).toBe(2);
     expect(m.questionHeadings).toBe(1);
     expect(m.firstParagraphWords).toBe(24);
+  });
+});
+
+describe("content lab: traffic floor (2026-12-29)", () => {
+  const floored: LabRules = { ...rules, minMedianImpressionsPerDay: 25, floorLookbackPosts: 10 };
+  const fcfg = (): LabConfig => ({ ...cfg(), rules: floored });
+  /** Posts published every other day from 11-01, each with `perDay` impressions a day. */
+  const world = (perDay: number) => {
+    const published: Record<string, string> = {};
+    const rows: PageDay[] = [];
+    for (let i = 0; i < 6; i++) {
+      const d = addDays("2026-11-01", i * 2);
+      published[`/blog/n${i}`] = d;
+      for (let k = 0; k < 30; k++) rows.push({ date: addDays(d, k), path: `/blog/n${i}`, impressions: perDay, clicks: 0, positionWeighted: perDay * 9 });
+    }
+    return { published, rows };
+  };
+
+  it("measures recent new posts over their first window", () => {
+    const { published, rows } = world(2);
+    const t = channelTraffic("blog", rows, published, floored, "2026-12-20");
+    expect(t.posts).toBe(6);
+    expect(t.median).toBe(2);
+    expect(channelTraffic("news", rows, published, floored, "2026-12-20").median).toBeNull();
+  });
+
+  it("pauses new-post tests below the floor but still records and starts live-post tests", () => {
+    const { published, rows } = world(0.6);
+    const c: LabConfig = { ...fcfg(), queue: [gradeTest, titleTest, newsTest] };
+    const state = emptyState();
+    const lines = review(c, state, rows, "2026-12-23", published);
+    expect(lines.join(" ")).toMatch(/blog traffic: recent new posts get a median 0\.6/);
+    expect(state.running.map((r) => r.id)).toEqual(["title"]);
+    expect(lines.join(" ")).toMatch(/news: 1 test waiting, paused: not enough recorded numbers/);
+    expect(gateFor("new", "blog", state, floored).open).toBe(false);
+    const r = assign(c, state, "blog", "fresh", "new", "2026-12-23", "2026-12-23");
+    expect(r.arm).toBeNull();
+    expect(r.note).toMatch(/Tests on new blog posts are paused/);
+    expect(renderPlaybook(c, state, "2026-12-23")).toMatch(/Tests on new and refreshed posts are paused/);
+  });
+
+  it("opens the gate once new posts pass the floor", () => {
+    const { published, rows } = world(40);
+    const state = emptyState();
+    review(fcfg(), state, rows, "2026-12-23", published);
+    expect(state.running.map((r) => r.id)).toContain("grade");
+    expect(gateFor("new", "blog", state, floored).open).toBe(true);
+  });
+
+  it("takes only live posts above the floor into a live-post test", () => {
+    const c: LabConfig = { ...fcfg(), queue: [titleTest] };
+    const state = emptyState();
+    expect(assign(c, state, "blog", "quiet", "existing", "2026-12-23", "2026-12-23", 300).note).toMatch(/needs 700\+ Google impressions/);
+    expect(assign(c, state, "blog", "no-number", "existing", "2026-12-23", "2026-12-23").arm).toBeNull();
+    expect(assign(c, state, "blog", "busy", "existing", "2026-12-23", "2026-12-23", 1200).testId).toBe("title");
+  });
+
+  it("stays paused with no recorded numbers at all", () => {
+    const state = emptyState();
+    const lines = review({ ...fcfg(), queue: [gradeTest] }, state, [], "2026-12-29", {});
+    expect(state.running).toHaveLength(0);
+    expect(lines.join(" ")).toMatch(/blog: 1 test waiting, paused/);
   });
 });

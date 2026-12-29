@@ -1,5 +1,5 @@
 {
-  "_note": "Test queue for the blog and news routines. One test hands out versions per channel at a time; every other rule comes from the playbook. Baseline on 2026-12-07 (scripts/content-lab/run.ts baseline): blog median reading grade 7.9, first paragraph 80 words, title 48 characters. The routine may add tests with `propose`; those live in docs/content-lab/state.json.",
+  "_note": "Test queue for the blog and news routines. One test hands out versions per channel at a time; every other rule comes from the playbook. Baseline on 2026-12-07 (scripts/content-lab/run.ts baseline): blog median reading grade 7.9, first paragraph 80 words, title 48 characters. The routine may add tests with `propose`; those live in docs/content-lab/state.json. Traffic floor (2026-12-29): tests only run on posts with a median 25+ Google impressions a day. On 2026-11-29 to 12-26 new blog posts got a median 0.6 a day and news posts about 1 to 2, so new-post tests stay paused and only the live-post title test can run; numbers are still recorded daily.",
   "rules": {
     "runDays": 7,
     "maxRunDays": 21,
@@ -10,7 +10,9 @@
     "gscLagDays": 3,
     "minLift": 0.2,
     "maxP": 0.1,
-    "minImpressionsForCtr": 50
+    "minImpressionsForCtr": 50,
+    "minMedianImpressionsPerDay": 25,
+    "floorLookbackPosts": 10
   },
   "defaults": {
     "blog": {
@@ -56,7 +58,7 @@
         },
         "B": {
           "value": "question",
-          "instruction": "Rewrite only seo_title as the question people search, under 60 characters, like \"What Delay Does King of Kings Use on Helix?\". Change nothing else. Pick posts with 100+ Google impressions in the last 28 days and a click rate under 2%."
+          "instruction": "Rewrite only seo_title as the question people search, under 60 characters, like \"What Delay Does King of Kings Use on Helix?\". Change nothing else. Pick posts with 700+ Google impressions in the last 28 days (the traffic floor) and a click rate under 2%."
         }
       },
       "hypothesis": "A title phrased as the searcher's question gets more clicks from the same impressions. This runs on live posts, so it reads fastest.",
