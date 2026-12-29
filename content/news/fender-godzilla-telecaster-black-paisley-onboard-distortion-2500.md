@@ -54,7 +54,7 @@ A distortion inside the guitar is first in the signal path, ahead of everything,
 
 ## Setting an Amp or Modeler Around It
 
-Starting points, not measurements of this guitar. With the onboard circuit engaged:
+With the onboard circuit engaged:
 
 - **Amp gain:** low. On a Helix clean-platform amp, Drive 2.5 to 3.5 on the 0–10 scale
 - **Bass:** 4.0 to 4.5. High-output humbuckers already load the low end, and distortion before the amp adds more

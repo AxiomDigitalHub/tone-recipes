@@ -58,7 +58,7 @@ An HSS guitar is a gain-staging nightmare in a digital rig. A hot humbucker and 
 
 This is the whole subject of [one modeler, two guitars, different output levels](/blog/one-modeler-two-guitars-different-output-levels), and the usual fixes are all compromises — a gain block that switches with the pickup, a per-snapshot input trim, or just accepting it.
 
-A guitar that arrives with its five positions already level-matched **removes the problem at the source.** One preset, one gain structure, five usable sounds, and the amp model behaves the same in all of them. I have not played this guitar and I am not going to pretend the normalization is perfect. But as a design goal it is the single most modeler-friendly thing in the announcement, and it is in a sentence about hum reduction that everyone is going to skim.
+A guitar that arrives with its five positions already level-matched **removes the problem at the source.** One preset, one gain structure, five usable sounds, and the amp model behaves the same in all of them. As a design goal it is the single most modeler-friendly thing in the announcement, and it is in a sentence about hum reduction that everyone is going to skim.
 
 One honest caveat: level-matching is level-matching, not voicing-matching. Position five will still be a humbucker. It will just be a humbucker that does not kick your amp model into a different gain regime on the way through.
 

@@ -23,7 +23,7 @@ Facts come first. Fact checks and the non-commodity gate happen on the draft, be
 
 ## Rules that hold in every pass
 
-- Keep every fact, quote, source link, and required disclaimer unless a pass says to cut or move it. List anything you cut.
+- Keep every fact, quote, source link, and legally required line (Amazon, trademarks, terms) unless a pass says to cut or move it. List anything you cut.
 - Add no fact, number, or claim that isn't in the draft or its sources. In a draft a person will review, leave a note in [brackets] where one is needed. **In a scheduled run that publishes, never ship a bracket:** find a source, or cut the sentence and say so in the report.
 - Every setting, pot value, wire color, lug, and meter reading stays exactly as verified. Never reword a setting or a wiring step in a way that changes what the reader does.
 - No invented first-hand experience ("I tested," "at my church," "on our bench"), no made-up customers, and no promise of what a person will do ("we read every reply"). If a site rule asks for a surprise or a finding, take it from a source.
@@ -37,7 +37,7 @@ Facts come first. Fact checks and the non-commodity gate happen on the draft, be
 |---|---|---|
 | **Reader** | Usually a worship or hobby guitarist on a Helix or HX Stomp who has to sound right by a certain day. Name the exact one for this piece | Someone with a guitar open on the bench, an iron nearby, and one job to finish. Often a first or second rewire |
 | **What it is** | Settings for the guitar sounds on real songs, translated to the modelers people own | Wiring diagrams for guitars and basses, plus a builder for wirings that aren't in the catalog |
-| **What qualifies it** | Rigs researched from published sources, with sources listed and estimates labelled | Diagrams drawn by an engine that checks the wiring, with meter readings to test your work |
+| **What qualifies it** | Rigs researched from published sources, with sources listed and our own choices marked "our pick" | Diagrams drawn by an engine that checks the wiring, with meter readings to test your work |
 | **The one offer** | The recipe page that matches the article. If none fits, the matching guide | The free diagram that matches the article. If none fits, the builder |
 | **Offer facts** | Check `src/lib/permissions.ts` before stating limits or prices | Reading is free; printing and downloading need a free account. Check the live site before stating more |
 | **Voice** | `content/writers.md` for the assigned writer, `content/editorial-standards.md` | Plain, exact, and calm, like a tech talking you through it at the bench. Follow the repo's `CLAUDE.md` |
@@ -85,7 +85,9 @@ Then make a table with one row per section: the heading, the question it promise
 - Table headings are short, plain names. The cells say how it affects the reader, not what to do. Settings tables and wiring tables are data and keep their form.
 - Use a callout only where the heading asks for a number or a definition. Don't repeat the bold answer. The text below it has to make sense to someone who skips the callout.
 - Use one source link per point, on the claim a reader might doubt.
-- Cut disclaimer lines. If a limit matters, say it once, in the sentence where it changes what they'd do. Keep "estimated" on settings that are estimates, and keep safety lines.
+- Cut every disclaimer and cover-yourself line: "starting points, not gospel," "adjust to taste," "I haven't played one," "we couldn't confirm," "not documented," "lug order varies by maker." If a fact is in doubt, cut the fact too.
+- When a setting or a piece of gear is our choice and not the artist's, say "our pick." Never drop the label in a way that turns a guess into a fact.
+- Keep a safety line only where someone could get hurt (amp voltage, wall grounds, string shocks, eye protection). Say it once per article, right before the step.
 
 ## Pass 6. Give advice, not orders or promises
 

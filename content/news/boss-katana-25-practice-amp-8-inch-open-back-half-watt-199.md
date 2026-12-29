@@ -39,7 +39,7 @@ Here's what that means at the knobs:
 
 **On the clean and crunch characters, the open back is a gift.** Open-back cabs are what jangly cleans and edge-of-breakup sounds want. If you play cleans and light drive, this is probably the most flattering cabinet in the Katana line for you.
 
-If you've got settings from our [Katana tube-amp settings](/blog/best-katana-settings-tube-amp) or [every-genre guide](/blog/boss-katana-settings-guide-every-genre) dialed for a 50, treat them as a starting point. Pull Bass and Gain back a notch, keep Treble where it is, and listen again.
+If you've got settings from our [Katana tube-amp settings](/blog/best-katana-settings-tube-amp) or [every-genre guide](/blog/boss-katana-settings-guide-every-genre) dialed for a 50, load them first. Then pull Bass and Gain back a notch, keep Treble where it is, and listen again.
 
 ## Five Effects at Once Covers a Practice Rig
 

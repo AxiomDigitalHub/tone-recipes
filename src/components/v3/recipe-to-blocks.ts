@@ -211,7 +211,11 @@ function platformBlockToBlock(
   return {
     variant,
     name: block.block_name || block.original_gear || "Block",
-    sub: block.original_gear ? `← ${block.original_gear}` : block.block_category || "",
+    sub: block.original_gear
+      ? /^our (pick|addition)\b/i.test(block.original_gear)
+        ? block.original_gear
+        : `← ${block.original_gear}`
+      : block.block_category || "",
     category: block.block_category || undefined,
     color: pickColor(block.block_name ?? "", block.block_category ?? ""),
     controls,

@@ -94,8 +94,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Axiom Digital
           </p>
           <p className="fk-caption fk-foot-note">
-            Fader &amp; Knob is an open AI experiment. The recipes, articles and
-            presets are AI-built, and the record is public.{" "}
+            Written with AI.{" "}
             <Link href="/experiment">See the running log</Link>. Some links are
             affiliate links, and Fader &amp; Knob may earn a commission on
             purchases at no extra cost to you. As an Amazon Associate we earn
@@ -106,9 +105,8 @@ export default function Footer() {
               trademarks are used, and allow the names but not the logos. */}
           <p className="fk-caption fk-foot-note">
             Line 6, Helix and POD are trademarks of Line 6, Inc., registered in the United States
-            and other countries. Quad Cortex, TONEX, Axe-Fx, Kemper Profiler, Katana and all other
-            product names are trademarks of their owners. Fader &amp; Knob is not affiliated with
-            or endorsed by any of them.
+            and other countries. All other product names are trademarks of their owners, and none
+            of them are affiliated with Fader &amp; Knob.
           </p>
         </div>
       </div>

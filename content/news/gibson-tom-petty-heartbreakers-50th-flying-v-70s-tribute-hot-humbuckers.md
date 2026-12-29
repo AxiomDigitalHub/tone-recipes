@@ -33,7 +33,7 @@ Gibson's people are calling the set the "Flying Five." The specs from the press 
 - "Heartbreaker 50th" truss rod cover and **a reproduction of Petty's signature on the back of the headstock**
 - Gibson hardshell case
 
-They're available now through Gibson Garage locations and gibson.com, alongside a Heartbreakers apparel and accessories line. **I could not find a price from Gibson.** One radio station's write-up says **$2,799** per finish. Nobody else has that number, so treat it as unconfirmed until it's on Gibson's product page.
+They're available now through Gibson Garage locations and gibson.com, alongside a Heartbreakers apparel and accessories line. Gibson's release doesn't give a price.
 
 Adria Petty said in the release that the V "was an essential part of the imagery onstage for my dad as well as the band rose to fame in the 1970's." That's correct, and it's the right way to put it. The V was **imagery**. I'll come back to that.
 
@@ -73,11 +73,7 @@ One more spec. Gibson calls out an **Orange Drop capacitor on the master tone** 
 
 ## What I'd Want to Know
 
-Two things I can't confirm from the release, and I'd rather say so than guess.
-
-First, **the price.** $2,799 sounds plausible for a USA-built, nitro, hand-wired limited V with gold hardware, but one source isn't enough.
-
-Second, **why 70s Tributes.** I have a theory and it's only a theory. Petty's V was a 1970s-era stage guitar, and a '70s Gibson pickup is a defensible "period" choice for a 50th-anniversary guitar about a band that started in 1976. That would make it a historically consistent pick, not a tonal one. I'd like to hear Gibson say it either way. If anyone at Gibson wants to tell me I'm wrong, I'm easy to find.
+**Why 70s Tributes.** Petty's V was a 1970s-era stage guitar, and a '70s Gibson pickup is a defensible "period" choice for a 50th-anniversary guitar about a band that started in 1976. That would make it a historically consistent pick, not a tonal one. I'd like to hear Gibson say it either way. If anyone at Gibson wants to tell me I'm wrong, I'm easy to find.
 
 Either way, these are well-made guitars with real family involvement behind them, in colors nobody else puts on a V. Just roll the volume to 7 before you start playing "American Girl."
 

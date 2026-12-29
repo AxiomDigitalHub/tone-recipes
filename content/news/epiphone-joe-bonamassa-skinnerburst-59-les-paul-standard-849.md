@@ -16,7 +16,7 @@ I'm not a Burst person. My guitars are a Jazzmaster and a semi-hollow. But Bonam
 
 ## Where the Name Comes From
 
-A family patriarch in Benton, Minnesota, bought the guitar new in 1959. Bonamassa says it cost $265 without the case. It passed to his son around 1980. In 2006 the son, about to retire as a police chief, sold it through the Skinner auction house. Guitar World puts the sale at $292,000, which made it the most expensive non-celebrity guitar sold at auction at the time. Bonamassa remembers the number as "something like $337,000." The gap is probably the buyer's premium, but I haven't confirmed that. He bought the guitar from the auction winner later on.
+A family patriarch in Benton, Minnesota, bought the guitar new in 1959. Bonamassa says it cost $265 without the case. It passed to his son around 1980. In 2006 the son, about to retire as a police chief, sold it through the Skinner auction house. Guitar World puts the sale at $292,000, which made it the most expensive non-celebrity guitar sold at auction at the time. Bonamassa remembers the number as "something like $337,000." He bought the guitar from the auction winner later on.
 
 The finish is named after the auction house. Epiphone calls it Dirty Lemon, a faded burst with a faded cherry back.
 

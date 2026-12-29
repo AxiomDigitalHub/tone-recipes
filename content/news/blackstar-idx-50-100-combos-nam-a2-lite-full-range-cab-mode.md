@@ -42,7 +42,7 @@ Don't put the drive in the effects loop. The manual puts the loop after pre FX, 
 
 ## What Blackstar hasn't said
 
-- **How many captures fit.** The Floor boards hold 24. I haven't found a number for the combos, so don't assume it carries over.
+- **How many captures fit.** The Floor boards hold 24. Ask about the combos before you buy one for its captures.
 - **Which capture types load.** The Floor launched with Amp + Cab captures only. Blackstar just says "compatible" here.
 - **What happens at the direct outputs.** CabRig, Blackstar's speaker simulation, normally feeds the line out, USB and the ID:X 100's XLR. A capture with a cab in it doesn't need a second one. If your direct sound turns muffled with a capture loaded, look at CabRig first.
 

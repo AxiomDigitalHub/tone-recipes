@@ -31,7 +31,7 @@ const FREE_LINE =
   "Every recipe is free to read, with the full signal chain and settings. A free account downloads 5 presets a month, and the Pass ($4.99 a month) makes downloads unlimited.";
 
 const CLOSE_LINE =
-  "Your guitar, pickups, and speakers still change what you hear, so treat it as a strong starting point and tweak to taste.";
+  "Your guitar, pickups, and speakers shape the rest.";
 
 export const PLATFORM_PRESET_COPY: Record<string, PlatformPresetCopy> = {
   helix: {

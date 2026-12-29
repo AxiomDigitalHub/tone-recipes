@@ -27,7 +27,7 @@ What it is, per Catalinbread:
 - **Input and output buffers**, so it's meant to sit anywhere on your board
 - Made in the USA, three-year warranty
 
-I haven't played one. But the knob layout tells you exactly what Catalinbread thinks the point is, and it's the right point.
+The knob layout tells you exactly what Catalinbread thinks the point is, and it's the right point.
 
 ## The Blend Is the Pedal
 

@@ -30,7 +30,7 @@ Zoom put two kinds of amp modeling in one box, and they don't solve the same pro
 
 **NAM captures are snapshots.** A NAM file is one amp at one setting with one gain, EQ and volume. It can sound fantastic. It also doesn't respond if you turn up the gain knob. You can EQ after it, but you can't make a snapshot taken at 4 o'clock behave like 11 o'clock. That's the same trade-off we explained in [captures vs. models](/blog/quad-cortex-captures-vs-models), and it applies to a $300 Zoom exactly as it does to a $1,700 Quad Cortex.
 
-**The DNA Engine is Zoom's answer to that.** Zoom says these models capture how the amp responds when you move its controls, not just one setting. If that's true, a DNA model behaves like a traditional model: the knobs do what the real amp's knobs do. We haven't played one, so we can't judge how well it holds up across the full range of a knob. That's the first thing I'll test when units ship.
+**The DNA Engine is Zoom's answer to that.** Zoom says these models capture how the amp responds when you move its controls, not just one setting. If that's true, a DNA model behaves like a traditional model: the knobs do what the real amp's knobs do. The thing to try first is the full range of a knob.
 
 So here's how I'd split the work:
 

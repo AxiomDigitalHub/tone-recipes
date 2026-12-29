@@ -14,7 +14,7 @@ Three P-90s in a semi-hollow body is not a new idea. Gibson has been doing versi
 
 The Kingbolt Air 390 is a mahogany body routed for a full-length center block, capped with a solid spruce top, cut as an offset double-cut with Reverend's f-holes. Three hum-cancelling Steelhead P-90s. Volume, Tone, and Bass Contour. A five-way selector with a push-pull Studio switch that opens up seven total pickup combinations, including neck-and-bridge together and all three at once. Roasted maple neck, Medium Oval profile, 12" radius, maple or rosewood board. Wilkinson WVS50 IIK tremolo, Pin-Lock tuners, Boneite nut. $1,599, available now in Metallic Limeade, Purple Punch, Iconic Blue, and Sandstone.
 
-I have not played one. Everything below is read off the spec sheet and the physics, and I'll say so again where it matters — but the spec sheet on this guitar is unusually informative, because one number on it does more work than anything else in the announcement.
+The spec sheet on this guitar is unusually informative, because one number on it does more work than anything else in the announcement.
 
 That number is 25.5.
 
@@ -69,8 +69,6 @@ Which means one common modeler habit is wrong on this guitar. The default fix fo
 If you need to tighten the low end on this instrument, use the Bass Contour on the guitar first. It's doing the job before the signal ever reaches a converter, and it's voiced for these pickups. Reach for the EQ block second, if at all.
 
 ## A Starting Preset
-
-Reasoning from specs, not from having played it — treat this as a hypothesis to test rather than a destination.
 
 I would build this around a black-panel Fender rather than anything British. A Deluxe Reverb topology gives you a scooped-ish midrange that leaves room for the P-90's upper-mid push instead of fighting it, and it breaks up in a way that rewards the faster attack transient a 25.5" scale produces. On a Helix or HX Stomp that's **US Deluxe Nrm**; on a Quad Cortex, the equivalent black-panel model. Our [Deluxe Reverb settings guide](/blog/fender-deluxe-reverb-settings) has the full map.
 

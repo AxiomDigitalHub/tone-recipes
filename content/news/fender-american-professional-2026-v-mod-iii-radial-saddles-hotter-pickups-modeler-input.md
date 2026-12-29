@@ -71,7 +71,7 @@ Fender didn't spell out the HSS, HotShot and offset functions in the materials I
 
 The **HotShot Telecaster** puts a V-Mod III Strat pickup in the middle position with 5-way switching. That gives you Strat in-between sounds with a Tele bridge pickup. It's the guitar I'd hand a player who covers a whole worship or wedding set on one instrument.
 
-The **Stratocaster HSS** gets a redesigned bridge humbucker. According to Guitar World, the two coils use different pole pitches and wire gauges to balance the tone. Fender hasn't said what the push-push does on the new HSS. The American Professional II used it for a coil tap, and I'd expect something similar, but I haven't confirmed it. If you're deciding between HSS and SSS for a modern rig, our [single-coil vs. humbucker piece](/blog/single-coil-vs-humbucker-worship-ambient-tone) applies directly.
+The **Stratocaster HSS** gets a redesigned bridge humbucker. According to Guitar World, the two coils use different pole pitches and wire gauges to balance the tone. Fender hasn't said what the push-push does on the new HSS. The American Professional II used it for a coil tap. If you're deciding between HSS and SSS for a modern rig, our [single-coil vs. humbucker piece](/blog/single-coil-vs-humbucker-worship-ambient-tone) applies directly.
 
 ## Should You Trade In Your American Pro II?
 

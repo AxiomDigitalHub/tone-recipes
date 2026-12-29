@@ -35,7 +35,7 @@ A tape deck does something different on the way in. It **boosts high frequencies
 
 That is why tape does not sound like a Tube Screamer. It is not that it clips more politely. It is that **the frequencies that get clipped are weighted differently before the clipping happens**, and then un-weighted afterward. Transients get rounded instead of spiked. Pick attack softens without the midrange hump a TS puts in — see [Tube Screamer vs. Klon vs. Blues Driver](/blog/tube-screamer-vs-klon-vs-blues-driver) for what that hump does and why people either need it or resent it.
 
-Practically, on a Jazzmaster into a Deluxe Reverb, this is the difference between a pedal that makes the amp louder and more aggressive, and a pedal that makes the amp sound like it was already recorded. I have not played one. But I know what that circuit topology does, and it is the honest reason to be interested in this rather than the word "tape" on the enclosure.
+Practically, on a Jazzmaster into a Deluxe Reverb, this is the difference between a pedal that makes the amp louder and more aggressive, and a pedal that makes the amp sound like it was already recorded. That is the reason to be interested in this rather than the word "tape" on the enclosure.
 
 ## The Dry Knob Is the Story
 

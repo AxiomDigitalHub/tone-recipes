@@ -52,7 +52,11 @@ export function buildToneNotes(
     const state = b.enabled === false ? "  [OFF by default — stomp it on]" : "";
     lines.push(`${i + 1}. ${b.block_name}${state}`);
     if (b.original_gear) {
-      lines.push(`   Stands in for: ${b.original_gear}`);
+      lines.push(
+        /^our (pick|addition)\b/i.test(b.original_gear)
+          ? `   ${b.original_gear}`
+          : `   Stands in for: ${b.original_gear}`,
+      );
     }
     if (b.notes) {
       lines.push(wrap(formatNote(b.notes), "   "));
