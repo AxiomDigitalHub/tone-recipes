@@ -27,7 +27,7 @@ import { ArrowUpRight } from "lucide-react";
 import { track } from "@/lib/analytics";
 
 export interface AffiliateCtaProps {
-  /** Retailer name, shown on the button ("Amazon", "Sweetwater", …). */
+  /** Retailer name, shown on the button ("Amazon"). */
   retailer: string;
   url: string;
   /** Where on the site this button lives, e.g. "recipe_mic", "gear_pick". */

@@ -1,4 +1,5 @@
-import { AMAZON_LEADS, getAffiliateLinks } from "@/lib/affiliate";
+import { ArrowUpRight } from "lucide-react";
+import { getAffiliateLinks } from "@/lib/affiliate";
 import { productPhoto } from "@/lib/gear/product-photos";
 import AffiliateCta from "@/components/ui/AffiliateCta";
 import { PhotoCredit, ProductPhoto } from "@/components/ui/ProductPhoto";
@@ -25,9 +26,8 @@ import { PhotoCredit, ProductPhoto } from "@/components/ui/ProductPhoto";
  *   - One-line verdict + price
  *   - Optional pros/cons grid
  *   - Children = editorial reasoning (the why)
- *   - Three buy buttons (Sweetwater / Reverb / Amazon) — rendered as
- *     real <a rel="nofollow sponsored"> so they're click-trackable
- *     and don't pass PageRank.
+ *   - One buy button: Amazon, or the maker's own store when Amazon
+ *     doesn't sell the product (makerUrl)
  *
  * The block uses semantic, theme-token-driven styles (paper/ink/amber)
  * so it inherits the v3 magazine look without leaking the dark global
@@ -58,20 +58,11 @@ interface GearPickProps {
    */
   placement?: string;
   /**
-   * Put Amazon first instead of Sweetwater. This is the E4 decision rule,
-   * settled on commission structure rather than a test that could never
-   * reach significance: below roughly $200, Amazon's 24-hour cookie is
-   * survivable on an impulse buy, Prime friction is lowest, and cart-wide
-   * attribution pays on the rest of the basket. Above that, Sweetwater's
-   * 3–8% and 14–30 day cookie win on gear people deliberate over.
-   */
-  amazonFirst?: boolean;
-  /**
-   * "yes" when Amazon doesn't sell this kind of product (IR packs). Keeps
-   * Sweetwater first even while AMAZON_LEADS is on. A string, because
+   * The maker's own store, for products Amazon doesn't sell (IR packs).
+   * Replaces the Amazon button with a plain, unpaid link. A string, because
    * expression props can go missing in the MDX pipeline.
    */
-  notOnAmazon?: string;
+  makerUrl?: string;
   children?: React.ReactNode;
 }
 
@@ -93,25 +84,12 @@ export default function GearPick({
   cons,
   experiment,
   placement = "gear_pick",
-  amazonFirst = false,
-  notOnAmazon,
+  makerUrl,
   children,
 }: GearPickProps) {
   const links = getAffiliateLinks(name, manufacturer);
   const slug = pickSlug(name, manufacturer);
   const photo = productPhoto(name, manufacturer);
-
-  const buttons: { label: string; url: string | undefined }[] = (amazonFirst || AMAZON_LEADS) && notOnAmazon !== "yes"
-    ? [
-        { label: "Amazon", url: links.amazon },
-        { label: "Sweetwater", url: links.sweetwater },
-        { label: "Reverb", url: links.reverb },
-      ]
-    : [
-        { label: "Sweetwater", url: links.sweetwater },
-        { label: "Reverb", url: links.reverb },
-        { label: "Amazon", url: links.amazon },
-      ];
 
   return (
     <aside
@@ -176,27 +154,34 @@ export default function GearPick({
       )}
 
       <p className="gear-pick-disclosure">
-        As an Amazon Associate we earn from qualifying purchases, at no
-        extra cost to you.
+        {makerUrl
+          ? "This link goes to the maker's own store. We earn nothing from it."
+          : "As an Amazon Associate we earn from qualifying purchases, at no extra cost to you."}
         {photo && <PhotoCredit photo={photo} />}
       </p>
 
       <div className="gear-pick-cta-row">
         <span className="gear-pick-cta-label">Check price</span>
-        {buttons.map(
-          (b) =>
-            b.url && (
-              <AffiliateCta
-                key={b.label}
-                retailer={b.label}
-                url={b.url}
-                placement={placement}
-                gearSlug={slug}
-                experiment={experiment}
-                unstyled
-                className="gear-pick-cta"
-              />
-            ),
+        {makerUrl ? (
+          <a
+            href={makerUrl}
+            target="_blank"
+            rel="nofollow noopener"
+            className="gear-pick-cta"
+          >
+            {manufacturer || name}
+            <ArrowUpRight className="aff-cta-icon" aria-hidden="true" />
+          </a>
+        ) : (
+          <AffiliateCta
+            retailer="Amazon"
+            url={links.amazon}
+            placement={placement}
+            gearSlug={slug}
+            experiment={experiment}
+            unstyled
+            className="gear-pick-cta"
+          />
         )}
       </div>
     </aside>

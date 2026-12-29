@@ -3,7 +3,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 async function load(env: Record<string, string>) {
   vi.resetModules();
   vi.stubEnv("AMAZON_ASSOCIATES_TAG", "test-20");
-  vi.stubEnv("SWEETWATER_AFFILIATE_ID", "");
   for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v);
   return import("@/lib/affiliate");
 }
@@ -33,9 +32,9 @@ describe("getAffiliateLinks", () => {
   });
 });
 
-describe("AMAZON_LEADS", () => {
-  it("is on until a Sweetwater ID is set", async () => {
-    expect((await load({})).AMAZON_LEADS).toBe(true);
-    expect((await load({ SWEETWATER_AFFILIATE_ID: "x" })).AMAZON_LEADS).toBe(false);
+describe("retailers", () => {
+  it("only ever links to Amazon", async () => {
+    const { getAffiliateLinks } = await load({});
+    expect(Object.keys(getAffiliateLinks("Timeline", "Strymon"))).toEqual(["amazon"]);
   });
 });
