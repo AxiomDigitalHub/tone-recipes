@@ -31,6 +31,20 @@ export interface Platform {
   id: string;
   label: string;
   mode: SyndicationMode;
+  /**
+   * What the platform posts. "blog" (default): blog articles. "news": our
+   * own short take on a News story, from content/syndication/blogger/.
+   */
+  source?: "blog" | "news";
+  /**
+   * Hand-off platforms don't post: they email Daniel what to do, because
+   * the platform has no posting access for new accounts. No body is rendered.
+   */
+  handoff?: boolean;
+  /** At most one item every this many days (spreads a backlog out). */
+  minGapDays?: number;
+  /** Platforms that shouldn't run when another one is configured. */
+  skipWhenEnv?: string;
   /** Medium has no <table>; tables are flattened to lists for it. */
   flattenTables?: boolean;
   /** Env vars that must all be set for the platform to run. */
@@ -65,9 +79,9 @@ export function normalizeTags(tags: string[], max: number, maxLen = 25): string[
 }
 
 /* --------------------------------- Medium --------------------------------- */
-// Medium stopped issuing NEW integration tokens in 2023; existing tokens
-// still work. If you don't already hold one, leave MEDIUM_TOKEN unset and use
-// Medium's own "Import a story" (it also sets the canonical) by hand.
+// Medium's API is no longer supported and new accounts can't get a token;
+// only tokens made in the past still work. Without one, leave MEDIUM_TOKEN
+// unset and the medium-import hand-off below emails the import link instead.
 
 const medium: Platform = {
   id: "medium",
@@ -150,7 +164,10 @@ const hashnode: Platform = {
 };
 
 /* --------------------------------- Blogger -------------------------------- */
-// Blogger can't set a per-post cross-domain canonical, so it gets the excerpt.
+// Blogger can't set a per-post cross-domain canonical, so it never gets a
+// copy of anything. It posts our own short take on each News story (see
+// src/lib/syndication/takes.ts), with links home to the story and one
+// recipe or guide.
 // Auth is an OAuth refresh token for the blog owner (docs/SYNDICATION.md has
 // the one-time setup). The Google OAuth client must be in "In production"
 // status or Google expires the refresh token after 7 days.
@@ -175,6 +192,7 @@ const blogger: Platform = {
   id: "blogger",
   label: "Blogger",
   mode: "excerpt",
+  source: "news",
   requiredEnv: ["BLOGGER_BLOG_ID", "BLOGGER_CLIENT_ID", "BLOGGER_CLIENT_SECRET", "BLOGGER_REFRESH_TOKEN"],
   async publish({ post, html }, { draft }) {
     const token = await googleAccessToken();
@@ -193,6 +211,58 @@ const blogger: Platform = {
     );
     const json = await readJson(res, "Blogger");
     return { remoteId: String(json.id), remoteUrl: typeof json.url === "string" ? json.url : null };
+  },
+};
+
+/* ----------------------------- Medium (import) ---------------------------- */
+// Medium's "Import a story" copies a page we name, backdates it, and adds the
+// canonical link back to us by itself. It has to be clicked by a person, so
+// this sends Daniel one email per article with the address to paste. The
+// full-copy delay (SYNDICATE_DELAY_DAYS) applies, so Google sees ours first.
+
+export function mediumImportEmail(post: SyndicationPost): { subject: string; html: string; text: string } {
+  const url = post.canonicalUrl;
+  const steps = [
+    `Open medium.com/p/import while signed in to the Fader &amp; Knob Medium account.`,
+    `Paste this address and press Import: <a href="${url}">${url}</a>`,
+    `Check the draft. Pictures and settings tables sometimes drop out; fix or cut them.`,
+    `Press Publish. The import already set the canonical link back to our page.`,
+  ];
+  const html = [
+    `<div style="font-family:system-ui,sans-serif;font-size:16px;line-height:1.5;max-width:560px">`,
+    `<p>${post.title.replace(/</g, "&lt;")} is ready to import to Medium.</p>`,
+    `<ol>${steps.map((s) => `<li>${s}</li>`).join("")}</ol>`,
+    `</div>`,
+  ].join("");
+  const text = [
+    `${post.title} is ready to import to Medium.`,
+    "",
+    ...steps.map((s, i) => `${i + 1}. ${s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&")}`),
+  ].join("\n");
+  return { subject: `Medium: import "${post.title}"`, html, text };
+}
+
+const mediumImport: Platform = {
+  id: "medium-import",
+  label: "Medium (import by hand)",
+  mode: "full",
+  handoff: true,
+  minGapDays: 3,
+  skipWhenEnv: "MEDIUM_TOKEN",
+  requiredEnv: ["SYNDICATE_HANDOFF_TO", "RESEND_API_KEY"],
+  async publish({ post }) {
+    const { Resend } = await import("resend");
+    const resend = new Resend(env("RESEND_API_KEY"));
+    const { subject, html, text } = mediumImportEmail(post);
+    const { data, error } = await resend.emails.send({
+      from: "Fader & Knob syndication <noreply@faderandknob.com>",
+      to: env("SYNDICATE_HANDOFF_TO"),
+      subject,
+      html,
+      text,
+    });
+    if (error) throw new Error(`Resend: ${error.message}`);
+    return { remoteId: data?.id ?? "emailed", remoteUrl: null };
   },
 };
 
@@ -225,8 +295,9 @@ const wordpress: Platform = {
   },
 };
 
-export const PLATFORMS: Platform[] = [medium, hashnode, blogger, wordpress];
+export const PLATFORMS: Platform[] = [medium, mediumImport, hashnode, blogger, wordpress];
 
 export function isEnabled(p: Platform): boolean {
+  if (p.skipWhenEnv && env(p.skipWhenEnv) !== "") return false;
   return p.requiredEnv.every((k) => env(k) !== "");
 }

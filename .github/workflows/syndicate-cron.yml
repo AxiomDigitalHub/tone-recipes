@@ -20,7 +20,7 @@ on:
         type: boolean
         default: true
       platform:
-        description: "Only this platform id (medium, hashnode, blogger, wordpress). Empty = all."
+        description: "Only this platform id (blogger, medium-import, medium, hashnode, wordpress). Empty = all."
         required: false
         default: ""
 

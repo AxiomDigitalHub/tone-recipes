@@ -10,7 +10,9 @@ import {
   htmlToMarkdown,
   type SyndicationPost,
 } from "@/lib/syndication/content";
-import { PLATFORMS, isEnabled, type Article, type Platform } from "@/lib/syndication/platforms";
+import { PLATFORMS, isEnabled, mediumImportEmail, type Article, type Platform } from "@/lib/syndication/platforms";
+import { buildTakeHtml, lintTake, loadTakes, type NewsTake } from "@/lib/syndication/takes";
+import { getNewsPostBySlug } from "@/lib/news";
 
 /**
  * GET /api/cron/syndicate
@@ -19,6 +21,13 @@ import { PLATFORMS, isEnabled, type Article, type Platform } from "@/lib/syndica
  * faderandknob.com. Spec + platform setup: docs/SYNDICATION.md. Fired daily
  * from the droplet by .github/workflows/syndicate-cron.yml (a GH runner
  * can't reach this origin through Cloudflare Bot Fight Mode).
+ *
+ * What goes where (docs/SYNDICATION.md):
+ *   - Blogger posts our own short take on a News story, one per reviewed
+ *     file in content/syndication/blogger/. Never a copy of an article.
+ *   - medium-import emails Daniel the import link for each blog article,
+ *     because Medium gives new accounts no API. Medium's importer sets the
+ *     canonical. Skipped when an old MEDIUM_TOKEN is set (the API runs).
  *
  * Guardrails, all on by default:
  *   - full copies only where the platform sets a canonical to F&K; the rest
@@ -64,6 +73,25 @@ function intEnv(name: string, fallback: number): number {
 function internalOrigin(req: NextRequest): string {
   const port = req.nextUrl.port || process.env.PORT || "3000";
   return `http://127.0.0.1:${port}`;
+}
+
+/** A take, shaped as a post, so the ledger and window logic stay the same. */
+function takeToPost(t: NewsTake): (SyndicationPost & { newsHeadline: string; take: NewsTake }) | null {
+  const news = getNewsPostBySlug(t.newsSlug);
+  if (!news) return null;
+  const image = news.image_url && news.image_credit ? news.image_url : undefined;
+  return {
+    slug: t.newsSlug,
+    title: t.title,
+    description: news.excerpt,
+    author: "Fader & Knob",
+    date: news.date,
+    tags: ["guitar gear news", news.category.replace(/-/g, " ")],
+    imageUrl: image,
+    canonicalUrl: `${SITE_URL}/news/${t.newsSlug}`,
+    newsHeadline: news.headline,
+    take: t,
+  };
 }
 
 function toSyndicationPost(p: BlogPost): SyndicationPost {
@@ -113,7 +141,11 @@ export async function GET(req: NextRequest) {
   const enabled = platforms.filter(isEnabled);
   const disabled = platforms
     .filter((p) => !isEnabled(p))
-    .map((p) => ({ platform: p.id, missingEnv: p.requiredEnv.filter((k) => !process.env[k]?.trim()) }));
+    .map((p) => ({
+      platform: p.id,
+      missingEnv: p.requiredEnv.filter((k) => !process.env[k]?.trim()),
+      ...(p.skipWhenEnv && process.env[p.skipWhenEnv]?.trim() ? { skippedBecause: `${p.skipWhenEnv} is set` } : {}),
+    }));
 
   // ---- Ledger (optional in dry mode so a preview works before migration 029) ----
   let admin: SupabaseClient | null = null;
@@ -154,6 +186,28 @@ export async function GET(req: NextRequest) {
   // Oldest first, so a backlog goes out in publish order.
   const allPosts = getAllPosts().slice().reverse();
 
+  // News takes for Blogger. A take that fails the lint, or points at a News
+  // story that doesn't exist, is reported and never posted.
+  const { takes, errors: takeErrors } = loadTakes();
+  const takeProblems: { slug: string; problems: string[] }[] = takeErrors.map((e) => ({
+    slug: e.file,
+    problems: [e.error],
+  }));
+  const takePosts = takes
+    .map((t) => {
+      const problems = lintTake(t);
+      const post = takeToPost(t);
+      if (!post) problems.push(`no News story at content/news/${t.newsSlug}.md`);
+      if (problems.length) {
+        takeProblems.push({ slug: t.newsSlug, problems });
+        return null;
+      }
+      return post;
+    })
+    .filter((p): p is NonNullable<ReturnType<typeof takeToPost>> => p !== null)
+    .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+  const takeBySlug = new Map(takePosts.map((p) => [p.slug, p]));
+
   // ---- Rendered body, fetched once per slug over loopback ----
   const bodyCache = new Map<string, string>();
   const origin = internalOrigin(req);
@@ -173,6 +227,16 @@ export async function GET(req: NextRequest) {
 
   async function buildArticle(platform: Platform, post: SyndicationPost): Promise<Article> {
     let html: string;
+    if (platform.handoff) {
+      // Hand-offs email a link; nothing is rendered or copied.
+      return { post, html: "", markdown: "" };
+    }
+    if (platform.source === "news") {
+      const tp = takeBySlug.get(post.slug);
+      if (!tp) throw new Error(`no approved take for ${post.slug}`);
+      html = buildTakeHtml(tp.take, SITE_URL, tp.newsHeadline, tp.imageUrl);
+      return { post, html, markdown: htmlToMarkdown(html) };
+    }
     if (platform.mode === "full") {
       const body = cleanBodyHtml(await renderedBody(post.slug), {
         origin: SITE_URL,
@@ -191,9 +255,18 @@ export async function GET(req: NextRequest) {
 
   // ---- Single-article preview ----
   if (dry && onlyPlatform && onlySlug) {
-    const p = allPosts.find((x) => x.slug === onlySlug);
-    if (!p) return NextResponse.json({ error: `No post ${onlySlug}` }, { status: 404 });
-    const article = await buildArticle(platforms[0], toSyndicationPost(p));
+    const platform = platforms[0];
+    let post: SyndicationPost | undefined;
+    if (platform.source === "news") post = takeBySlug.get(onlySlug);
+    else {
+      const p = allPosts.find((x) => x.slug === onlySlug);
+      post = p ? toSyndicationPost(p) : undefined;
+    }
+    if (!post) return NextResponse.json({ error: `Nothing to post for ${onlySlug} on ${platform.id}` }, { status: 404 });
+    if (platform.handoff) {
+      return new NextResponse(mediumImportEmail(post).html, { headers: { "content-type": "text/html; charset=utf-8" } });
+    }
+    const article = await buildArticle(platform, post);
     const wantMd = params.get("format") === "md";
     return new NextResponse(wantMd ? article.markdown : article.html, {
       headers: { "content-type": wantMd ? "text/markdown; charset=utf-8" : "text/html; charset=utf-8" },
@@ -206,7 +279,23 @@ export async function GET(req: NextRequest) {
   // tokens exist; real runs only touch platforms whose env is complete.
   for (const platform of dry ? platforms : enabled) {
     const delayMs = (platform.mode === "full" ? delayDays : EXCERPT_DELAY_DAYS) * DAY_MS;
-    const candidates = allPosts
+
+    // A platform with a gap posts at most one item every minGapDays.
+    let limit = onlySlug ? 1 : perRun;
+    if (platform.minGapDays && !onlySlug) {
+      const gapMs = platform.minGapDays * DAY_MS;
+      const recent = ledger.some(
+        (r) => r.platform === platform.id && r.status !== "failed" && now - Date.parse(r.updated_at) < gapMs,
+      );
+      if (recent) {
+        results.push({ platform: platform.id, outcome: "waiting_for_gap", gapDays: platform.minGapDays });
+        continue;
+      }
+      limit = 1;
+    }
+
+    const pool: SyndicationPost[] = platform.source === "news" ? takePosts : allPosts.map(toSyndicationPost);
+    const candidates = pool
       .filter((p) => {
         if (onlySlug) return p.slug === onlySlug;
         const t = Date.parse(p.date);
@@ -216,10 +305,10 @@ export async function GET(req: NextRequest) {
         const row = ledgerMap.get(ledgerKey(platform.id, p.slug));
         return !row || (row.status === "failed" && row.attempts < MAX_ATTEMPTS);
       })
-      .slice(0, onlySlug ? 1 : perRun);
+      .slice(0, limit);
 
     for (const p of candidates) {
-      const post = toSyndicationPost(p);
+      const post = p;
       const base = { platform: platform.id, slug: p.slug, mode: platform.mode };
       const existing = ledgerMap.get(ledgerKey(platform.id, p.slug));
 
@@ -273,7 +362,11 @@ export async function GET(req: NextRequest) {
           })
           .eq("platform", platform.id)
           .eq("slug", p.slug);
-        results.push({ ...base, outcome: draft ? "drafted" : "published", url: r.remoteUrl });
+        results.push({
+          ...base,
+          outcome: platform.handoff ? "emailed" : draft ? "drafted" : "published",
+          url: r.remoteUrl,
+        });
       } catch (e) {
         const message = (e as Error).message.slice(0, 1000);
         console.error(`[syndicate] ${platform.id}/${p.slug} failed:`, message);
@@ -295,6 +388,7 @@ export async function GET(req: NextRequest) {
       window: { since: new Date(since).toISOString(), fullDelayDays: delayDays, perRun },
       enabled: enabled.map((p) => ({ platform: p.id, mode: p.mode })),
       disabled,
+      takeProblems,
       results,
       stuckPending: stuck,
     },

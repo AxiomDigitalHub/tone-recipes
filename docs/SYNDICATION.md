@@ -3,7 +3,15 @@
 Automated republishing of F&K blog posts to outside platforms, with credit
 pointing back to faderandknob.com. Shipped 2026-11-19.
 
+**Update 2026-12-29:** Daniel picked a ring of two, Blogger and Medium.
+Blogger now posts our own short take on each News story, never an excerpt
+of an article. Medium gets a hand-off email with the import link, because
+Medium no longer supports its API and new accounts can't get a token.
+Social channels are not part of this; they live in the social routine.
+
 **Code:** `src/app/api/cron/syndicate/route.ts` (runner),
+`src/lib/syndication/takes.ts` (Blogger news takes: parse, lint, template),
+`content/syndication/blogger/` (one reviewed take per News story),
 `src/lib/syndication/content.ts` (HTML extraction + article shapes),
 `src/lib/syndication/platforms.ts` (adapters),
 `supabase/migrations/029_syndication_ledger.sql` (ledger),
@@ -18,13 +26,26 @@ a Medium or Blogger copy can outrank the original, and on Bing it can be the
 page ChatGPT cites. That runs against `AI_SEARCH_PLAYBOOK.md`. So every
 platform gets one of two treatments, fixed per platform in code:
 
-| Mode | What goes out | Platforms | Why |
-|---|---|---|---|
-| **full** | Whole article, "Originally published on F&K" at top and bottom, cross-domain `rel=canonical` to our URL | Medium, Hashnode | Their APIs set the canonical for us (`canonicalUrl` / `originalArticleURL`) |
-| **excerpt** | Hero, description, up to 4 takeaways, "Read the full guide" link | Blogger, WordPress.com | No per-post cross-domain canonical, so a full copy would compete with the original |
+| Platform | What goes out | Why |
+|---|---|---|
+| **Blogger** (in use) | Our own 60 to 300 word take on a News story, then a link to the story and one recipe or guide | No per-post canonical, so it never gets a copy. A take is original, so it isn't a thin duplicate |
+| **medium-import** (in use) | An email to `SYNDICATE_HANDOFF_TO` with the article's address and the steps for Medium's "Import a story" | The importer backdates the post and sets the canonical to our page. One email every 3 days at most |
+| Medium API (legacy) | Whole article with `canonicalUrl` | Runs only with an old `MEDIUM_TOKEN`; when set, medium-import stays off |
+| Hashnode, WordPress.com | Full copy / excerpt | Built but not part of the ring of two. They stay off with no env vars |
+
+### Blogger news takes
+
+A take is a file in `content/syndication/blogger/<news-slug>.md` (see the
+README there). The cron posts it only if the News story exists and
+`lintTake()` passes: 60 to 300 words, no em or en dashes, no [bracket]
+notes, no links in the body, no line about who wrote it, and a
+`related_path` on the site. Problems show up in the run's `takeProblems`.
+Write each take with passes 1, 7, and 10 of `content/ten-pass-edit.md`.
+The 30-day window applies to the News story's date, so old news doesn't
+go out unless `SYNDICATE_SINCE` is moved back.
 
 Timing guards:
-- **Full copies wait 7 days** (`SYNDICATE_DELAY_DAYS`) after our publish date
+- **Full copies and Medium imports wait 7 days** (`SYNDICATE_DELAY_DAYS`) after our publish date
   so Google indexes the original first. Excerpts wait 1 day.
 - **2 posts per platform per run** (`SYNDICATE_PER_RUN`). A backlog goes out
   slowly, not all at once.
@@ -61,7 +82,7 @@ then set the row to `published` or delete it.
 
    | Platform | Env vars | How to get them |
    |---|---|---|
-   | Medium | `MEDIUM_TOKEN` | Settings → Security and apps → Integration tokens. **Medium stopped issuing new tokens in 2023.** If the account has none, skip this and use Medium's manual "Import a story" (it also sets the canonical). |
+   | Medium (import) | `SYNDICATE_HANDOFF_TO`, `RESEND_API_KEY` | The address that gets the import emails, and the Resend key the site already uses. Make a Medium account named Fader & Knob; nothing else to set up. Leave `MEDIUM_TOKEN` unset. |
    | Hashnode | `HASHNODE_TOKEN`, `HASHNODE_PUBLICATION_ID` | Create a blog (custom domain optional), then Settings → Developer → Personal Access Token. The publication id is in the blog dashboard URL. |
    | Blogger | `BLOGGER_BLOG_ID`, `BLOGGER_CLIENT_ID`, `BLOGGER_CLIENT_SECRET`, `BLOGGER_REFRESH_TOKEN` | Google Cloud OAuth client (Desktop type) with the Blogger API enabled. Get a refresh token once for scope `https://www.googleapis.com/auth/blogger` (OAuth Playground with "use your own credentials" works). **Set the OAuth consent screen to "In production"**, or Google expires the refresh token after 7 days. The blog id is in the Blogger dashboard URL. |
    | WordPress.com | `WORDPRESS_TOKEN`, `WORDPRESS_SITE` | Register an app at developer.wordpress.com/apps and run the OAuth flow once for a token (they don't expire). `WORDPRESS_SITE` is the site domain, e.g. `faderandknob.wordpress.com`. |
@@ -79,6 +100,8 @@ then set the row to `published` or delete it.
 
 ## Not included, on purpose
 
+- **Social channels** (Instagram, Pinterest, X, LinkedIn): owned by the
+  social routine, not this cron.
 - **Tumblr:** OAuth2 refresh tokens rotate on every use, so the token would
   have to live in the database. Add it if the other platforms pay off.
 - **dev.to:** supports a canonical, but it's a developer community. Guitar
@@ -90,7 +113,6 @@ then set the row to `published` or delete it.
 
 ## Measuring it
 
-Referral sessions from medium.com, hashnode.dev, blogspot.com and
-wordpress.com in GA4. Check Bing Webmaster AI Performance
+Referral sessions from medium.com and blogspot.com in GA4. Check Bing Webmaster AI Performance
 (`BING_AI_CITATIONS.md`) for syndicated copies being cited instead of the
 original. If that happens, switch that platform to excerpt mode.
