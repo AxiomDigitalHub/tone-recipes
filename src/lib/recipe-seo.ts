@@ -46,6 +46,25 @@ const PLATFORM_SHORT: Array<[keyof ToneRecipe["platform_translations"], string]>
   ["katana", "Katana"],
 ];
 
+/** True when the recipe is for a bass (the guitar model names a bass). */
+export function isBassRecipe(recipe: Pick<ToneRecipe, "guitar_specs">): boolean {
+  return /\bbass\b/i.test(recipe.guitar_specs?.model_name ?? "");
+}
+
+/** "Bass" for bass recipes, "Guitar" otherwise. */
+export function recipeInstrument(recipe: Pick<ToneRecipe, "guitar_specs">): string {
+  return isBassRecipe(recipe) ? "Bass" : "Guitar";
+}
+
+/**
+ * The song title for titles and headings. A bass recipe's song can carry a
+ * "(Bass)" suffix to tell it apart from the guitar song in lists; the title
+ * already says "Bass Tone", so the suffix is dropped here.
+ */
+function songTitle(recipe: Pick<ToneRecipe, "guitar_specs">, song: Song): string {
+  return isBassRecipe(recipe) ? song.title.replace(/\s*\(bass\)\s*$/i, "") : song.title;
+}
+
 /** "Solo", "Riff", ... or "" for a full-song recipe (or an unknown context). */
 export function recipePart(recipe: Pick<ToneRecipe, "tone_context">): string {
   return PART_BY_CONTEXT[recipe.tone_context] ?? "";
@@ -79,15 +98,15 @@ export function recipeSeoTitleCandidates(
 ): string[] {
   if (!song) return [recipe.title];
   const preset = recipe.platform_translations?.helix ? "Helix Preset" : "Preset";
-  const head = `${join(song.title, recipePart(recipe))} Guitar Tone`;
+  const head = `${join(songTitle(recipe, song), recipePart(recipe))} ${recipeInstrument(recipe)} Tone`;
   const list: string[] = [];
   const names = nameOptions(song, artist);
   for (const n of names) {
     list.push(`${head} (${n}): ${preset} and Settings`);
     list.push(`${head} (${n}): ${preset}`);
   }
-  // Long song names: drop "Guitar" before dropping the band.
-  const shortHead = `${join(song.title, recipePart(recipe))} Tone`;
+  // Long song names: drop "Guitar" (or "Bass") before dropping the band.
+  const shortHead = `${join(songTitle(recipe, song), recipePart(recipe))} Tone`;
   for (const n of names) list.push(`${shortHead} (${n}): ${preset}`);
   list.push(`${head}: ${preset} and Settings`);
   list.push(`${head}: ${preset}`);
@@ -108,15 +127,15 @@ export function recipeSeoTitle(
 /**
  * The two lines of the H1: the song as the large line, then
  * "by {Band} ({Guitarist}): {part} tone recipe", or "by {Artist}: ..." for a
- * solo artist ("guitar" for a full-song recipe).
+ * solo artist ("guitar", or "bass", for a full-song recipe).
  */
 export function recipeH1(
   recipe: ToneRecipe,
   song: Song | undefined,
   artist: Artist | undefined,
 ): { main: string; sub: string } {
-  const part = recipePart(recipe).toLowerCase() || "guitar";
-  const main = song?.title ?? recipe.title;
+  const part = recipePart(recipe).toLowerCase() || recipeInstrument(recipe).toLowerCase();
+  const main = song ? songTitle(recipe, song) : recipe.title;
   const band = recipeBand(song, artist);
   const by = band && artist ? `${band} (${artist.name})` : (band ?? artist?.name);
   const sub = by ? `by ${by}: ${part} tone recipe` : `${part} tone recipe`;
@@ -183,7 +202,10 @@ export function recipeSeoDescription(
       : shown.length === 1
         ? shown[0]
         : `${shown.slice(0, -1).join(", ")} and ${shown[shown.length - 1]}`;
-  const songPart = join(song.title, recipePart(recipe).toLowerCase());
+  const songPart = join(
+    songTitle(recipe, song),
+    recipePart(recipe).toLowerCase() || (isBassRecipe(recipe) ? "bass" : ""),
+  );
   const tail = `on ${platformList}: ${article(amp)} ${amp}, exact settings`;
   const band = recipeBand(song, artist);
   // Band first, with the guitarist where it fits:
