@@ -1,0 +1,157 @@
+---
+title: >-
+  How to Reamp With a Boss Katana: Record a Dry Track Over USB, Pick the Tone
+  Later
+seo_title: How to Reamp With a Boss Katana Over USB
+description: >-
+  Record a dry guitar track from a Boss Katana over USB, then play it back
+  through the amp with a new sound. Channels, driver mode, and levels to check.
+date: '2026-12-29'
+author_slug: dev-okonkwo
+category: workflow
+tags:
+  - boss-katana
+  - reamping
+  - usb-recording
+  - home-recording
+  - tone-studio
+  - daw
+  - dry-signal
+image: /images/blog/boss-katana-usb-reamp-dry-track.jpg
+image_alt: >-
+  A small black combo guitar amp with headphones on top, a laptop beside it, and a cable running between them
+takeaways:
+  - >-
+    A Boss Katana sends two stereo pairs over USB. The main pair is the finished
+    amp sound, and the secondary pair is your guitar before the preamp.
+  - >-
+    To reamp, play the dry track out of the secondary pair and record the main
+    pair onto a new track. The amp treats the recording like a live guitar.
+  - >-
+    On Mac the secondary pair is Input/Output 3 and 4. Roland's reamp article
+    says 2 and 3 in one step, but Boss's manual says 3 and 4.
+  - >-
+    A Gen 3 Katana in Generic driver mode has no dry channel. Hold BOOSTER while
+    turning it on to switch back to Boss's own driver.
+  - >-
+    Turn LOOP BACK off in Tone Studio before you reamp, or your backing track
+    can end up recorded into the guitar.
+faq:
+  - q: Do I need a reamp box to reamp with a Katana?
+    a: >-
+      No. The signal goes out and back over the USB cable, so there's no box, no
+      extra interface, and no extra cable. A reamp box is for sending a recorded
+      track into the front input of an amp that has no USB.
+  - q: Can I send the dry track to a plugin instead of the Katana?
+    a: >-
+      Yes. The dry track is a plain guitar signal, so any amp plugin will take
+      it. Load one that includes a cab or an IR, because the dry track has no
+      speaker sound of its own.
+  - q: Will pedals in front of the Katana be on the dry track?
+    a: >-
+      Yes. Anything between your guitar and the INPUT jack is recorded into the
+      dry track for good. If you want to change your overdrive later, use the
+      Katana's own BOOSTER instead of a pedal while you record.
+  - q: What if my recording software can't send a track to outputs 3 and 4?
+    a: >-
+      Record the dry track anyway, as long as the software lets you pick inputs
+      3 and 4. You can run it through an amp plugin now, or open the file later
+      in software that has an output menu on each track.
+---
+
+It's late, you've finally played the part right, and in the morning the tone is wrong. Too bright, too much gain, a reverb that seemed like a good idea at one a.m. The performance was the hard part, and it's stuck inside the sound.
+
+**You can reamp with a Boss Katana using only its USB cable: record the dry guitar on the secondary USB pair, then play that track back into the amp and record the new sound.** Here's how to set up both halves, which channel numbers to trust, and what to check before you record, so you can keep the take and change your mind about everything else.
+
+| | Main pair | Secondary pair |
+|---|---|---|
+| Windows name | Primary | Secondary |
+| Mac name | Input 1 and 2, Stereo Out 1 and 2 | Input/Output 3 and 4 |
+| What it records | The finished amp sound | Your guitar before the preamp |
+| What happens when you play a track into it | It skips the speaker, so you need headphones | It runs through the preamp and effects, like a guitar |
+
+That's from the block diagrams in Boss's MkII and Gen 3 manuals. The last row is the whole trick.
+
+## Why Record a Dry Track at All?
+
+A dry track is your guitar with nothing done to it. On its own it sounds small and a bit papery, like someone playing an unplugged electric in the next room. You won't use it that way.
+
+What it gives you is a second chance. The timing, the bends, and the noise your fingers make are all on it, and the amp isn't. You can decide on the gain when you can hear the drums, and you can try three reverbs without playing the part three times.
+
+A dry track can't change your pickup, your strings, or any pedal you had in front of the amp. Those are part of the performance now.
+
+## Check These Before You Record
+
+**Your software.** The second half of this only works if you can send one track to outputs 3 and 4 (Secondary on Windows). Look for an output menu on the track itself.
+
+**Your driver mode, if you have a Gen 3.** From system version 1.07, the amp can run in two modes, and it remembers the last one you chose even after you turn it off. If your dry channel is missing, this is why.
+
+| Mode | How to switch to it | What you get |
+|---|---|---|
+| Vendor | Hold **[BOOSTER]** while turning the amp on | Boss's driver, both USB pairs, and Tone Studio |
+| Generic | Hold **[MOD]** while turning the amp on | Your computer's built-in driver and the main pair only |
+
+Generic is convenient, because you plug in and it works. But Boss's manual puts its audio after the effects, which leaves no way to reach the dry signal. Switch to Vendor and choose the Katana again in your software.
+
+On a MkII there's no mode to switch. If you only see one pair, reinstall the Katana driver.
+
+**Your USB levels.** Open Boss Tone Studio, click **SYSTEM**, then **USB SETTING**.
+
+| Control | Shown in Boss's Gen 3 guide as | What to do |
+|---|---|---|
+| DRY OUT LEVEL | 100% | Lower it if the dry track clips |
+| TO EFFECT LEVEL | 0 dB | Leave it for now |
+| LOOP BACK | OFF | Keep it off |
+
+LOOP BACK sends whatever your computer is playing back into the recording. That's useful for streaming. Here, it would print the drums onto your guitar track.
+
+## Record Both Tracks at Once
+
+1. **Install Boss's driver** for your Katana from the product's support page, then connect the amp with a USB cable that carries data. Some cables only charge.
+2. **Choose the Katana** as both the input and the output device in your recording software.
+3. **Create a stereo track called "Amp."** Set its input to Primary, or 1 and 2 on a Mac.
+4. **Create a second stereo track called "Dry."** Set its input to Secondary, or 3 and 4 on a Mac.
+5. **Turn off input monitoring** on both tracks. You're already hearing the amp itself.
+6. **Save the Katana's sound** to a channel, so you can come back to it.
+7. **Arm both tracks and play.**
+
+Listen through headphones plugged into the Katana. Anything your computer plays through the main pair skips the speaker, so with nothing in the headphone jack you'd hear your guitar and no backing track.
+
+## Reamp the Dry Track
+
+1. **Turn your guitar down or unplug it.** The live input is still open, and it would be recorded along with the track.
+2. **Set the Dry track's output to Secondary**, or outputs 3 and 4 on a Mac.
+3. **Disarm every old track and mute the old Amp tracks**, so you don't record over them or hear the old sound.
+4. **Create a new stereo track called "Amp 2."** Set its input to Primary, or 1 and 2 on a Mac, with input monitoring off.
+5. **Play the Dry track and choose a new sound on the Katana.** Change the amp type, the gain, the EQ, the effects, or all of them while it plays. (The first time through, skip this step and do the level check below.)
+6. **Arm Amp 2 and record from the start of the song.** The amp plays your old take with the new sound, in real time.
+
+Repeat steps 3 to 6 for each sound you want to try. The Dry track never changes, so nothing you do here can ruin it.
+
+Keep the headphones in if you want to hear the drums. With them unplugged, the new sound comes out of the amp's speaker, but the backing track doesn't.
+
+## Match the Level First
+
+Before you change the sound, make sure the amp hears your recording at the same strength it heard your guitar. TO EFFECT LEVEL sets how hard the dry track hits the preamp, so it acts like a gain knob you forgot about.
+
+1. Leave the Katana on the exact sound you recorded with.
+2. Reamp a few bars, using the steps above, with the Dry track's fader at 0 dB.
+3. Compare the new track with the original Amp track.
+
+They should match. If the new one is dirtier, lower TO EFFECT LEVEL. If it's cleaner, raise it. If your version of Tone Studio doesn't show that control, use the Dry track's fader. Once the two match, every change you hear comes from the amp.
+
+## The Channel Numbers Don't Agree
+
+Roland has its own [reamp article for the MkI and MkII](https://support.roland.com/hc/en-us/articles/15361124397723-KATANA-MKI-MKII-Amp-Series-How-to-Reamp-your-guitar-via-USB-Audio), and you'd expect it to be the last word. In one step it tells Mac users to record the dry signal from inputs **2 and 3**. Two steps later it sends the same signal back out of **3 and 4**.
+
+Go with 3 and 4 for both. That's what the block diagram in the MkII manual says, and what Roland's newer [USB recording article](https://support.roland.com/hc/en-us/articles/14137949569307) lists. If you pick 2 and 3, you get half of the finished sound on one side and half of the dry one on the other.
+
+## A Habit Worth Keeping
+
+Losing a good take to a bad sound is a small, specific kind of heartbreak. You did the hard part. Then one knob, set in a dark room, decided what the song could be. It doesn't have to go that way when the amp on your desk already sends both signals.
+
+So make a template with the Amp and Dry tracks already set up, and record both every time. Fader & Knob checks its Katana guides against Boss's manuals, which means you can copy the channel numbers here and get on with the song.
+
+When you're ready to pick that new sound, start with the [Katana settings guide](/blog/boss-katana-settings-guide-every-genre). It has a starting point for each amp type, and now you can try all of them on the same take.
+
+If you'd rather use pedals or a different amp for the second pass, we also cover [reamping through a cab sim pedal](/blog/reamp-clean-di-through-cab-sim-pedal) and [blending a real amp with an amp sim](/blog/hybrid-reamp-real-amp-plus-amp-sim-blend-one-di).

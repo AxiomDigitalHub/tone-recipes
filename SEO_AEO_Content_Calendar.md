@@ -10033,3 +10033,86 @@ the front panel. Both prompts were changed and re-rendered.
 | AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
 | BH1 | katana-usb-dry-track-reamp-later | Record a Dry Guitar Track From a Katana and Reamp It Later | "katana usb recording dry signal," "reamp with boss katana," "katana as audio interface" | Dev Okonkwo or Elena Ruiz (cap check) | 4 — Modeler Masterclass | **Surfaced by R1:** Boss's block diagram puts the secondary USB pair before the preamp, in both directions. **Gate 7 guard:** USB SETTING parameters (DRY OUT LEVEL, TO EFFECT LEVEL, LOOP BACK) and the driver section from the MkII and Gen 3 manuals (A); check overlap with `reamping-through-the-effects-loop`. No listening claims. |
 | BH2 | o-come-to-the-altar-elevation-worship-guitar-tone-helix | O Come to the Altar Guitar Tone on the Line 6 Helix (Elevation Worship) | "o come to the altar guitar tone," "o come to the altar helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster (CCLI list #19) | MultiTracks key/BPM/meter/map and versions; Elevation number chart from `elevationworship.com/resources/<song-slug>`. Derive a hook not in the used list (now also: one-beat-chord delay, bridge exit cue). Rig-free unless an official playthrough names gear. |
+
+---
+
+## Daily Run — 2026-12-29 (2 new posts + 1 refresh/factual correction)
+
+### Posts published: o-come-to-the-altar-elevation-worship-guitar-tone-helix, boss-katana-usb-reamp-dry-track
+
+**Velocity:** `persona-velocity.ts` reported **4 posts in 7 days** (Nathan 2,
+Sean 1, Dev 1). BH2 → Nathan (2 → 3, **now at cap**). BH1 → Dev (1 → 2). Bars
+checked, quoted: Nathan's "Metal or high-gain / Budget/punk rig guides / Vintage
+gear collecting": a worship song, clear. Dev's "Live rig or pedalboard reviews /
+High-gain or metal tones / Vintage gear or gear history": home recording, clear.
+No altar or Katana USB slug existed. AT3 still deferred.
+
+**Gate 7 guards met** (documents fetched and read this run):
+- **BH1:** Katana MkII manual p.11 and Gen 3 reference block diagrams (A):
+  secondary USB pair before PREAMP in both directions; primary pair after
+  EFFECTS, never output from the speaker. Gen 3 reference p.16 (A): Vendor and
+  Generic driver modes (system 1.07+), Generic audio sits between the effects and
+  MASTER, power-on buttons BOOSTER / MOD. Tone Studio Gen 3 guide p.13 (A,
+  screenshot): MIX 50%, EFFECT OUT 100%, DRY OUT 100%, TO EFFECT 0 dB, LOOP BACK
+  OFF. Control meanings from Boss's Katana-25 Tone Studio manual (A, related
+  model). Roland support 15361124397723 (reamp, MkI/MkII) and 14137949569307 (USB
+  recording, updated 2026-12-14). **Gate 5:** Roland's reamp article gives Mac
+  inputs "2 & 3" for the dry pair; the manual says 3,4. Inferences: Generic mode
+  has no dry channel; the same-sound level check. No listening claims.
+- **BH2:** MultiTracks (A, page titles checked): Here As In Heaven B/70/6/8/6:02;
+  Acoustic Sessions E/70/5:06; Evidence C/72/4:09; Worship Initiative
+  D/70/5:47. RehearsalMix lists EG 1 to 3. Elevation chord chart PDF (A, 2015):
+  only 1, 4, 6m, 2m until Verse 3, which adds flat 7 (A). Two user tabs with that
+  verse in G shapes and one in B agree on flat 7, 4, 1 (C). Quarter-note = 70
+  checked against the Apple Music preview audio (pulse at 1,287 ms). PraiseCharts
+  (A): B, 6/8, CCLI 7051511. No player or gear credit found; rig marked "our pick".
+  **Non-commodity hooks (new templates): "borrowed-chord tail clash" and "one held
+  note over every chord."** **Gate 5:** the 5 chord never appears in the chart.
+
+### SERP analysis
+
+OpenSEO live Google results were unavailable (0 credits left), so these are from
+WebSearch.
+
+| Post | Target query | Top results | Gap our post fills | AI Overview? F&K cited? |
+|---|---|---|---|---|
+| boss-katana-usb-reamp-dry-track | "boss katana usb recording dry signal reamp" | Roland support (reamp MkI/MkII, USB inputs, low level), Boss recording article, GX-10 and GT-1000 reamp pages | Roland's page has a channel typo and stops at MkII. Ours adds the Gen 3 driver mode, the Tone Studio levels, and a way to match level. | Not observable. |
+| o-come-to-the-altar-elevation-worship-guitar-tone-helix | "o come to the altar electric guitar tone helix patch" | PraiseCharts paid patches (Helix, HX Stomp, POD Go, Fractal), Worship Tutorials (Resurrecting) | Only paid patches. Ours: four-version table, last-verse voicings, verse-numbering conflict. | Not observable. |
+| boss-katana-settings-guide-every-genre (R1) | "boss katana settings cheat sheet" | Roland Tone Studio PDFs, Sweetwater setup guide, Guitar Chalk, JustinGuitar forum | No genre cheat sheet that separates the 50 from the 100. | Not observable. Search Console, 11-29 to 12-26: page 5,500 impressions, 73 clicks, position 7.6; "cheat sheet" 30 impressions at 10.2; "global eq settings" 12 at 8.1. |
+
+### Refreshes
+
+| # | Slug | What changed | Why |
+|---|---|---|---|
+| R1 | boss-katana-settings-guide-every-genre | **Factual correction + rewrite.** The guide's main fix was "turn down Presence", but the Katana-50 has no Presence knob (MkII p.4, Gen 3 p.2). Removed the claim that Power Control changes the tone (Boss: "no adverse effect on the sound") and invented gig stories; compressor moved from BOOSTER to MOD/FX; Head memory count fixed (8; the GA-FC CH3/CH4 note belongs to the 50 EX); LINE OUT no longer implied on the 50. Added a cheat sheet, model table, and Global EQ section. Knob values unchanged. New hero (old one had fake Boss and Fender logos). `updated: 2026-12-29`. Byline kept (Jess). | Striking distance, and the most key events of any page in the Search Console opportunity list (25). |
+
+Also (no `updated:` bumps): Altar row in `worship-guitar-tone-helix`; Altar link in
+`elevation-worship-guitar-tone-helix`; BH1 link in `boss-katana-hidden-settings`.
+
+**Ten-pass edit:** all ten on each piece, with three cold readers. Fixes from the
+cold reads: a delay note-value change mid-song (Altar), checks moved ahead of
+recording (reamp), and troubleshooting moves that changed nothing (settings guide).
+
+**Image pipeline note:** Flux 2 Pro, about $0.36 (six renders). Flux ignored
+"headstock out of frame" three times on the Altar image; the shipped render only
+works because the floor unit hides it. Leave the guitar out of future prompts.
+
+**Refresh debt carried forward** (items 1–18, 20–22, 24–30, 33–35, 37–40, 42–46,
+49–57, 59–61, 63–74, 76–78, 80 unchanged):
+81. **NEW: `best-katana-settings-tube-amp`** sets Presence "via Tone Studio". Boss's
+    MkII guide shows Presence in the 50/100 editor, but the Gen 3 guide says the
+    screen varies by model. Confirm for the Gen 3 50. Next refresh candidate (3,416
+    impressions, position 6.9, 18 key events).
+
+### 2 New Topic Ideas (genuinely distinct questions, not keyword variants — per Gate 7 / Playbook §6)
+
+> Drained 2 (BH1, BH2), AT3 still deferred, added 2 — **queue now at 3.**
+> **Nathan is at cap until the 12-22 post ages out.** Rejected as re-slices:
+> (a) "Katana Gen 3 generic vs vendor driver" — BH1 section; (b) "Katana Global EQ
+> settings" — R1 section; (c) "O Come to the Altar acoustic version" — BH2 table.
+
+| # | Slug | Title | Target queries | Writer | Pillar | AEO / non-commodity hook |
+|---|---|---|---|---|---|---|
+| AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
+| BI1 | katana-line-out-air-feel-rec-live-blend-which | Katana LINE OUT Air Feel: REC, LIVE, or BLEND? | "katana line out air feel," "katana line out to pa," "katana rec out settings" | Jess Kowalski or Elena Ruiz (cap check) | 4 — Modeler Masterclass | **Surfaced by BH1/R1:** Air Feel shapes LINE OUT, PHONES/REC OUT, and USB, and the 50 has no LINE OUT. **Gate 7 guard:** value tables from the MkII and Gen 3 guides (A), CUSTOM mic type/position/distance, model-by-model jack table, what mutes the speaker. No listening claims. |
+| BI2 | see-a-victory-elevation-worship-guitar-tone-helix | See a Victory Guitar Tone on the Line 6 Helix (Elevation Worship) | "see a victory guitar tone," "see a victory helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster | MultiTracks key/BPM/meter/map and versions; Elevation chart from `elevationworship.com/resources/<song-slug>`. Derive a hook not in the used list (now also: borrowed-chord tail clash, one held note). Rig-free unless an official playthrough names gear. |
