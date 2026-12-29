@@ -92,6 +92,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // state — does not block or replace the initial session hydration.
   const enrichProfile = useCallback(async (supabaseUserId: string) => {
     if (demoMode) return;
+    // The profile couldn't be read: treat "unknown" as "not a moderator" so
+    // AdminGuard can decide instead of waiting forever.
+    const settleAccess = (id: string) =>
+      setUser((prev) =>
+        prev && prev.id === id && prev.isModerator === undefined
+          ? { ...prev, isModerator: false }
+          : prev,
+      );
     const supabase = createBrowserClient();
     try {
       const { data } = await supabase
@@ -99,7 +107,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .select("role, display_name, avatar_url, is_moderator")
         .eq("id", supabaseUserId)
         .single();
-      if (data) {
+      if (!data) {
+        settleAccess(supabaseUserId);
+      } else {
         const row = data as Record<string, unknown>;
         setUser((prev) => {
           if (!prev || prev.id !== supabaseUserId) return prev;
@@ -113,7 +123,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         });
       }
     } catch {
-      // Profile fetch failed — keep existing user state
+      // Profile fetch failed: keep existing user state, but stop waiting on it
+      settleAccess(supabaseUserId);
     }
   }, [demoMode]);
 
@@ -146,7 +157,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session?.user) {
-        setUser(buildBaseUser(session.user));
+        const current = session.user;
+        setUser((prev) =>
+          prev && prev.id === current.id ? prev : buildBaseUser(current),
+        );
         // Enrich profile async — do not block initial hydration
         void enrichProfile(session.user.id);
       }
@@ -161,8 +175,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
-        setUser(buildBaseUser(session.user));
-        void enrichProfile(session.user.id);
+        // A token refresh fires this for the person already signed in. Keep
+        // their loaded role, or admin pages bounce them until it reloads.
+        const next = session.user;
+        setUser((prev) =>
+          prev && prev.id === next.id
+            ? { ...prev, email: next.email ?? prev.email }
+            : buildBaseUser(next),
+        );
+        void enrichProfile(next.id);
       } else {
         setUser(null);
       }
