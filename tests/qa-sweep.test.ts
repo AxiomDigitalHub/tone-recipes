@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { guitarFor } from "../src/lib/gear/guitars";
+import { guitarFor, wiringLink } from "../src/lib/gear/guitars";
 import { dialsFor, gateDecayMs } from "../src/lib/gear/recipe-gear";
 import type { PreviewBlockData } from "../src/components/v3/preview-helpers";
 
@@ -9,6 +9,14 @@ describe("guitarFor", () => {
   });
   it("draws a G&L Rampage as a superstrat", () => {
     expect(guitarFor({ model_name: "1984 G&L Rampage 'Blue Dress'", pickup_config: "H", body_type: "solid" })).toBe("rg");
+  });
+});
+
+describe("wiringLink", () => {
+  it("links the HSH diagram only from a guitar with HSH pickups", () => {
+    expect(wiringLink("rg", "HSH")?.href).toMatch(/hsh-on-a-5-way/);
+    expect(wiringLink("rg", "H")).toBeNull();
+    expect(wiringLink("les-paul", "HH")?.label).toBe("a Les Paul");
   });
 });
 

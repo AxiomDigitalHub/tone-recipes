@@ -1,0 +1,110 @@
+{
+  "subject": "Sunday Setlist, January 3: same God, new year",
+  "preheader": "Six songs for the first Sunday of the year, and the chord that tells you a very long bridge is over.",
+  "headline": "Same God, new year",
+  "sundayDate": "January 3",
+  "intro": "First Sunday of the year. The band is rusty, and somebody wants to start 2027 big. Praise, In Christ Alone, and Jesus Be The Name are all on PraiseCharts' New Year list this week. The other three are Elevation songs your team may already know. All six work on an AC30-style amp (Essex A30 on Helix) with a Klon-style boost (Minotaur), one delay, and one plate reverb. Match the snapshot names to your own preset. On an HX Stomp, use Clean and a volume pedal for Clean Ambi.",
+  "songs": [
+    {
+      "title": "Same God",
+      "artist": "Elevation Worship",
+      "featured": true,
+      "key": "Db",
+      "bpm": 72.5,
+      "delayMs": 621,
+      "tone": "It's easy to get lost in the long bridge. Put the capo on 1, play C shapes, and listen for the pair of lines that starts on Am instead of C. It's the last pair, and the chorus comes right after it. Use a dotted eighth at 72.5 BPM with the repeats low. Start on snapshot 1 (Clean), move to 2 (Drive) for the first chorus, and go to 3 (Drive+) for that last pair and the chorus after it.",
+      "links": [
+        {
+          "label": "Same God on Helix",
+          "url": "/blog/same-god-elevation-worship-guitar-tone-helix"
+        }
+      ]
+    },
+    {
+      "title": "Praise",
+      "artist": "Elevation Worship",
+      "key": "A",
+      "bpm": 127,
+      "delayMs": 354,
+      "tone": "The fast one: 127 BPM in A, no capo. A slow-song reverb turns to fog here, so cut the plate's decay to about 2 seconds. Snapshot 2 (Drive) for most of it, 3 (Drive+) for the biggest choruses.",
+      "links": [
+        {
+          "label": "Praise on Helix",
+          "url": "/blog/praise-elevation-worship-guitar-tone-helix"
+        }
+      ]
+    },
+    {
+      "title": "Graves Into Gardens",
+      "artist": "Elevation Worship / Brandon Lake",
+      "key": "B",
+      "bpm": 70,
+      "meter": "6/8",
+      "delayMs": 429,
+      "delayNote": "straight eighth",
+      "tone": "This one's in 6/8, so store 70 BPM and switch the delay to a straight eighth. Capo 4, G shapes. Play the choruses on snapshot 2 (Drive), and don't go to 3 (Drive+) until halfway through Bridge 2, where the song lifts.",
+      "links": [
+        {
+          "label": "Graves Into Gardens on Helix",
+          "url": "/blog/graves-into-gardens-elevation-worship-guitar-tone-helix"
+        }
+      ]
+    },
+    {
+      "title": "Jireh",
+      "artist": "Elevation Worship / Maverick City Music",
+      "key": "Eb",
+      "bpm": 70,
+      "delayMs": 643,
+      "tone": "Capo 3, C shapes, back to a dotted eighth, still at 70 BPM. From the second chorus on, follow every F with a C/E and let the low E ring. Snapshot 1 (Clean) covers the verses, and 2 (Drive) the choruses.",
+      "links": [
+        {
+          "label": "Jireh on Helix",
+          "url": "/blog/jireh-elevation-maverick-city-guitar-tone-helix"
+        }
+      ]
+    },
+    {
+      "title": "In Christ Alone",
+      "artist": "Passion / Kristian Stanfill",
+      "key": "F",
+      "bpm": 68,
+      "meter": "3/4",
+      "delayMs": 662,
+      "tone": "It's in 3/4 at 68 BPM, and the dotted eighth still works: four of them fill the bar exactly. Capo 3 and D shapes put you in F. Swell in on snapshot 5 (Clean Ambi), then build to 2 (Drive).",
+      "links": [
+        {
+          "label": "Volume swells",
+          "url": "/blog/volume-swell-technique"
+        },
+        {
+          "label": "Delay time by BPM",
+          "url": "/blog/delay-time-bpm-calculator"
+        }
+      ]
+    },
+    {
+      "title": "Jesus Be The Name",
+      "artist": "Elevation Worship / Tiffany Hudson",
+      "key": "Db",
+      "bpm": 64,
+      "delayMs": 703,
+      "tone": "Some charts say 64 BPM and some say 128. It's one speed counted two ways, so store 64 either way. Capo 1, C shapes. Use a dotted eighth on snapshot 5 (Clean Ambi) for the open intro, then 2 (Drive) when the drums come in.",
+      "links": [
+        {
+          "label": "Why one song gets two tempos",
+          "url": "/blog/double-time-bpm-68-vs-136-worship-tempo-sync"
+        },
+        {
+          "label": "Elevation Worship on Helix",
+          "url": "/blog/elevation-worship-guitar-tone-helix"
+        }
+      ]
+    }
+  ],
+  "fact": {
+    "value": "4",
+    "text": "Dotted eighths in one bar of 3/4. That's why the usual worship delay fits In Christ Alone."
+  },
+  "outro": "What's your team opening the year with? Hit reply with your setlist. The rest of the worship guides are at faderandknob.com/guides/worship-guitar. Happy New Year."
+}

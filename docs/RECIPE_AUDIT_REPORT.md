@@ -1,8 +1,8 @@
 # Recipe Audit Report
 
 **Date:** 2026-12-29
-**Recipes:** 299
-**Clean (no errors, no warns):** 298
+**Recipes:** 303
+**Clean (no errors, no warns):** 302
 **Warn-only:** 1
 **With errors:** 0
 
@@ -16,9 +16,9 @@
 
 | Rule | Severity | Recipes failing | Description |
 | --- | --- | --- | --- |
-| `settings-outside-unverified-range` | info | 299 / 299 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
-| `katana-kemper-multidrive-default-off` | info | 32 / 299 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
-| `helix-block-count` | warn | 1 / 299 | Helix translation has ≥6 blocks |
+| `settings-outside-unverified-range` | info | 303 / 303 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
+| `katana-kemper-multidrive-default-off` | info | 32 / 303 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
+| `helix-block-count` | warn | 1 / 303 | Helix translation has ≥6 blocks |
 
 ---
 
@@ -154,6 +154,12 @@ Passes every rule.
 ### `bonamassa-sloe-gin-blues-rock-lead` — ✓ clean
 
 *Sloe Gin Blues-Rock Lead Tone*
+
+Passes every rule.
+
+### `bones-owens-keep-it-close-lead` — ✓ clean
+
+*Bones Owens' Keep It Close Lead Guitar Tone*
 
 Passes every rule.
 
@@ -430,6 +436,18 @@ Passes every rule.
 ### `demartini-round-and-round-solo` — ✓ clean
 
 *Warren DeMartini's Round and Round Solo Tone*
+
+Passes every rule.
+
+### `deville-nothin-but-a-good-time-lead` — ✓ clean
+
+*Poison's Nothin' But a Good Time Lead Guitar Tone*
+
+Passes every rule.
+
+### `deville-ride-the-wind-rhythm` — ✓ clean
+
+*Poison's Ride the Wind Rhythm Guitar Tone*
 
 Passes every rule.
 
@@ -748,6 +766,12 @@ Passes every rule.
 ### `hansen-im-alive-riff` — ✓ clean
 
 *Helloween's I'm Alive Riff Tone*
+
+Passes every rule.
+
+### `hendrix-all-along-the-watchtower-lead` — ✓ clean
+
+*Hendrix's All Along the Watchtower Wah Solo Tone*
 
 Passes every rule.
 

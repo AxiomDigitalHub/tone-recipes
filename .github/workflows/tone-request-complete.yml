@@ -1,0 +1,53 @@
+# Marks a tone request Completed and emails the person who asked for it.
+# Run after the recipe is live:
+#   gh workflow run tone-request-complete.yml -f id=<first 8 of the request id> -f slug=<recipe slug>
+# Fires from inside the app container, like the other jobs, because a GitHub
+# runner can't reach the site through Cloudflare and CRON_SECRET stays there.
+name: Complete a tone request
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Request id (first 8 characters is enough)"
+        required: true
+      slug:
+        description: "Live recipe slug"
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: tone-request-complete-${{ inputs.id }}
+
+jobs:
+  complete:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Complete the request from the droplet
+        uses: appleboy/ssh-action@v1
+        env:
+          REQUEST_ID: ${{ inputs.id }}
+          RECIPE_SLUG: ${{ inputs.slug }}
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          envs: REQUEST_ID,RECIPE_SLUG
+          command_timeout: 2m
+          script: |
+            set -eu
+            cd /opt/faderandknob
+            docker compose exec -T -e REQUEST_ID="${REQUEST_ID:-}" -e RECIPE_SLUG="${RECIPE_SLUG:-}" app \
+              node --input-type=module -e '
+                const secret = process.env.CRON_SECRET;
+                if (!secret) { console.error("CRON_SECRET missing in container env"); process.exit(1); }
+                const res = await fetch("http://localhost:3000/api/cron/tone-request-complete", {
+                  method: "POST",
+                  headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
+                  body: JSON.stringify({ id: process.env.REQUEST_ID, slug: process.env.RECIPE_SLUG }),
+                });
+                const body = await res.text();
+                console.log("HTTP", res.status, body);
+                if (!res.ok || !JSON.parse(body).email?.sent) process.exit(1);
+              '
