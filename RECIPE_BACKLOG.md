@@ -406,22 +406,22 @@ backlog id and is referenced by the Done table; it is an identity, not a rank.
 | 331 | 260 | Pennyroyal Tea (verse/chorus) | Nirvana | Kurt Cobain | In Utero (1993) | Song-level guitar NOT documented. 2026-12-23: Ground Guitar only guesses ('possibly Mustang'); a borrowed amp was used for clean guitars on the album (Guitar.com), song not named; no source for Small Clone on this track. Album rig already covered by cobain-serve-the-servants-riff | needs-research |
 | 343 | 260 | Lightning Crashes (build/leads) | Live | Chad Taylor | Throwing Copper (1994) | Throwing Copper rig NOT documented for this song. 2026-12-23: Equipboard quotes an unopened Guitar World interview (Les Pauls, Jazzmaster, Strats; Diaz CD-100, Marshall JMP); Rotovibe and AC30 unsupported. Re-queue if that interview is found | needs-research |
 | 361 | 260 | Disposable Heroes (rhythm) | Metallica | James Hetfield | Master of Puppets (1986) | SHIPPED 2026-12-23 as hetfield-disposable-heroes-rhythm. White Explorer with stock ceramic pickups (EMGs 1987) as main album guitar (Rasmussen, GW); IIC+ as preamp into 100W Marshall power amp; no pedals. Album-level, not song-specific | done |
-| 367 | 260 | Peace Sells (main riff/solo) | Megadeth | Dave Mustaine / Chris Poland | Peace Sells... But Who's Buying? (1986) | Jackson King V / B.C. Rich → Marshall, Rockman boost; bouncy riff, liquid lead | queued |
-| 396 | 260 | Old (rhythm/breakdown) | Machine Head | Robb Flynn / Logan Mader | Burn My Eyes (1994) | Ibanez RG (EMG 81) → Peavey 5150 + Mesa cabs, Boss SD-1; downtuned bounce | queued |
+| 367 | 260 | Peace Sells (main riff/solo) | Megadeth | Dave Mustaine / Chris Poland | Peace Sells... But Who's Buying? (1986) | Studio rig NOT documented. 2026-12-30: no source names the amps or the Rockman; King V is a user-photo claim, and Mustaine's own amp quote (GW) is about Killing Is My Business. Poland's guitar not found. Re-queue on a Mustaine, Poland, or Randy Burns gear interview | needs-research |
+| 396 | 260 | Old (rhythm/breakdown) | Machine Head | Robb Flynn / Logan Mader | Burn My Eyes (1994) | 1994 guitar NOT documented. 2026-12-30: Flynn's stock 5150 'Bubba' is his long-time recording amp (GW Dear Guitar Hero) and Mader confirms 5150s, but no source names the Burn My Eyes guitars or an SD-1. Re-queue on a Colin Richardson or 1994 Flynn interview | needs-research |
 | 435 | 260 | One of These Nights (solo) | Eagles | Don Felder | One of These Nights (1975) | SHIPPED 2026-12-23 as felder-one-of-these-nights-solo. CORRECTION: no Echoplex (Hotel California) and no Boss chorus (modern rig). '59 Les Paul into narrow-panel Tweed Deluxe (Felder, GW, song-specific); Criteria, Miami | done |
-| 470 | 260 | Roxanne (rhythm) | The Police | Andy Summers | Outlandos d'Amour (1978) | '63 Fender Telecaster Custom (PAF neck) → Fender Twin Reverb, sparse reggae-tinged off-beat stabs | queued |
-| 503 | 260 | Someday (lead) | The Strokes | Nick Valensi | Is This It (2001) | Epiphone Riviera → Fender Hot Rod Deville, bright clean-edge single-coil lead, no fuzz | queued |
-| 664 | 260 | Still of the Night (solo) | Whitesnake | John Sykes | Whitesnake (1987) | Gibson Les Paul Custom (Dirty Fingers) → twin Mesa Boogie Coliseum MkIII, PCM41 short delay | queued |
-| 670 | 260 | Lay It Down (main riff) | Ratt | Robbin Crosby | Out of the Cellar (1984) | Jackson/Charvel super-strat (Duncan JB) → beat-up Marshall with 25W Greenbacks, plugged near-straight in | queued |
-| 690 | 260 | 18 and Life (intro/solo) | Skid Row | Dave "Snake" Sabo | Skid Row (1989) | Kramer → ADA MP-1 → McIntosh power amp, '72 Triangle Big Muff for lead bite | queued |
+| 470 | 260 | Roxanne (rhythm) | The Police | Andy Summers | Outlandos d'Amour (1978) | SHIPPED 2026-12-30 as summers-roxanne-rhythm. Dry on purpose: Summers got the Echoplex around Christmas 1978 and chorus after it (Guitar Player), both after this April 1978 single. Twin + Phase 90 is period-level; he told MusicRadar he can't remember the amps on the records | done |
+| 503 | 260 | Someday (lead) | The Strokes | Nick Valensi | Is This It (2001) | SHIPPED 2026-12-30 as valensi-someday-riff. Raphael (Sound on Sound): DeVille per guitarist, MD 421, API, no EQ, unchanged all month. '95 Riviera with P-94s. Sources disagree on who plays which line, so the page covers Valensi's rig only | done |
+| 664 | 260 | Still of the Night (solo) | Whitesnake | John Sykes | Whitesnake (1987) | SHIPPED 2026-12-30 as sykes-still-of-the-night-solo. '78 Custom (Dirty Fingers) into two Coliseum heads, album-level. PCM41 is forum-only, so delay is marked our pick. Original Guitar World quote on this song not found | done |
+| 670 | 260 | Lay It Down (main riff) | Ratt | Robbin Crosby | Out of the Cellar (1984) | CORRECTION: the song is on Invasion of Your Privacy (1985), not Out of the Cellar. 2026-12-30: Beau Hill says DeMartini bought about 25 Marshalls and they ended up using the same head as Out of the Cellar (Full in Bloom), but no source says who played the riff or on what guitar | needs-research |
+| 690 | 260 | 18 and Life (intro/solo) | Skid Row | Dave "Snake" Sabo | Skid Row (1989) | SHIPPED 2026-12-30 as sabo-18-and-life-clean. CORRECTION: covers the CLEAN part, because Sabo names a JC-120 for this song (Guitar World). The solo is Scotti Hill, not Sabo (blue Jackson/red Spector, ADA MP-1). No Big Muff in the interview | done |
 | 768 | 260 | Soothsayer (main theme) | Buckethead | Buckethead | Crime Slunk Scene (2006) | Gibson Buckethead Les Paul → Marshall JVM410H, Boss DD delay, soaring sustained leads | queued |
-| 821 | 260 | Honky Tonk Women | The Rolling Stones | Keith Richards | single (1969) | open-G Telecaster → small Fender combo, cowbell-and-riff interplay | queued |
-| 906 | 260 | Meant to Live (riff) | Switchfoot | Jon Foreman / Drew Shirley | The Beautiful Letdown (2003) | Gretsch/Strat → TopHat King Royale / Budda Superdrive, overdrive + slap delay | queued |
-| 268 | 210 | Clocks (riff) | Coldplay | Jonny Buckland | A Rush of Blood to the Head (2002) | Buckland's Strat → Vox AC30, clean delay color over the piano riff | queued |
-| 271 | 210 | Hash Pipe (fuzz riff) | Weezer | Rivers Cuomo | Weezer (Green Album) (2001) | Cuomo's Warmoth/Strat-style → Mesa/Boogie Dual Rectifier, heavy saturated riff | queued |
-| 294 | 210 | Hey Jealousy (jangle) | Gin Blossoms | Jesse Valenzuela / Scott Johnson | New Miserable Experience (1992) | Telecaster/Rickenbacker → Fender, jangly arpeggios, light overdrive chorus | queued |
+| 821 | 260 | Honky Tonk Women | The Rolling Stones | Keith Richards | single (1969) | Amp NOT documented. 2026-12-30: Richards himself: 'I really can't honestly say what it was, but the guitar was probably a Telecaster, maybe a Les Paul Jr.' (1989, timeisonourside.com). Open G is confirmed. Re-queue only if a Glyn Johns or Jimmy Miller account names the amp | needs-research |
+| 906 | 260 | Meant to Live (riff) | Switchfoot | Jon Foreman / Drew Shirley | The Beautiful Letdown (2003) | LEAD 2026-12-30: one search found no source for the album's guitars or amps (only Equipboard and later live rigs). Try John Fields or a 2003 Guitar World piece | queued |
+| 268 | 210 | Clocks (riff) | Coldplay | Jonny Buckland | A Rush of Blood to the Head (2002) | LEAD 2026-12-30: only general Hot Rod DeVille references; nothing ties an AC30 or a Strat to this song. Needs a Ken Nelson interview | queued |
+| 271 | 210 | Hash Pipe (fuzz riff) | Weezer | Rivers Cuomo | Weezer (Green Album) (2001) | LEAD 2026-12-30: Equipboard has a Dual Rectifier plus a 100W Marshall on Green Album rhythms and links the black Warmoth to the era; Weezerpedia says several amps. No song-specific source and nothing on a fuzz. Needs a first-hand source | queued |
+| 294 | 210 | Hey Jealousy (jangle) | Gin Blossoms | Jesse Valenzuela / Scott Johnson | New Miserable Experience (1992) | CORRECTION: lead guitar on the album is Doug Hopkins, fired near the end of the sessions; not Scott Johnson. 2026-12-30: Valenzuela kept Hiwatt and Marshall amps for recording and a Vibrolux for doubling (Vintage Guitar), not tied to this song. Open that interview before building | queued |
 | 318 | 210 | Daughter (solo) | Pearl Jam | Mike McCready | Vs. (1993) | Fender Stratocaster → Marshall JCM800 2203 dirty / Fender Twin clean blend, TS-9 boost | queued |
-| 329 | 210 | Heart-Shaped Box (verse/chorus) | Nirvana | Kurt Cobain | In Utero (1993) | Fender Mustang/Univox Hi-Flier → Fender Quad Reverb, Electro-Harmonix Polychorus stab on the chorus | queued |
+| 329 | 210 | Heart-Shaped Box (verse/chorus) | Nirvana | Kurt Cobain | In Utero (1993) | LEAD 2026-12-30: Albini puts the battered Quad Reverb on nearly every In Utero song, miked with an RCA BK5 (MusicRadar); Polychorus on the solo is well sourced. Guitar is disputed (Veleno or Hi-Flier). Buildable next run | queued |
 | 335 | 210 | Today (intro/riff) | Smashing Pumpkins | Billy Corgan | Siamese Dream (1993) | late-'80s Fender Strat → 1984 Marshall JCM800 (KT88s), EHX Op-Amp Big Muff into low-gain input | queued |
 | 339 | 210 | Soma (clean/solo) | Smashing Pumpkins | Corgan/Iha | Siamese Dream (1993) | Strat lead + Iha Les Paul/E-Bow → JCM800 and Fender Twin clean, Big Muff for the solo | queued |
 | 341 | 210 | Machinehead (riff) | Bush | Nigel Pulsford | Sixteen Stone (1994) | Strat Plus / '50s Les Paul Jr → Mesa Tremoverb, Boss DS-2 Turbo Distortion + Big Muff | queued |
@@ -429,7 +429,7 @@ backlog id and is referenced by the Done table; it is an identity, not a rank.
 | 387 | 210 | This Love (rhythm/solo) | Pantera | Dimebag Darrell | Vulgar Display of Power (1992) | Dean ML (Bill Lawrence) → Randall Century 200, MXR 6-band EQ, Rocktron Hush gate; clean-to-crushing dynamics | queued |
 | 390 | 210 | I'm Broken (main riff) | Pantera | Dimebag Darrell | Far Beyond Driven (1994) | Dean ML → Randall Century 200 + Furman PQ-4 + MXR 6-band; lurching groove riff | queued |
 | 415 | 210 | Fire on the Mountain (lead) | The Marshall Tucker Band | Toy Caldwell | Searchin' for a Rainbow (1975) | sunburst Les Paul, thumb → Twin Reverb-into-Marshall rig, smooth country-rock lead | queued |
-| 434 | 210 | Rocky Mountain Way (slide/talk box) | Joe Walsh (Barnstorm) | Joe Walsh | The Smoker You Drink... (1973) | Les Paul Deluxe, open tuning → tweed Fender Champ, Bob Heil Talk Box outro | queued |
+| 434 | 210 | Rocky Mountain Way (slide/talk box) | Joe Walsh (Barnstorm) | Joe Walsh | The Smoker You Drink... (1973) | SHIPPED 2026-12-30 as walsh-rocky-mountain-way-slide. Open E Les Paul, chrome slide, tweed Champ, one take (Walsh, GP 1988 and GW 2012), one SM57 (Szymczyk). Guitar MODEL year not named. Talk box solo is a separate sound, not covered | done |
 | 476 | 210 | Closer to the Sun (rhythm) | Slightly Stoopid | Miles Doughty / Kyle McDonald | Closer to the Sun (2005) | Fender-style electric → clean/overdriven tube amp, reggae upstroke with bluesy fills | queued |
 | 505 | 210 | You Only Live Once (riff) | The Strokes | Nick Valensi / Albert Hammond Jr. | First Impressions of Earth (2006) | Riviera + Strat → Fender Hot Rod, layered clean-to-crunch octave riff | queued |
 | 543 | 210 | White Room (verse/solo) | Cream | Eric Clapton | Wheels of Fire (1968) | "The Fool" psychedelic 1964 Gibson SG → cranked Marshall, Vox wah, vocal woman-tone leads | queued |
@@ -1301,6 +1301,11 @@ successful run.)
 | 2026-12-23 | cantrell-dam-that-river-riff | 313 |
 | 2026-12-23 | hetfield-disposable-heroes-rhythm | 361 |
 | 2026-12-23 | felder-one-of-these-nights-solo | 435 |
+| 2026-12-30 | summers-roxanne-rhythm | 470 |
+| 2026-12-30 | valensi-someday-riff | 503 |
+| 2026-12-30 | sykes-still-of-the-night-solo | 664 |
+| 2026-12-30 | sabo-18-and-life-clean | 690 |
+| 2026-12-30 | walsh-rocky-mountain-way-slide | 434 |
 
 
 ### Corrections applied this run (2026-08-12)
@@ -1537,6 +1542,13 @@ existing Walsh / Keuning / Thayil / Corgan band-member recipes).
   Line tour.
 
 ### needs-research
+
+- **2026-12-30 run: #367, #396, #670, #821 skipped; four shipped sketches were corrected.**
+  - Skips (details in each row): no session rig source for Peace Sells, Old, or Lay It Down, and Keith Richards says he doesn't know the amp on Honky Tonk Women.
+  - #434 Rocky Mountain Way was shipped ahead of its rank because its guitar, tuning, slide, amp, and mic are all sourced. #768 Soothsayer and #318 Daughter were not researched and keep their places.
+  - #329 Heart-Shaped Box is ready to write next: amp, mic, and solo pedal are sourced; only the guitar is disputed.
+  - Corrected sketches: Roxanne (no chorus or echo yet), 18 and Life (JC-120 clean; solo is Scotti Hill), Still of the Night (delay is our pick), Rocky Mountain Way (tweed Champ on the slide; talk box is a separate part).
+  - Quad Cortex model names came from Neural DSP's own list (neuraldsp.com/device-list). Older recipes use names that aren't on it, such as "Tilt EQ" and "US Twin Nrm".
 
 - **2026-12-23 run: #927, #988, #292, #299, #331, #343 skipped; #303 left queued with a lead.**
   - Skips (details in each row): no session amp or guitar source for Fat Lip, Psycho Killer (amp only), Slide (tuning is documented), Soul Meets Body, Pennyroyal Tea or Lightning Crashes.

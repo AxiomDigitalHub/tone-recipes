@@ -965,6 +965,20 @@ export const artists: Artist[] = [
   genres: ["blues-rock", "garage-rock"],
   image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/94/4f/60/944f6063-17d2-325e-aaf6-88ee8a03e13e/196006756048.jpg/600x600bb.jpg",
 },
+{
+  name: "John Sykes",
+  slug: "john-sykes",
+  bio: "English guitarist who played with Tygers of Pan Tang, Thin Lizzy, and Whitesnake before starting Blue Murder. He co-wrote most of Whitesnake's 1987 album with David Coverdale and recorded nearly all of its guitars, though he was out of the band before it came out. His main guitar for most of his career was a black 1978 Les Paul Custom with chrome hardware and a mirrored pickguard. He died at 65, and the news was announced in January 2025.",
+  genres: ["hard-rock", "heavy-metal"],
+  image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/79/30/5f/79305ffb-2537-9cbf-e3ad-bbaaa9ab104f/24CRGIM42884.rgb.jpg/600x600bb.jpg",
+},
+{
+  name: "Dave \"Snake\" Sabo",
+  slug: "dave-sabo",
+  bio: "Guitarist and co-founder of Skid Row, and co-writer of 18 and Life with bassist Rachel Bolan. He and Scotti Hill trade riffs and solos on the band's records, an approach he traces back to Aerosmith's Last Child. On the 1989 debut he played a black 1971 Les Paul Custom with a Floyd Rose, a pink Kramer, and a Les Paul Junior.",
+  genres: ["hard-rock", "glam-metal"],
+  image_url: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/84/ac/13/84ac13c4-3be1-700e-78b3-7c3d69ad2db5/0603497880065.jpg/600x600bb.jpg",
+},
 ];
 
 export const songs: Song[] = [
@@ -4981,6 +4995,66 @@ export const songs: Song[] = [
   difficulty: "intermediate",
   external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=poison+ride+the+wind",
   external_video_url: "https://www.youtube.com/results?search_query=ride+the+wind+poison+guitar+lesson",
+},
+{
+  artist_slug: "andy-summers",
+  title: "Roxanne",
+  slug: "roxanne-the-police",
+  album: "Outlandos d'Amour",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/47/de/29/47de29d9-5109-2020-d296-1021a7378574/16UMGIM60880.rgb.jpg/600x600bb.jpg",
+  year: 1978,
+  genres: ["new-wave", "rock"],
+  difficulty: "beginner",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=the+police+roxanne",
+  external_video_url: "https://www.youtube.com/results?search_query=the+police+roxanne+guitar+lesson",
+},
+{
+  artist_slug: "nick-valensi",
+  title: "Someday",
+  slug: "someday-the-strokes",
+  album: "Is This It",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/ea/04/d4/ea04d45d-6f5d-ede6-fb64-71f3e6a6e62f/dj.ojkzzidd.jpg/600x600bb.jpg",
+  year: 2001,
+  genres: ["indie-rock", "garage-rock"],
+  difficulty: "intermediate",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=the+strokes+someday",
+  external_video_url: "https://www.youtube.com/results?search_query=the+strokes+someday+guitar+lesson",
+},
+{
+  artist_slug: "john-sykes",
+  title: "Still of the Night",
+  slug: "still-of-the-night-whitesnake",
+  album: "Whitesnake",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/79/30/5f/79305ffb-2537-9cbf-e3ad-bbaaa9ab104f/24CRGIM42884.rgb.jpg/600x600bb.jpg",
+  year: 1987,
+  genres: ["hard-rock", "glam-metal"],
+  difficulty: "advanced",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=whitesnake+still+of+the+night",
+  external_video_url: "https://www.youtube.com/results?search_query=whitesnake+still+of+the+night+guitar+lesson",
+},
+{
+  artist_slug: "dave-sabo",
+  title: "18 and Life",
+  slug: "18-and-life-skid-row",
+  album: "Skid Row",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/84/ac/13/84ac13c4-3be1-700e-78b3-7c3d69ad2db5/0603497880065.jpg/600x600bb.jpg",
+  year: 1989,
+  genres: ["hard-rock", "glam-metal"],
+  difficulty: "intermediate",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=skid+row+18+and+life",
+  external_video_url: "https://www.youtube.com/results?search_query=skid+row+18+and+life+guitar+lesson",
+},
+{
+  artist_slug: "joe-walsh",
+  title: "Rocky Mountain Way",
+  slug: "rocky-mountain-way-joe-walsh",
+  album: "The Smoker You Drink, the Player You Get",
+  album_art_url: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/25/22/29/2522299d-2d43-5a63-d576-03461e86f049/00602567833659.rgb.jpg/600x600bb.jpg",
+  year: 1973,
+  genres: ["classic-rock", "blues-rock"],
+  difficulty: "intermediate",
+  external_tab_url: "https://www.songsterr.com/a/wa/search?pattern=joe+walsh+rocky+mountain+way",
+  external_video_url: "https://www.youtube.com/results?search_query=joe+walsh+rocky+mountain+way+guitar+lesson",
 },
 ];
 
@@ -89506,6 +89580,825 @@ export const toneRecipes: ToneRecipe[] = [
       ],
       notes:
         "TONEX supplies the amp and cab. Set a light noise gate, then add a short, quiet plate reverb after it.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+{
+  id: "seed-summers-roxanne",
+  song_slug: "roxanne-the-police",
+  title: "The Police's Roxanne Rhythm Guitar Tone",
+  slug: "summers-roxanne-rhythm",
+  created_at: "2026-12-30",
+  description:
+    "Andy Summers' part on Roxanne is a dry, clean chord stab, and his rig at the time was tiny: a modified early-'60s Telecaster, a Fender Twin, and an MXR Phase 90 at most. The shimmer people expect from the Police isn't on this one. Roxanne came out in April 1978, and Summers says he got his Echoplex, a tape echo, that Christmas, and a chorus after that. The knob settings are our picks.",
+  tone_context: "rhythm",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "Fender Telecaster (early 1960s, modified)",
+    pickup_config: "H",
+    pickup_position: "neck (our pick)",
+    string_count: 6,
+    scale_length: "25.5",
+    tuning: "standard",
+    notable_mods:
+      "Summers bought this Telecaster used in 1972 with the mods already done: a Gibson humbucker in the neck position, a phase switch, and a boost circuit on a third knob. The bridge pickup is a single-coil. The neck humbucker is our pick here because it keeps short, high chords from sounding thin. The boost stays off.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "effect",
+      subcategory: "phaser",
+      gear_slug: null,
+      gear_name: "MXR Phase 90",
+      icon_type: "mxr",
+      icon_color: "#f97316",
+      is_in_effects_loop: false,
+      settings: { Speed: "off for the stabs; our pick is 9 o'clock if you use it" },
+      notes:
+        "The one pedal Summers remembers from this period, taped to the floor. Leave it off for the verse stabs, because a phaser needs a held note to work on and these chords stop almost as soon as they start.",
+    },
+    {
+      position: 2,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Fender Twin Reverb",
+      icon_type: "fender_combo",
+      icon_color: "#18181b",
+      is_in_effects_loop: false,
+      settings: { Volume: 4, Treble: 6.5, Middle: 5, Bass: 3.5, Reverb: 1.5 },
+      notes:
+        "Summers says his sound came from his hands and from turning the knobs on his Twin. The Twin stays clean when it's loud, so a hard stab comes out as a sharp knock with no fuzz on the end. Bass is low so the chords stay out of the way of Sting's bass line.",
+    },
+    {
+      position: 3,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Twin Reverb's own 2x12 speakers",
+      icon_type: "cab_2x12",
+      icon_color: "#18181b",
+      is_in_effects_loop: false,
+      settings: { Speakers: "2x12, open back" },
+      notes:
+        "The open-backed 2x12 is part of why a Twin sounds quick and airy. A closed 4x12 would add a low thump under each chord and slow the part down.",
+    },
+    {
+      position: 4,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Our pick: Shure SM57",
+      icon_type: "sm57",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Position: "our pick: halfway between the center and edge of the speaker" },
+      notes:
+        "The SM57's upper-mid push brings out the pick hitting the strings, and that attack is most of what you hear in a chord this short.",
+    },
+  ],
+  original_gear: {
+    guitar: "Andy Summers' modified early-1960s Fender Telecaster",
+    effects: ["MXR Phase 90 (his one pedal in this period)"],
+    amp: "Fender Twin Reverb",
+    cabinet: "Twin Reverb's built-in 2x12",
+    microphone: "Our pick: Shure SM57",
+    other_notes:
+      "Recorded at Surrey Sound in Leatherhead with Nigel Gray in the sessions of January to September 1978; single released 14 April 1978. Amp is period-level, not song-specific: Summers describes a Telecaster, a Twin, and maybe a Phase 90 before Reggatta de Blanc (Guitar Player), and told MusicRadar he can't remember the amps on the Police records. Premier Guitar says he used the Tele on Roxanne. zZounds staff debated Twin versus a Marshall turned down. Year of the Tele is disputed, '61 or '63. The Echoplex date (around Christmas 1978) is from the same Guitar Player piece. Mic and pickup position are our picks.",
+  },
+  tags: ["new-wave", "reggae-rock", "clean", "rhythm", "the-police", "telecaster", "fender-twin"],
+  sources: [
+    "https://www.guitarplayer.com/guitarists/how-andy-summers-changed-the-sound-of-rock-guitar",
+    "https://www.guitarworld.com/features/andy-summers-the-police-greatest-hits",
+    "https://www.guitarworld.com/features/andy-summers-modded-fender-telecaster",
+    "https://premierguitar.com/articles/25745-andy-summers-not-another-classic-bozo-interview?page=2",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        { position: 1, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Our pick: light studio compression", settings: { Threshold: -22, Ratio: 2.5, Knee: 6, Attack: 25, Release: 120, Mix: 45, Level: 0 }, notes: "Evens out the stabs so a soft one still reads. The attack is slow enough to let the pick through first, which keeps the chords snappy." },
+        { position: 2, block_name: "Script Mod Phase", block_category: "Modulation", original_gear: "MXR Phase 90", enabled: false, settings: { Rate: 2, Mix: 100 }, notes: "Off for this song's stabs. Switch it on for held chords if you want the only effect Summers had at the time." },
+        { position: 3, block_name: "US Double Nrm", block_category: "Amp", original_gear: "Fender Twin Reverb", settings: { Drive: 4, Bass: 3.5, Mid: 5, Treble: 6.5, Presence: 5, ChVol: 6.5, Master: 10, Bias: 5.5, BiasX: 5, Sag: 3, Hum: 3, Ripple: 3 }, notes: "Helix's Twin. Drive stays at 4 so hard stabs don't break up, and Sag is low so the amp snaps back before the next chord." },
+        { position: 4, block_name: "2x12 Double C12N", block_category: "Cab", original_gear: "Twin Reverb's 2x12", settings: { Mic: 0, Distance: 2, Position: 0.4, Angle: 0, LowCut: 110, HighCut: 8500, Resonance: 0.4, Level: 0, Pan: 0.5, Delay: 0 }, notes: "LowCut at 110 takes the thump out from under the chords, because the bass guitar is carrying this song. Choose the 57 if your cab block shows mic names." },
+        { position: 5, block_name: "Tilt", block_category: "EQ", original_gear: "Our pick: overall brightness", settings: { Tilt: 0.55, CenterFreq: 1000, Level: 0 }, notes: "A slight tilt toward the treble, since a neck humbucker is darker than a normal Tele neck pickup. Set it flat if you're on a bridge single-coil." },
+        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Our pick: small room", settings: { Mix: 10, Decay: 0.5, Predelay: 10, LowCut: 200, HighCut: 6500, Level: 0 }, notes: "Barely there, because the silence after each chord is part of the rhythm. If you can hear a tail, turn Mix down." },
+      ],
+      notes:
+        "Light comp, phaser (off), a clean Twin, its own 2x12, a touch of tilt, and a very small room. Leave delay and chorus out: they belong to later Police records.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Our pick: light studio compression", settings: { Threshold: -22, Ratio: 2.5, Attack: 25, Release: 120, Mix: 45, Level: 0 }, notes: "Keeps soft and hard stabs close in level without dulling the pick." },
+        { position: 2, block_name: "MX Phase 95", block_category: "Modulation", original_gear: "MXR Phase 90", enabled: false, settings: { Rate: 2, Depth: 50, Mix: 100 }, notes: "Off for the stabs. It's here for held chords." },
+        { position: 3, block_name: "US TWN Normal", block_category: "Amp", original_gear: "Fender Twin Reverb", settings: { Gain: 4, Bass: 3.5, Mid: 5, Treble: 6.5, Presence: 5, Master: 7, Sag: 3 }, notes: "The Twin, kept clean so each chord starts and stops cleanly. If hard stabs break up, lower Gain before you touch Treble." },
+        { position: 4, block_name: "212 US TWN CK2", block_category: "Cab", original_gear: "Twin Reverb's 2x12", settings: { Mic: "57 Dynamic", Distance: 2, Position: 0.4, LowCut: 110, HighCut: 8500, Level: 0 }, notes: "An open Fender cab with the lows trimmed so the bass line has the bottom to itself." },
+        { position: 5, block_name: "Parametric-3", block_category: "EQ", original_gear: "Our pick: overall brightness", settings: { HighFreq: 3000, HighGain: 1.5, Level: 0 }, notes: "A small treble lift to offset the neck humbucker." },
+        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Our pick: small room", settings: { Decay: 0.5, Predelay: 10, Mix: 10, Level: 0 }, notes: "Just enough that the guitar isn't bone dry in headphones." },
+      ],
+      notes:
+        "Comp, phaser (off), clean Twin, 2x12, a little treble, small room. No delay block, on purpose.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Clean", block_category: "Amp Type", original_gear: "Fender Twin Reverb", settings: { Gain: 35, Volume: 60, Bass: 35, Middle: 50, Treble: 65, Presence: 50, Master: 55 }, notes: "Clean is the closest Katana type to a Twin. Gain stays at 35 because the part needs to be clean even when you hit it hard." },
+        { position: 2, block_name: "Phaser 90E", block_category: "Mod", original_gear: "MXR Phase 90", enabled: false, settings: { Rate: 20, Depth: 50, Level: 50 }, notes: "Load it in Boss Tone Studio and leave it off for the stabs." },
+        { position: 3, block_name: "Room", block_category: "Reverb", original_gear: "Our pick: small room", settings: { Time: 0.5, PreDelay: 10, Tone: 50, EffectLevel: 10 }, notes: "Very low, so the gaps between chords stay empty." },
+      ],
+      notes:
+        "Clean type, bass down, almost no reverb. Mute with your fretting hand right after each stab, because no knob will do that for you.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Our pick: light studio compression", settings: { Intensity: 3, Attack: 25, Volume: 0 }, notes: "Stomp A. Levels the stabs and lets the pick click through." },
+        { position: 2, block_name: "Phaser", block_category: "Modulation", original_gear: "MXR Phase 90", enabled: false, settings: { Rate: 2, Depth: 5, Mix: 50 }, notes: "Stomp B, off for the stabs. Switch it on for held chords." },
+        { position: 3, block_name: "Search Rig Exchange for 'Fender Twin Reverb clean'", block_category: "Profile", original_gear: "Fender Twin Reverb and its 2x12", settings: { Gain: 2.5, Bass: 3.5, Middle: 5, Treble: 6.5, Presence: 5 }, notes: "Choose a profile that stays clean when you dig in. The cab is already in it." },
+        { position: 4, block_name: "Room Reverb", block_category: "Reverb", original_gear: "Our pick: small room", settings: { Decay: 0.5, Predelay: 10, Mix: 10 }, notes: "REV slot. Low enough that you notice it only when it's gone." },
+      ],
+      notes: "Comp, phaser (off), a clean Twin profile, and a small room.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Optical Compressor", block_category: "Compressor", original_gear: "Our pick: light studio compression", settings: { Threshold: -22, Ratio: 2.5, Attack: 25, Release: 120, Mix: 0.45, Level: 0 }, notes: "Holds the stabs at one level and leaves the attack alone." },
+        { position: 2, block_name: "Phase 90", block_category: "Modulation", original_gear: "MXR Phase 90", enabled: false, settings: { Rate: 0.3, Depth: 0.5, Mix: 0.5 }, notes: "Bypassed for the stabs, there for held chords." },
+        { position: 3, block_name: "Double Verb Nrm", block_category: "Amp", original_gear: "Fender Twin Reverb", settings: { Drive: 4, Bass: 3.5, Mid: 5, Treble: 6.5, Presence: 5, MV: 9 }, notes: "The Twin's normal channel. MV stays high because a Twin has no master volume holding it back." },
+        { position: 4, block_name: "2x12 Double Verb", block_category: "Cab", original_gear: "Twin Reverb's 2x12", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 110, HighCut: 8500, Level: 0 }, notes: "The matching open-back cab, with the lows cut so the bass guitar owns them." },
+        { position: 5, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Our pick: overall brightness", settings: { Tilt: 0.55, CenterFreq: 1000, Level: 0 }, notes: "Slightly bright, for the neck humbucker." },
+        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Our pick: small room", settings: { Mix: 0.1, Decay: 0.5, Predelay: 10 }, notes: "A short room, kept low so the chords stop when your hand does." },
+      ],
+      notes: "Comp, phaser (bypassed), clean Double Verb, 2x12, tilt, and a small room.",
+    },
+    tonex: {
+      chain_blocks: [
+        { position: 1, block_name: "Search ToneNET for 'Fender Twin Reverb' or 'Twin clean'", block_category: "Tone Model", original_gear: "Fender Twin Reverb and its 2x12", settings: {}, notes: "Pick a fully clean capture with the cab included. Test it by hitting one short chord as hard as you can: if you hear any fizz, try another." },
+      ],
+      notes: "One clean Twin capture is enough. Add a small room reverb and nothing else.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+{
+  id: "seed-valensi-someday",
+  song_slug: "someday-the-strokes",
+  title: "The Strokes' Someday Guitar Tone",
+  slug: "valensi-someday-riff",
+  created_at: "2026-12-30",
+  description:
+    "Someday is two bright, barely dirty guitars locked together, and producer Gordon Raphael has said exactly how he recorded them for Is This It. Nick Valensi's semi-hollow and Albert Hammond Jr.'s white Strat each went into a Fender DeVille, on opposite sides of the room, with one Sennheiser 421 hanging in front of each and no EQ. That setup stayed put for the whole month of recording. This recipe covers Valensi's side. The knob settings are our picks.",
+  tone_context: "riff",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "semi_hollow",
+    model_name: "Epiphone Riviera (1995, with P-94 pickups)",
+    pickup_config: "P90",
+    pickup_position: "bridge (our pick)",
+    string_count: 6,
+    scale_length: "24.75",
+    tuning: "standard",
+    notable_mods:
+      "Valensi swapped the Riviera's humbuckers for P-94s, which are P-90s built to fit a humbucker-sized hole. They're brighter and rougher than humbuckers, and that's why this part jangles even with some dirt on it. If your guitar has humbuckers, turn the treble up a little and the gain down. A Strat gets you Hammond's half of the song.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "effect",
+      subcategory: "overdrive",
+      gear_slug: null,
+      gear_name: "Visual Sound Jekyll & Hyde (first version)",
+      icon_type: "pedal",
+      icon_color: "#22c55e",
+      is_in_effects_loop: false,
+      settings: { Drive: 2.5, Tone: 6, Level: 6 },
+      notes:
+        "Valensi has said the first version of this pedal was his favorite, and it was his drive on the early records. Drive is low because Someday is close to clean: the pedal roughs up the edges and doesn't add much sustain.",
+    },
+    {
+      position: 2,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Fender Hot Rod DeVille",
+      icon_type: "fender_combo",
+      icon_color: "#18181b",
+      is_in_effects_loop: false,
+      settings: { Volume: 5, Bass: 3.5, Middle: 6, Treble: 6.5, Presence: 6, Reverb: 1 },
+      notes:
+        "Raphael says both guitarists used DeVilles all through the sessions. It's a loud, clean Fender, so chords stay clear while two guitars play different things at once. Bass is low to stay out of the bass guitar's melody.",
+    },
+    {
+      position: 3,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "The DeVille's own 2x12 speakers",
+      icon_type: "cab_2x12",
+      icon_color: "#18181b",
+      is_in_effects_loop: false,
+      settings: { Placement: "the two amps on opposite sides of a 25-by-25-foot basement room" },
+      notes:
+        "The band played live in one room, and Raphael let the amps leak into the drum mics on purpose. That's where the sense of space comes from, so you don't need much reverb.",
+    },
+    {
+      position: 4,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Sennheiser MD 421 into an API preamp, no EQ",
+      icon_type: "dynamic_mic",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Position: "hung in front of the speaker", EQ: "none" },
+      notes:
+        "One mic per amp, straight into the preamp. A 421 is fuller in the low mids than an SM57, which helps a bright guitar and a bright amp sound like a whole instrument.",
+    },
+  ],
+  original_gear: {
+    guitar: "Nick Valensi's 1995 Epiphone Riviera with P-94 pickups",
+    effects: ["Visual Sound Jekyll & Hyde overdrive"],
+    amp: "Fender Hot Rod DeVille",
+    cabinet: "DeVille's built-in 2x12",
+    microphone: "Sennheiser MD 421 into an API preamp with no EQ",
+    other_notes:
+      "Is This It, 2001, produced by Gordon Raphael at Transporterraum in New York. Amp, mic, and preamp are album-level and first-hand (Raphael, Sound on Sound, who says the setup stayed for the whole month). Raphael remembers the guitar as a semi-hollow Gibson with an old single-coil P-90; Mixdown identifies it as the 1995 Epiphone Riviera with P-94s. Raphael also names Jekyll & Hyde pedals for both players in a Gearspace interview thread. Mixdown notes Hammond plays Valensi's Les Paul Special in the Someday video. Sources differ on who takes which line in Someday, so the page covers Valensi's rig and not a note-by-note split. Pickup position and settings are our picks.",
+  },
+  tags: ["indie-rock", "garage-rock", "the-strokes", "riff", "edge-of-breakup", "semi-hollow", "p90"],
+  sources: [
+    "https://www.soundonsound.com/people/gordon-raphael-producing-strokes",
+    "https://mixdownmag.com.au/features/gear-rundown-the-strokes/",
+    "https://en.wikipedia.org/wiki/Is_This_It",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        { position: 1, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Our pick: light studio compression", settings: { Threshold: -20, Ratio: 2, Knee: 6, Attack: 30, Release: 150, Mix: 40, Level: 0 }, notes: "Keeps fast strumming even. It's mixed in at less than half because the part should still feel like two people playing hard in a room." },
+        { position: 2, block_name: "Scream 808", block_category: "Distortion", original_gear: "Visual Sound Jekyll & Hyde", settings: { Drive: 2.5, Tone: 6, Level: 6 }, notes: "One side of the Jekyll & Hyde is a Tube Screamer type of overdrive, so this is the natural match. If chords start to blur, turn Drive down first." },
+        { position: 3, block_name: "US Double Nrm", block_category: "Amp", original_gear: "Fender Hot Rod DeVille", settings: { Drive: 4.5, Bass: 3.5, Mid: 6, Treble: 6.5, Presence: 6, ChVol: 6.5, Master: 9, Bias: 5.5, BiasX: 5, Sag: 4, Hum: 3, Ripple: 3 }, notes: "A big clean Fender stands in for the DeVille. Mid sits at 6, higher than you might set a Fender, because this guitar has to be heard next to another one." },
+        { position: 4, block_name: "2x12 Double C12N", block_category: "Cab", original_gear: "DeVille's 2x12", settings: { Mic: 1, Distance: 3, Position: 0.4, Angle: 0, LowCut: 100, HighCut: 7500, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "Choose the 421 (Mic 1), the mic Raphael used. Three inches back is our pick for a mic hung in front of the amp and not pressed against it." },
+        { position: 5, block_name: "Tilt", block_category: "EQ", original_gear: "Our pick: overall brightness", settings: { Tilt: 0.52, CenterFreq: 1000, Level: 0 }, notes: "Close to flat, because Raphael used no EQ on the guitars. It's here to correct for your speakers, not to shape the tone." },
+        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "The basement room at Transporterraum", settings: { Mix: 14, Decay: 0.5, Predelay: 8, LowCut: 200, HighCut: 6500, Level: 0 }, notes: "Stands in for the amps leaking into the drum mics. Short, to suit a brick and concrete basement." },
+      ],
+      notes:
+        "Light comp, a barely-on Scream 808, a clean Fender, a 2x12 with the 421, and a small room. To hear the whole song, record the other guitar's part with a Strat and pan the two apart.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Our pick: light studio compression", settings: { Threshold: -20, Ratio: 2, Attack: 30, Release: 150, Mix: 40, Level: 0 }, notes: "Smooths out quick strumming while leaving the picking natural." },
+        { position: 2, block_name: "Iba Green", block_category: "Drive", original_gear: "Visual Sound Jekyll & Hyde", settings: { Drive: 2.5, Tone: 6, Level: 6 }, notes: "Low drive, for rough edges only. You should still be able to pick out each string in a chord." },
+        { position: 3, block_name: "US HRDLX ChA", block_category: "Amp", original_gear: "Fender Hot Rod DeVille", settings: { Gain: 4.5, Bass: 3.5, Mid: 6, Treble: 6.5, Presence: 6, Master: 7, Sag: 4 }, notes: "The clean channel of a Hot Rod Deluxe, the DeVille's smaller sibling. The mids are up so the part holds its place beside a second guitar." },
+        { position: 4, block_name: "212 US A-type 00s", block_category: "Cab", original_gear: "DeVille's 2x12", settings: { Mic: "421 Dynamic", Distance: 3, Position: 0.4, LowCut: 100, HighCut: 7500, Level: 0 }, notes: "The 421 is the mic on the record. It fills in the low mids that an SM57 leaves thin." },
+        { position: 5, block_name: "Parametric-3", block_category: "EQ", original_gear: "Our pick: overall brightness", settings: { HighFreq: 3000, HighGain: 0.5, Level: 0 }, notes: "Almost flat, in keeping with a record made with no EQ on the guitars." },
+        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "The basement room at Transporterraum", settings: { Decay: 0.5, Predelay: 8, Mix: 14, Level: 0 }, notes: "The sound of a small room, not an effect. Keep it under what you'd notice on its own." },
+      ],
+      notes:
+        "Comp, Iba Green with the drive low, clean Fender, 421 on a 2x12, small room. Add a second row for the Strat part if you're recording both.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "T-Scream", block_category: "Booster", original_gear: "Visual Sound Jekyll & Hyde", settings: { Drive: 25, Bottom: 45, Tone: 60, Level: 60 }, notes: "On all the time, because Valensi's drive pedal was part of the basic sound. Drive stays at 25 so chords keep their shape." },
+        { position: 2, block_name: "Clean", block_category: "Amp Type", original_gear: "Fender Hot Rod DeVille", settings: { Gain: 45, Volume: 60, Bass: 35, Middle: 60, Treble: 65, Presence: 60, Master: 60 }, notes: "Clean with Gain near halfway, so it starts to roughen when you strum hard. The Crunch type is dirtier than this song." },
+        { position: 3, block_name: "Room", block_category: "Reverb", original_gear: "The basement room at Transporterraum", settings: { Time: 0.5, PreDelay: 8, Tone: 50, EffectLevel: 14 }, notes: "Short and low, like an amp in a basement." },
+      ],
+      notes:
+        "Clean type pushed by a low-gain T-Scream, plus a small room. If it sounds too thick, lower Bass before you add Treble.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Our pick: light studio compression", settings: { Intensity: 2.5, Attack: 30, Volume: 0 }, notes: "Stomp A. Light, to keep the strumming even." },
+        { position: 2, block_name: "Green Scream", block_category: "Stomp", original_gear: "Visual Sound Jekyll & Hyde", settings: { Drive: 2.5, Tone: 6, Volume: 6 }, notes: "Stomp B. Leave it on, with the drive low. It adds texture more than gain." },
+        { position: 3, block_name: "Search Rig Exchange for 'Hot Rod DeVille' or 'Fender 2x12 clean'", block_category: "Profile", original_gear: "Fender Hot Rod DeVille and its 2x12", settings: { Gain: 3, Bass: 3.5, Middle: 6, Treble: 6.5, Presence: 6 }, notes: "A profile made with a 421 is closest to the record. The cab is already part of it." },
+        { position: 4, block_name: "Room Reverb", block_category: "Reverb", original_gear: "The basement room at Transporterraum", settings: { Decay: 0.5, Predelay: 8, Mix: 14 }, notes: "REV slot. A small room that takes the place of the drum mics picking up the amp." },
+      ],
+      notes: "Comp, light overdrive, clean DeVille profile, small room.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Optical Compressor", block_category: "Compressor", original_gear: "Our pick: light studio compression", settings: { Threshold: -20, Ratio: 2, Attack: 30, Release: 150, Mix: 0.4, Level: 0 }, notes: "Steadies the strumming without squashing it." },
+        { position: 2, block_name: "T808 OD", block_category: "Drive", original_gear: "Visual Sound Jekyll & Hyde", settings: { Drive: 2.5, Tone: 6, Level: 6 }, notes: "Kept low so two- and three-note shapes stay separate." },
+        { position: 3, block_name: "Double Verb Nrm", block_category: "Amp", original_gear: "Fender Hot Rod DeVille", settings: { Drive: 4.5, Bass: 3.5, Mid: 6, Treble: 6.5, Presence: 6, MV: 7 }, notes: "A clean 2x12 Fender with more midrange than usual, so it can sit beside a second guitar." },
+        { position: 4, block_name: "2x12 Double Verb", block_category: "Cab", original_gear: "DeVille's 2x12", settings: { Mic: "421 Dynamic", Distance: 3, LowCut: 100, HighCut: 7500, Level: 0 }, notes: "Look for an impulse response made with a 421, because that's what Raphael hung in front of the amp." },
+        { position: 5, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Our pick: overall brightness", settings: { Tilt: 0.52, CenterFreq: 1000, Level: 0 }, notes: "Nearly flat, only to suit your speakers." },
+        { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "The basement room at Transporterraum", settings: { Mix: 0.14, Decay: 0.5, Predelay: 8 }, notes: "A short room for the live-in-a-basement feel." },
+      ],
+      notes: "Comp, low 808, clean Double Verb, 421 on a 2x12, small room.",
+    },
+    tonex: {
+      chain_blocks: [
+        { position: 1, block_name: "Search ToneNET for 'Hot Rod DeVille' or 'Fender 2x12 edge of breakup'", block_category: "Tone Model", original_gear: "Fender Hot Rod DeVille and its 2x12", settings: {}, notes: "Choose a capture that's clean when you pick lightly and only just dirty when you strum hard. That already covers most of what the pedal does." },
+      ],
+      notes:
+        "One edge-of-breakup Fender capture and a small room. You don't need an overdrive in front of it.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+{
+  id: "seed-sykes-still-of-the-night",
+  song_slug: "still-of-the-night-whitesnake",
+  title: "Whitesnake's Still of the Night Solo Tone",
+  slug: "sykes-still-of-the-night-solo",
+  created_at: "2026-12-30",
+  description:
+    "The guitar on Still of the Night is John Sykes, even though other players mime it in the video. For much of the 1987 album he played his 1978 Les Paul Custom, with a hot Dirty Fingers pickup in the bridge, into two Mesa/Boogie Coliseum heads: a Mark III preamp with six 6L6 tubes behind it. That's a huge amount of clean power, which is why the solo sounds enormous and still tight. The settings, delay, and reverb are our picks.",
+  tone_context: "solo",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "Gibson Les Paul Custom (1978, black)",
+    pickup_config: "HH",
+    pickup_position: "bridge (our pick)",
+    string_count: 6,
+    scale_length: "24.75",
+    tuning: "standard",
+    notable_mods:
+      "Sykes fitted a Gibson Dirty Fingers humbucker in the bridge, along with a brass nut, Grover tuners, and chrome hardware. The Dirty Fingers is a high-output pickup, so it pushes the preamp hard without a pedal. With a lower-output humbucker, turn the gain up by about 1. Sykes also liked to flip to the neck pickup for fast runs.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Two Mesa/Boogie Coliseum heads (Mark III preamp, lead channel)",
+      icon_type: "mesa_head",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { Volume: 7, "Lead Drive": 7, Treble: 7, Bass: 2, Middle: 5, "Lead Master": 5, Presence: 5.5 },
+      notes:
+        "This is where all the distortion comes from: Sykes generally plugged straight into his amps. On a Mark series Boogie the tone knobs come before the gain, so Bass has to stay very low or the lead channel turns to mud.",
+    },
+    {
+      position: 2,
+      category: "effect",
+      subcategory: "eq",
+      gear_slug: null,
+      gear_name: "The Boogie's five-band graphic EQ",
+      icon_type: "rack_eq",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { "80Hz": 2, "240Hz": 0, "750Hz": -1, "2200Hz": 2, "6600Hz": 1 },
+      notes:
+        "The graphic EQ comes after the gain, so this is where you put back the low end you kept out of the Bass knob. It's much flatter than a metal rhythm scoop, because a solo with no mids disappears behind the band.",
+    },
+    {
+      position: 3,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Our pick: Mesa/Boogie 4x12",
+      icon_type: "mesa_stack",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { Speakers: "our pick: Celestion Vintage 30s" },
+      notes:
+        "A closed 4x12 holds the low notes together at this gain, and Vintage 30s add the upper-mid bite that helps the solo cut through.",
+    },
+    {
+      position: 4,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Our pick: Shure SM57",
+      icon_type: "sm57",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Position: "our pick: just off the center of the speaker" },
+      notes:
+        "Slightly off center takes the fizz off a bright Mark series lead channel and leaves the pick attack alone.",
+    },
+    {
+      position: 5,
+      category: "effect",
+      subcategory: "delay",
+      gear_slug: null,
+      gear_name: "Our pick: one quiet echo",
+      icon_type: "rack_fx",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Time: "340 ms", Repeats: "one" },
+      notes:
+        "A single soft echo fills the gaps between phrases, so one guitar played at home feels closer to the size of the record.",
+    },
+  ],
+  original_gear: {
+    guitar: "John Sykes' black 1978 Gibson Les Paul Custom with a Dirty Fingers bridge pickup",
+    effects: ["Our pick: one quiet echo", "Our pick: plate reverb"],
+    amp: "Two Mesa/Boogie Coliseum heads (Mark III preamp section, six 6L6 power tubes)",
+    cabinet: "Our pick: Mesa/Boogie 4x12 with Vintage 30s",
+    microphone: "Our pick: Shure SM57",
+    other_notes:
+      "Whitesnake (1987). Basics at Little Mountain, Vancouver, with producer Mike Stone; Bob Rock helped Sykes find the guitar sound; Sykes finished guitars in London in October and November 1986; Keith Olsen mixed. The Coliseum heads are album-level ('much of' the record), from Wikipedia's equipment section and SFL Music's tribute. A quote naming this song, the 1978 Custom, and the Dirty Fingers circulates on forums as a Guitar World interview, but the original wasn't found. Forum posts also mention a Lexicon PCM-41, EV speakers, and a stereo delay between two amps; none is confirmed, so cab, mic, and delay are our picks. The credits also list Sykes on bowed guitar. Adrian Vandenberg's one solo on the album is Here I Go Again. Settings are our picks.",
+  },
+  tags: ["hard-rock", "glam-metal", "whitesnake", "solo", "lead", "mesa-boogie", "les-paul"],
+  sources: [
+    "https://en.wikipedia.org/wiki/John_Sykes",
+    "https://www.sflmusic.com/john-sykes/",
+    "https://www.guitarworld.com/lessons/artist-lessons/learn-john-sykes-soloing-style",
+    "https://en.wikipedia.org/wiki/Whitesnake_(album)",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Our pick: hiss control", settings: { Threshold: -52, Decay: 0.3, Level: 0 }, notes: "Quiets the amp between phrases. Set it only high enough to close when you stop, because a held bend has to ring out." },
+        { position: 2, block_name: "LA Studio Comp", block_category: "Compressor", original_gear: "Our pick: light studio compression", settings: { PeakReduction: 30, Gain: 45, Type: 0, Emphasis: 50, Mix: 35, Level: 0 }, notes: "Very light. The amp already compresses the lead sound, so this only keeps fast picked runs level with the long notes." },
+        { position: 3, block_name: "Cali IV Lead", block_category: "Amp", original_gear: "Mesa/Boogie Coliseum (Mark III preamp)", settings: { Drive: 7, Bass: 2.5, Mid: 5, Treble: 7, Presence: 5.5, ChVol: 6, Master: 5, Bias: 6, BiasX: 5, Sag: 2.5, Hum: 3, Ripple: 2 }, notes: "The Mark IV is the closest Helix amp to a Mark III lead channel. Sag is low because six big power tubes don't give much under a hard pick, and that's what keeps this tone tight." },
+        { position: 4, block_name: "4x12 Cali V30", block_category: "Cab", original_gear: "Our pick: Mesa 4x12", settings: { Mic: 0, Distance: 2, Position: 0.35, Angle: 0, LowCut: 85, HighCut: 7500, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "Choose the 57 (Mic 0). If the top end sounds fizzy, move Position toward 0.5 before you lower HighCut." },
+        { position: 5, block_name: "Cali Q Graphic", block_category: "EQ", original_gear: "The Boogie's graphic EQ", settings: { "80Hz": 2, "240Hz": 0, "750Hz": -1, "2200Hz": 2, "6600Hz": 1, Level: 0 }, notes: "Modeled on the Boogie's own five sliders. This is where the low end goes back in, after the gain." },
+        { position: 6, block_name: "Simple Delay", block_category: "Delay", original_gear: "Our pick: one quiet echo", settings: { Time: 340, Feedback: 15, Mix: 14, LowCut: 250, HighCut: 4500, Level: 0 }, notes: "Sits behind the lead and fills the space after each phrase. If you notice it while you're playing, turn Mix down." },
+        { position: 7, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Mix: 18, Decay: 2, Predelay: 35, LowCut: 200, HighCut: 6500, Level: 0 }, notes: "A longish plate suits the size of this record. The predelay keeps the first note of each run clear of the wash." },
+      ],
+      notes:
+        "Gate, light comp, Mark-style lead, V30 4x12, graphic EQ, one quiet repeat, and plate. No boost in front: the pickup and the amp do that work.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Simple Gate", block_category: "Dynamics", original_gear: "Our pick: hiss control", settings: { Threshold: -52, Decay: 30 }, notes: "Closes between phrases without cutting off long bends." },
+        { position: 2, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Our pick: light studio compression", settings: { Threshold: -18, Ratio: 2, Attack: 20, Release: 150, Mix: 35, Level: 0 }, notes: "Only enough to keep picked runs and held notes at the same level." },
+        { position: 3, block_name: "CA MkIIIRed", block_category: "Amp", original_gear: "Mesa/Boogie Coliseum (Mark III preamp)", settings: { Gain: 7, Bass: 2.5, Mid: 5, Treble: 7, Presence: 5.5, Master: 5, Sag: 2.5 }, notes: "A Mark III model, so it's a very close match. Use the lead channel. Keep Bass under 3, because it hits the preamp before the gain does." },
+        { position: 4, block_name: "412 CA Stand OS S V30 90s", block_category: "Cab", original_gear: "Our pick: Mesa 4x12", settings: { Mic: "57 Dynamic", Distance: 2, Position: 0.35, LowCut: 85, HighCut: 7500, Level: 0 }, notes: "A closed Mesa cab keeps low notes firm at this gain." },
+        { position: 5, block_name: "Graphic-9", block_category: "EQ", original_gear: "The Boogie's graphic EQ", settings: { "80Hz": 2, "240Hz": 0, "750Hz": -1, "2200Hz": 2, "6600Hz": 1, Level: 0 }, notes: "Adds the bass back after the distortion. Set the sliders nearest to these frequencies." },
+        { position: 6, block_name: "Simple Delay", block_category: "Delay", original_gear: "Our pick: one quiet echo", settings: { Time: 340, Feedback: 15, Mix: 14, Level: 0 }, notes: "One soft repeat that fills the space between phrases." },
+        { position: 7, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Decay: 2, Predelay: 35, Mix: 18, Level: 0 }, notes: "Big, but set back behind the notes." },
+      ],
+      notes: "Gate, comp, Mark III lead, V30 cab, graphic EQ, delay, plate.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Lead", block_category: "Amp Type", original_gear: "Mesa/Boogie Coliseum (Mark III preamp)", settings: { Gain: 70, Volume: 60, Bass: 40, Middle: 55, Treble: 65, Presence: 55, Master: 60 }, notes: "Lead is a better fit than Brown here, because it stays tighter under fast picking. Bass sits below halfway to keep fast runs clear." },
+        { position: 2, block_name: "Digital Delay", block_category: "Delay", original_gear: "Our pick: one quiet echo", settings: { Time: 340, Feedback: 15, EffectLevel: 14 }, notes: "Low enough that you feel it more than you hear it." },
+        { position: 3, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Time: 2, PreDelay: 35, Tone: 50, EffectLevel: 18 }, notes: "Gives the solo its size without blurring the runs." },
+      ],
+      notes:
+        "Lead type, a quiet delay, and plate. Skip the booster if you have a hot humbucker. With a vintage-output pickup, a clean boost in front makes up the difference.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Our pick: hiss control", settings: { Threshold: 3, Volume: 0 }, notes: "Set just high enough to silence the amp when you stop." },
+        { position: 2, block_name: "Compressor", block_category: "Compressor", original_gear: "Our pick: light studio compression", settings: { Intensity: 2, Attack: 20, Volume: 0 }, notes: "Stomp A, very light. The profile already compresses." },
+        { position: 3, block_name: "Search Rig Exchange for 'Mesa Mark III' or 'Boogie Coliseum'", block_category: "Profile", original_gear: "Mesa/Boogie Coliseum and 4x12", settings: { Gain: 7, Bass: 3.5, Middle: 5, Treble: 6.5, Presence: 5.5 }, notes: "Look for a lead-channel profile through a 4x12. Bass can sit higher here than on the modeled amps, because a profile's EQ comes after its gain. A Mark IIC+ or Mark IV lead profile will also get you close." },
+        { position: 4, block_name: "Single Delay", block_category: "Delay", original_gear: "Our pick: one quiet echo", settings: { Time: 340, Feedback: 15, Mix: 14 }, notes: "DLY slot. A single soft repeat." },
+        { position: 5, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Decay: 2, Predelay: 35, Mix: 18 }, notes: "REV slot. Long enough to sound big, with predelay so the runs stay clear." },
+      ],
+      notes:
+        "Gate, light comp, Mark III lead profile, delay, plate. The cab is in the profile, and the graphic EQ may be too, so add low end only if it sounds thin.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Gate/Expander", block_category: "Dynamics", original_gear: "Our pick: hiss control", settings: { Threshold: -52, Ratio: 3, Release: 60 }, notes: "A gentle release so held notes fade on their own." },
+        { position: 2, block_name: "Optical Compressor", block_category: "Compressor", original_gear: "Our pick: light studio compression", settings: { Threshold: -18, Ratio: 2, Attack: 20, Release: 150, Mix: 0.35, Level: 0 }, notes: "A small amount, to even out fast runs." },
+        { position: 3, block_name: "USA MK IV", block_category: "Amp", original_gear: "Mesa/Boogie Coliseum (Mark III preamp)", settings: { Drive: 7, Bass: 2.5, Mid: 5, Treble: 7, Presence: 5.5, MV: 5 }, notes: "Choose the lead version. Treble does a lot of the gain on a Mark series amp, so lowering it cleans the sound up as well as darkening it." },
+        { position: 4, block_name: "4x12 Cali V30", block_category: "Cab", original_gear: "Our pick: Mesa 4x12", settings: { Mic: "57 Dynamic", Distance: 2, LowCut: 85, HighCut: 7500, Level: 0 }, notes: "A closed V30 cab for tight lows and a strong upper midrange." },
+        { position: 5, block_name: "Graphic EQ", block_category: "EQ", original_gear: "The Boogie's graphic EQ", settings: { "80Hz": 2, "240Hz": 0, "750Hz": -1, "2200Hz": 2, "6600Hz": 1, Level: 0 }, notes: "Use the EQ page inside the amp block if you'd like to save a block. It sits in the same place, after the gain." },
+        { position: 6, block_name: "Digital Mono", block_category: "Delay", original_gear: "Our pick: one quiet echo", settings: { Time: 340, Feedback: 15, Mix: 0.14 }, notes: "Keeps the long notes from sounding dry." },
+        { position: 7, block_name: "Medium Plate", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Mix: 0.18, Decay: 2, Predelay: 35 }, notes: "The large sound of a late-'80s record, kept behind the guitar." },
+      ],
+      notes: "Gate, comp, Mark IV lead, V30 cab, graphic EQ, delay, plate.",
+    },
+    tonex: {
+      chain_blocks: [
+        { position: 1, block_name: "Search ToneNET for 'Mesa Mark III lead' or 'Mark IV lead'", block_category: "Tone Model", original_gear: "Mesa/Boogie Coliseum and 4x12", settings: {}, notes: "Choose a capture with the cab included and a firm low end. Play a fast run on the low strings to test it: every note should start cleanly." },
+      ],
+      notes: "A Mark series lead capture with a quiet delay and a plate after it.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+{
+  id: "seed-sabo-18-and-life",
+  song_slug: "18-and-life-skid-row",
+  title: "Skid Row's 18 and Life Clean Guitar Tone",
+  slug: "sabo-18-and-life-clean",
+  created_at: "2026-12-30",
+  description:
+    "The clean guitar on 18 and Life comes from an amp you wouldn't expect on a 1989 metal record. Dave \"Snake\" Sabo told Guitar World he used a Roland JC-120 Jazz Chorus for this song, while most of the album's heavy tones ran through producer Michael Wagener's ADA MP-1 preamp. The JC-120 is a solid-state amp that stays clean even when it's loud, with a stereo chorus built in. This recipe covers that clean part. The settings are our picks.",
+  tone_context: "clean",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "Gibson Les Paul Custom (1971, black, with a Floyd Rose)",
+    pickup_config: "HH",
+    pickup_position: "neck (our pick)",
+    string_count: 6,
+    scale_length: "24.75",
+    tuning: "standard",
+    notable_mods:
+      "Sabo says he used this '71 Custom, fitted with a Floyd Rose, quite a bit on the album, along with a pink Kramer with a humbucker and two single-coils. The Les Paul is our pick for this part. If you play a guitar with single-coils, use the neck and middle together and turn the amp's treble down a little.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "effect",
+      subcategory: "compressor",
+      gear_slug: null,
+      gear_name: "Our pick: light compression",
+      icon_type: "compressor",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Sustain: 3, Level: 6 },
+      notes:
+        "Picked chords on a very clean amp can jump out one string at a time, and light compression keeps them at one level so each note rings into the next.",
+    },
+    {
+      position: 2,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Roland JC-120 Jazz Chorus",
+      icon_type: "roland_combo",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { Volume: 4, Treble: 5.5, Middle: 5, Bass: 4.5, Distortion: 0, Chorus: "on" },
+      notes:
+        "The amp Sabo names for this song. It has transistors where most guitar amps have tubes, so it doesn't soften or break up when you pick harder. Treble is close to the middle, because this amp is bright to begin with.",
+    },
+    {
+      position: 3,
+      category: "effect",
+      subcategory: "chorus",
+      gear_slug: null,
+      gear_name: "The JC-120's built-in stereo chorus",
+      icon_type: "roland_combo",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { Rate: "the amp's fixed Chorus setting", Depth: "fixed" },
+      notes:
+        "One speaker plays the dry sound and the other plays a slightly wavering copy, and your ears blend them in the air. That's why it sounds wide and not watery. Leaving the chorus on is our pick.",
+    },
+    {
+      position: 4,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "The JC-120's own 2x12 speakers",
+      icon_type: "cab_2x12",
+      icon_color: "#111827",
+      is_in_effects_loop: false,
+      settings: { Speakers: "2x12, one dry and one chorused" },
+      notes:
+        "The stereo effect only happens because the two speakers do different jobs, so mic or model both sides if you can.",
+    },
+    {
+      position: 5,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Our pick: two Shure SM57s, panned left and right",
+      icon_type: "sm57",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Position: "our pick: one on each speaker, a few inches back" },
+      notes:
+        "One mic on each speaker keeps the dry and chorused sides separate. If you pan both to the center, most of the width goes away.",
+    },
+  ],
+  original_gear: {
+    guitar: "Dave \"Snake\" Sabo's black 1971 Gibson Les Paul Custom with a Floyd Rose (album-level)",
+    effects: ["The JC-120's built-in chorus", "Our pick: light compression", "Our pick: plate reverb"],
+    amp: "Roland JC-120 Jazz Chorus",
+    cabinet: "JC-120's built-in 2x12",
+    microphone: "Our pick: two Shure SM57s in stereo",
+    other_notes:
+      "Skid Row (1989), recorded in 1988 at Royal Recorders in Lake Geneva, Wisconsin, with Michael Wagener. Source for the amp is Sabo in Guitar World's 35th-anniversary feature: 'I used a Roland JC-120 Jazz Chorus for 18 and Life and things like that.' He doesn't say which part; the clean part is our reading, since the JC-120 is a clean amp. The guitar is album-level. The rest of the album's rig, from the same interview: ADA MP-1, McIntosh and Groove Tubes power amps, Marshalls including a modified one, Sabo's Tube Screamer and MXR six-band EQ. The solo is Scotti Hill, who mainly used a blue Jackson and a red Spector. The backlog's Big Muff isn't mentioned in the interview and is left out.",
+  },
+  tags: ["hard-rock", "glam-metal", "skid-row", "clean", "ballad", "jazz-chorus", "chorus"],
+  sources: [
+    "https://www.guitarworld.com/features/skid-row-debut-album-35-years",
+    "https://en.wikipedia.org/wiki/Skid_Row_(Skid_Row_album)",
+    "https://en.wikipedia.org/wiki/18_and_Life",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        { position: 1, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Our pick: light compression", settings: { Threshold: -26, Ratio: 3, Knee: 6, Attack: 20, Release: 200, Mix: 60, Level: 1 }, notes: "Evens out picked chords so the ringing strings overlap. The amp adds no compression of its own, so this block does all of it." },
+        { position: 2, block_name: "Jazz Rivet 120", block_category: "Amp", original_gear: "Roland JC-120 Jazz Chorus", settings: { Drive: 3, Bass: 4.5, Mid: 5, Treble: 5.5, Presence: 4.5, ChVol: 6.5, Master: 10, Bias: 5, BiasX: 5, Sag: 5, Hum: 5, Ripple: 5 }, notes: "This is the JC-120. Drive stays at 3 so nothing gets gritty. The tube settings sit at the middle because the real amp has no tubes for them to change." },
+        { position: 3, block_name: "Trinity Chorus", block_category: "Modulation", original_gear: "The JC-120's built-in chorus", settings: { Rate: 0.3, Depth: 0.45, Mix: 50, Level: 0 }, notes: "Half wet and half dry, to copy one plain speaker and one chorused speaker. For the full width, run stereo outputs and put a stereo pair of cabs after it." },
+        { position: 4, block_name: "2x12 Jazz Rivet", block_category: "Cab", original_gear: "JC-120's 2x12", settings: { Mic: 0, Distance: 3, Position: 0.35, Angle: 0, LowCut: 100, HighCut: 8500, Resonance: 0.4, Level: 0, Pan: 0.5, Delay: 0 }, notes: "HighCut stays fairly open for the glassy top end. If it's sharp on your headphones, come down to about 7 kHz." },
+        { position: 5, block_name: "Tilt", block_category: "EQ", original_gear: "Our pick: overall brightness", settings: { Tilt: 0.47, CenterFreq: 1000, Level: 0 }, notes: "Slightly dark, because a JC-120 model can sound hard through full-range speakers." },
+        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Mix: 24, Decay: 2.4, Predelay: 30, LowCut: 220, HighCut: 6500, Level: 0 }, notes: "A long, soft plate suits a ballad. The predelay lets each picked note land before the reverb starts." },
+      ],
+      notes:
+        "Comp, JC-120, stereo chorus, its 2x12, a slight dark tilt, and a long plate. For the heavy sections, put a second snapshot on a high-gain amp and turn the chorus off.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Our pick: light compression", settings: { Threshold: -26, Ratio: 3, Attack: 20, Release: 200, Mix: 60, Level: 1 }, notes: "Holds the picked notes level so they ring together." },
+        { position: 2, block_name: "Rols Jazz CH120", block_category: "Amp", original_gear: "Roland JC-120 Jazz Chorus", settings: { Gain: 3, Bass: 4.5, Mid: 5, Treble: 5.5, Presence: 4.5, Master: 6, Sag: 5 }, notes: "The QC's JC-120. If you hear any grit at all, lower Gain, because the real amp wouldn't have it." },
+        { position: 3, block_name: "Chief CE2W", block_category: "Modulation", original_gear: "The JC-120's built-in chorus", settings: { Rate: 3, Depth: 45, Mix: 50 }, notes: "A model of a Boss chorus from the same family as the amp's own. Keep the outputs in stereo." },
+        { position: 4, block_name: "212 Rols Jazz '87", block_category: "Cab", original_gear: "JC-120's 2x12", settings: { Mic: "57 Dynamic", Distance: 3, Position: 0.35, LowCut: 100, HighCut: 8500, Level: 0 }, notes: "The matching cab, with the top left open for the glassy attack." },
+        { position: 5, block_name: "Parametric-3", block_category: "EQ", original_gear: "Our pick: overall brightness", settings: { HighFreq: 3000, HighGain: -1.5, Level: 0 }, notes: "Takes a little edge off for full-range speakers." },
+        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Decay: 2.4, Predelay: 30, Mix: 24, Level: 0 }, notes: "Long and quiet, to fill the space between chords." },
+      ],
+      notes:
+        "Comp, JC-120, stereo chorus, 2x12, a little less treble, plate. Use a second scene for the heavy guitars.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Clean", block_category: "Amp Type", original_gear: "Roland JC-120 Jazz Chorus", settings: { Gain: 30, Volume: 60, Bass: 45, Middle: 50, Treble: 55, Presence: 45, Master: 55 }, notes: "Boss is Roland's own guitar brand, and the Clean type has the same bright, tight feel as a JC-120. Keep Gain at 30 so it never breaks up." },
+        { position: 2, block_name: "Chorus", block_category: "Mod", original_gear: "The JC-120's built-in chorus", settings: { Rate: 30, Depth: 45, Level: 50 }, notes: "Use the stereo or CE-1 type in Boss Tone Studio if you have it. A one-speaker Katana won't give you the left-right width, but the shimmer is there." },
+        { position: 3, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Time: 2.4, PreDelay: 30, Tone: 50, EffectLevel: 24 }, notes: "Longer than most of our recipes, because this part has a lot of open space." },
+      ],
+      notes:
+        "The Clean type with chorus and a long plate. This is one of the easiest recipes on a Katana.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Our pick: light compression", settings: { Intensity: 4, Attack: 20, Volume: 1 }, notes: "Stomp A. Keeps picked chords even." },
+        { position: 2, block_name: "Search Rig Exchange for 'Jazz Chorus' or 'JC-120 solid state'", block_category: "Profile", original_gear: "Roland JC-120 and its 2x12", settings: { Gain: 1.5, Bass: 4.5, Middle: 5, Treble: 5.5, Presence: 4.5 }, notes: "Choose a profile made with the amp's chorus off, so you can add your own in stereo after it." },
+        { position: 3, block_name: "Vintage Chorus", block_category: "Modulation", original_gear: "The JC-120's built-in chorus", settings: { Rate: 3, Depth: 4.5, Mix: 50 }, notes: "MOD slot, after the profile. Keep it half and half, like the amp's two speakers." },
+        { position: 4, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Decay: 2.4, Predelay: 30, Mix: 24 }, notes: "REV slot. Long and soft, behind the picking." },
+      ],
+      notes: "Comp, clean JC-120 profile, stereo chorus, plate.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Optical Compressor", block_category: "Compressor", original_gear: "Our pick: light compression", settings: { Threshold: -26, Ratio: 3, Attack: 20, Release: 200, Mix: 0.6, Level: 1 }, notes: "Does the evening-out that a tube amp would normally do for you." },
+        { position: 2, block_name: "Jazz 120", block_category: "Amp", original_gear: "Roland JC-120 Jazz Chorus", settings: { Drive: 3, Bass: 4.5, Mid: 5, Treble: 5.5, Presence: 4.5, MV: 7 }, notes: "Fractal's JC-120. Leave the bright switch off, because the amp is bright enough already." },
+        { position: 3, block_name: "Japan CE-2", block_category: "Modulation", original_gear: "The JC-120's built-in chorus", settings: { Rate: 0.3, Depth: 0.45, Mix: 0.5 }, notes: "Boss's CE-2 is a close relative of the JC-120's chorus. Set it to stereo, half wet." },
+        { position: 4, block_name: "2x12 Jazz Cab", block_category: "Cab", original_gear: "JC-120's 2x12", settings: { Mic: "57 Dynamic", Distance: 3, LowCut: 100, HighCut: 8500, Level: 0 }, notes: "A bright, quick 2x12. Use two in stereo if you want each speaker on its own side." },
+        { position: 5, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Our pick: overall brightness", settings: { Tilt: 0.47, CenterFreq: 1000, Level: 0 }, notes: "Slightly dark, so the picking doesn't get harsh." },
+        { position: 6, block_name: "Medium Plate", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Mix: 0.24, Decay: 2.4, Predelay: 30 }, notes: "A long plate for the open space in the verse." },
+      ],
+      notes: "Comp, Jazz 120, stereo chorus, 2x12, tilt, plate.",
+    },
+    tonex: {
+      chain_blocks: [
+        { position: 1, block_name: "Search ToneNET for 'Roland JC-120' or 'Jazz Chorus clean'", block_category: "Tone Model", original_gear: "Roland JC-120 and its 2x12", settings: {}, notes: "Choose a capture with no chorus in it. TONEX captures can't store a moving effect like chorus, so it goes after the capture." },
+      ],
+      notes: "A clean JC-120 capture, then stereo chorus, then a long plate.",
+    },
+  },
+  is_editorial: true,
+  view_count: 0,
+  rating_avg: 0,
+  rating_count: 0,
+},
+{
+  id: "seed-walsh-rocky-mountain-way",
+  song_slug: "rocky-mountain-way-joe-walsh",
+  title: "Joe Walsh's Rocky Mountain Way Slide Guitar Tone",
+  slug: "walsh-rocky-mountain-way-slide",
+  created_at: "2026-12-30",
+  description:
+    "The slide on Rocky Mountain Way sounds massive, and it came from one of the smallest amps Fender ever made. Joe Walsh played a Les Paul in open E, with a chrome slide, through a tweed Champ and one Shure SM57. He says he cut the slide in one take: he was sitting on the amp warming up and didn't know the tape was running. The talk box solo is a separate sound, and this recipe is for the slide. The knob settings are our picks.",
+  tone_context: "lead",
+  attribution_confidence: "documented",
+  guitar_specs: {
+    body_type: "solid",
+    model_name: "Gibson Les Paul",
+    pickup_config: "HH",
+    pickup_position: "bridge (our pick)",
+    string_count: 6,
+    scale_length: "24.75",
+    tuning: "open_e (E-B-E-G#-B-E)",
+    notable_mods:
+      "Duane Allman showed Walsh open E tuning and gave him a glass Coricidin bottle to play slide with. By this recording Walsh had moved to a chrome slide, because he says metal cuts through better on harder-edged songs and glass is sweeter. Open E tightens three strings, so light strings help, and slightly high action keeps the slide off the frets. You can also tune to open D, which loosens strings instead, and put a capo on the second fret.",
+  },
+  signal_chain: [
+    {
+      position: 1,
+      category: "effect",
+      subcategory: "compressor",
+      gear_slug: null,
+      gear_name: "Our pick: light compression",
+      icon_type: "compressor",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Sustain: 3, Level: 5 },
+      notes:
+        "The Champ does most of the compressing by itself when it's turned up, and a little more helps the end of a slide note last.",
+    },
+    {
+      position: 2,
+      category: "preamp",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Fender Champ (tweed)",
+      icon_type: "fender_combo",
+      icon_color: "#d4a574",
+      is_in_effects_loop: false,
+      settings: { Volume: 9 },
+      notes:
+        "A Champ has one knob and about five watts. Turned nearly all the way up, it squashes the start of each note and lets it swell, and that's what makes slide sing.",
+    },
+    {
+      position: 3,
+      category: "cabinet",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "The Champ's own 8-inch speaker",
+      icon_type: "cab_1x12",
+      icon_color: "#d4a574",
+      is_in_effects_loop: false,
+      settings: { Speakers: "1x8" },
+      notes:
+        "One small speaker has almost no deep bass and a thick, honking midrange. On its own it sounds boxy. In a mix it lands exactly where slide guitar needs to be.",
+    },
+    {
+      position: 4,
+      category: "microphone",
+      subcategory: null,
+      gear_slug: null,
+      gear_name: "Shure SM57",
+      icon_type: "sm57",
+      icon_color: "#6b7280",
+      is_in_effects_loop: false,
+      settings: { Position: "aimed at the small amp; our pick: an inch or two from the grille" },
+      notes:
+        "Producer Bill Szymczyk describes one SM57 pointed at a small amp. He says the size came from Walsh's playing and from layering six or seven guitars, not from studio tricks.",
+    },
+  ],
+  original_gear: {
+    guitar: "Gibson Les Paul in open E, played with a chrome slide",
+    effects: [
+      "Talk box (on the later solo, not on this slide part)",
+      "Our pick: light compression",
+      "Our pick: plate reverb",
+    ],
+    amp: "Fender Champ (tweed)",
+    cabinet: "Champ's built-in 8-inch speaker",
+    microphone: "Shure SM57",
+    other_notes:
+      "The Smoker You Drink, the Player You Get (1973), produced by Bill Szymczyk. Walsh, Guitar Player 1988: the slide was one take, sitting on an old tweed Champ at Criteria Studios. Guitar World (2012) repeats the tweed Champ, the open-tuned Les Paul, and the chrome slide. (A search summary claims Walsh corrected it to a blackface Champ; in the 2012 article the blackface Champ is Funk #49, and tweed is Rocky Mountain Way.) Szymczyk's book Behind the Boards II, via Wikipedia, gives the SM57, the six or seven layers, and the Criteria-then-Caribou history. Sources disagree on whose talk box it was (Pete Drake, Bob Heil, Peter Frampton). The specific Les Paul isn't named. Settings are our picks.",
+  },
+  tags: ["classic-rock", "blues-rock", "joe-walsh", "slide", "lead", "tweed-champ", "open-e"],
+  sources: [
+    "https://www.guitarworld.com/features/interview-joe-walsh-discusses-his-career-gear-and-new-album-analog-man",
+    "https://www.groundguitar.com/joe-walsh/joe-walshs-fender-tweed-champ/",
+    "https://www.loudersound.com/music/tracks-singles/joe-walsh-rocky-mountain-way",
+    "https://en.wikipedia.org/wiki/Rocky_Mountain_Way",
+  ],
+  platform_translations: {
+    helix: {
+      chain_blocks: [
+        { position: 1, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Our pick: light compression", settings: { Threshold: -24, Ratio: 2.5, Knee: 6, Attack: 30, Release: 250, Mix: 50, Level: 1 }, notes: "Stretches the tail of each slide note. The slow release keeps the level from pumping when you change strings." },
+        { position: 2, block_name: "US Small Tweed", block_category: "Amp", original_gear: "Fender Champ (tweed)", settings: { Drive: 8.5, Bass: 5, Mid: 6.5, Treble: 6, Presence: 5, ChVol: 6, Master: 10, Bias: 6, BiasX: 5, Sag: 7, Hum: 4, Ripple: 4 }, notes: "Helix's Champ, nearly flat out. Sag is high because a small amp at full volume gives way under a hard note and then blooms, and you want that with a slide." },
+        { position: 3, block_name: "1x8 Small Tweed", block_category: "Cab", original_gear: "Champ's 1x8", settings: { Mic: 0, Distance: 1.5, Position: 0.35, Angle: 0, LowCut: 90, HighCut: 7000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "One 8-inch speaker and one SM57 (Mic 0), as on the record. If it's too boxy played alone, try it with drums and bass before you change it." },
+        { position: 4, block_name: "Tilt", block_category: "EQ", original_gear: "Our pick: overall brightness", settings: { Tilt: 0.47, CenterFreq: 1000, Level: 0 }, notes: "Slightly dark, because a metal slide on a bridge pickup can get shrill through full-range speakers." },
+        { position: 5, block_name: "Tape Echo", block_category: "Delay", original_gear: "Our pick: short echo", enabled: false, settings: { Time: 120, Feedback: 10, Mix: 10, LowCut: 200, HighCut: 4000, Level: 0 }, notes: "One fast, dull repeat that thickens the part a bit like Walsh's layered guitars. Leave it off if you're recording real layers." },
+        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Mix: 15, Decay: 1.6, Predelay: 25, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "Adds some room around a very close, small sound. Keep it modest so the slide stays up front." },
+      ],
+      notes:
+        "Comp, a Champ turned up, its 8-inch speaker, a slight dark tilt, a short echo (off), and plate. For the talk box solo you need a real talk box, because it works by sending the amp's sound through a tube into your mouth.",
+    },
+    quad_cortex: {
+      chain_blocks: [
+        { position: 1, block_name: "Opto Comp", block_category: "Compressor", original_gear: "Our pick: light compression", settings: { Threshold: -24, Ratio: 2.5, Attack: 30, Release: 250, Mix: 50, Level: 1 }, notes: "Helps slide notes hold on longer at the end." },
+        { position: 2, block_name: "US DLX 58", block_category: "Amp", original_gear: "Fender Champ (tweed)", settings: { Gain: 8.5, Bass: 4, Mid: 6.5, Treble: 6, Presence: 5, Master: 8, Sag: 7 }, notes: "The Quad Cortex has no Champ, so this 1958 tweed Deluxe is the nearest model. You can also search Cortex Cloud for a Champ capture. Set the gain high and control the dirt with your guitar's volume knob, which is how you'd run the one-knob original." },
+        { position: 3, block_name: "110 US PRN C10R", block_category: "Cab", original_gear: "Champ's 1x8", settings: { Mic: "57 Dynamic", Distance: 1.5, Position: 0.35, LowCut: 110, HighCut: 7000, Level: 0 }, notes: "There's no 8-inch cab either, so this uses one 10-inch speaker with more low end cut. A 1x12 or bigger loses the small-amp sound." },
+        { position: 4, block_name: "Parametric-3", block_category: "EQ", original_gear: "Our pick: overall brightness", settings: { HighFreq: 3000, HighGain: -1.5, Level: 0 }, notes: "Softens the metal slide's sharpest notes." },
+        { position: 5, block_name: "Tape Delay", block_category: "Delay", original_gear: "Our pick: short echo", enabled: false, settings: { Time: 120, Feedback: 10, Mix: 10, Level: 0 }, notes: "One quick repeat for thickness. Off until you want it." },
+        { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Decay: 1.6, Predelay: 25, Mix: 15, Level: 0 }, notes: "A little space around a close-miked small amp." },
+      ],
+      notes:
+        "Comp, a cranked tweed amp, one 10-inch speaker, a little less treble, echo (off), plate.",
+    },
+    katana: {
+      chain_blocks: [
+        { position: 1, block_name: "Crunch", block_category: "Amp Type", original_gear: "Fender Champ (tweed)", settings: { Gain: 70, Volume: 60, Bass: 40, Middle: 70, Treble: 55, Presence: 45, Master: 60 }, notes: "Crunch with the middle high and the bass low gets the narrow, vocal sound of a small speaker. The Brown type has too much gain, and it buries the slide under noise." },
+        { position: 2, block_name: "Tape Echo", block_category: "Delay", original_gear: "Our pick: short echo", enabled: false, settings: { Time: 120, Feedback: 10, EffectLevel: 10 }, notes: "One quick repeat to thicken a single guitar. Off to start." },
+        { position: 3, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Time: 1.6, PreDelay: 25, Tone: 45, EffectLevel: 15 }, notes: "Just enough to stop the slide sounding stuck to the speaker." },
+      ],
+      notes:
+        "Crunch, lots of middle, modest plate. Roll your guitar's volume back to about 7 for the rhythm part and open it up for the slide.",
+    },
+    kemper: {
+      chain_blocks: [
+        { position: 1, block_name: "Compressor", block_category: "Compressor", original_gear: "Our pick: light compression", settings: { Intensity: 3, Attack: 30, Volume: 1 }, notes: "Stomp A. Lengthens the slide notes." },
+        { position: 2, block_name: "Search Rig Exchange for 'Fender Champ' or 'Tweed Champ 5F1'", block_category: "Profile", original_gear: "Fender Champ and its 1x8", settings: { Gain: 6.5, Bass: 5, Middle: 6.5, Treble: 6, Presence: 5 }, notes: "Pick a profile with the volume near full and the amp's own 8-inch speaker. The cab is already in it." },
+        { position: 3, block_name: "Tape Delay", block_category: "Delay", original_gear: "Our pick: short echo", enabled: false, settings: { Time: 120, Feedback: 10, Mix: 10 }, notes: "DLY slot. Off until you want a thicker single part." },
+        { position: 4, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Decay: 1.6, Predelay: 25, Mix: 15 }, notes: "REV slot. Modest, so the slide stays close." },
+      ],
+      notes: "Comp, a cranked Champ profile, short echo (off), plate.",
+    },
+    fractal: {
+      chain_blocks: [
+        { position: 1, block_name: "Optical Compressor", block_category: "Compressor", original_gear: "Our pick: light compression", settings: { Threshold: -24, Ratio: 2.5, Attack: 30, Release: 250, Mix: 0.5, Level: 1 }, notes: "Keeps the end of a slide note from dropping away." },
+        { position: 2, block_name: "5F1 Tweed", block_category: "Amp", original_gear: "Fender Champ (tweed)", settings: { Drive: 8.5, Bass: 5, Mid: 6.5, Treble: 6, Presence: 5, MV: 10 }, notes: "5F1 is the tweed Champ's circuit number, so this is the right model. MV goes all the way up because the real one has no master volume." },
+        { position: 3, block_name: "1x8 Tweed", block_category: "Cab", original_gear: "Champ's 1x8", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 90, HighCut: 7000, Level: 0 }, notes: "An 8-inch speaker with a 57, as on the record." },
+        { position: 4, block_name: "Filter Tilt", block_category: "EQ", original_gear: "Our pick: overall brightness", settings: { Tilt: 0.47, CenterFreq: 1000, Level: 0 }, notes: "A slight dark tilt for the metal slide." },
+        { position: 5, block_name: "Tape Mono", block_category: "Delay", original_gear: "Our pick: short echo", enabled: false, settings: { Time: 120, Feedback: 10, Mix: 0.1 }, notes: "One quick repeat to thicken the part. Bypassed to start." },
+        { position: 6, block_name: "Medium Plate", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Mix: 0.15, Decay: 1.6, Predelay: 25 }, notes: "Some space around a small, close sound." },
+      ],
+      notes: "Comp, 5F1 Tweed near full volume, 1x8, tilt, echo (bypassed), plate.",
+    },
+    tonex: {
+      chain_blocks: [
+        { position: 1, block_name: "Search ToneNET for 'Tweed Champ' or 'Fender Champ cranked'", block_category: "Tone Model", original_gear: "Fender Champ and its 1x8", settings: {}, notes: "Choose one with the volume near full and the cab included. Hold a slide note and listen: it should swell a little after you pick it, and not fade right away." },
+      ],
+      notes:
+        "A cranked Champ capture with a modest plate after it. Tune to open E before you judge it.",
     },
   },
   is_editorial: true,

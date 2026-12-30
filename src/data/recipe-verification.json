@@ -2236,5 +2236,43 @@
     ],
     "droppedCount": 0,
     "substitutedCount": 7
+  },
+  "summers-roxanne-rhythm": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 9
+  },
+  "valensi-someday-riff": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 9
+  },
+  "sykes-still-of-the-night-solo": {
+    "level": "partial",
+    "completePlatforms": [],
+    "droppedCount": 1,
+    "substitutedCount": 8
+  },
+  "sabo-18-and-life-clean": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 9
+  },
+  "walsh-rocky-mountain-way-slide": {
+    "level": "complete",
+    "completePlatforms": [
+      "helix"
+    ],
+    "droppedCount": 0,
+    "substitutedCount": 7
   }
 }

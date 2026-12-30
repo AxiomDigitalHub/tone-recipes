@@ -1,8 +1,8 @@
 # Recipe Audit Report
 
-**Date:** 2026-12-29
-**Recipes:** 303
-**Clean (no errors, no warns):** 302
+**Date:** 2026-12-30
+**Recipes:** 308
+**Clean (no errors, no warns):** 307
 **Warn-only:** 1
 **With errors:** 0
 
@@ -16,9 +16,9 @@
 
 | Rule | Severity | Recipes failing | Description |
 | --- | --- | --- | --- |
-| `settings-outside-unverified-range` | info | 303 / 303 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
-| `katana-kemper-multidrive-default-off` | info | 32 / 303 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
-| `helix-block-count` | warn | 1 / 303 | Helix translation has ≥6 blocks |
+| `settings-outside-unverified-range` | info | 308 / 308 | Settings outside a declared range that has NOT been verified — usually the registry lagging a platform, not bad data |
+| `katana-kemper-multidrive-default-off` | info | 32 / 308 | When Helix ships a multi-drive stack (≥2 drive blocks), Katana Booster + Kemper Stomp drive blocks default OFF so the player picks the flavor |
+| `helix-block-count` | warn | 1 / 308 | Helix translation has ≥6 blocks |
 
 ---
 
@@ -1537,6 +1537,12 @@ Passes every rule.
 
 Passes every rule.
 
+### `sabo-18-and-life-clean` — ✓ clean
+
+*Skid Row's 18 and Life Clean Guitar Tone*
+
+Passes every rule.
+
 ### `santana-black-magic-woman-lead` — ✓ clean
 
 *Santana's Black Magic Woman Lead Tone*
@@ -1711,6 +1717,18 @@ Passes every rule.
 
 Passes every rule.
 
+### `summers-roxanne-rhythm` — ✓ clean
+
+*The Police's Roxanne Rhythm Guitar Tone*
+
+Passes every rule.
+
+### `sykes-still-of-the-night-solo` — ✓ clean
+
+*Whitesnake's Still of the Night Solo Tone*
+
+Passes every rule.
+
 ### `tatler-am-i-evil-riff` — ✓ clean
 
 *Diamond Head's Am I Evil? Riff Tone*
@@ -1825,9 +1843,21 @@ Passes every rule.
 
 Passes every rule.
 
+### `valensi-someday-riff` — ✓ clean
+
+*The Strokes' Someday Guitar Tone*
+
+Passes every rule.
+
 ### `walsh-life-in-the-fast-lane-riff` — ✓ clean
 
 *Walsh's Life in the Fast Lane Riff Tone*
+
+Passes every rule.
+
+### `walsh-rocky-mountain-way-slide` — ✓ clean
+
+*Joe Walsh's Rocky Mountain Way Slide Guitar Tone*
 
 Passes every rule.
 
