@@ -34,7 +34,8 @@ takeaways:
     on the same beat the drums lift.
   - >-
     Keep the amp, cab, compressor, and volume pedal identical across all four
-    snapshots; only the drives, delay mix, and reverb size should move. A
+    snapshots; only the drives, the delay mix, and which reverb is on should move, plus
+    a small level bump on Lead. A
     stable core is what makes the changes feel musical instead of jarring.
   - >-
     The Pad snapshot is the one you will live in — drives off, a dotted-eighth
@@ -67,7 +68,7 @@ faq:
   - q: Should the volume pedal stay active in all four snapshots?
     a: >-
       Yes. Keep the volume pedal block in the same position in every snapshot
-      and leave it assigned to EXP 1. Even in the Drive and Lead snapshots
+      and leave it on EXP 2, where Helix puts a new volume block. Even in the Drive and Lead snapshots
       where you are parked toe-down, having it there means you can swell into
       any section without switching anything. A consistent volume pedal is
       half of what makes worship dynamics feel natural.
@@ -83,8 +84,11 @@ faq:
     a: >-
       The concept works, but the Stomp gives you three snapshots and a
       tighter block budget. Collapse Clean and Pad into one ambient snapshot
-      (ride the volume pedal to cover both jobs), drop the second drive, and
-      run Ambient, Drive, and Lead. The jobs are the same; you are serving
+      (use the Shimmer at a lower mix, and ride an external expression
+      pedal to cover both jobs, since the Stomp has none built in), and
+      run Ambient, Drive, and Lead. With the amp and cab in one block, this
+      chain fills all eight of the Stomp's blocks. If you run out of DSP, drop
+      the second drive first. The jobs are the same; you are serving
       them with three switches instead of four.
 ---
 
@@ -94,7 +98,7 @@ faq:
 > 3. **Drive**: choruses and driving rhythm, edge-of-breakup
 > 4. **Lead**: bridge lifts and melodic lines that sing over the band
 >
-> Same amp, cab, comp, and volume pedal in all four. Only the drives, delay mix, and reverb size move.
+> Same amp, cab, comp, and volume pedal in all four. Only the drives, the delay mix, and which reverb is on move, plus a small level bump on Lead.
 
 ---
 
@@ -119,7 +123,7 @@ The amp, cab, compressor, and volume pedal never change. Everything else moves i
 | 3: Drive | Choruses, driving rhythm | Low-gain boost on | Dotted 1/8, medium mix | Medium plate |
 | 4: Lead | Bridge lifts, melodic lines | Both drives on | Present, medium mix | Medium plate |
 
-The signal chain, in order: **Volume Pedal → Deluxe Comp → Minotaur (boost) → Scream 808 (drive) → Essex A30 → cab → Transistor Tape (dotted 1/8) → Plate or Glitz reverb.** The Vox-style Essex A30 is the worship default for a reason. Run it around Drive 4.0, Bass 3.5, Treble 6.0, Cut 5.0 on the 0–10 scale, edge-of-breakup, and let the pedals and snapshots do the moving. The [Helix amp model cheat sheet](/blog/helix-amp-model-cheat-sheet) covers the amp choices if you want a different base; [Helix cab models decoded](/blog/helix-cab-models-decoded) explains why the cab pick matters as much as the amp.
+The signal chain, in order: **Volume Pedal → Deluxe Comp → Minotaur (boost) → Scream 808 (drive) → Essex A30 → cab → Transistor Tape (dotted 1/8) → Plate reverb → Shimmer reverb.** Use two reverb blocks and turn on one at a time, because [snapshots save on/off states and settings](https://www.fullcompass.com/common/files/87936-HELIXPLATINUMManual.pdf), not which model a block is using. The Plate is on for Clean, Drive, and Lead. The Shimmer is on for the Pad. The Vox-style Essex A30 is the worship default for a reason. Run it around Drive 4.0, Bass 3.5, Treble 6.0, Cut 5.0 on the 0–10 scale, mostly clean with a little hair when you dig in, and let the pedals and snapshots do the moving. The [Helix amp model cheat sheet](/blog/helix-amp-model-cheat-sheet) covers the amp choices if you want a different base; [Helix cab models decoded](/blog/helix-cab-models-decoded) explains why the cab pick matters as much as the amp.
 
 Notice what is constant. That stability is deliberate, and it is the point. When only two or three things move between snapshots, the changes feel like the *song* breathing rather than the guitarist swapping rigs.
 
@@ -131,13 +135,13 @@ Two disciplines keep it working. First, the delay stays rhythmic but quiet: a do
 
 ## Snapshot 2 — Pad: The One You Will Live In
 
-Same clean amp, but the space transforms: reverb opens up to a large shimmer with a long decay, and the volume pedal becomes the instrument. Heel back, pluck, swell in with no attack. Done well, nobody notices a guitar entered; the room feels fuller. This is intros, transitions between songs, and holding the bed under prayer when the keys player is suddenly leading a chorus a cappella.
+Same clean amp, but the space transforms: the Plate turns off, a large Shimmer with a long decay turns on, and the volume pedal becomes the instrument. Heel back, pluck, swell in with no attack. Done well, nobody notices a guitar entered; the room feels fuller. This is intros, transitions between songs, and holding the bed under prayer when the keys player is suddenly leading a chorus a cappella.
 
 The delay stays tucked at a low mix here, because in the pad it works as a thickener rather than a rhythm. You want the repeats blurring into the reverb tail, not tapping out eighths over a quiet moment. If the swell technique is new, [volume swells 101](/blog/volume-swell-technique) covers the timing.
 
 ## Snapshot 3 — Drive: Edge of Breakup
 
-When the song starts moving (second verse, pre-chorus, anywhere the drummer picks up the ride), kick on the low-gain **Minotaur** boost, park the volume pedal toe-down, and pull the reverb back to the medium plate. The delay can come up to a medium mix now; with a rhythm section holding the pulse, the repeats add motion instead of clutter.
+When the song starts moving (second verse, pre-chorus, anywhere the drummer picks up the ride), kick on the low-gain **Minotaur** boost, park the volume pedal toe-down, and switch the reverb back to the medium plate. The delay can come up to a medium mix now; with a rhythm section holding the pulse, the repeats add motion instead of clutter.
 
 The temptation is to make this snapshot too dirty. Resist it. Worship rhythm tone is edge-of-breakup, not crunch: enough hair that strummed eighths have definition, and no more. The dynamics rule still applies: this snapshot should clean up noticeably when you roll the guitar volume back, which is what lets one snapshot cover both a pre-chorus build and a full chorus.
 
@@ -149,9 +153,9 @@ The Lead snapshot needs **less reverb than the Pad, not more**. Instinct says th
 
 ## Wiring Details That Make or Break It
 
-- **Volume pedal first**, assigned to EXP 1 in every snapshot, so your swell shapes how the comp, amp, delay, and reverb bloom. You swell *into* the wet effects, not after them.
-- **Delay before reverb**, both after the cab, so the repeats feed the wash and the whole thing sums into one bed.
-- **Trails on** for the delay and reverb blocks, so tails carry across snapshot changes instead of cutting.
+- **Volume pedal first**, on the same pedal in every snapshot. Helix [assigns a new volume block to EXP 2](https://www.fullcompass.com/common/files/87936-HELIXPLATINUMManual.pdf), so press the toe switch until EXP 2 lights up. First in the chain, your swell shapes how the comp, amp, delay, and reverb bloom. You swell *into* the wet effects, so the tails keep ringing. If you don't want the pedal to change how hard the amp is driven, move it after the cab and before the delay.
+- **Delay before both reverbs**, all of them after the cab, so the repeats feed the wash and the whole thing sums into one bed.
+- **Trails on** for the delay and both reverb blocks, so tails carry across snapshot changes instead of cutting.
 - **Snapshot edits: set to Discard** (Global Settings → Preferences → Snapshot Edits) once the four are dialed, so a mid-service tweak does not follow you back into your Pad snapshot. Each snapshot returns the way you last saved it. The default, Recall, brings your unsaved edits back with it. In Discard, save before you switch snapshots if you want to keep a change.
 - Coming from a physical board? [The worship pedalboard signal chain](/blog/worship-pedalboard-guide) walks through the analog rig each block stands in for.
 
