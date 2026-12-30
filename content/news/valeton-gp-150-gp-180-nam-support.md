@@ -1,5 +1,6 @@
 ---
 title: "Valeton's New GP-150 and GP-180 Put NAM Support Under $200"
+h1: "Valeton GP-150 and GP-180: Budget Floorboards That Load NAM Files"
 date: "2026-04-12"
 category: "new-gear"
 slug: "valeton-gp-150-gp-180-nam-support"

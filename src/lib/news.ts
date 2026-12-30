@@ -18,6 +18,8 @@ export interface NewsPost {
   seo_title?: string;
   /** The headline shown on the site: `seo_title` when set, else `title`. */
   headline: string;
+  /** The story's own H1: `h1` when set, else `headline`. Set it when the two titles would match. */
+  h1: string;
   date: string; // ISO date
   category: NewsCategory;
   excerpt: string;
@@ -65,6 +67,7 @@ export function getNewsPostBySlug(slug: string): NewsPostWithContent | null {
     title: data.title ?? "",
     seo_title: data.seo_title || undefined,
     headline: data.seo_title || data.title || "",
+    h1: data.h1 || data.seo_title || data.title || "",
     date: data.date ?? "",
     category: data.category ?? "industry",
     excerpt: data.excerpt ?? "",

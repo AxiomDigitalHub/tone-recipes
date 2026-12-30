@@ -31,15 +31,17 @@ export interface BlogPost {
   /**
    * Optional short <title> for the SERP, when the editorial headline is
    * longer than the ~60 chars Google renders. Falls back to `title`.
-   * Set it via `seo_title:` in frontmatter; the H1 always uses `title`.
+   * Set it via `seo_title:` in frontmatter.
    */
   seoTitle?: string;
   /**
-   * The headline shown on the site: the short `seo_title` when a post has
-   * one, else `title`. The long editorial titles (median 71 characters,
+   * The headline shown in lists and cards: the short `seo_title` when a post
+   * has one, else `title`. The long editorial titles (median 71 characters,
    * many with two clauses) stay in front matter and in the feeds.
    */
   headline: string;
+  /** The article's own H1: `h1` when set, else `title`. Kept different from the search title. */
+  h1: string;
   description: string;
   date: string; // ISO date — first publish
   updated?: string; // ISO date — last meaningful edit (optional)
@@ -115,6 +117,7 @@ export function getPostBySlug(slug: string): BlogPostWithContent | null {
     title: data.title ?? "",
     seoTitle: data.seo_title ?? undefined,
     headline: data.seo_title || data.title || "",
+    h1: data.h1 || data.title || "",
     description: data.description ?? "",
     date: data.date ?? "",
     updated: data.updated ?? undefined,

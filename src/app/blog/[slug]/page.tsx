@@ -119,7 +119,7 @@ export default async function PreviewBlogPost({
     "@context": "https://schema.org",
     "@type": "Article",
     // Matches the visible H1.
-    headline: post.headline,
+    headline: post.h1,
     description: post.description,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
@@ -250,7 +250,7 @@ export default async function PreviewBlogPost({
           </nav>
           <div className="fk-guide-head">
             <div className="fk-guide-headcopy">
-              <h1 className="fk-guide-h1">{post.headline}</h1>
+              <h1 className="fk-guide-h1">{post.h1}</h1>
               <p className="fk-lead">{post.description}</p>
               {/* The writers are AI voices and are labelled as such. */}
               <p className="fk-caption">

@@ -108,7 +108,7 @@ export const BlogFrontmatterSchema = z.object({
     .max(140, "Title is too long — Google truncates at ~60 chars; keep under 110"),
 
   // ── OPTIONAL SERP TITLE ──────────────────────────────────────────────────
-  // Editorial headlines are allowed to run long (they're the H1). When one
+  // Editorial headlines are allowed to run long. When one
   // does, `seo_title` supplies the short <title> Google actually renders.
   // 60 is the hard cap because that IS the render budget — the root
   // "| Fader & Knob" suffix is dropped on blog posts.
@@ -117,6 +117,12 @@ export const BlogFrontmatterSchema = z.object({
     .min(20, "seo_title is too short to describe the post")
     .max(60, "seo_title must fit the ~60-char SERP budget — that's its whole job")
     .optional(),
+
+  // ── OPTIONAL H1 ──────────────────────────────────────────────────────────
+  // The headline at the top of the article. Falls back to `title`. Set it when
+  // `title` is too long for a headline or says the same thing as the search
+  // title: the H1 and the <title> should not be identical.
+  h1: z.string().min(15).max(80).optional(),
 
   description: z
     .string()
