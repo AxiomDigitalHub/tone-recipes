@@ -2,8 +2,8 @@
 title: 'The 60-Cycle Hum Decision Tree: A One-Page Diagnostic'
 h1: "Where Is Your 60-Cycle Hum Coming From? A One-Page Decision Tree"
 description: >-
-  Hum is a frequency problem: 60 Hz is power, 120 Hz is a ground loop, a 180
-  Hz-plus buzz is dimmer noise. A decision tree mapping each symptom to the
+  Hum is a frequency problem: 60 Hz is your pickups or a ground loop, 120 Hz is
+  the amp's power supply, a 180 Hz-plus buzz is dimmer noise. A decision tree mapping each symptom to the
   right $30–$300 fix.
 date: '2026-05-05'
 author: Dev Okonkwo
@@ -17,24 +17,25 @@ tags:
   - bedroom-rig
   - direct-recording
 readingTime: 8
-updated: '2026-08-04'
+updated: '2026-12-30'
 image: /images/blog/60-cycle-hum-decision-tree.jpg
 image_alt: >-
   A guitarist holding a sustained note while a DAW spectrum analyzer shows the
   hum's fundamental frequency, the key to diagnosing 60-cycle hum
 takeaways:
   - >-
-    Hum has a fundamental frequency, and that pitch tells you the fix. Pure 60 Hz
-    is magnetic induction into single-coils; 120 Hz is a power-line ground loop;
-    a buzzy 180 Hz-plus warble is dimmer or LED switching noise.
+    Hum has a fundamental frequency, and that pitch narrows the fix. Smooth 60 Hz
+    is magnetic induction into single-coils; 60 Hz with a buzz that ignores your
+    guitar is a ground loop; 120 Hz is the amp's own power supply; a buzzy 180
+    Hz-plus warble is dimmer or LED switching noise.
   - >-
     60 Hz that gets quieter when you touch the strings is pickup induction —
     rotate the guitar or move off the monitor, for free. 60 Hz that gets louder
     when you touch the strings is a missing chassis ground — check the power
     cord's third pin.
   - >-
-    A 120 Hz ground loop is fixed by a $30 Ebtech Hum X on the offending device,
-    not by a $2,000 balanced power supply you almost certainly don't need.
+    A power-line ground loop is fixed by a $30 Ebtech Hum X on the offending
+    device, not by a $2,000 balanced power supply you almost certainly don't need.
   - >-
     Broadband hiss with no fundamental pitch isn't hum at all — it's gain
     staging. Lower the input stage, raise the output stage, and gate the rest.
@@ -66,10 +67,10 @@ faq:
   - q: I bought a Hum X and the hum is still there. What did I get wrong?
     a: >-
       Most likely the hum wasn't a power-line ground loop in the first place. The
-      Hum X only fixes 120 Hz ground loops between devices on AC mains. If your
-      hum is 60 Hz pickup induction, dimmer noise, or broadband hiss, the Hum X
-      does nothing. Run the decision tree again from step 1 and identify what
-      frequency the hum actually is — the box that fixes it depends on the answer.
+      Hum X only fixes ground loops between devices on AC mains. If your hum is
+      pickup induction, 120 Hz from the amp's power supply, dimmer noise, or
+      broadband hiss, the Hum X does nothing. Run the decision tree again from
+      step 0, because the box that fixes it depends on where the hum gets in.
   - q: Is balanced power worth it for a home recording rig?
     a: >-
       Almost never. Balanced power addresses a specific problem (common-mode
@@ -80,7 +81,7 @@ faq:
       setup, run the decision tree first — there's almost certainly a cheaper fix.
   - q: Why does my modeler hum when I plug it into my interface?
     a: >-
-      Usually a 120 Hz ground loop between the modeler's power supply and the
+      Usually a ground loop between the modeler's power supply and the
       interface's USB ground. The fix depends on the loop type: if both devices
       share the same power strip and outlet, the loop is in the signal cable —
       use a Radial Twin-Iso or a transformer DI on the cable between them. If
@@ -90,8 +91,8 @@ faq:
     a: >-
       Building electrical load. During the day, more equipment is running on the
       building's circuits, which loads the transformer differently and changes
-      the noise floor. The fix is the same as for any 120 Hz ground loop — Hum X
-      on the offending device. The day/night variation just confirms the noise is
+      the noise floor. If it's a ground loop, the fix is the usual one, a Hum X on the
+      offending device. The day/night variation just confirms the noise is
       power-line related rather than pickup-induction or RF interference.
   - q: Will a noise gate fix hum or just hide it?
     a: >-
@@ -103,7 +104,7 @@ faq:
       playing.
 ---
 
-> **Quick read:** Hum has a fundamental frequency, and that frequency tells you which fix to buy. Pure 60 Hz is a magnetic field induced into your single-coil pickups — humbucker mode or repositioning fixes it for free. 120 Hz with a slight buzz on top is a power-line ground loop — a $30 Ebtech Hum X solves it. 60 Hz that gets louder when you touch the strings is a missing chassis ground — check the third pin on your power cord. Buzzy 720 Hz that wasn't there yesterday is a new dimmer switch in the room — unplug it. The expensive boxes (Furman P-2400 IT, Equi=Tech ET2R, Radial Twin-Iso) only solve a narrow set of problems and most home players don't have those problems. The diagnostic flow below identifies which box you actually need before you spend $400 on the wrong one.
+> **Quick read:** Hum has a fundamental frequency, and that frequency tells you which fix to buy. Pure 60 Hz is a magnetic field induced into your single-coil pickups — humbucker mode or repositioning fixes it for free. 60 Hz with a buzz on top, still there with the guitar's volume at zero, is a power-line ground loop, and a $30 Ebtech Hum X solves it. 120 Hz is the amp's own power supply, usually worn filter capacitors, and that's a job for a tech. 60 Hz that gets louder when you touch the strings is a missing chassis ground — check the third pin on your power cord. Buzzy 720 Hz that wasn't there yesterday is a new dimmer switch in the room — unplug it. The expensive boxes (Furman P-2400 IT, Equi=Tech ET2R, Radial Twin-Iso) only solve a narrow set of problems and most home players don't have those problems. The diagnostic flow below identifies which box you actually need before you spend $400 on the wrong one.
 
 ## Step 0: Two Tests That Narrow It Instantly
 
@@ -113,7 +114,7 @@ Before the frequency diagnosis, two questions worth thirty seconds each. Both of
 
 The volume pot sits between the pickups and everything downstream, so this test cuts the signal path in exactly the place that matters. If the noise disappears when the knob hits zero, it is entering at or before the guitar — pickup induction, guitar wiring, a bad bridge ground, or a failing cable. If the noise is still there at zero, it is entering after the guitar, which means a ground loop, an amp or interface problem, or something on the power side.
 
-That single test splits the decision tree cleanly in half. Everything in the "goes away when you touch the strings" and "gets louder when you touch the strings" branches lives on the guitar side. Everything in the 120 Hz ground-loop branch lives on the other side. Knowing which half you're in before you start listening for pitch saves most of the diagnosis.
+That single test splits the decision tree cleanly in half. Everything in the "goes away when you touch the strings" and "gets louder when you touch the strings" branches lives on the guitar side. The ground-loop and 120 Hz branches live on the other side. Knowing which half you're in before you start listening for pitch saves most of the diagnosis.
 
 **Test 2: Is it hum, or is it feedback?**
 
@@ -137,14 +138,15 @@ The first time I tracked guitar in my bedroom, I spent an hour chasing a low hum
 
 Pick up your guitar, plug into your rig at normal playing volume, and hold a sustain note. Then mute the strings completely and listen to what's left.
 
-The pitch of the hum tells you almost everything.
+The pitch of the hum, plus the volume-knob test from Step 0, tells you almost everything.
 
 | What You Hear | Fundamental Frequency | What It Is |
 |---|---|---|
-| A low, smooth hum (close to a low B on the guitar) | 60 Hz | Magnetic induction into pickups OR floating ground |
-| A buzzier, slightly higher hum (close to a low B above the first) | 120 Hz | Rectified DC ripple OR ground loop |
+| A low, smooth hum (an octave below the B on your A string, 2nd fret) | 60 Hz | Magnetic induction into pickups OR floating ground |
+| The same low hum with a buzzy edge, still there with the guitar's volume at zero | 60 Hz plus harmonics | Ground loop |
+| A hum one octave higher (close to that B on your A string) | 120 Hz | Rectified DC ripple from the amp's power supply |
 | A buzzy, high-pitched warble | 180-720 Hz | Dimmer switch, fluorescent ballast, or LED driver |
-| Hum that gets quieter when you touch the strings | 60 Hz | Pickup induction — your body is shielding |
+| Hum that gets quieter when you touch the strings | 60 Hz | Pickup and body noise; touching the strings grounds you |
 | Hum that gets LOUDER when you touch the strings | 60 Hz | Missing chassis ground on the amp |
 | White-noise hiss with no fundamental pitch | Broadband | Gain staging, not a hum problem |
 
@@ -180,18 +182,29 @@ This is **floating ground** — your amp or your guitar's bridge is not connecte
 
 **Don't buy:** A power conditioner. The fix is to restore ground continuity, not to filter the power.
 
-### If You Hear 120 Hz That's Always There Regardless of Touching Strings
+### If You Hear 60 Hz With a Buzz That's Always There Regardless of Touching Strings
 
-This is **a power-line ground loop**. Two devices in your rig are connected to mains earth at different potentials, and the difference between them is leaking 120 Hz (the rectified mains frequency) into the audio signal path.
+This is **a power-line ground loop**. Two devices in your rig are connected to mains earth at different potentials, and the difference between them is leaking 60 Hz and [its harmonics](https://audioxpress.com/assets/upload/files/EST016_Ground_Loops_handout.pdf) into the audio signal path. The harmonics are the buzz. Rolling the guitar's volume to zero doesn't change it.
 
 **Fix in this order:**
 
-1. **Identify the loop.** Unplug everything except the amp. Listen — if the 120 Hz is gone, the loop was between two devices. Add devices back one at a time until the hum returns. The last device you added is one end of the loop.
+1. **Identify the loop.** Unplug everything except the amp. Listen — if the hum is gone, the loop was between two devices. Add devices back one at a time until the hum returns. The last device you added is one end of the loop.
 2. **Buy a $30 Ebtech Hum X.** Plug the offending device's power cord into the Hum X, plug the Hum X into the wall. The Hum X breaks the ground loop without disconnecting safety ground. This is the right fix for 95% of home recording ground loops.
 3. **For a signal-line ground loop** (where the loop is in the audio cable rather than the power cable), use a Radial Twin-Iso or any transformer-isolated DI on the audio path between the two devices. This is less common but happens with multi-amp rigs and stereo modeler setups.
 4. **Don't lift the safety ground at the wall.** Cheater plugs work but they violate the safety code and create a real shock hazard. The Hum X is $30 and does the same thing safely.
 
 **Don't buy:** A balanced power supply (Furman P-2400 IT, Equi=Tech ET2R) for a single ground loop. Balanced power addresses a different problem and is overkill for the loop fix.
+
+### If You Hear 120 Hz With Nothing Plugged Into the Amp
+
+This is **ripple from the amp's own power supply**. The rectifier turns 60 Hz wall power into DC that pulses 120 times a second, and the filter capacitors smooth it out. When they wear out, [the ripple gets through as 120 Hz hum](https://robrobinette.com/Tube_Guitar_Amp_Troubleshooting.htm).
+
+**Fix in this order:**
+
+1. **Unplug everything from the amp's input and listen.** If the 120 Hz is still there, it's coming from inside the amp.
+2. **Take the amp to a tech and ask about the filter capacitors.** They can hold a dangerous charge even with the amp unplugged.
+
+**Don't buy:** A Hum X or a power conditioner. Neither one can fix a part inside the amp.
 
 ### If You Hear Buzzy High-Pitched Warble (180 Hz and Above)
 
@@ -244,7 +257,7 @@ For context: I record into a Focusrite Scarlett 4i4 from a Squier Strat with sin
 
 The hum I had to fix when I set up: 60 Hz pickup induction from being too close to my monitor. Fix: I moved my desk so the monitor is 4 feet from the guitar position, and I track on the middle Strat position when I want zero hum. Free.
 
-The hum I never had: 120 Hz ground loops. Everything in my rig is on the same power strip, which is a sneaky way to avoid loops because all the devices are at the same ground potential by definition. The loop only forms when devices are on different circuits or different outlets.
+The hum I never had: ground loops. Everything in my rig is on the same power strip, which is a sneaky way to avoid loops because all the devices are at the same ground potential by definition. The loop only forms when devices are on different circuits or different outlets.
 
 The hum I have to fight when I track at 1 AM: dimmer noise from a smart-bulb LED in my desk lamp. Fix: I turn the lamp off when I'm tracking and use the screen glow.
 
@@ -257,16 +270,16 @@ For a deeper look at the cheap-fix tier and the products in the sub-$300 categor
 A spectrum analyzer in your DAW. Voxengo SPAN is free and runs in any DAW (I keep it on a utility track in my Ableton template). Drop it on the master bus, record 5 seconds of the hum, and look at the spectrum. The peak frequencies tell you exactly what kind of noise you have.
 
 60 Hz with no harmonics = pickup induction.
-60 Hz with strong odd harmonics (180, 300, 420 Hz) = chassis ground problem.
-120 Hz with strong even harmonics = ground loop.
-180 Hz and 360 Hz = dimmer or LED switching noise.
+60 Hz with strong odd harmonics (180, 300, 420 Hz) = ground loop or chassis ground problem.
+120 Hz with its multiples (240, 360 Hz) = the amp's power supply.
+180 Hz and up with little or no 60 Hz = dimmer or LED switching noise.
 Broadband flat noise = gain staging.
 
 The decision tree above is a faster shortcut, but if you ever can't identify the hum by ear, the spectrum analyzer is the truth. Way better than the alternative, which is buying boxes until something works.
 
 ## When the Hum Follows You to the Gig
 
-Everything above is framed around a desk and a monitor, but the same physics shows up on a stage — and there it can quietly ruin a set. A 120 Hz ground loop between your amp and a DI box, a buzz that gets louder near the lighting rig, a chassis-ground hum that swells when you step up to the mic: same fundamentals, same diagnostic flow, less time to think. The pitch still names the fix.
+Everything above is framed around a desk and a monitor, but the same physics shows up on a stage — and there it can quietly ruin a set. A ground loop between your amp and a DI box, a buzz that gets louder near the lighting rig, a chassis-ground hum that swells when you step up to the mic: same fundamentals, same diagnostic flow, less time to think. The pitch still names the fix.
 
 The difference live is that hum is one of several ways a set falls apart, so it pays to know which failures you fix with a frequency diagnosis and which you fix with a spare part. A buzz that tracks the decision tree above is a grounding problem. A signal that crackles when you move is almost always a cable, not a loop — that one lives in the [gig-bag reliability kit](/blog/gig-bag-reliability-kit-failure-modes) alongside the spare 9V and the strap locks. Run the right test for the right symptom and you stop wasting a song chasing the wrong thing.
 
