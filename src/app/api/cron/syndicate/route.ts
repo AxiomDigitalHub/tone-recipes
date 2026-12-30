@@ -6,6 +6,7 @@ import {
   buildExcerptHtml,
   buildFullHtml,
   cleanBodyHtml,
+  excerptStandsAlone,
   extractByClass,
   htmlToMarkdown,
   type SyndicationPost,
@@ -47,6 +48,12 @@ const MAX_ATTEMPTS = 3;
 const EXCERPT_DELAY_DAYS = 1;
 const MIN_BODY_CHARS = 500;
 const DAY_MS = 86_400_000;
+
+class ThinExcerptError extends Error {
+  constructor(slug: string) {
+    super(`${slug} has under 3 takeaways and no short table; too short to stand alone`);
+  }
+}
 
 interface LedgerRow {
   platform: string;
@@ -184,7 +191,11 @@ export async function GET(req: NextRequest) {
       }
       html = buildFullHtml(post, body);
     } else {
-      html = buildExcerptHtml(post);
+      const body = cleanBodyHtml(await renderedBody(post.slug), { origin: SITE_URL });
+      if (!excerptStandsAlone(post, body)) {
+        throw new ThinExcerptError(post.slug);
+      }
+      html = buildExcerptHtml(post, body);
     }
     return { post, html, markdown: htmlToMarkdown(html) };
   }
@@ -215,10 +226,12 @@ export async function GET(req: NextRequest) {
       .filter((p) => {
         const row = ledgerMap.get(ledgerKey(platform.id, p.slug));
         return !row || (row.status === "failed" && row.attempts < MAX_ATTEMPTS);
-      })
-      .slice(0, onlySlug ? 1 : perRun);
+      });
+    const limit = onlySlug ? 1 : perRun;
+    let taken = 0;
 
     for (const p of candidates) {
+      if (taken >= limit) break;
       const post = toSyndicationPost(p);
       const base = { platform: platform.id, slug: p.slug, mode: platform.mode };
       const existing = ledgerMap.get(ledgerKey(platform.id, p.slug));
@@ -227,9 +240,17 @@ export async function GET(req: NextRequest) {
       try {
         article = await buildArticle(platform, post);
       } catch (e) {
+        // Too short to stand alone: pass over it so it can't block the queue.
+        if (e instanceof ThinExcerptError) {
+          results.push({ ...base, outcome: "skipped_thin" });
+          continue;
+        }
+        taken++;
         results.push({ ...base, outcome: "render_failed", error: (e as Error).message });
         continue;
       }
+
+      taken++;
 
       if (dry) {
         results.push({

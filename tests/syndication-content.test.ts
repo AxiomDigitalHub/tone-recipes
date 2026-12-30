@@ -3,6 +3,7 @@ import {
   buildExcerptHtml,
   buildFullHtml,
   cleanBodyHtml,
+  excerptStandsAlone,
   extractByClass,
   flattenTables,
   type SyndicationPost,
@@ -77,6 +78,21 @@ describe("syndication content", () => {
     expect(html).toContain("<li>One</li><li>Two</li>");
     expect(html).toContain(`href="${POST.canonicalUrl}"`);
     expect(html).not.toContain("body");
+  });
+
+  it("excerpt carries the first short table but no other body text", () => {
+    const html = buildExcerptHtml(POST, cleanBodyHtml(body, { origin: ORIGIN }));
+    expect(html).toContain("<td>Piezo</td>");
+    expect(html).not.toContain("Intro with a");
+    expect(html.match(new RegExp(POST.canonicalUrl, "g"))).toHaveLength(1);
+  });
+
+  it("only calls an excerpt complete with 3 takeaways or a short table", () => {
+    const long = `<table>${"<tr><td>x</td></tr>".repeat(30)}</table>`;
+    expect(excerptStandsAlone(POST)).toBe(false);
+    expect(excerptStandsAlone(POST, long)).toBe(false);
+    expect(excerptStandsAlone(POST, cleanBodyHtml(body, { origin: ORIGIN }))).toBe(true);
+    expect(excerptStandsAlone({ ...POST, takeaways: ["a", "b", "c"] })).toBe(true);
   });
 
   it("normalizes tags", () => {

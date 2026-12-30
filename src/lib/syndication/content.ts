@@ -209,30 +209,44 @@ export function buildFullHtml(p: SyndicationPost, cleanBody: string): string {
   return [hero, attributionTop(p), cleanBody, attributionBottom(p)].filter(Boolean).join("\n");
 }
 
+/** Biggest table worth lifting into an excerpt; longer ones stay on the site. */
+const EXCERPT_TABLE_MAX_ROWS = 14;
+
+/** First table of a cleaned body, or "" when there isn't a short one. */
+export function firstShortTable(cleanBody: string): string {
+  const table = /<table\b[\s\S]*?<\/table>/i.exec(cleanBody)?.[0] ?? "";
+  const rows = (table.match(/<tr\b/gi) ?? []).length;
+  return rows > 1 && rows <= EXCERPT_TABLE_MAX_ROWS ? table : "";
+}
+
 /**
- * Excerpt for platforms that can't set a cross-domain canonical (Blogger,
- * WordPress.com, Tumblr). Short enough that it can't compete with the
- * original for the same query; the takeaways give it standalone value.
+ * Short version for platforms that can't set a cross-domain canonical (Blogger,
+ * WordPress.com). It has to answer the question by itself: WordPress.com
+ * suspends blogs that exist mainly to send readers elsewhere. So it carries the
+ * description, every takeaway and the article's first short table, with one
+ * link at the end. It is still far shorter than the original, so it doesn't
+ * compete with it for the same search.
  */
-export function buildExcerptHtml(p: SyndicationPost): string {
-  const hero = p.imageUrl
-    ? `<p><a href="${p.canonicalUrl}"><img src="${p.imageUrl}" alt="${escapeHtml(p.title)}"></a></p>`
-    : "";
-  const takeaways = (p.takeaways ?? []).slice(0, 4);
+export function buildExcerptHtml(p: SyndicationPost, cleanBody = ""): string {
+  const hero = p.imageUrl ? `<p><img src="${p.imageUrl}" alt="${escapeHtml(p.title)}"></p>` : "";
+  const takeaways = p.takeaways ?? [];
   const list = takeaways.length
-    ? `<p><strong>The short version:</strong></p><ul>${takeaways
-        .map((t) => `<li>${escapeHtml(t)}</li>`)
-        .join("")}</ul>`
+    ? `<ul>${takeaways.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>`
     : "";
   return [
     hero,
     `<p>${escapeHtml(p.description)}</p>`,
     list,
-    `<p><a href="${p.canonicalUrl}"><strong>Read the full guide on Fader &amp; Knob →</strong></a></p>`,
-    `<p><em>By ${escapeHtml(p.author)}. Settings, presets and the full write-up live at the link above.</em></p>`,
+    firstShortTable(cleanBody),
+    `<p>The full article is on Fader &amp; Knob: <a href="${p.canonicalUrl}">${escapeHtml(p.title)}</a>${/[?!.]$/.test(p.title) ? "" : "."}</p>`,
   ]
     .filter(Boolean)
     .join("\n");
+}
+
+/** Has enough in it to stand alone: at least three takeaways, or a table. */
+export function excerptStandsAlone(p: SyndicationPost, cleanBody = ""): boolean {
+  return (p.takeaways ?? []).length >= 3 || firstShortTable(cleanBody) !== "";
 }
 
 const turndown = new TurndownService({
