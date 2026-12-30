@@ -124,7 +124,7 @@ That reframed the whole comparison for me. The platforms are much closer togethe
 
 ### 1. A gain block, first in the chain
 
-This is the answer on every platform. Drop a gain block ahead of everything else, set it to 0 dB for your reference guitar, and store a different value in the version of the preset you use with the other guitar.
+This is the answer on every platform. Drop a gain block (a plain utility block that only raises or lowers level) ahead of everything else, set it to 0 dB for your reference guitar, and store a different value in the version of the preset you use with the other guitar.
 
 It works because it is the only per-preset control that sits **ahead of the amp model**, which is where the mismatch lives. Push the quieter guitar up 4 dB at the front and the amp block sees the signal it was voiced for. Saturation comes back. Attack comes back. You have not touched the amp's own settings.
 
@@ -133,11 +133,11 @@ Two ways to store it:
 1. **Two copies of the preset.** Duplicate, change the one number, name them clearly. Zero cleverness, always works, and you can footswitch between them.
 2. **A snapshot.** Assign the gain block's level to a snapshot controller and store a different value per snapshot. Cleaner if your snapshots are not already spoken for by song sections.
 
-The cost is one block of DSP, which on any current unit is not a real constraint.
+The cost is one block of DSP (processing power, the modeler's version of CPU load), which on any current unit is not a real constraint.
 
 ### 2. Amp block Drive
 
-This works, and it is what a lot of players do by instinct, but understand what you are doing: you are compensating for a level change by re-voicing the amp. Nudging Drive from 5.0 to 6.2 to make the quieter guitar bite does get you bite. It also moves where the model's gain structure sits, which affects the cleanup when you roll your guitar volume back and the way the amp responds to a drive pedal in front of it.
+This works, and it is what a lot of players do by instinct, but understand what you are doing: you are compensating for a level change by re-voicing the amp. Nudging Drive from 5.0 to 6.2 to make the quieter guitar bite does get you bite. It also moves where the model's gain structure (which stage distorts first, and how much) sits, which affects the cleanup when you roll your guitar volume back and the way the amp responds to a drive pedal in front of it.
 
 Fine as a final touch after the gain block has done the coarse work. A poor substitute for it.
 
@@ -171,9 +171,9 @@ Most guitar pairs land between 2 and 5 dB. If yours needs more than about 6, go 
 
 There is a point where compensation stops being clean, and it is roughly 6 dB.
 
-Past that, you are not leveling a guitar anymore, you are asking one amp model to be voiced two different ways. A gain block will get the level right and the tone will still be somewhere it should not be — a passive single-coil guitar pushed 9 dB into a model voiced for actives has all the level and none of the pickup's own top end interacting with the drive stage the way it should.
+Past that, you are not leveling a guitar anymore, you are asking one amp model to be voiced two different ways. A gain block will get the level right and the tone will still be somewhere it should not be — a passive single-coil guitar pushed 9 dB into a model voiced for actives (pickups with a battery-powered preamp inside) has all the level and none of the pickup's own top end interacting with the drive stage the way it should.
 
-The rig this happens to most predictably: one guitar with active pickups and one passive guitar. That is a genuinely large gap, and it is compounded by the fact that the pad decision and the impedance behavior differ between them too.
+The rig this happens to most predictably: one guitar with active pickups and one passive guitar. That is a genuinely large gap, and it is compounded by the fact that the pad decision and the impedance behavior (how much the input weakens what the pickup sends) differ between them too.
 
 Duplicating a bank is cheap. Fighting a compromise every night is not. If you have two instruments that are far apart, build two banks, put the guitar name in the preset name, and stop thinking about it.
 

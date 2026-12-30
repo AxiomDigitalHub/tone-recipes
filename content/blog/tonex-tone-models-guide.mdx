@@ -35,9 +35,9 @@ image_alt: a composition illustrating "ToneX Tone Models"
 
 Tone models are the core of how ToneX works. Each one is a neural-network capture of a real piece of gear (an amplifier, a preamp, a drive pedal, or a combination) recorded at a specific setting. When you load a tone model, you are not running a circuit simulation or a preset built from scratch. You are running a trained model that learned to replicate the behavior of actual hardware under specific conditions.
 
-That distinction matters for how you use them. A Kemper profile and a ToneX capture are solving the same problem with similar philosophy, but ToneX leans harder into the AI side of the process. The training methodology is different, the capture hardware requirements are specific (you need ToneX ONE, ToneX, or the ToneX Pedal plus IK's capture cable setup), and the resulting models have their own sonic character.
+That distinction matters for how you use them. A Kemper profile (Kemper's own word for a capture) and a ToneX capture are solving the same problem with similar philosophy, but ToneX leans harder into the AI side of the process. The training methodology is different, the capture hardware requirements are specific (you need ToneX ONE, ToneX, or the ToneX Pedal plus IK's capture cable setup), and the resulting models have their own sonic character.
 
-The practical implication: every tone model you load in ToneX is already set. The amp's character, gain structure, and EQ curve are baked in at the settings used during the capture session. You can shape what comes out with your guitar's volume and the post-capture EQ, but you cannot go into the model and change the virtual bass knob. You are working with a photograph of a tone, not a live instrument. Understanding this shapes how you browse, evaluate, and stack tone models in a workflow.
+The practical implication: every tone model you load in ToneX is already set. The amp's character, gain structure (how hard each stage inside it drives the next), and EQ curve are baked in at the settings used during the capture session. You can shape what comes out with your guitar's volume and the post-capture EQ, but you cannot go into the model and change the virtual bass knob. You are working with a photograph of a tone, not a live instrument. Understanding this shapes how you browse, evaluate, and stack tone models in a workflow.
 
 ## Where Do Tone Models Come From?
 
@@ -59,7 +59,7 @@ Think of them as the default wallpaper on a new phone. They work. They are not e
 
 The ToneX Community is genuinely impressive in scale. Thousands of free models uploaded by users around the world, covering amps most commercial model packs would never touch: obscure boutique heads, regional brand combinations, weird little combos that you might own and love. This is ToneX's biggest differentiator from most closed ecosystems.
 
-The tradeoff is consistency. Community captures range from professional-quality studio sessions to bedroom setups where the capture process was not ideal. A poorly made capture will exhibit noise artifacts, uneven frequency response, or a kind of glassy, plasticky quality that does not blend well with other sounds. A well-made one can be indistinguishable from sitting in front of the real amp.
+The tradeoff is consistency. Community captures range from professional-quality studio sessions to bedroom setups where the capture process was not ideal. A poorly made capture will exhibit noise artifacts, uneven frequency response, or a kind of glassy (the brittle kind, not the pretty kind), plasticky quality that does not blend well with other sounds. A well-made one can be indistinguishable from sitting in front of the real amp.
 
 Browsing takes patience. The search and rating system helps, but there is no shortcut to just loading models and listening.
 
@@ -89,7 +89,7 @@ Loading a tone model and playing three chords is not an evaluation. Here is a mo
 
 **Play the actual part you are building.** Not a test riff. The actual passage. Tone models that sound impressive in isolation sometimes collapse when you run them against a drum track or a dense mix. The texture that sounded rich on its own might be occupying the same frequency space as something else, and now it just sounds like mud.
 
-**Test the guitar volume.** Roll your guitar's volume knob down to around 7 o'clock and play. A high-quality amp capture should clean up in a way that feels connected to how the real amp would respond. If the model sounds identical at full volume and low volume, or if rolling back introduces an unpleasant quality, that tells you something about how the capture was made.
+**Test the guitar volume.** Roll your guitar's volume knob down to around 7 o'clock and play. A high-quality amp capture should clean up (the distortion backs off as you turn down) in a way that feels connected to how the real amp would respond. If the model sounds identical at full volume and low volume, or if rolling back introduces an unpleasant quality, that tells you something about how the capture was made.
 
 **Check the transients.** Pick hard, then soft, in rapid succession. Does the model track your dynamics? A good capture maintains pick sensitivity. One of the places where lower-quality community captures fall apart is right here: the transient response feels compressed or sluggish in a way that makes playing feel disconnected from the sound.
 
@@ -99,7 +99,7 @@ A good tone model does one thing above everything else: it sits in the mix witho
 
 The specific qualities that signal a well-made capture:
 
-**Natural frequency balance.** Neither boomy nor thin. The low-mids do not feel swollen. The highs have clarity but not harshness. You can hear this in two seconds of playing through monitors or headphones.
+**Natural frequency balance.** Neither boomy (loose bass that lingers) nor thin. The low-mids, where a guitar keeps its body, do not feel swollen. The highs have clarity but not harshness. You can hear this in two seconds of playing through monitors or headphones.
 
 **Responsive pick dynamics.** The capture should feel alive under your hands. When you dig in, it should give you more character and harmonic complexity, not just more volume.
 
@@ -127,7 +127,7 @@ For general guidance on building a tone from the ground up in a modeler context,
 
 ToneX captures interact with IRs differently than I anticipated. My assumption going in was that the capture handled the amp and the IR handled the cab, and those two things would be relatively independent. In practice, the pairing matters a lot, more than it does with fully parameterized amp models.
 
-A capture made from a tight, dry close-mic setup responds differently to IRs than one made with the mic pulled back slightly and a room bleed in the capture. The baked-in mic character affects how the IR sits on top of it. Two captures of theoretically similar amps can feel like completely different instruments depending on how they were made, and matching them to IRs becomes its own skill.
+A capture made from a tight, dry close-mic setup, with the mic right up against the speaker, responds differently to IRs than one made with the mic pulled back slightly and a room bleed in the capture. The baked-in mic character affects how the IR sits on top of it. Two captures of theoretically similar amps can feel like completely different instruments depending on how they were made, and matching them to IRs becomes its own skill.
 
 This is actually good news once you understand it. It means the right IR pairing can unlock a community model that seemed mediocre on its own. It is worth spending time experimenting with IR combinations before deciding a model does not work. A small-room IR with a well-made community capture can produce something that sounds more alive than a premium model paired with a generic cab.
 
@@ -139,7 +139,7 @@ ToneX is not one-size-fits-all. The use case shapes which kind of tone models yo
 
 **Late-night headphone practice** is forgiving. The community library is perfect here. Load anything interesting and spend time with it. This is how you build intuition for what different captures feel like, not worrying about whether it would survive in a mix, just playing and listening.
 
-**Writing and sketching loops** benefits from variety. Having a wide range of captures loaded (different gain levels, different amp characters, different pedal-into-amp combinations) gives you more options to match the emotional register of a session. A clean ambient loop and a saturated textured piece might each want completely different capture types, and having options ready means less interruption in the creative moment.
+**Writing and sketching loops** benefits from variety. Having a wide range of captures loaded (different gain levels, different amp characters, different pedal-into-amp combinations) gives you more options to match the emotional register of a session. A clean ambient loop (more reverb and atmosphere than riff) and a saturated textured piece might each want completely different capture types, and having options ready means less interruption in the creative moment.
 
 For context on how ToneX fits into the broader landscape of capture-based hardware, the [Helix vs. Quad Cortex vs. Kemper comparison](/blog/helix-vs-quad-cortex-vs-kemper) covers the ecosystem differences at a platform level.
 

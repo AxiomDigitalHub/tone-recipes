@@ -106,7 +106,7 @@ I went in assuming the polarity detection was the headline feature and the time 
 Phase Doctor compares two real signals, so the paths have to exist before it can analyze them. Build first, align second.
 
 1. **Build both parallel lanes completely.** Place your amps, cabs, drives, and EQs on each path. Get them sounding the way you want in isolation. Phase Doctor corrects the relationship between finished paths — it is not a substitute for dialing the amps.
-2. **Set both lanes to center pan at the merge.** You are aligning for the mono sum, so the paths need to actually overlap. Hard-panned lanes never meet, which hides the problem you are trying to fix.
+2. **Set both lanes to center pan at the merge.** You are aligning for the mono sum, so the paths need to actually overlap. Hard-panned lanes (one fully left, one fully right) never meet, which hides the problem you are trying to fix.
 3. **Invoke Phase Doctor on the recombine point.** It runs its analysis pass, measures the polarity state and the time offset, and reports what it found.
 4. **Apply the correction.** The utility flips polarity if needed and inserts the compensating delay on the appropriate path.
 
@@ -122,7 +122,7 @@ So you confirm the fix the same way you would confirm a manual one.
 2. Solo path A, then path B. Both should sound full on their own.
 3. Un-solo and listen to the merged sum. It should be as full as or fuller than either path alone.
 
-If the mono sum is full, Phase Doctor did its job and you are done. If it still sounds scooped, something changed after the analysis pass — you edited a block, swapped an IR, or added a drive that shifted the latency. Re-run it. The tool is fast enough that re-running after any structural edit costs you nothing.
+If the mono sum is full, Phase Doctor did its job and you are done. If it still sounds scooped (hollow, as if someone turned the mids down), something changed after the analysis pass — you edited a block, swapped an IR, or added a drive that shifted the latency. Re-run it. The tool is fast enough that re-running after any structural edit costs you nothing.
 
 <SaveThisTone title="Then place the compressor correctly" description="Alignment is the prerequisite for compressing a parallel bus. The stereo compressor placement guide covers before-split, per-path, and merged-bus compression — and why two unmatched comps smear the recombine even after the phase is right." href="/blog/stereo-compressor-placement-parallel-amp-routing" ctaLabel="Read the stereo compressor placement guide" />
 

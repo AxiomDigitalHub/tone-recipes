@@ -118,20 +118,20 @@ I went into this assuming the parameter was a brightness control with an unusual
 
 That description is accurate about the result and misleading about the mechanism, and the mechanism is what tells you when to use it.
 
-Your pickup and your cable form a resonant circuit. The inductance of the coil and the capacitance of the cable set a resonant peak, typically somewhere between 2 and 5 kHz depending on the pickup and how much cable you are dragging. That peak is most of what makes a Strat sound like a Strat and a PAF sound like a PAF. Two things act on it, and they act differently:
+Your pickup and your cable form a resonant circuit. The inductance of the coil and the capacitance of the cable set a resonant peak, typically somewhere between 2 and 5 kHz depending on the pickup and how much cable you are dragging. That peak is most of what makes a Strat sound like a Strat and a PAF (Gibson's original humbucker, or a copy of it) sound like a PAF. Two things act on it, and they act differently:
 
 - **Capacitance moves the peak.** More cable capacitance pushes the resonant frequency down. This is why a 30-foot cable sounds different from a 10-foot cable, and it is a frequency shift.
 - **Resistance damps the peak.** A lower load impedance lowers the Q of the resonance, which flattens and shortens the peak. The frequency barely moves. The peak just stops sticking up.
 
 So the input impedance parameter is not a treble control. **It is a peak-height control.** At 1M the resonance stands up at full height. At 230k it is shorter and broader. At 70k it is nearly gone, and what is left is a pickup with no character of its own left in the top end.
 
-That is why the result reads as "darker" — remove a 4 kHz peak and the top end recedes — and it is also why the result does not behave like a tone knob. A tone knob takes the whole top end down on a slope. This takes down one resonant bump and leaves the shelf above it roughly where it was. If you have ever tried to reproduce this with a high-cut and found it never quite matched, that is the reason.
+That is why the result reads as "darker" — remove a 4 kHz peak and the top end recedes — and it is also why the result does not behave like a tone knob. A tone knob takes the whole top end down on a slope. This takes down one resonant bump and leaves the shelf above it roughly where it was. If you have ever tried to reproduce this with a high-cut (a filter that removes everything above its setting) and found it never quite matched, that is the reason.
 
 We ran into the frequency side of the same physics in the [cable length post](/blog/does-cable-length-affect-tone), and the pickup side of it in [what DC resistance actually measures](/blog/pickup-dc-resistance-what-it-actually-measures). This parameter is the third variable in that circuit, and it is the only one you can change from a menu.
 
 ## The Auto Setting Has a Trap In It
 
-Auto is the default on Helix and Fractal, and the concept is sound: look at the first block, find the impedance that block's real-world counterpart would present, apply it. It is the pedalboard behaviour our [fuzz and buffers post](/blog/impedance-buffers-fuzz) describes, automated. A Tube Screamer model sets around 230k. An amp model sets 1M. A fuzz drops it much lower, which is the whole point, because a germanium fuzz loading the pickup hard is a substantial part of what a fuzz sounds like first in the chain.
+Auto is the default on Helix and Fractal, and the concept is sound: look at the first block, find the impedance that block's real-world counterpart would present, apply it. It is the pedalboard behaviour our [fuzz and buffers post](/blog/impedance-buffers-fuzz) describes, automated. A Tube Screamer model sets around 230k. An amp model sets 1M. A fuzz drops it much lower, which is the whole point, because a germanium fuzz (built on the older, warmer type of transistor) loading the pickup hard is a substantial part of what a fuzz sounds like first in the chain.
 
 The trap is what counts as "the first block."
 
@@ -156,15 +156,15 @@ This is the finding that cost me an afternoon.
 
 I set up an A/B between 1M and 70k on a bright single-coil to characterize how much peak height each step cost. The results were noise. Nothing moved. I checked the setting was saving, checked I was on the right input, checked the preset had a guitar input block and not a multi input block.
 
-The problem was upstream: I had a wireless unit in the signal path, which is where it always is. The impedance circuit only interacts with a pickup connected directly to the jack. Put anything buffered in between and the modeler is now loading the output stage of that buffer, which has an output impedance in the hundreds of ohms and does not care what you load it with.
+The problem was upstream: I had a wireless unit in the signal path, which is where it always is. The impedance circuit only interacts with a pickup connected directly to the jack. Put anything buffered in between (an active circuit that takes in the signal and re-sends a sturdier copy) and the modeler is now loading the output stage of that buffer, which has an output impedance in the hundreds of ohms and does not care what you load it with.
 
 The full list of things that make this parameter inert:
 
 1. **A wireless system.** The transmitter's own input is the load your pickup actually sees. Whatever it is, it is fixed, and it is not what you selected on the modeler.
-2. **Active pickups.** An EMG or a Fluence has already buffered the signal at the guitar.
+2. **Active pickups.** An EMG or a Fluence carries a battery-powered preamp, so it has already buffered the signal at the guitar.
 3. **Any buffered pedal in front**, including a tuner left in the chain, most Boss pedals whether engaged or not, and a lot of boutique pedals that advertise true bypass but buffer the input.
 4. **An audio interface**, if you are going in via a DI or interface input before the modeling stage.
-5. **Reamping.** The signal you recorded is already loaded by whatever it went through the first time.
+5. **Reamping.** You're playing a recorded dry track back through the modeler, and that signal is already loaded by whatever it went through the first time.
 
 That means for a large fraction of players the parameter is decorative. It also means that if you use a wireless live and a cable at home, one of your two rigs has an input impedance and one does not, and presets that felt right at home can lose a little bite on stage for reasons that have nothing to do with the room. Our [buffer post](/blog/buffer-myth-buffered-bypass) covers the same boundary from the analog side.
 
@@ -191,7 +191,7 @@ That means for a large fraction of players the parameter is decorative. It also 
 
 Not much, most days. That is a fair summary and I would rather say it than oversell a menu item.
 
-What it buys you is on the days it matters. A fuzz model that will not clean up off the guitar volume knob is almost always an impedance problem and almost never a model problem, because cleanup behaviour off the volume knob is a function of the interaction between pickup and input, and if the input is presenting 1M the interaction is not there to have. Swapping fuzz models to fix that is the most common wrong answer to this problem, and it is expensive in a way that changing one parameter is not.
+What it buys you is on the days it matters. A fuzz model that will not clean up off the guitar volume knob (lose its fuzz as you turn down) is almost always an impedance problem and almost never a model problem, because cleanup behaviour off the volume knob is a function of the interaction between pickup and input, and if the input is presenting 1M the interaction is not there to have. Swapping fuzz models to fix that is the most common wrong answer to this problem, and it is expensive in a way that changing one parameter is not.
 
 The other thing it buys you is an explanation. If two presets on the same amp model behave differently under the fingers and you have compared every block twice, look at what is sitting first in the chain with its light off.
 

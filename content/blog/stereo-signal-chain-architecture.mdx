@@ -246,7 +246,7 @@ When the fold-down test fails on a preset you believe is architecturally correct
 1. Bypass every block after the split point. Run the fold-down test. This should be clean — you are testing the mono chain against itself, and if it isn't clean the problem is upstream and the architecture is genuinely wrong.
 2. Re-enable one block. Test. Note the result.
 3. Repeat until the fold-down degrades. The block you just enabled is the one building width from a time offset.
-4. For that block, check three parameters in this order: width or spread, any delay or pre-delay offset between channels, and modulation depth. One of them is almost always the whole problem.
+4. For that block, check three parameters in this order: width or spread, any delay or pre-delay (the short gap before a reverb starts) offset between channels, and modulation depth. One of them is almost always the whole problem.
 5. Save the working version before you continue. A preset that passes in both contexts is worth a snapshot you can return to.
 
 This takes about four minutes on a preset with six blocks after the split, and it is considerably faster than the alternative, which is rebuilding the chain and hoping. It also tells you something durable: once you have found the same offender twice, you stop putting it in presets that have to survive a house PA.

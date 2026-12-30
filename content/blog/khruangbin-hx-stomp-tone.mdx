@@ -61,15 +61,15 @@ The HX Stomp's '63 Spring model replicates the Fender reverb tank character well
 
 ## The Amp Block: Grammatico Nashville
 
-The Grammatico Nashville model in HX Stomp is based on the Fender Deluxe Reverb, specifically the tweed-to-blackface transition era of that amp's character. It has more low-mid fullness than the Super Lead (Marshall) models and a sweet headroom that suits the Khruangbin neck-pickup approach.
+The Grammatico Nashville model in HX Stomp is based on the Fender Deluxe Reverb, specifically the tweed-to-blackface transition era of that amp's character. It has more low-mid fullness than the Super Lead (Marshall) models and a sweet headroom (room to get louder before it distorts) that suits the Khruangbin neck-pickup approach.
 
 Key settings philosophy:
 
-**Gain: 3.5.** This is not enough gain for any audible breakup. The amp is functioning as a transparent, harmonically rich clean platform. Every note comes back exactly as it went in, plus the amp's natural frequency coloring. The Kinky Boost compressor in front adds a small amount of harmonic saturation before the amp block, which is where the minimal "warmth" in the tone actually comes from.
+**Gain: 3.5.** This is not enough gain for any audible breakup, the point where a clean amp starts to get gritty. The amp is functioning as a transparent, harmonically rich clean platform. Every note comes back exactly as it went in, plus the amp's natural frequency coloring. The Kinky Boost compressor in front adds a small amount of harmonic saturation before the amp block, which is where the minimal "warmth" in the tone actually comes from.
 
-**Mid: 6.5.** Higher than flat. The Khruangbin tone is mid-present, not scooped, not aggressively forward, but occupying the midrange frequency space that bass guitar generally avoids. This is what lets the guitar and bass coexist in Khruangbin's arrangements without fighting. Run the mid lower and the guitar becomes thinner; it sounds like it's receding from the mix rather than floating in its own space.
+**Mid: 6.5.** Higher than flat. The Khruangbin tone is mid-present, not scooped (that's when the mids are turned down and the middle goes hollow), not aggressively forward, but occupying the midrange frequency space that bass guitar generally avoids. This is what lets the guitar and bass coexist in Khruangbin's arrangements without fighting. Run the mid lower and the guitar becomes thinner; it sounds like it's receding from the mix rather than floating in its own space.
 
-**Master: 7.0.** The Master Volume on this model affects the power section character in Helix. At 7.0, the amp model is adding a small amount of power-section compression and sag that affects how the neck pickup's fuller signal responds under sustained notes. Sounds slightly more "pushed" than the same amp at Master 4 or 5, even at identical actual output levels.
+**Master: 7.0.** The Master Volume on this model affects the power section character in Helix. At 7.0, the amp model is adding a small amount of power-section compression and sag (the soft give you feel when a tube amp is working hard) that affects how the neck pickup's fuller signal responds under sustained notes. Sounds slightly more "pushed" than the same amp at Master 4 or 5, even at identical actual output levels.
 
 **Sag: 3.5.** The Sag parameter simulates the power supply compression that happens in older tube amps under load. At 3.5, it adds a slight dynamic softening to the low end. The bass frequencies compress slightly before the treble frequencies do, which is exactly what a Deluxe Reverb's power supply does naturally. Without it, the neck pickup's low-mid content can feel slightly stiff.
 
@@ -93,7 +93,7 @@ The '63 Spring model is the most important block in this preset. Everything else
 
 **Mix: 48%.** Nearly equal wet and dry. At this level, the spring reverb becomes a compositional element rather than a spatial effect. You can hear both the dry guitar signal and the reverb clearly; neither is burying the other.
 
-**Predelay: 12ms.** Creates a small gap between the dry attack and the reverb onset. This is what keeps the note legible despite the high mix level. The pick attack has a brief moment of clarity before the reverb arrives. Without predelay, the high mix causes the reverb to wash out the attack and the guitar loses definition.
+**Predelay: 12ms.** Creates a small gap between the dry attack and the reverb onset. This is what keeps the note legible despite the high mix level. The pick attack, that first tick of the pick on the string, has a brief moment of clarity before the reverb arrives. Without predelay, the high mix causes the reverb to wash out the attack and the guitar loses definition.
 
 **Low Cut: 200Hz and High Cut: 5.5kHz.** These trim the reverb tail's frequency content without touching the dry signal. The Low Cut prevents the reverb from building up mud in the low-mid range at long decay times. The High Cut keeps the spring's characteristic high-frequency splash from becoming harsh at the 48% mix level. Together they let the reverb be present and audible without occupying frequency space where it creates problems.
 
@@ -113,7 +113,7 @@ If you have only six blocks available on the HX Stomp and need to drop something
 
 The HX Stomp preset does its job only if the guitar is set up to send the right signal into it. On a Stratocaster or Stratocaster-style guitar: neck pickup, guitar tone knob rolled back to about 7 to 8 (out of 10). This is not the same as rolling back the guitar volume. The tone control affects the pickup's resonant frequency peak and the distribution of upper harmonics rather than simply darkening the sound.
 
-On a Telecaster: neck pickup, tone rolled back similarly. The Telecaster neck pickup is warmer and fuller than a Strat neck pickup, which means it'll push more low-mid content into the Grammatico Nashville block. Compensate by pulling the amp Mid back to 5.5 instead of 6.5, or by using the Low Cut on the cab block at 100Hz instead of 80Hz.
+On a Telecaster: neck pickup, tone rolled back similarly. The Telecaster neck pickup is warmer and fuller than a Strat neck pickup, which means it'll push more low-mid content into the Grammatico Nashville block. Compensate by pulling the amp Mid back to 5.5 instead of 6.5, or by using the Low Cut on the cab block (the one standing in for a speaker and mic) at 100Hz instead of 80Hz.
 
 On humbuckers: possible but less convincing. Neck humbucker tone rolled back will approximate the character but with more low-mid density than the Khruangbin sound. The preset still works as a clean funk tone, just with a different guitar character at its center.
 
@@ -125,13 +125,13 @@ For more on how pickup position shapes the frequency content arriving at the amp
 
 **Into studio monitors or headphones:** Use the XLR outputs. Set the output level at the HX Stomp's global controls to a position where the monitors aren't being pushed hard. The preset is designed for a moderate listening level, not for pushing the monitors into their own distortion character.
 
-**Into a PA or front-of-house:** Same XLR outputs, with gain structure set at soundcheck. The preset is pre-EQ'd to sit in a mix; it may need slight global EQ adjustment depending on the PA system's coloring.
+**Into a PA or front-of-house:** Same XLR outputs, with gain structure (how hard each stage feeds the next) set at soundcheck. The preset is pre-EQ'd to sit in a mix; it may need a slight adjustment to the global EQ, the one that sits over every preset, depending on the PA system's coloring.
 
 **Into a power amp and cab (no amp sim):** Disable the cab block and send the output directly to a power amp into a guitar cab. The tone will be brighter and more present than through studio monitors, so compensate by pulling the amp Treble to 4.5 and the High Cut out of the cab block (since there's no cab block). The spring reverb's High Cut at 5.5kHz becomes more important, not less.
 
 **Into a real amp's effects return:** Same as power amp and cab. Disable the cab block, compensate with amp EQ.
 
-For the full picture on FRFR vs. guitar cab approaches and how the HX Stomp's output behaves differently in each context, the [FRFR vs. guitar cab guide](/blog/frfr-vs-guitar-cab-for-modelers) covers the decision framework.
+For the full picture on FRFR (a full-range speaker that tries not to color anything, like a PA) vs. guitar cab approaches and how the HX Stomp's output behaves differently in each context, the [FRFR vs. guitar cab guide](/blog/frfr-vs-guitar-cab-for-modelers) covers the decision framework.
 
 ---
 
@@ -141,7 +141,7 @@ For the full picture on FRFR vs. guitar cab approaches and how the HX Stomp's ou
 
 **Less reverb, more clarity:** Pull the Mix to 30 to 35% and increase the Predelay to 20ms. The tone becomes more legible but loses some of the atmospheric quality that makes it specifically Khruangbin-adjacent.
 
-**Adding a wah as static filter:** A wah block before the compressor, set at a static position around 30 to 40% up the sweep, adds the mid-forward vowel character that Tom Morello uses deliberately. Speer doesn't do this, but it produces an interesting variation on the clean funk approach.
+**Adding a wah as static filter:** A wah block before the compressor, set at a static position around 30 to 40% up the sweep, adds the mid-forward vowel character (the middle of the sound pushed out front, almost like a voice) that Tom Morello uses deliberately. Speer doesn't do this, but it produces an interesting variation on the clean funk approach.
 
 ---
 

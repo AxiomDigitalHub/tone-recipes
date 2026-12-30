@@ -121,7 +121,7 @@ This is the order our own preset builder checks in, for the same reason: unsuppo
 Two structural wins worth knowing before you start cutting anything:
 
 - **Path 2 exists and it has its own processor.** Line 6's first optimisation tip is blunt about it: "Each of Helix's two primary paths utilizes its own DSP. If all of your blocks are on paths 1A and 1B, you're only using half its horsepower!" A preset that lives entirely on Path 1 is at 100 percent while half the unit idles. Parallel branches 1A and 1B share one chip; Path 2 is the other one.
-- **The Input block has a gate built in.** The Threshold and Decay parameters on the Input block are greyed out until you turn Input Gate on. Using it instead of a separate Noise Gate block returns the block slot and the 3.87 units the gate block was costing.
+- **The Input block has a gate built in.** The Threshold and Decay parameters on the Input block are greyed out until you turn Input Gate on. Using it instead of a separate Noise Gate block (it mutes hiss when you stop playing) returns the block slot and the 3.87 units the gate block was costing.
 
 Neither of those changes a single sound.
 
@@ -166,9 +166,9 @@ The cab line is the one most presets already have for free and don't know it: fi
 
 Switching an amp block to its Preamp variant keeps the preamp and gives up most of the modelled power section. Line 6's manual is specific about when that is the intended use: Preamp models "provide the tone of just the preamp stage of the amp—recommended when feeding Helix into an external amplifier," whether that's a traditional amp or a Powercab or DT over L6 LINK. In that rig, the power section you removed gets replaced by a real one.
 
-**Correction (October 13):** an earlier version of this section said the swap is "frequently the right choice regardless" on a direct rig into a cab block or IR, because a cab and mic would re-shape that part anyway. That was wrong, and it runs opposite to Line 6's own guidance. On a direct rig nothing replaces the power section. The manual's Common Amp Settings table describes Master as adjusting "the amount of power amp distortion," Sag as trading tight response against touch dynamics and sustain, and Bias X as setting how the power tubes react when pushed hard. A cab block or IR is a fixed filter: it can re-shape frequency response, but it cannot put back compression or power-amp distortion that was never generated.
+**Correction (October 13):** an earlier version of this section said the swap is "frequently the right choice regardless" on a direct rig into a cab block or IR, because a cab and mic would re-shape that part anyway. That was wrong, and it runs opposite to Line 6's own guidance. On a direct rig nothing replaces the power section. The manual's Common Amp Settings table describes Master as adjusting "the amount of power amp distortion," Sag (how far the power supply dips under a hard-hit note) as trading tight response against touch dynamics and sustain, and Bias X as setting how the power tubes react when pushed hard. A cab block or IR is a fixed filter: it can re-shape frequency response, but it cannot put back compression or power-amp distortion that was never generated.
 
-So on a direct rig, Tier 3 is a tone trade rather than a free one. It costs least where the power section was contributing least. The manual notes that "the lower the Master is set, the less effect the other controls will have," which points to clean and edge-of-breakup presets run at a low Master as the safest place to make the swap. That is an inference from the manual's wording, not a measurement, so audition it.
+So on a direct rig, Tier 3 is a tone trade rather than a free one. It costs least where the power section was contributing least. The manual notes that "the lower the Master is set, the less effect the other controls will have," which points to clean and edge-of-breakup presets (clean until you dig in) run at a low Master as the safest place to make the swap. That is an inference from the manual's wording, not a measurement, so audition it.
 
 It is also not a clean subtraction. Line 6 does not publish a per-model parameter list for Preamp blocks, and users on [Line 6's own forum](https://line6.com/support/topic/18699-why-is-there-a-master-in-the-preamp-block) report that Preamp models still expose Master and Sag while dropping controls such as Presence, Bias and Bias X. Open the model in HX Edit before assuming which knobs you have lost.
 
@@ -182,7 +182,7 @@ Across the 111 amp models with a published Preamp allocation:
 | Vintage (Fender, Marshall, Vox, Supro, Gibson, Matchless, Hiwatt, Orange, Park, Sunn) | 46 | 14.13 | 0.29 to 21.33 |
 | All amps | 111 | 11.07 | -0.35 to 21.33 |
 
-The means are close enough to be uninteresting. The ranges are the finding. Every modern high-gain amp in the set returns between 10 and 16 units, so you can budget for that without looking it up. The vintage group spans the entire distribution: a tweed Deluxe returns 21.33, a Fender Champ returns 0.29, and five Line 6 Original models return exactly zero because their Preamp allocation is identical to their full amp allocation. Two bass amps are listed a third of a point *higher* as a preamp, which given the dataset's own stated precision of about one unit I read as "no saving" rather than as a penalty.
+The means are close enough to be uninteresting. The ranges are the finding. Every modern high-gain amp in the set returns between 10 and 16 units, so you can budget for that without looking it up. The vintage group spans the entire distribution: a tweed Deluxe (Fender's raw, mid-heavy 1950s amp) returns 21.33, a Fender Champ returns 0.29, and five Line 6 Original models return exactly zero because their Preamp allocation is identical to their full amp allocation. Two bass amps are listed a third of a point *higher* as a preamp, which given the dataset's own stated precision of about one unit I read as "no saving" rather than as a penalty.
 
 So no percentage rule holds. Look up your amp, because the group you are in only tells you something if you are playing a modern high-gain model.
 
@@ -210,7 +210,7 @@ After that: delete a block. If you are deleting, delete the one you would miss l
 
 ## The Procedure, Run on a Real Chain
 
-Six blocks on an HX Stomp, which is where this comes up most. Compressor, overdrive, Plexi Amp+Cab, graphic EQ, stereo delay, stereo reverb. Every figure below is from the same reported dataset.
+Six blocks on an HX Stomp, which is where this comes up most. Compressor, overdrive, Plexi Amp+Cab (the late-60s Marshall), graphic EQ, stereo delay, stereo reverb. Every figure below is from the same reported dataset.
 
 **As written:** Deluxe Comp 2.33 + Tone Sovereign stereo 38.00 + Brit Plexi Brt Amp+Cab 40.13 + Cali Q Graphic 2.84 + Cosmos Echo stereo 25.60 + Dynamic Hall stereo 20.67 = **129.57 percent.** It will not build. Six blocks used, two slots free, and the free slots are a taunt.
 

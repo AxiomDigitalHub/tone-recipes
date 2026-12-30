@@ -76,7 +76,7 @@ faq:
       preset at the click's tempo makes that change zero.
 ---
 
-Turn the time knob on a tape echo while it's repeating and the repeats bend in pitch. A Helix can do the same thing every time you tap a new tempo, and a setting most people never open decides whether it does. **Tap Tempo Pitch**, in Global Settings > Preferences, has two values, and the difference between them is a few lines of physics.
+Turn the time knob on a tape echo (the old kind of delay, played back off a loop of tape) while it's repeating and the repeats bend in pitch. A Helix can do the same thing every time you tap a new tempo, and a setting most people never open decides whether it does. **Tap Tempo Pitch**, in Global Settings > Preferences, has two values, and the difference between them is a few lines of physics.
 
 | Setting | What Line 6 says it does | Use it when |
 |---|---|---|
@@ -87,7 +87,7 @@ The label varies with the firmware. The Helix owner's manual says Accurate; a 20
 
 ## What Happens When a Delay's Time Changes?
 
-A digital delay writes your signal into a buffer and reads it back a fixed distance behind the write point. That distance is the delay time. Change it, and the read point has to move relative to the audio that's already stored.
+A digital delay writes your signal into a buffer (a short stretch of memory, not the pedalboard kind) and reads it back a fixed distance behind the write point. That distance is the delay time. Change it, and the read point has to move relative to the audio that's already stored.
 
 While it moves, the delay plays the stored audio back at the wrong speed. If the delay gets shorter, the read point catches up with the write point, so it runs through the audio faster than it was recorded and the repeats go sharp. If the delay gets longer, the read point falls back and the repeats go flat. It's a Doppler shift, the same one you hear when a siren passes, and it's why a tape echo warbles when you turn its time knob. Strymon's El Capistan manual describes its Fixed and Multi head modes this way: the TIME knob changes the tape speed, and on any tape machine a speed change is a pitch change.
 

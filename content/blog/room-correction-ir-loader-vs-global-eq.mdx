@@ -68,7 +68,7 @@ faq:
       is plenty. For room modes, use Global EQ or a long-IR device.
 ---
 
-Rooms misbehave in the low end. A boomy note on the A string, a kick of bass when you sit back in the chair, a hole at 90 Hz that moves when you lean forward... that's the space between your monitors and your ears shaping the guitar before you hear it. Measurement software like Room EQ Wizard (REW) can design a filter to undo some of it, and since modelers already have convolution built in for cab impulse responses (IRs), loading a correction filter into an IR slot looks like the obvious shortcut. The length limit on those slots decides whether it works, and for the bass, where REW says correction matters most, it mostly doesn't.
+Rooms misbehave in the low end. A boomy note on the A string (louder and looser than its neighbors), a kick of bass when you sit back in the chair, a hole at 90 Hz that moves when you lean forward... that's the space between your monitors and your ears shaping the guitar before you hear it. Measurement software like Room EQ Wizard (REW) can design a filter to undo some of it, and since modelers already have convolution built in for cab impulse responses (IRs), loading a correction filter into an IR slot looks like the obvious shortcut. The length limit on those slots decides whether it works, and for the bass, where REW says correction matters most, it mostly doesn't.
 
 | Device | IR length the cab/IR block plays | Duration | Resolution at 48 kHz | Points between 0 and 200 Hz |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ Rooms misbehave in the low end. A boomy note on the A string, a kick of bass whe
 | Axe-Fx III Mark II, FullRes | up to 1.37 s | 1.37 s | ~0.7 Hz | ~270 |
 | REW filter export | 131,072 samples | ~2.7 s | ~0.4 Hz | ~550 |
 
-Lengths are from Line 6's IR knowledge base and Helix Stadium manual, the Quad Cortex manual, the Boss IR-200 spec page, Fractal's Blocks Guide and the REW help file. Resolution is the standard FIR (finite impulse response) relationship, sample rate divided by filter length; Biamp's support notes and Pat Brown's writing on FIR filters both state it the same way.
+Lengths are from Line 6's IR knowledge base and Helix Stadium manual, the Quad Cortex manual, the Boss IR-200 spec page, Fractal's Blocks Guide and the REW help file. Resolution is the standard FIR (finite impulse response) relationship, sample rate (how many snapshots of the sound are taken each second) divided by filter length; Biamp's support notes and Pat Brown's writing on FIR filters both state it the same way.
 
 ## Why Length Is Resolution
 
@@ -87,11 +87,11 @@ An IR is a recording of how a system responds to a single click. Played through 
 
 Room modes are where this bites. A mode is a resonance between parallel surfaces, and its peak can be only a few hertz wide (the [room modes guide](/blog/room-modes-standing-waves-boomy-note) shows how to find yours). A 2,048-sample IR has its frequency points about 23 Hz apart: 0, 23, 47, 70, 94 Hz and on up. A narrow peak at 60 Hz sits between two of them. The best a filter that short can do is a broad dip spread across tens of hertz, which also pulls down the notes around the one you meant to fix.
 
-I expected the IR to be the more precise tool. It's thousands of coefficients against a parametric band's three knobs, and FIR filters are what high-end room correction systems use. The numbers say the opposite for anything under 200 Hz: a single Global EQ band set to 60 Hz with a narrow Q hits that peak exactly, because an IIR (infinite impulse response) filter like a parametric EQ isn't limited by a sample count. The IR only wins when it's long enough, and on a Helix or Quad Cortex it isn't.
+I expected the IR to be the more precise tool. It's thousands of coefficients against a parametric band's three knobs, and FIR filters are what high-end room correction systems use. The numbers say the opposite for anything under 200 Hz: a single band of Global EQ (the one EQ that sits over every preset) set to 60 Hz with a narrow Q hits that peak exactly, because an IIR (infinite impulse response) filter like a parametric EQ isn't limited by a sample count. The IR only wins when it's long enough, and on a Helix or Quad Cortex it isn't.
 
 ## What Happens When You Load a REW Filter
 
-REW can export its correction filters as a WAV impulse response: 131,072 samples, mono or stereo, at a sample rate you choose. Line 6's knowledge base says Helix Edit converts any WAV to 48 kHz mono, uses only the left side of a stereo file, and shortens or lengthens every IR to 2,048 samples. Helix Stadium processes cab IRs as 2,048-sample, 48 kHz, 32-bit float mono files regardless of the source. The Quad Cortex manual says files of any length are resized to 1,024 samples.
+REW can export its correction filters as a WAV impulse response: 131,072 samples, mono or stereo, at a sample rate you choose. Line 6's knowledge base says Helix Edit converts any WAV to 48 kHz mono, uses only the left side of a stereo file, and shortens or lengthens every IR to 2,048 samples. Helix Stadium, Line 6's newer generation of the Helix, processes cab IRs as 2,048-sample, 48 kHz, 32-bit float mono files regardless of the source. The Quad Cortex manual says files of any length are resized to 1,024 samples.
 
 So a 131,072-sample correction filter becomes its first 2,048 samples, about 1.6 percent of the file on a Helix and 0.8 percent on a Quad Cortex. The energy at the start of the filter (the broad, higher-frequency corrections) survives. The long low-level tail, which is where a narrow bass correction lives, is gone. A file made by a linear-phase design tool fares worse: those filters put their main peak in the middle of the file, about 1.4 seconds in, so the first 43 ms may contain almost nothing.
 
@@ -101,17 +101,17 @@ There's a routing problem too. A correction IR has to sit in the signal path, an
 
 ## What to Use Instead
 
-**Room modes below 200 Hz: Global EQ.** REW's own help recommends limiting correction filters to below about 200 Hz unless you're fixing a general speaker trait. That's where parametric bands do best. The [REW Global EQ guide](/blog/rew-modeler-global-eq) walks through measuring, cutting peaks only, and setting REW's auto-EQ to the number of bands your unit has: three parametric bands plus low and high cut on Helix Floor, LT and Rack, applied to the 1/4-inch outputs, the XLR outputs or both; five bands on the Quad Cortex, assignable per output pair. That per-output choice keeps the room fix on your monitors and off the recording.
+**Room modes below 200 Hz: Global EQ.** REW's own help recommends limiting correction filters to below about 200 Hz unless you're fixing a general speaker trait. That's where parametric bands do best. The [REW Global EQ guide](/blog/rew-modeler-global-eq) walks through measuring, cutting peaks only, and setting REW's auto-EQ to the number of bands your unit has: three parametric bands plus low and high cut (filters that trim off the very bottom and the very top) on Helix Floor, LT and Rack, applied to the 1/4-inch outputs, the three-pin XLR outputs or both; five bands on the Quad Cortex, assignable per output pair. That per-output choice keeps the room fix on your monitors and off the recording.
 
 **Broad tilts above 300 Hz or so: an IR can work.** A monitor that's a little bright above 4 kHz, or a curve that makes your headphones read more like your speakers, is a smooth shape tens or hundreds of hertz wide. At 23 Hz resolution, 2,048 samples is plenty for that. The [headphone frequency response guide](/blog/bedroom-modeler-headphone-frequency-response) covers that kind of matching; a short IR or the Global EQ's high shelf both do the job.
 
-**Real bass correction in the box: long-IR hardware.** The Boss IR-200 accepts mono or stereo IRs up to 500 ms at up to 96 kHz, about 2 Hz resolution. Fractal's Axe-Fx III Mark II has a FullRes mode for IRs up to 1.37 seconds, and Fractal notes it can work as a convolution reverb. Those lengths can hold a meaningful room correction. Fractal's FM9 and FM3 can't: FullRes is Mark II only, and their DynaCab IRs are 1,024 samples.
+**Real bass correction in the box: long-IR hardware.** The Boss IR-200 accepts mono or stereo IRs up to 500 ms at up to 96 kHz, about 2 Hz resolution. Fractal's Axe-Fx III Mark II has a FullRes mode for IRs up to 1.37 seconds, and Fractal notes it can work as a convolution reverb. Those lengths can hold a meaningful room correction. Fractal's FM9 and FM3 can't: FullRes is Mark II only, and their DynaCab IRs (the cabs where you drag a virtual mic around the speaker) are 1,024 samples.
 
-**Correction for the whole desk: do it after the modeler.** If the room problem affects everything you listen to (mixes, references, the guitar), correction belongs on the monitor path, in a monitor controller, the interface's DSP or room correction software on the computer, where it doesn't touch the guitar's signal at all.
+**Correction for the whole desk: do it after the modeler.** If the room problem affects everything you listen to (mixes, references, the guitar), correction belongs on the monitor path, in a monitor controller, the interface's DSP (its built-in audio processing) or room correction software on the computer, where it doesn't touch the guitar's signal at all.
 
 ## A Note on Sonarworks
 
-Forum users on the Fractal board have talked about turning Sonarworks corrections into IRs for the IR Player block, with mixed results (one reported silent files). Sonarworks' own documentation describes exporting profiles as .bin files for supported hardware integrations. Even if you capture a correction by measuring the corrected output, the length math above still applies once it lands in a 2,048-sample slot.
+Forum users on the Fractal board have talked about turning Sonarworks corrections into IRs for the IR Player block, with mixed results (one reported silent files). Sonarworks' own documentation describes exporting profiles (saved correction curves, in this case) as .bin files for supported hardware integrations. Even if you capture a correction by measuring the corrected output, the length math above still applies once it lands in a 2,048-sample slot.
 
 ## The Short Version
 

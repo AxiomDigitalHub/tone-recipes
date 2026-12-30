@@ -84,7 +84,7 @@ faq:
       and polarity-check before summing.
 ---
 
-There's a version of the "real amp versus amp sim" argument that never has to be settled, and it's the one where you don't choose. You print a single clean DI, send it down two rigs — a real amp you re-amp, and an amp sim running in the box — and sum them into one guitar tone that has the cab movement of the room and the low-end discipline of the plugin. The catch is that the two paths don't arrive at the same time, and if you don't fix that, the blend sounds worse than either path alone.
+There's a version of the "real amp versus amp sim" argument that never has to be settled, and it's the one where you don't choose. You print a single clean DI, send it down two rigs — a real amp you re-amp (play the recorded track back through), and an amp sim running in the box — and sum them into one guitar tone that has the cab movement of the room and the low-end discipline of the plugin. The catch is that the two paths don't arrive at the same time, and if you don't fix that, the blend sounds worse than either path alone.
 
 So let me walk you through the chain that actually works: how the signal flows, why the two halves land out of sync, and the two checks — timing and polarity — that decide whether this sounds huge or hollow.
 
@@ -107,7 +107,7 @@ The foundation is a clean direct signal — your pickup, through a DI or a reamp
 From that one DI track:
 
 1. **The sim path** is just a plugin instance on a duplicate of the DI. No conversion, no cables, no latency to speak of beyond plugin delay your DAW already compensates.
-2. **The real-amp path** plays the DI back out of your interface, through a reamp box to drop it to instrument level and impedance, into the amp, into a mic'd cab, and back into a fresh track. That's a full round trip through your converters — out the D/A, into the amp, back through the A/D.
+2. **The real-amp path** plays the DI back out of your interface, through a reamp box to drop it to instrument level and impedance (so the amp sees something that looks like a guitar), into the amp, into a mic'd cab, and back into a fresh track. That's a full round trip through your converters — out the D/A, into the amp, back through the A/D.
 
 And that round trip is where the trouble starts.
 
@@ -115,7 +115,7 @@ And that round trip is where the trouble starts.
 
 Here's the part that surprised me the first time I lined the tracks up and zoomed in. I assumed both amped tracks would sit right on top of the DI, because they're the same performance. The sim track did. The real-amp track was visibly shoved to the right — late — by a fixed chunk.
 
-It makes sense once you count the trip. The sim never leaves the box. The real amp's signal goes out through digital-to-analog conversion, through the amp and the air in front of the mic, and back through analog-to-digital conversion — and that path has the same fixed round-trip delay we budget for when [tracking against an interface's latency floor](/blog/guitar-recording-latency-budget-buffer-size-monitoring). At 48 kHz that's typically somewhere around 200 to 400 samples depending on your buffer and converters — roughly 4 to 8 ms. Not enough to hear as an echo. Exactly enough to comb-filter when you sum it with the on-time sim.
+It makes sense once you count the trip. The sim never leaves the box. The real amp's signal goes out through digital-to-analog conversion, through the amp and the air in front of the mic, and back through analog-to-digital conversion — and that path has the same fixed round-trip delay we budget for when [tracking against an interface's latency floor](/blog/guitar-recording-latency-budget-buffer-size-monitoring). At 48 kHz that's typically somewhere around 200 to 400 samples depending on your buffer (the chunk of audio the computer handles at a time) and converters — roughly 4 to 8 ms. Not enough to hear as an echo. Exactly enough to comb-filter when you sum it with the on-time sim.
 
 A few milliseconds of offset between two copies of the same transient is the textbook recipe for a hollow, phasey result. The blend cancels and reinforces frequencies across the spectrum, and the most common report is "it got thinner when I added the second amp." It didn't get thinner. It got misaligned.
 
@@ -142,7 +142,7 @@ Flip the polarity on one of the two amped tracks and listen for the low mids to 
 
 Once the two paths are aligned and in polarity, the last move is keeping them out of each other's way. The mistake is leaving both full-range, where they pile two different low-end voicings on top of each other and turn to mush.
 
-Pick one path to own the lows. I default to the sim, because an in-the-box amp into a tight cab IR gives me low end that's the same on every take and that I can high-pass with a precise corner. Then I high-pass the real-amp path somewhere around 120–180 Hz so it rides on top, contributing the upper-mid grind and the air a mic pulls off a moving speaker — the stuff that's hard to fake convincingly in a plugin. The combined result has the plugin's tight, repeatable bottom and the real cab's lived-in presence, and neither is fighting the other for the same octave.
+Pick one path to own the lows. I default to the sim, because an in-the-box amp into a tight cab IR gives me low end that's the same on every take and that I can high-pass (cut everything below a set point) with a precise corner. Then I high-pass the real-amp path somewhere around 120–180 Hz so it rides on top, contributing the upper-mid grind and the air a mic pulls off a moving speaker — the stuff that's hard to fake convincingly in a plugin. The combined result has the plugin's tight, repeatable bottom and the real cab's lived-in presence, and neither is fighting the other for the same octave.
 
 You can invert that assignment — real amp on the bottom, sim on top — if the real cab's low end is the sound you're after. The principle holds either way: one path owns each region, you don't double them.
 

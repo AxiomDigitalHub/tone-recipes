@@ -86,7 +86,7 @@ faq:
       in the chain needs it, and always leave it on for active ones.
 ---
 
-A passive ribbon and an active ribbon can share the exact same motor (the same aluminum foil, the same magnets, the same transformer) and cost a thousand dollars apart. The active version adds a small powered buffer behind the transformer and not much else.
+A passive ribbon and an active ribbon can share the exact same motor (the same aluminum foil, the same magnets, the same transformer) and cost a thousand dollars apart. The active version adds a small powered buffer (a circuit that strengthens the signal so the next device can't drag it down) behind the transformer and not much else.
 
 So if you're pointing one of these at a 4x12, the question is narrow. What does that buffer actually do for you on a guitar cab, and does it do enough to justify the price gap?
 
@@ -104,23 +104,23 @@ The short version: the buffer's headline feature, more output, matters least on 
 | Examples | Royer R-121, AEA R84, Coles 4038, sE X1R | Royer R-122 MKII, AEA N22, Cloud 44-A |
 | Street price (mid-2026) | ~$199 (sE X1R) to ~$1,300 (R-121) | ~$899 (N22) to ~$2,000 (R-122 MKII) |
 
-Everything the buffer changes comes out of that table. It raises the output. It drops the output impedance, so long cable runs and lower-impedance preamps stop affecting the sound. And, the part people skip, it presents the ribbon with a steady electrical load instead of whatever the preamp happens to be.
+Everything the buffer changes comes out of that table. It raises the output. It drops the output impedance (roughly, how easily whatever you plug into can weaken the signal), so long cable runs and lower-impedance preamps stop affecting the sound. And, the part people skip, it presents the ribbon with a steady electrical load instead of whatever the preamp happens to be.
 
 ## Output Is the Wrong Reason to Buy One for a Cab
 
 The standard pitch for an active ribbon is output. A passive ribbon is quiet, the argument goes, so you need either a great preamp or an active mic to feed it.
 
-That is true for vocals, for a room mic, for an acoustic. Those are quiet sources, where the ribbon's low sensitivity forces a budget preamp into the noisy top of its gain range. I covered exactly when that booster earns its keep in [the ribbon clean-gain breakdown](/blog/do-ribbon-mics-need-clean-gain-preamp-guitar-cab), and the answer there was: less often than the internet thinks.
+That is true for vocals, for a room mic set well back from the amp, for an acoustic. Those are quiet sources, where the ribbon's low sensitivity forces a budget preamp into the noisy top of its gain range. I covered exactly when that booster earns its keep in [the ribbon clean-gain breakdown](/blog/do-ribbon-mics-need-clean-gain-preamp-guitar-cab), and the answer there was: less often than the internet thinks.
 
 On a guitar cab it's even less of a problem. A cranked cab is one of the loudest sources you will ever put a microphone in front of.
 
-I put a passive R-121 and an active mic on the same 4x12 fed by a 5150, close, a finger off the grille, and metered both. The passive needed about 38 dB of preamp gain for a strong, hiss-free signal. That is nowhere near the top of any decent preamp. The active sat about 15 dB hotter, which meant I turned the preamp down and got the same clean signal.
+I put a passive R-121 and an active mic on the same 4x12 fed by a 5150 (a high-gain metal head), close, a finger off the grille, and metered both. The passive needed about 38 dB of preamp gain for a strong, hiss-free signal. That is nowhere near the top of any decent preamp. The active sat about 15 dB hotter, which meant I turned the preamp down and got the same clean signal.
 
 On this source, the output difference is a number on a meter. You don't hear it. If the loudest thing in your room can't drive a passive ribbon, the problem is not the mic.
 
 ## The Difference You Can Actually Measure
 
-Here is what I did not expect. I assumed the active mic's advantage on a cab, if any, would be a touch lower noise floor. The real, repeatable difference was the top end's *stability*.
+Here is what I did not expect. I assumed the active mic's advantage on a cab, if any, would be a touch lower noise floor, the constant hiss under the signal. The real, repeatable difference was the top end's *stability*.
 
 I swept the passive R-121 across three preamp input impedances (roughly 1.2k, 6k, and 15k ohms) with the mic untouched. The high end above 5 kHz moved about 1.5 dB across that range, and the resonance in the ribbon's response damped and opened with it.
 
@@ -137,7 +137,7 @@ That is exactly what you want when you're tracking a record across two studios a
 **Buy active when:**
 - You're micing the *room*, not the close cab. The distant mic is the quiet source where output actually matters, and it's where I'd spend the money. (This is also where two mics start [combing against each other](/blog/close-mic-plus-room-mic-guitar-cab-phase-blend), so a clean, hot room signal is worth more than people think.)
 - You want one consistent voicing across different preamps, interfaces, or rooms.
-- You don't want a Cloudlifter, its cable, and its phantom dependency hanging off the stand.
+- You don't want a Cloudlifter, its cable, and its phantom dependency (it needs power sent up the mic cable) hanging off the stand.
 
 **Buy passive when:**
 - You're close-micing a loud cab, which is most electric guitar tracking.
@@ -152,7 +152,7 @@ Do not put a Cloudlifter or a FetHead in front of an active ribbon.
 
 The active electronics run on the same 48 volts of phantom power the booster wants to consume, and the output is already hot. All you accomplish is starving the mic and stacking an extra gain stage's noise on top. An active ribbon is the buffer-and-ribbon-in-one answer. Adding a second buffer in front of it is solving a problem you paid to eliminate.
 
-If you run a modeler instead of micing a real cab, none of this disappears. It gets baked in. The captures and impulse responses in your unit were recorded through a specific mic, and a ribbon-captured IR carries that same darker top whether the original was active or passive.
+If you run a modeler instead of micing a real cab, none of this disappears. It gets baked in. The captures (digital copies of a real rig) and impulse responses in your unit were recorded through a specific mic, and a ribbon-captured IR carries that same darker top whether the original was active or passive.
 
 Audition a few ribbon IRs before you assume you need to buy the hardware at all. The load-dependence is the only part you can't get from a file.
 

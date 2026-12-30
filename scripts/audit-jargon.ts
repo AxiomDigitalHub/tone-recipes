@@ -112,7 +112,7 @@ function escapeRe(s: string): string {
 const LOOSE_ALIASES = new Set([
   "in front", "front end", "the house", "always on", "back off", "roll back", "roll off", "rolls off",
   "output level", "on 10", "break up", "on the edge", "dry signal", "wet signal", "bridge lift",
-  "signal path", "eq after", "amp model", "cab model", "gain stage", "gain stages", "low end", "high end",
+  "signal path", "eq after", "scale", "stack", "snap", "a2", "load in", "model names", "control changes", "spl", "master", "trs", "amp model", "cab model", "gain stage", "gain stages", "low end", "high end",
 ]);
 
 /**

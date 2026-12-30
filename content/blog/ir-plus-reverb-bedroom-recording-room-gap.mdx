@@ -84,7 +84,7 @@ faq:
 
 > **Quick read:** A cab IR captures the speaker and the mic but almost none of the room, so a direct guitar tone is basically anechoic, and that is why it can sit flat and pasted-on in a mix. The fix is a very short room reverb after the IR, set low: predelay near zero, decay around 80 to 150 ms, mix at 5 to 15 percent wet, with the reverb darkened by a high-cut around 6 to 8 kHz. At that level it does not sound like reverb. It sounds like the guitar was recorded in a room. Use a room algorithm, not a hall, and keep it mono for a centered rhythm part.
 
-There is a particular kind of flat that a direct-recorded guitar gets. You dial in a great amp sim, load a cab IR everyone swears by, and the tone sounds right in solo... and then it goes into the mix and sits on top of everything like a sticker. No depth. No air behind it. It is technically a good tone and it refuses to belong in the song.
+There is a particular kind of flat that a direct-recorded guitar gets. You dial in a great amp sim (software that imitates an amp), load a cab IR everyone swears by, and the tone sounds right in solo... and then it goes into the mix and sits on top of everything like a sticker. No depth. No air behind it. It is technically a good tone and it refuses to belong in the song.
 
 The reason is in the IR, and once you understand what an IR leaves out, the fix takes about thirty seconds and costs nothing. This is about that fix: a short reverb after the cab IR that puts the room back into a sound that never had one.
 
@@ -92,7 +92,7 @@ The reason is in the IR, and once you understand what an IR leaves out, the fix 
 
 A cab IR is a snapshot of a speaker and a microphone. Someone put a mic in front of a cab, sent a sweep through it, and captured how the speaker, the mic, and the few inches of air between them colored the sound. That is most of an electric guitar tone, and it is why IRs work so well.
 
-But notice what is missing. A real cab in a real room does not just throw sound straight into a mic. It throws sound at the floor, the walls, the ceiling, and those reflections come back and arrive at your ears a few milliseconds after the direct sound. That tiny gap — direct sound, then a wash of early reflections five to twenty milliseconds behind it — is most of what your brain reads as size and depth and "this is in a place." A close-mic IR captures almost none of it. It is essentially an anechoic capture. Dead air around a perfect speaker.
+But notice what is missing. A real cab in a real room does not just throw sound straight into a mic. It throws sound at the floor, the walls, the ceiling, and those reflections come back and arrive at your ears a few milliseconds after the direct sound. That tiny gap — direct sound, then a wash of early reflections five to twenty milliseconds behind it — is most of what your brain reads as size and depth and "this is in a place." A close-mic IR, made with the microphone right up on the speaker, captures almost none of it. It is essentially an anechoic capture. Dead air around a perfect speaker.
 
 So the direct tone is missing maybe five percent of what a mic'd cab gives you, and that five percent is the part that tells the listener the guitar exists in space. No wonder it sits on the surface. There is no room under it to sink into.
 
@@ -110,7 +110,7 @@ Use a room algorithm, not a hall or a plate. You want the dense, fast cluster of
   <Knob name="Low Cut" value={2} min={0} max={10} display="~200 Hz" />
 </SettingsGrid>
 
-Then EQ the reverb itself, because untreated it adds fizz and mud. High-cut the reverb return around six to eight kHz so the reflections come back darker than the dry signal — real reflections lose their top end bouncing off soft surfaces, and a reverb that is brighter than the source always sounds fake. Low-cut around two hundred hertz so the reflections do not pile up in the low end and turn the guitar to soup. Darker and thinner than the dry signal. That is what a room sounds like.
+Then EQ the reverb itself, because untreated it adds fizz (thin, static-like treble riding on top of the note) and mud. High-cut the reverb return around six to eight kHz so the reflections come back darker than the dry signal — real reflections lose their top end bouncing off soft surfaces, and a reverb that is brighter than the source always sounds fake. Low-cut around two hundred hertz so the reflections do not pile up in the low end and turn the guitar to soup. Darker and thinner than the dry signal. That is what a room sounds like.
 
 ## Why 8 Percent Sounds Like a Room, Not a Reverb
 
@@ -122,12 +122,12 @@ And the moment I pushed the mix up past twenty percent, the spell broke. The ref
 
 ## The Free Way and the Modeler Way
 
-You do not need to buy anything. Valhalla Supermassive is free, and at its smallest sizes and shortest delay times it can do this, though it is really built for huge ambient washes — you are borrowing a tiny corner of a plugin designed for the opposite job. The stock room reverb in your DAW works just as well for this and is arguably more honest, since a room algorithm models a small space directly. A dedicated room reverb is the cleanest tool, but the point is you almost certainly already own something that does this.
+You do not need to buy anything. Valhalla Supermassive is free, and at its smallest sizes and shortest delay times it can do this, though it is really built for huge ambient washes, where the reverb blurs into one long cloud — you are borrowing a tiny corner of a plugin designed for the opposite job. The stock room reverb in your DAW works just as well for this and is arguably more honest, since a room algorithm models a small space directly. A dedicated room reverb is the cleanest tool, but the point is you almost certainly already own something that does this.
 
-If you live entirely inside a modeler and never touch a DAW, the same recipe works there. Add a Room reverb block after your cab block, set the mix low, the decay short, and high-cut the return. Helix and Quad Cortex both have room algorithms that do exactly this. The block lives after the cab for the same reason the plugin lives after the IR: you are adding the room to the finished cab sound, the way the air sat around a real speaker.
+If you live entirely inside a modeler and never touch a DAW, the same recipe works there. Add a Room reverb block after your cab block (the one standing in for the speaker and mic), set the mix low, the decay short, and high-cut the return. Helix and Quad Cortex both have room algorithms that do exactly this. The block lives after the cab for the same reason the plugin lives after the IR: you are adding the room to the finished cab sound, the way the air sat around a real speaker.
 
 Keep it mono for a centered rhythm part so it adds depth without smearing the image across the stereo field, and open it up to a true-stereo room only when width is actually the point, like an ambient figure that is supposed to float. The reverb should follow the part. A guitar that lives in the center of the mix wants a narrow room that keeps it there while still giving it something to stand in.
 
-That five percent the IR leaves out is small, but it is the difference between a guitar that sits in the mix and one that sits on top of it. For the deeper story on why a real cab and an IR diverge in a small room, our [cab IR versus real cab guide](/blog/cab-irs-vs-real-cab-bedroom-room-treatment) takes the gap apart measurement by measurement.
+That five percent the IR leaves out is small, but it is the difference between a guitar that sits in the mix, easy to hear without covering anything else, and one that sits on top of it. For the deeper story on why a real cab and an IR diverge in a small room, our [cab IR versus real cab guide](/blog/cab-irs-vs-real-cab-bedroom-room-treatment) takes the gap apart measurement by measurement.
 
 <SaveThisTone title="Pick the reverb that does this best" description="The free Valhalla Supermassive and the Strymon BlueSky take opposite routes to the same short room tail. The comparison covers which one closes the IR room gap more convincingly and where the free option falls short." href="/blog/valhalla-supermassive-vs-strymon-bluesky-ir-reverb-tail" ctaLabel="Read the reverb comparison" />

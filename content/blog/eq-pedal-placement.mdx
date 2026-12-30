@@ -98,9 +98,9 @@ When an EQ sits before a distortion or overdrive circuit, it shapes the frequenc
 
 Specifically:
 
-1. **Bass frequencies clip first and hardest.** Low-end energy is high-amplitude. In a distortion circuit, that amplitude excess is the first thing to saturate. If you cut bass before the gain stage, you reduce the low-frequency saturation, and the result is a tighter, more defined low end. This is why a high-pass filter (HPF) before a high-gain amp is not optional for extended-range guitars in a serious mix.
+1. **Bass frequencies clip first and hardest.** Low-end energy is high-amplitude. In a distortion circuit, that amplitude excess is the first thing to saturate. If you cut bass before the gain stage, you reduce the low-frequency saturation, and the result is a tighter, more defined low end. This is why a high-pass filter (HPF), which removes everything below its set point, before a high-gain amp is not optional for extended-range guitars in a serious mix.
 
-2. **Mid boosts before a gain stage change the distortion character.** A Tube Screamer-into-Marshall-style OD pushes the amp's input with a shaped signal instead of adding drive from the TS. The TS's midrange hump enters the amp's preamp and saturates those frequencies harder. The result: more compression, more midrange presence, less bass flub. This is what players mean when they say the TS "tightens" a high-gain amp.
+2. **Mid boosts before a gain stage change the distortion character.** A Tube Screamer-into-Marshall-style OD pushes the amp's input with a shaped signal instead of adding drive from the TS. The TS's midrange hump enters the amp's preamp and saturates those frequencies harder. The result: more compression, more midrange presence, less bass flub (low notes that go loose and lose their shape). This is what players mean when they say the TS "tightens" a high-gain amp.
 
 3. **Presence cuts before a gain stage affect fizz generation.** If your distortion produces excessive high-frequency hash, cutting the highs before the clipping stage reduces the high-frequency content that gets amplified and distorted. This is a cleaner fix than cutting the fizz post-distortion, because the fizz is generated from high-frequency content. Remove the source, remove the problem.
 
@@ -162,7 +162,7 @@ A +3 to +4 dB boost in the 1–2kHz range post-overdrive adds the "cut" that mak
 
 ### Shoegaze and High-Gain-With-Texture: Both Positions
 
-Shoegaze presets and ambient high-gain sounds often benefit from EQ in both positions:
+Shoegaze presets and ambient high-gain sounds, where long reverb and delay become the atmosphere, often benefit from EQ in both positions:
 
 - **Pre-dirt:** Slight high cut before the fuzz or heavy overdrive reduces the brightest harmonics entering the clipping stage, producing a slightly softer, more woolen distortion character.
 - **Post-dirt:** Low cut removes the low-frequency build that happens when multiple overdriven voices stack. This keeps the texture from becoming a low-frequency wash.
@@ -179,7 +179,7 @@ The most complete approach for high-gain or recording-critical applications:
 2. **Gain stage(s):** Overdrive, distortion, amp.
 3. **Post-EQ (presence/cut):** Shapes the distorted output. Removes harsh frequencies, adds definition, positions the guitar in the mix.
 
-This is functionally what a good amp's EQ section does: the tone stack interacts with the preamp gain, which is pre-EQ behavior, while the presence/depth controls operate on the output stage, which is post-EQ behavior. Adding external EQ stages at each point gives you more control over the same process.
+This is functionally what a good amp's EQ section does: the tone stack (the bass, middle, and treble circuit) interacts with the preamp gain, which is pre-EQ behavior, while the presence/depth controls operate on the output stage, which is post-EQ behavior. Adding external EQ stages at each point gives you more control over the same process.
 
 ---
 
@@ -187,7 +187,7 @@ This is functionally what a good amp's EQ section does: the tone stack interacts
 
 Everything here (pre-dirt, post-dirt, the sandwich) is *static* EQ: a fixed cut or boost that applies to every note equally. That's correct for the constant problems this post targets: a low-end that always turns to mud, a midrange that's always too honest, a presence peak that's always there.
 
-It's the wrong tool when the harshness is intermittent: an upper-mid ice-pick that only jumps out when you dig into a chord, or a band that only needs to move when a vocal is loud. A static cut deep enough to catch those spikes dulls every softer note you play. That's what dynamic EQ is for, and it lives downstream in the DAW or at the console rather than on the board. The full breakdown of when each one wins is in [dynamic EQ vs. static EQ for taming harsh guitar](/blog/dynamic-eq-vs-static-eq-taming-harsh-guitar). Placement decides *what* gets shaped; static-versus-dynamic decides *when*.
+It's the wrong tool when the harshness is intermittent: an upper-mid ice-pick (a spike sharp enough to hurt) that only jumps out when you dig into a chord, or a band that only needs to move when a vocal is loud. A static cut deep enough to catch those spikes dulls every softer note you play. That's what dynamic EQ is for, and it lives downstream in the DAW or at the console rather than on the board. The full breakdown of when each one wins is in [dynamic EQ vs. static EQ for taming harsh guitar](/blog/dynamic-eq-vs-static-eq-taming-harsh-guitar). Placement decides *what* gets shaped; static-versus-dynamic decides *when*.
 
 <SaveThisTone
   title="Want a high-gain starting point?"

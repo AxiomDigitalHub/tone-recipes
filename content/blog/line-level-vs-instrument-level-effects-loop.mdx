@@ -87,7 +87,7 @@ faq:
       pedal you're inserting.
 ---
 
-A pedal that sounds perfect in front of your amp but clips, gets harsh, or goes thin the moment you move it to the effects loop hasn't changed. The loop changed it. Effects loops run at one of two signal levels — instrument level or line level — and the difference is several times the voltage. Put an instrument-level pedal into a line-level loop and the physics decide the rest. Here's how to identify which loop you have and how to match your pedals to it.
+A pedal that sounds perfect in front of your amp but clips, gets harsh, or goes thin the moment you move it to the effects loop (the send and return jacks that sit after the amp's preamp) hasn't changed. The loop changed it. Effects loops run at one of two signal levels — instrument level or line level — and the difference is several times the voltage. Put an instrument-level pedal into a line-level loop and the physics decide the rest. Here's how to identify which loop you have and how to match your pedals to it.
 
 ## The Short Answer
 
@@ -101,7 +101,7 @@ Two operating levels are in play. **Instrument level** is roughly where guitars 
 
 ## Why a Hot Loop Makes a Pedal Clip
 
-The mechanism is straightforward. Your pedal's first gain stage is designed to swing cleanly over the voltage range a guitar and pedals produce. A line-level send hands it several times that voltage before the pedal does anything. The input stage runs out of headroom and clips — and because it's clipping on the *input*, no amount of turning the pedal's own controls down fixes it. The distortion is baked in before the signal reaches the knob.
+The mechanism is straightforward. Your pedal's first gain stage is designed to swing cleanly over the voltage range a guitar and pedals produce. A line-level send hands it several times that voltage before the pedal does anything. The input stage runs out of headroom (the room between your signal and the point where it distorts) and clips — and because it's clipping on the *input*, no amount of turning the pedal's own controls down fixes it. The distortion is baked in before the signal reaches the knob.
 
 This reads as harshness, fizz, or a gritty edge on what should be a clean delay or reverb — the [reverb-in-the-loop](/blog/reverb-effects-loop-vs-front-of-amp) sound that people wrongly blame on the reverb. It's not the reverb. It's the loop overloading the reverb's front door.
 
@@ -123,7 +123,7 @@ This is the level question that the [series vs. parallel loop](/blog/series-vs-p
 
 ## The Surprise: A Buffer Didn't Save It
 
-I assumed a buffered pedal would shrug off the loop level — a buffer is supposed to be the thing that handles impedance and drive, so I figured a buffered delay would be immune to a hot send. I A/B'd a buffered delay against an unbuffered one in the same line-level loop expecting the buffered one to stay clean.
+I assumed a buffered pedal would shrug off the loop level — a buffer is supposed to be the thing that handles impedance (how easily a signal is weakened by what it plugs into) and drive, so I figured a buffered delay would be immune to a hot send. I A/B'd a buffered delay against an unbuffered one in the same line-level loop expecting the buffered one to stay clean.
 
 Both clipped. The buffer fixes impedance and drive *strength*; it does nothing about *headroom* at the input. A line-level signal slammed into a circuit built for tenths of a volt overruns the input stage whether or not there's a buffer in front of it — the buffer just faithfully passes the too-hot signal along to the stage that can't handle it. Headroom and buffering are different problems. That's why the real fix is a level interface, not a "better" pedal.
 

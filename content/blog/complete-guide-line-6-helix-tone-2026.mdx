@@ -110,11 +110,11 @@ Four of those five are not in your preset. That is the part most guides skip, an
 
 Global Settings sit outside every preset. They apply to all of them. If they are wrong, every patch you build will be built to compensate for them, and every patch you download from someone else will sound wrong on your unit for reasons that have nothing to do with the patch.
 
-**Output level.** Helix Floor and LT have a physical line/instrument switch for the 1/4" outputs. Set it to match what you are plugged into — line level for a powered speaker, an interface, or a mixer; instrument level for the front of a real guitar amp. Getting this backwards is the single most common cause of "my Helix is quiet and lifeless" or "my Helix is clipping and harsh," and neither symptom points at the switch, which is why it survives so long.
+**Output level.** Helix Floor and LT have a physical line/instrument switch for the 1/4" outputs (two signal strengths, line being much the stronger). Set it to match what you are plugged into — line level for a powered speaker, an interface, or a mixer; instrument level for the front of a real guitar amp. Getting this backwards is the single most common cause of "my Helix is quiet and lifeless" or "my Helix is clipping and harsh," and neither symptom points at the switch, which is why it survives so long.
 
-**Global EQ.** It can be applied to the 1/4" outputs, the XLR outputs, or both. Two rules. First, it is for correcting a room or a PA, not for shaping your tone. Second, turn it off before you decide a preset sounds bad, because a Global EQ left over from a boomy stage last weekend will follow you into every patch you audition.
+**Global EQ.** It can be applied to the 1/4" outputs, the XLR outputs (the three-pin ones that feed a mixer), or both. Two rules. First, it is for correcting a room or a PA, not for shaping your tone. Second, turn it off before you decide a preset sounds bad, because a Global EQ left over from a boomy stage (one with loose, ringing bass) last weekend will follow you into every patch you audition.
 
-**Input impedance.** Auto works for most things. It matters specifically when the first block is a fuzz or a wah, because those circuits interact with what they see in front of them — a fuzz into a low impedance loses its cleanup behavior off the guitar volume knob. If your fuzz model feels stiff and will not clean up, this is the setting to try before you replace the model.
+**Input impedance.** Auto works for most things. It matters specifically when the first block is a fuzz or a wah, because those circuits interact with what they see in front of them — a fuzz into a low impedance loses its cleanup behavior off the guitar volume knob. If your fuzz model feels stiff and will not clean up, meaning it stays distorted when you turn the guitar down, this is the setting to try before you replace the model.
 
 ## Step 2: Decide Where the Signal Is Going
 
@@ -128,7 +128,7 @@ This decision determines whether your preset should contain a cab block at all, 
 | Front of a combo amp's input | **No** | And consider a preamp-only amp block |
 | Headphones | **Yes** | Plus expect to want a slightly different high cut than FRFR |
 
-The fourth row is worth a sentence. Running a full amp-plus-cab preset into the front of a real amp means your modeled power amp and cab are feeding a real preamp, power amp, and cab. It can be made to work, but you are fighting the signal chain rather than using it.
+The fourth row is worth a sentence. Running a full amp-plus-cab preset into the front of a real amp (its normal guitar input) means your modeled power amp and cab are feeding a real preamp, power amp, and cab. It can be made to work, but you are fighting the signal chain rather than using it.
 
 ## Step 3: The Cab Block Is Doing More Work Than the Amp Block
 
@@ -138,14 +138,14 @@ I assumed the amp model was the load-bearing choice and the cab was a finishing 
 
 The same-amp pair sounds more different than the different-amp pair. Not marginally. It reframes the entire "which amp model should I use" question that most people arrive with, because the answer is that the amp model is the smaller of the two decisions.
 
-The mechanism is not mysterious. The amp block shapes gain structure and broad EQ. The cab block decides the entire top octave, the proximity bass, and the specific resonances of a speaker in a room — which is most of what your ear uses to identify a guitar sound as real.
+The mechanism is not mysterious. The amp block shapes gain structure (how hard each stage drives the next) and broad EQ. The cab block decides the entire top octave, the proximity bass, and the specific resonances of a speaker in a room — which is most of what your ear uses to identify a guitar sound as real.
 
 Four cab parameters, in order of how much they move the sound:
 
-1. **High cut.** The single biggest control on the unit. Start at 8 kHz and come down. Somewhere between 6 and 8 kHz the pick attack stops sounding like static and starts sounding like a pick. A real microphone in a real room never captured that content, which is why leaving it in reads as artificial.
+1. **High cut.** The single biggest control on the unit. Start at 8 kHz and come down. Somewhere between 6 and 8 kHz the pick attack (the sharp front edge of each note) stops sounding like static and starts sounding like a pick. A real microphone in a real room never captured that content, which is why leaving it in reads as artificial.
 2. **Mic choice.** A 57-style dynamic is the default for a reason. A ribbon is darker and rolls off on its own. A condenser will show you every bit of fizz the high cut has not removed yet.
 3. **Distance.** Close is tighter and more midrange-forward. Backing off adds room and low end via proximity change. Small moves here do a lot.
-4. **Low cut.** Around 80 to 100 Hz cleans up mud that no amount of Bass-knob reduction fixes, because the problem is below where the Bass knob operates.
+4. **Low cut.** A filter that removes everything below the point you set. Around 80 to 100 Hz cleans up mud that no amount of Bass-knob reduction fixes, because the problem is below where the Bass knob operates.
 
 If a preset sounds bad and you have not touched these four, you have not really tried yet.
 
@@ -156,13 +156,13 @@ Helix amp blocks use a 0 to 10 scale for the tone and gain controls, the same as
 The relationship that matters is **Drive against Master**.
 
 - **Drive** sets preamp distortion character. More Drive equals more harmonic content and more compression from the preamp stage.
-- **Master** sets power amp behavior. On a modeled amp this is not a volume control in the way people expect. It sets how hard the virtual power section is being pushed, which controls sag, compression, and how the note responds to pick attack.
+- **Master** sets power amp behavior. On a modeled amp this is not a volume control in the way people expect. It sets how hard the virtual power section is being pushed, which controls sag (the power supply briefly falling behind a hard-hit note), compression, and how the note responds to pick attack.
 
 Turning both up is the most common gain-staging mistake on the platform. You get maximum compression from both stages at once, which is heard as a preset that sounds loud, flat, and unresponsive — everything at the same level, no dynamics, no touch sensitivity.
 
 Pick one. A cranked-preamp, moderate-power-amp setting is a modern high-gain sound. A moderate-preamp, cranked-power-amp setting is a classic driven amp that cleans up when you roll the guitar volume back. They are different sounds and both are useful. Both cranked is neither.
 
-The deeper amp parameters — Sag, Bias, Bias Excursion, Hum, Ripple — are worth knowing but are not where beginners should start. Sag is the useful one: more sag equals more compression and a softer attack, less sag equals a tighter and more immediate response. If a preset feels slightly rubbery, reduce Sag before you touch anything else.
+The deeper amp parameters — Sag, Bias, Bias Excursion, Hum, Ripple — are worth knowing but are not where beginners should start. Bias sets how hot the modeled power tubes idle, and Bias Excursion sets how far that shifts when you push them. Sag is the useful one: more sag equals more compression and a softer attack, less sag equals a tighter and more immediate response. If a preset feels slightly rubbery, reduce Sag before you touch anything else.
 
 For which model to start from, the [Helix amp model cheat sheet](/blog/helix-amp-model-cheat-sheet) maps the model names to their real-world sources, and [the cab models decoded](/blog/helix-cab-models-decoded) does the same on the speaker side.
 
@@ -231,7 +231,7 @@ If you take one thing from this: **stop shopping for amp models.** The amp model
 
 Fix the global settings. Set the high cut. Pick one of Drive or Master to push. Then audition amp models, and you will find that several of them are fine, which is the actual answer.
 
-From here, the specific-application guides go deeper: [best Helix amp models for blues](/blog/best-helix-amp-models-blues), [ten underrated Helix amp models](/blog/10-helix-amp-models-underrated), [worship tone on Helix](/blog/worship-guitar-tone-helix), and [shimmer reverb settings](/blog/shimmer-reverb-guitar-settings-helix) for the ambient end.
+From here, the specific-application guides go deeper: [best Helix amp models for blues](/blog/best-helix-amp-models-blues), [ten underrated Helix amp models](/blog/10-helix-amp-models-underrated), [worship tone on Helix](/blog/worship-guitar-tone-helix), and [shimmer reverb settings](/blog/shimmer-reverb-guitar-settings-helix) for the ambient end, where long reverb is the atmosphere.
 
 <SaveThisTone
   title="Pick a tone to chase"

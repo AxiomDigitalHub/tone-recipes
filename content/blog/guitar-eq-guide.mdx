@@ -77,7 +77,7 @@ Understanding what lives in each frequency band is the difference between EQ mov
 
 This is where mud lives. On a standard-tuned guitar, only the open low E (82 Hz) and the notes immediately above it have fundamentals in this range. The energy down here is almost entirely low-frequency rumble, handling noise, electrical hum, and the loose, unfocused bottom end that makes a guitar tone sound bloated in a full mix.
 
-Cut it. A high-pass filter set between 80 and 100 Hz removes content that your guitar cab was never designed to reproduce and that competes directly with the bass guitar and kick drum. On a modeler, place this filter early in the chain, before the amp block if possible. On a pedalboard, a parametric EQ pedal or a dedicated high-pass filter handles the job. For extended-range and drop-tuned applications, the [gain staging guide for drop tunings](/blog/gain-staging-drop-tunings) covers sub-bass management in more detail.
+Cut it. A high-pass filter removes everything below the point you set. Placed between 80 and 100 Hz, it takes out content that your guitar cab was never designed to reproduce and that competes directly with the bass guitar and kick drum. On a modeler, place this filter early in the chain, before the amp block if possible. On a pedalboard, a parametric EQ pedal or a dedicated high-pass filter handles the job. For extended-range and drop-tuned applications, the [gain staging guide for drop tunings](/blog/gain-staging-drop-tunings) covers sub-bass management in more detail.
 
 The exception: if you are playing solo with no bass player and want a full, warm sound, you can leave this range alone. In any band context, it goes.
 
@@ -107,15 +107,15 @@ The sweet spot is a modest presence: enough to define pick attack and chord sepa
 
 ### Presence: 4-8 kHz
 
-Air, sparkle, and (if you are not careful) fizz. The 4-8 kHz range is where a guitar tone transitions from warm and smooth to bright and cutting. Acoustic shimmer, the sizzle of a bridge pickup, and the "glass" in a clean Fender tone all live here.
+Air, sparkle, and (if you are not careful) fizz. The 4-8 kHz range is where a guitar tone transitions from warm and smooth to bright and cutting. Acoustic shimmer, the sizzle of a bridge pickup, and the "glass" in a clean Fender tone (that hard, clear shine on top) all live here.
 
 This range is also where digital fizz concentrates in modeler tones. A harsh, papery, artificial quality in the 5-6 kHz region is the most common complaint about digital amp modeling. The problem is usually not the modeler itself but a combination of cab IR selection and too much energy in this range. A gentle 2-3 dB cut at 5.5-6 kHz with a moderate Q tames fizz without killing the sparkle. The [fizzy modeler tone guide](/blog/why-modeler-tone-sounds-fizzy) addresses this specific issue in depth.
 
-On tube amps, the Presence knob on the back panel directly controls this range. On modelers, it is the same parameter, and it interacts with the cab sim more than most players expect. Dial the amp's presence to taste, then make final adjustments with a parametric EQ after the cab block.
+On tube amps, the Presence knob on the back panel directly controls this range. On modelers, it is the same parameter, and it interacts with the cab sim, the block that stands in for a speaker and mic, more than most players expect. Dial the amp's presence to taste, then make final adjustments with a parametric EQ after the cab block.
 
 ### High End: 8 kHz and Above
 
-String noise, pick scrape, fret buzz, amp hiss, and the noise floor of every gain stage in your chain. Very little musically useful guitar content exists above 8 kHz. What does exist is transient detail: the extreme top of pick attack, the shimmer of harmonics, and the air that makes a recorded tone sound like it was captured in a real room.
+String noise, pick scrape, fret buzz, amp hiss, and the noise floor of every gain stage in your chain, meaning the hiss that is there even when you are not playing. Very little musically useful guitar content exists above 8 kHz. What does exist is transient detail: the extreme top of pick attack, the shimmer of harmonics, and the air that makes a recorded tone sound like it was captured in a real room.
 
 A low-pass filter between 8 and 12 kHz removes high-frequency noise without audibly changing the guitar tone. On modelers, many cab IRs already roll off steeply above 8-10 kHz. If yours does not (particularly with third-party IRs that capture full-range response), add a low-pass filter after the cab block.
 
@@ -125,13 +125,13 @@ EQ placement changes what EQ does. The same 3 dB boost at 800 Hz produces comple
 
 ### Before the Amp
 
-EQ before the amp shapes what the amp *receives*. This affects how the preamp distorts, which harmonics it generates, and how the gain stages interact with the frequency content of the signal. A bass cut before the amp tightens the distortion character. A mid boost before the amp pushes the preamp harder in the midrange, creating more harmonic saturation in the frequencies that cut through a mix.
+EQ before the amp shapes what the amp *receives*. This affects how the preamp distorts, which harmonics it generates, and how the gain stages interact with the frequency content of the signal. A bass cut before the amp tightens the distortion character. A mid boost before the amp pushes the preamp harder in the midrange, creating more harmonic saturation in the frequencies that cut through a mix and stay audible next to drums and vocals.
 
 This is where high-pass filters and overdrive pedals belong. Think of pre-amp EQ as tone shaping at the source; it determines the raw material the amp works with.
 
 ### In the Amp (Tone Stack)
 
-The amp's built-in EQ (Bass, Mid, Treble knobs, sometimes a Presence control) sits between the preamp stages. Its position in the circuit varies by amp design, but in most topologies, the tone stack operates within the gain staging rather than after it. This means the amp's EQ affects both the tonal character and the gain response simultaneously.
+The amp's built-in EQ (Bass, Mid, Treble knobs, sometimes a Presence control) sits between the preamp stages. Its position in the circuit varies by amp design, but in most topologies, the tone stack operates within the gain staging (the run of stages, each one driving the next) rather than after it. This means the amp's EQ affects both the tonal character and the gain response simultaneously.
 
 On a modeler, the amp model's tone controls replicate this behavior. Cutting bass on the amp model does not just reduce bass; it changes how the preamp stages interact, which changes the feel of the distortion. This is why amp tone controls sound and feel different from a parametric EQ block doing the same frequency adjustment.
 
@@ -198,7 +198,7 @@ Modeler platforms like [Helix](/platforms/helix) and [Quad Cortex](/platforms/qu
 
 **Parametric EQ** lets you set the exact center frequency, gain, and bandwidth (Q) of each band. This is the precision tool. Use it for surgical corrections: cutting a specific problem frequency, boosting a narrow range for presence, setting high-pass and low-pass filters with specific slopes. Most corrective EQ work should be parametric.
 
-**Graphic EQ** divides the spectrum into fixed frequency bands (typically 8 or 10 bands) and lets you boost or cut each one by a set amount. This is the broad-stroke tool. Use it for overall tonal shaping: scooping mids for metal rhythm, creating a mid-hump for blues leads, or implementing a genre-specific EQ curve as a starting point.
+**Graphic EQ** divides the spectrum into fixed frequency bands (typically 8 or 10 bands) and lets you boost or cut each one by a set amount. This is the broad-stroke tool. Use it for overall tonal shaping: scooping mids for metal rhythm, creating a mid-hump (a broad midrange boost) for blues leads, or implementing a genre-specific EQ curve as a starting point.
 
 **Where to place EQ in the modeler chain:**
 
@@ -208,7 +208,7 @@ Modeler platforms like [Helix](/platforms/helix) and [Quad Cortex](/platforms/qu
 | After cab/IR block | Parametric | Surgical corrections: fizz, mud, honk |
 | End of chain | Graphic or Parametric | Final tonal shaping, mix-ready adjustments |
 
-You can use multiple EQ blocks. A high-pass filter before the amp and a parametric EQ after the cab is a standard two-block approach that covers most needs. On Helix, the Parametric EQ uses minimal DSP. On Quad Cortex, the EQ blocks are computationally light. Do not hesitate to use two or three in a single preset.
+You can use multiple EQ blocks. A high-pass filter before the amp and a parametric EQ after the cab is a standard two-block approach that covers most needs. On Helix, the Parametric EQ uses minimal DSP, the processing power every block draws from. On Quad Cortex, the EQ blocks are computationally light. Do not hesitate to use two or three in a single preset.
 
 ## Genre-Specific EQ Starting Points
 
@@ -216,12 +216,12 @@ Every guitar, pickup, and amp combination responds differently, so use these as 
 
 ### Blues
 
-Blues tone favors warmth, vocal-like midrange, and smooth highs. The goal is a tone that sings on single notes and sounds thick on double stops without getting harsh.
+Blues tone favors warmth, vocal-like midrange, and smooth highs. The goal is a tone that sings on single notes and sounds thick on double stops (two notes at once) without getting harsh.
 
 - **Low cut:** 90 Hz high-pass
 - **Low mids:** Slight boost (+2 dB) at 400 Hz for warmth
 - **Mids:** Boost (+2-3 dB) at 800 Hz for vocal presence
-- **Upper mids:** Flat or slight cut at 2-3 kHz; let the amp's natural breakup provide the edge
+- **Upper mids:** Flat or slight cut at 2-3 kHz; let the amp's natural breakup, the point where clean starts to distort, provide the edge
 - **Presence:** Roll off above 6 kHz; blues tone should feel warm, not bright
 
 ### Metal
@@ -246,7 +246,7 @@ Country tone is about clarity, twang, and a glassy top end. The Telecaster bridg
 
 ### Worship
 
-Worship guitar sits in a specific sonic space: ambient, wide, and present without being aggressive. The tone supports the mix rather than dominating it, with enough clarity to cut through pads and keys.
+Worship guitar sits in a specific sonic space: ambient (long reverb and delay used as atmosphere), wide, and present without being aggressive. The tone supports the mix rather than dominating it, with enough clarity to cut through pads and keys.
 
 - **Low cut:** 100-120 Hz high-pass. Critical for staying out of the keys and bass frequency range
 - **Low mids:** Slight cut (-2 dB) at 300 Hz to keep the tone from getting muddy under heavy reverb and delay

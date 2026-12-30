@@ -29,8 +29,8 @@ image_alt: >-
 ---
 
 > **Start Here:** Buffer vs. true bypass looper, the decision in plain terms:
-> 1. **Buffer problem:** Your signal is losing high frequencies and feels thin or dull from cable capacitance and passive pickup loading. Put a buffer early in the chain
-> 2. **True bypass looper problem:** You have non-true-bypass pedals that are coloring your signal when they're off. Put those pedals inside a bypass loop
+> 1. **Buffer problem:** Your signal is losing high frequencies and feels thin or dull from cable capacitance and passive pickup loading. Put a buffer (a small circuit that toughens the signal so cables can't dull it) early in the chain
+> 2. **True bypass looper problem:** You have non-true-bypass pedals that are coloring your signal when they're off. (A true bypass pedal, switched off, takes its circuit out of the path completely.) Put those pedals inside a bypass loop
 > 3. **These are different problems.** A buffer doesn't replace a bypass looper, and a bypass looper doesn't replace a buffer
 > 4. **When cable runs are short (under 15 feet total) and all pedals are true bypass, you probably need neither**
 > 5. **The easiest buffer solution on most boards:** Boss TU-3 tuner first in chain. Its built-in buffer solves most situations without adding a dedicated buffer pedal
@@ -54,7 +54,7 @@ Before the decision framework, the mechanism matters. These are different tools 
 
 ### What a Buffer Does
 
-A buffer is an amplifier with unity gain; output level equals input level, but the output impedance is dramatically lowered. A guitar pickup has high output impedance (around 10kΩ to 100kΩ depending on the pickup). Cable capacitance interacts with that high impedance to form a low-pass filter, rolling off high frequencies proportional to cable length.
+A buffer is an amplifier with unity gain; output level equals input level, but the output impedance is dramatically lowered, which makes the signal much harder for the next cable or pedal to weaken. A guitar pickup has high output impedance (around 10kΩ to 100kΩ depending on the pickup). Cable capacitance interacts with that high impedance to form a low-pass filter, rolling off high frequencies proportional to cable length.
 
 After a buffer, the signal's output impedance drops to a few hundred ohms or less. Subsequent cables have negligible capacitive effect at that impedance. The tone-suck problem disappears.
 
@@ -166,7 +166,7 @@ For more on modeler signal chain architecture, see our [guide to building a comp
 Preserve. A buffer doesn't add anything; it prevents the high-frequency rolloff that happens when a high-impedance pickup signal travels through long cable runs. If your tone sounds good direct, a buffer keeps it sounding that way through the pedalboard. It doesn't make a dull guitar brighter than it actually is.
 
 **Do I need a buffer before a fuzz pedal?**
-Usually not, and often yes-before-a-fuzz is actively wrong. Many germanium and silicon fuzz circuits that are modeled after vintage designs (Fuzz Face, Tone Bender) react differently to a low-impedance input and can sound compressed, bright, or unrecognizable compared to the same fuzz driven directly by the guitar. If you have one of these pedals, put it first in the chain before any buffered pedal, or use a fuzz-friendly buffer with switchable high-impedance input. Our [impedance and fuzz guide](/blog/impedance-buffers-fuzz) covers the specific pedals and why.
+Usually not, and often yes-before-a-fuzz is actively wrong. Many germanium and silicon fuzz circuits that are modeled after vintage designs (Fuzz Face, Tone Bender) react differently to a low-impedance input and can sound compressed, bright, or unrecognizable compared to the same fuzz driven directly by the guitar. (Germanium is the older, warmer transistor type; silicon is the brighter, hotter one that replaced it.) If you have one of these pedals, put it first in the chain before any buffered pedal, or use a fuzz-friendly buffer with switchable high-impedance input. Our [impedance and fuzz guide](/blog/impedance-buffers-fuzz) covers the specific pedals and why.
 
 **Is buffered bypass bad?**
 No. Boss-style buffered bypass has a decades-long reputation for "coloring tone" that is mostly the result of a few genuinely problematic old circuits getting unfair generalization. A good buffered bypass pedal has a clean, low-noise buffer that contributes nothing audible to your signal when bypassed. The reputation has outlasted the actual problem.

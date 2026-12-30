@@ -141,7 +141,7 @@ Here is the same set of classes sorted by both numbers, with the peak calculated
 
 These are typical published ranges for each class rather than F&K measurements, and the peak frequencies are calculated from the inductance figures, not measured.
 
-Look at the middle two rows. A PAF-style humbucker and a P-90 sit in the same resistance band. Order them by the meter and they are neighbors. Order them by inductance and the P-90 has up to 50% more of it, which drags its resonant peak down by half a kilohertz or so. That is not a subtle difference. It is most of the reason a P-90 sounds like a P-90, and it is completely invisible to the number everyone quotes.
+Look at the middle two rows. A PAF-style humbucker (modeled on Gibson's original from the late 1950s) and a P-90 (Gibson's thick, loud single-coil) sit in the same resistance band. Order them by the meter and they are neighbors. Order them by inductance and the P-90 has up to 50% more of it, which drags its resonant peak down by half a kilohertz or so. That is not a subtle difference. It is most of the reason a P-90 sounds like a P-90, and it is completely invisible to the number everyone quotes.
 
 ## The Magnet Is Not In The Reading At All
 
@@ -149,7 +149,7 @@ This is the trap worth internalizing, because it is where the meter goes from un
 
 DC resistance is a property of the copper. Remove the magnet from a pickup entirely and the reading does not move by a single ohm. The pickup will produce no signal whatsoever and it will still measure 8.4k.
 
-Which means a ceramic-magnet humbucker built to a vintage turn count reads **8.5k, right in PAF territory**, and then arrives at your overdrive with substantially more level and a harder-loaded string, because ceramic runs in the neighborhood of twice the field strength of Alnico II. Buy that pickup off a spec sheet expecting PAF behavior and you will spend an evening wondering why your amp settings are wrong.
+Which means a ceramic-magnet humbucker built to a vintage turn count reads **8.5k, right in PAF territory**, and then arrives at your overdrive with substantially more level and a harder-loaded string, because ceramic runs in the neighborhood of twice the field strength of Alnico II, one of the vintage-style magnet alloys. Buy that pickup off a spec sheet expecting PAF behavior and you will spend an evening wondering why your amp settings are wrong.
 
 The magnet decides field strength, how hard the string is loaded, and where the top end sits. The [magnet grade guide](/blog/pickup-magnet-types-alnico-2-3-5-ceramic-string-pull) covers what each grade does and the clearance each one needs. Two pickups at the same resistance with different magnets are not variations on a theme. They are different pickups that happen to have the same amount of wire on them.
 
@@ -197,7 +197,7 @@ The reason any of this is worth your Saturday is that pickup output is the first
 
 **Into a modeler.** Same problem, plus one more. A modeler's amp block was voiced against an expected input level, and its input impedance is usually fixed unless the unit offers a variable setting. A high-inductance pickup driving a low fixed impedance loses more of its resonant peak than the same pickup into a 1M ohm tube amp input, so a pickup that sounded mid-forward through the amp can arrive noticeably duller in the box. If your modeler offers an input impedance parameter, this is the situation it exists for. Set it to 1M ohm or Auto before you start EQing to fix a problem that is not an EQ problem.
 
-**Through a long cable or a buffer.** The resonant peak is only as high as your total capacitance allows. Thirty feet of cable moves it down by roughly a kilohertz on a single-coil, which is worked through in [the cable capacitance post](/blog/does-cable-length-affect-tone). A buffer at the front of the chain fixes the cable but also fixes the peak in place, which is why some players find a buffered board makes a favorite pickup sound different. It did. The pickup did not change. Its load did.
+**Through a long cable or a buffer.** The resonant peak is only as high as your total capacitance allows. Thirty feet of cable moves it down by roughly a kilohertz on a single-coil, which is worked through in [the cable capacitance post](/blog/does-cable-length-affect-tone). A buffer (a small circuit that strengthens the signal so cable stops dulling it) at the front of the chain fixes the cable but also fixes the peak in place, which is why some players find a buffered board makes a favorite pickup sound different. It did. The pickup did not change. Its load did.
 
 ## The Short Version
 

@@ -90,7 +90,7 @@ faq:
       the detect-clean, mute-dirty split in software.
 ---
 
-A noise gate that chatters on a high-gain patch is not broken, and it is usually not set wrong either. It is reading the wrong signal. An inline gate detects the same distorted signal it is trying to mute, and distortion is exactly the thing that destroys a gate's ability to find a threshold. The fix is to give the detector its own signal — a sidechain. Here is what that means, the hardware that does it, and how to rebuild it on a modeler with no cables at all.
+A noise gate mutes the hiss when you stop playing. One that chatters on a high-gain patch is not broken, and it is usually not set wrong either. It is reading the wrong signal. An inline gate detects the same distorted signal it is trying to mute, and distortion is exactly the thing that destroys a gate's ability to find a threshold. The fix is to give the detector its own signal — a sidechain. Here is what that means, the hardware that does it, and how to rebuild it on a modeler with no cables at all.
 
 ## The Short Answer
 
@@ -116,7 +116,7 @@ Putting the gate before the distortion does not save you — the noise is genera
 
 A sidechain — also called a key input or detection input — is a second jack that feeds the gate's detector circuit independently of the signal path. You send it your dry guitar. The gate watches that clean signal, which still has a wide gap between a struck note and silence, and uses it to decide *when* to open. The gate itself acts on the distorted signal later in the chain.
 
-Now the two jobs are on two signals. Detection happens where the dynamics are intact; muting happens where the noise is. The gate closes the instant your dry note decays past the threshold, not whenever the compressed distorted tail finally gives up — which is why the chatter disappears and the note tails survive. This is the same logic as the [4-cable method](/blog/where-to-put-noise-gate-4-cable-method), which uses the amp's effects loop to achieve the same split; the sidechain gate builds the detection jack into the unit so you do not need the loop to do it.
+Now the two jobs are on two signals. Detection happens where the dynamics are intact; muting happens where the noise is. The gate closes the instant your dry note decays past the threshold, not whenever the compressed distorted tail finally gives up — which is why the chatter disappears and the note tails survive. This is the same logic as the [4-cable method](/blog/where-to-put-noise-gate-4-cable-method), which uses the amp's effects loop (the send and return jacks between preamp and power amp) to achieve the same split; the sidechain gate builds the detection jack into the unit so you do not need the loop to do it.
 
 ## Decimator II vs. Decimator II G String System
 
@@ -135,7 +135,7 @@ It was not a timing problem. It was a detection problem. The gate's timing contr
 On a modeler you get the sidechain for free, because routing is just block placement. Two ways to do it:
 
 1. **Key input, if your gate block has one.** Route the gate's key or sidechain input from immediately after the input block — your cleanest tap — and place the gate block itself after the amp or drive block. That is the G String System rebuilt in software.
-2. **Two gate blocks, if it doesn't.** Put one gate right at the input so it reads your clean dynamics, set its threshold just over the noise floor, then add a second gate after the amp block to clamp the noise the modeled gain stage adds. This [two-gate approach](/blog/noise-gate-placement-modeler-preset) is the standard modeler move and it gets you most of the way to true sidechain behavior.
+2. **Two gate blocks, if it doesn't.** Put one gate right at the input so it reads your clean dynamics, set its threshold just over the noise floor (the hiss that never stops, even with the strings muted), then add a second gate after the amp block to clamp the noise the modeled gain stage adds. This [two-gate approach](/blog/noise-gate-placement-modeler-preset) is the standard modeler move and it gets you most of the way to true sidechain behavior.
 
 Either way, the threshold finally sits in a stable place because at least one gate is detecting a signal that still has an envelope. And keep the expectation honest: a gate mutes the gaps, it does not remove the noise while you play — the [gate vs. suppressor breakdown](/blog/noise-gate-vs-noise-suppressor) covers what each tool actually does to the noise itself.
 

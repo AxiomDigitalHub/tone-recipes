@@ -85,7 +85,7 @@ A lot of the most beautiful guitar washes ever recorded aren't reverb. The endle
 
 ## The Recipe, Up Front
 
-You need two delays. A short, clean one and a long, modulated one. The short one seeds a rhythm; the long one blooms it into a wash. Start here:
+You need two delays. A short, clean one and a long, modulated one. The short one seeds a rhythm; the long one blooms it into a wash, so the echoes swell and blur until you can't pick one out. Start here:
 
 <SettingsGrid title="Delay 1" subtitle="The seed — short, clean">
   <Knob name="Time" value={250} min={0} max={1000} unit="ms" />
@@ -121,13 +121,13 @@ What actually controls how "reverb-like" it sounds is the modulation depth, not 
 
 The failure mode of any high-feedback delay is mud. Every repeat carries the low end of the note, and when repeats stack, those lows accumulate into a boomy soup that swallows the rest of the mix. The fix is to filter the feedback path: high-pass the repeats around 150–200 Hz so the low frequencies don't regenerate. The first hit keeps its body; the tail thins out and stays clear. This is the same low-cut move that fixes [a single delay that sounds muddy](/blog/why-delay-sounds-muddy), doing double duty across two lines.
 
-Roll some high end off the feedback too. Real reverb tails get darker as they decay: the air and the room absorb the highs first. A delay with a low-pass in the loop mimics that, so each repeat is a little duller than the last and the wash fades into warmth instead of an icy stack of identical copies. If your delay has no filtering inside the feedback loop, put an EQ after both delays and pull the lows down there. It's not as elegant, but it gets you most of the way.
+Roll some high end off the feedback too. Real reverb tails get darker as they decay: the air and the room absorb the highs first. A delay with a low-pass (a filter that shaves off the top end) in the loop mimics that, so each repeat is a little duller than the last and the wash fades into warmth instead of an icy stack of identical copies. If your delay has no filtering inside the feedback loop, put an EQ after both delays and pull the lows down there. It's not as elegant, but it gets you most of the way.
 
 ## Cascade vs. Parallel
 
 The recipe above cascades the delays (short into long), and that's the densest, most reverb-like result, because the long delay is processing the short delay's output, repeats of repeats, maximum smear.
 
-But you can also run them in parallel: both delays fed from the dry signal, their outputs summed, neither feeding the other. That keeps the two rhythms distinct: a dotted-eighth shimmer sitting clearly over a longer half-note wash, more like [the rhythmic delay layering The Edge built a career on](/blog/the-edge-delay-settings). Parallel keeps the groove; cascade dissolves it. Dream pop wants the dissolve. A more rhythmic, post-rock build might want the parallel clarity. Try both. It's one routing change and they're completely different instruments.
+But you can also run them in parallel: both delays fed from the dry signal, their outputs summed, neither feeding the other. That keeps the two rhythms distinct: a dotted-eighth shimmer (each echo lands three-quarters of a beat after the note) sitting clearly over a longer half-note wash, more like [the rhythmic delay layering The Edge built a career on](/blog/the-edge-delay-settings). Parallel keeps the groove; cascade dissolves it. Dream pop wants the dissolve. A more rhythmic, post-rock build might want the parallel clarity. Try both. It's one routing change and they're completely different instruments.
 
 ## On Every Platform
 

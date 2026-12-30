@@ -21,13 +21,13 @@ An amp model on the Quad Cortex is a **simulation of an amp circuit**. Neural DS
 
 The key word is **circuit**. The model doesn't just know what one setting sounds like. It knows how the entire amp responds across its full range of controls. Turn the gain from 1 to 10 and the model reacts the same way the real amp would. Crank the bass and cut the treble, and the tone stack interaction is modeled to match the original component behavior.
 
-**Models are flexible.** You get full control over every parameter: gain, EQ, master volume, presence, depth, sag, and more. You can explore the entire range of an amp's voice from a single model block.
+**Models are flexible.** You get full control over every parameter: gain, EQ, master volume (the level after the preamp), presence, depth, sag (how much the amp gives under a hard note), and more. You can explore the entire range of an amp's voice from a single model block.
 
 ## What Captures Are
 
 A capture is a **neural network snapshot of a specific amp at specific settings**. The Quad Cortex sends a series of test signals through a real amp (or amp + cab + mic setup) and analyzes the output response. It then trains a neural network to replicate that exact input-to-output behavior.
 
-The accuracy is remarkable. A well-made capture of a cranked Marshall Plexi sounds nearly indistinguishable from the real amp, at those exact settings. The capture has learned the amp's gain structure, EQ curve, dynamic response, and harmonic character for that one specific state.
+The accuracy is remarkable. A well-made capture of a cranked Marshall Plexi (the late-1960s head behind a lot of classic rock crunch) sounds nearly indistinguishable from the real amp, at those exact settings. The capture has learned the amp's gain structure (how hard each stage drives the next), EQ curve, dynamic response, and harmonic character for that one specific state.
 
 **Captures are static.** You get a snapshot, not a simulation. The controls on a capture block (gain, EQ, level) are post-processing adjustments; they're tweaking the output of the captured neural network, not changing the virtual amp's internal behavior. Turning up the "gain" on a capture doesn't drive the virtual preamp tubes harder the way it would on a model. It applies gain to the captured signal.
 
@@ -41,13 +41,13 @@ If you need to sound exactly like a specific amp at specific settings (say, a Du
 
 This is why captures are so effective for:
 
-- **Cloning your own amp:** Capture your favorite real amp at its sweet spot, and you can take that exact tone to any gig without transporting the hardware.
+- **Cloning your own amp:** Capture your favorite real amp at its sweet spot, the setting where it sounds and feels best, and you can take that exact tone to any gig without transporting the hardware.
 - **Premium amp tones:** Someone with a rare, high-value amp can capture it and share it on Cortex Cloud. That tone becomes accessible to everyone.
 - **Full signal chain captures:** Capture an amp + cab + mic chain in a studio, and you get the entire recorded tone in one block. No need to dial in a separate cab/IR.
 
 ### When the Real Amp Has Unique Character
 
-Some amps have a tonal character that's difficult to replicate with circuit modeling: maybe a particular transformer sag, a specific bias drift, or component aging that gives it a voice no factory model can approximate. A capture of that specific amp preserves those qualities because it's learning the actual measured behavior, not simulating an idealized circuit.
+Some amps have a tonal character that's difficult to replicate with circuit modeling: maybe a particular transformer sag, a specific bias drift (the power tubes' idle current wandering off its setting), or component aging that gives it a voice no factory model can approximate. A capture of that specific amp preserves those qualities because it's learning the actual measured behavior, not simulating an idealized circuit.
 
 ## When Models Win
 
@@ -65,11 +65,11 @@ For a live preset that needs multiple gain levels within one amp type (clean ver
 
 ### Stacking with Other Blocks
 
-Models tend to interact more naturally with [drive pedal blocks](/blog/overdrive-vs-distortion-vs-fuzz), compressors, and other dynamics processors in the signal chain. Because the model is simulating a real circuit, it responds to increased input level the way a real amp would: more preamp saturation, more compression, more harmonic content. A capture responds differently to stacked drives because the gain structure is fixed at the captured state.
+Models tend to interact more naturally with [drive pedal blocks](/blog/overdrive-vs-distortion-vs-fuzz), compressors, and other dynamics processors in the signal chain. Because the model is simulating a real circuit, it responds to increased input level the way a real amp would: more preamp saturation, more compression, more harmonic content. A capture responds differently to stacked drives (one overdrive feeding another) because the gain structure is fixed at the captured state.
 
 ## When It Doesn't Matter
 
-For many tones, the difference between a well-dialed model and a well-matched capture is negligible. If you're running a moderate-gain blues tone (something in the SRV-through-a-Vibroverb neighborhood), either approach will get you there. (For a head-to-head comparison of the QC and Helix across other dimensions, see our [Helix vs Quad Cortex guide](/blog/helix-vs-quad-cortex).) The differences become more apparent at the extremes: very clean tones where subtle dynamics matter, or very high-gain tones where the exact saturation character is the difference between tight Meshuggah-style chug and looser, fizzier gain.
+For many tones, the difference between a well-dialed model and a well-matched capture is negligible. If you're running a moderate-gain blues tone (something in the SRV-through-a-Vibroverb neighborhood), either approach will get you there. (For a head-to-head comparison of the QC and Helix across other dimensions, see our [Helix vs Quad Cortex guide](/blog/helix-vs-quad-cortex).) The differences become more apparent at the extremes: very clean tones where subtle dynamics matter, or very high-gain tones where the exact saturation character is the difference between tight Meshuggah-style chug (the thump of a palm-muted low string) and looser, fizzier gain.
 
 If you're playing live and the audience is 20 feet away, nobody can tell whether you're using a capture or a model. Choose whichever workflow is faster for you.
 
@@ -91,7 +91,7 @@ The quality varies significantly. Some community captures are meticulous, made w
 1. **Check the ratings and download counts.** Popular, highly rated captures tend to be better quality.
 2. **Look for captures from known amp builders or studios.** Some professional capture packs are worth seeking out.
 3. **Test captures at performance volume.** A capture that sounds great in headphones might fall apart in a live mix.
-4. **Use captures as starting points.** Even a good capture might need post-EQ adjustments for your specific guitar and playing style
+4. **Use captures as starting points.** Even a good capture might need post-EQ adjustments (an EQ block after the capture) for your specific guitar and playing style
 
 ## Combining Captures and Models: The Best of Both Worlds
 

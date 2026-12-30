@@ -84,7 +84,7 @@ faq:
       EQ for its Phones output, which is the cleanest place for that curve.
 ---
 
-Room EQ Wizard (REW) is free software that plays a sweep through your monitors, records it with a calibrated measurement mic at your listening position, and graphs how loud each frequency arrives. Turn that graph into a few cuts in your modeler's global EQ and your presets stop compensating for the room. The whole job takes about 30 minutes the first time.
+Room EQ Wizard (REW) is free software that plays a sweep through your monitors, records it with a calibrated measurement mic at your listening position, and graphs how loud each frequency arrives. Turn that graph into a few cuts in your modeler's global EQ (the one EQ that sits over every preset) and your presets stop compensating for the room. The whole job takes about 30 minutes the first time.
 
 | Step | Setting | Why |
 |---|---|---|
@@ -192,15 +192,15 @@ Band count is the real constraint, so spend them in order of size. A 4 dB peak a
 
 ## Helix-Specific Setup
 
-Line 6's manual describes the Helix Global EQ as "three fully parametric bands plus variable low and high cut filters," applied to all setlists and presets and audible "from the 1/4" outputs, XLR outputs, or both." HX Stomp uses the same five-section layout: Low Cut, Low, Mid, High, High Cut.
+Line 6's manual describes the Helix Global EQ as "three fully parametric bands plus variable low and high cut filters," applied to all setlists and presets and audible "from the 1/4" outputs, XLR outputs, or both." HX Stomp uses the same five-section layout: Low Cut, Low, Mid, High, High Cut. (The two cuts trim away everything below or above the point you set.)
 
 1. **Open Global EQ from the Menu** and enable it.
 2. **Low Cut around 40–60 Hz** if REW shows the monitors or room piling up below the guitar's lowest useful content.
 3. **Low, Mid and High bands:** enter REW's three largest cuts — frequency, gain (peak shows +4 dB → band at −4 dB), and Q from REW's filter list.
 4. **High Cut** at its highest setting unless the measurement shows a real high-frequency problem.
-5. **Apply EQ to the output that feeds the monitors you measured.** It's on the Global EQ's later parameter page. If the 1/4" outputs go to your studio monitors and the XLRs go to a front-of-house desk, apply it to 1/4" only and FOH never sees your room correction.
+5. **Apply EQ to the output that feeds the monitors you measured.** It's on the Global EQ's later parameter page. If the 1/4" outputs go to your studio monitors and the three-pin XLRs go to a front-of-house (FOH) desk, the mixer feeding the audience's speakers, apply it to 1/4" only and FOH never sees your room correction.
 
-That output choice is the most useful thing in the Helix implementation. You don't have to remember to bypass anything at soundcheck; the correction simply isn't on the FOH feed. On Helix Stadium it goes further: the manual says there are three Global EQs, one each for the 1/4", XLR and Phones outputs, each with its own shelves, three parametric bands and cuts.
+That output choice is the most useful thing in the Helix implementation. You don't have to remember to bypass anything at soundcheck; the correction simply isn't on the FOH feed. On Helix Stadium, Line 6's newer generation of Helix, it goes further: the manual says there are three Global EQs, one each for the 1/4", XLR and Phones outputs, each with its own shelves, three parametric bands and cuts.
 
 ---
 
@@ -212,7 +212,7 @@ In the Quad Cortex manual (CorOS 4.1.1), Global EQ lives in **I/O Settings**: sw
 2. **Enter REW's five largest cuts**, each with type, gain, frequency and Q.
 3. **Save it as a Global EQ preset** ("Save Current Parameters As…" in the upper-left menu). The QC holds up to 32 user presets, so one curve per room (home monitors, rehearsal space, the church's stage wedges if you measured them) is a load rather than a re-dial.
 
-One caution from the same manual: Global EQ is disabled automatically if a preset exceeds the available processing. A preset that sounds suddenly boomy at home may be one that's using every last DSP block.
+One caution from the same manual: Global EQ is disabled automatically if a preset exceeds the available processing. A preset that sounds suddenly boomy (too much loose bass) at home may be one that's using every last DSP block.
 
 ---
 
@@ -260,7 +260,7 @@ For everyone else, the [ear-based global EQ guide](/blog/modeler-global-eq-guide
 
 Room measurement isn't necessary for good tone. It's necessary for *consistent* tone across multiple playback environments. If you've ever built a patch that sounded great at home and lost something at a friend's place, your room was doing more work than you realized. REW makes that work visible, and once it's visible, the global EQ becomes the precise tool it was designed to be.
 
-For the conceptual frame, see [our guide to modeler global EQ](/blog/modeler-global-eq-guide). If the speaker is an FRFR wedge rather than desk monitors, measure after you've settled [where the cab sits and how it's tilted](/blog/frfr-cab-placement-floor-tilted-raised-stand), because placement moves the low-end peaks more than any EQ band will. For in-ear rigs, where the room drops out entirely, see [guitar tone in in-ear monitors](/blog/guitar-tone-in-ear-monitors). For the broader signal chain implications, see [the stereo signal chain architecture post](/blog/stereo-signal-chain-architecture).
+For the conceptual frame, see [our guide to modeler global EQ](/blog/modeler-global-eq-guide). If the speaker is an FRFR wedge (a floor speaker that plays everything evenly, like a small PA) rather than desk monitors, measure after you've settled [where the cab sits and how it's tilted](/blog/frfr-cab-placement-floor-tilted-raised-stand), because placement moves the low-end peaks more than any EQ band will. For in-ear rigs, where the room drops out entirely, see [guitar tone in in-ear monitors](/blog/guitar-tone-in-ear-monitors). For the broader signal chain implications, see [the stereo signal chain architecture post](/blog/stereo-signal-chain-architecture).
 
 <SaveThisTone
   title="Every recipe ships a Helix preset"

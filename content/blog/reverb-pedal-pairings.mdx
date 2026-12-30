@@ -98,7 +98,7 @@ Frequency and timing are two ways two reverbs can differ. **Density is the third
 
 Diffusion is how quickly a reverb's early reflections scatter into a continuous tail. A low-diffusion reverb leaves individual reflections audible and gives you a readable sense of the room's dimensions. A high-diffusion reverb smears them immediately into one smooth body.
 
-Stack two high-diffusion reverbs and the smearing compounds. It does not average out — the second one is scattering a signal that has already been scattered, and what comes out has no discernible early structure at all. You can separate them perfectly in frequency, put a high-pass between them, and still end up with a large quantity of sound that has no shape. That is the specific failure people describe as "it sounds huge but I can't hear the guitar."
+Stack two high-diffusion reverbs and the smearing compounds. It does not average out — the second one is scattering a signal that has already been scattered, and what comes out has no discernible early structure at all. You can separate them perfectly in frequency, put a high-pass (a filter that clears out the lows) between them, and still end up with a large quantity of sound that has no shape. That is the specific failure people describe as "it sounds huge but I can't hear the guitar."
 
 **The rule: one of your two reverbs should be sparse and one should be dense.**
 
@@ -118,13 +118,13 @@ If you want to hear what the control does on its own before deciding which of yo
 
 ## Why These Pairings Work
 
-Before getting to the hardware: the principles from [Stacking Reverbs: When Two Reverb Blocks Sound Better Than One](/blog/stacking-reverbs-guide) apply to all of these. Every pairing here follows the same two rules: the first reverb runs a low mix (20–25%) with a high-pass filter on its output at 150–250 Hz, and the first reverb's decay is shorter than the second reverb's pre-delay. If you're running hardware pedals, implement the high-pass either with an EQ pedal between the two reverbs or by using each reverb's built-in tone/low-cut control where available.
+Before getting to the hardware: the principles from [Stacking Reverbs: When Two Reverb Blocks Sound Better Than One](/blog/stacking-reverbs-guide) apply to all of these. Every pairing here follows the same two rules: the first reverb runs a low mix (20–25%) with a high-pass filter on its output at 150–250 Hz, and the first reverb's decay is shorter than the second reverb's pre-delay, the little wait before that reverb comes in. If you're running hardware pedals, implement the high-pass either with an EQ pedal between the two reverbs or by using each reverb's built-in tone/low-cut control where available.
 
 ---
 
 ## Pairing 1: Strymon BigSky + Boss RV-6
 
-The BigSky is the reference ambient reverb for a reason: the algorithm quality in Hall, Room, and Bloom modes covers the "realistic physical space" part of the frequency spectrum with a lot of resolution. The problem is that when you push BigSky into shimmer territory, the shimmer overtones occupy the same upper-mid range as the original signal, and the result can feel crowded.
+The BigSky is the reference ambient reverb (the long, lush kind you use as atmosphere) for a reason: the algorithm quality in Hall, Room, and Bloom modes covers the "realistic physical space" part of the frequency spectrum with a lot of resolution. The problem is that when you push BigSky into shimmer territory, where a high octave glows in the tail like a choir, the shimmer overtones occupy the same upper-mid range as the original signal, and the result can feel crowded.
 
 Running BigSky in Hall or Room mode at 25–30% mix and a 1–2 second decay, then following it with the Boss RV-6 in Shimmer mode at 20% mix, divides the work: the BigSky handles the body of the reverb space (the realistic part, the early reflections and decay), and the RV-6 handles the octave-up shimmer layer. The RV-6 is processing the BigSky's output, which means the shimmer is being generated from an already-spatialized signal, so it floats *above* the reverb rather than being baked into it.
 
@@ -172,7 +172,7 @@ I spent a weekend running every Valhalla algorithm combination I could find tryi
 
 ## Pairing 4: Chase Bliss CXM 1978 + TC Electronic Hall of Fame 2
 
-The CXM 1978 models the Lexicon 480L plate, which means short, dense, professional-sounding early reflections with a natural decay that sits under the signal rather than washing over it. The Lexicon character is clinical in a useful way: it adds presence without bloom.
+The CXM 1978 models the Lexicon 480L plate, which means short, dense, professional-sounding early reflections with a natural decay that sits under the signal rather than washing over it. The Lexicon character is clinical in a useful way: it adds presence without bloom, so nothing swells up behind the note after you play it.
 
 The TC Hall of Fame 2 with a custom TonePrint can be programmed to a large hall algorithm with a slow attack and a warm, rolling decay. Its job in this pairing is the long bloom that the CXM's plate character deliberately avoids.
 
@@ -190,7 +190,7 @@ Under $135 total. The Hall of Fame Mini in Plate mode at 20% mix → MXR M300 in
 
 This isn't the most sophisticated pairing on the list. But it's the one that works on a tight budget, fits on a small board, and gets you genuinely usable two-reverb depth without fighting for shelf space.
 
-The M300 in particular is an underrated reverb that the boutique pedal community tends to ignore. Its hall algorithm has natural early reflections and a warm tail that pairs well with the HoF's slightly glassy plate character.
+The M300 in particular is an underrated reverb that the boutique pedal community tends to ignore. Its hall algorithm has natural early reflections and a warm tail that pairs well with the HoF's slightly glassy plate character, which is clear and bright with a hard shine on it.
 
 ---
 

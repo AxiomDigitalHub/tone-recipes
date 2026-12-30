@@ -40,7 +40,7 @@ Guitar → Amp Block → [Split]
                      [Merge → Mixer: Path B polarity inverted]
 ```
 
-**HX Stomp consideration:** The HX Stomp has 6 DSP blocks. This technique uses two of them for cabs plus the split/merge routing. Plan your chain so the amp, compressor, and effects fit within the remaining blocks. It's tight but workable.
+**HX Stomp consideration:** The HX Stomp has 6 DSP blocks, each one a slot that spends some of the unit's processing power. This technique uses two of them for cabs plus the split/merge routing. Plan your chain so the amp, compressor, and effects fit within the remaining blocks. It's tight but workable.
 
 ---
 
@@ -50,7 +50,7 @@ When two identical signals are combined with one inverted, they cancel completel
 
 Two different cab blocks are similar but not identical. They share a lot: both are filtering and coloring a guitar signal, both produce the same fundamental note, both have the same approximate frequency range. But they differ in the specific frequency resonances of the cabinet, the microphone pickup pattern, and the placement of the mic on the cone.
 
-When you invert one path and blend them, the shared elements (the fundamental pitch, the common frequency content) partially cancel. What's left is a signal that emphasizes the *differences* between the cabs: the specific resonance of each cabinet, the tonal character that makes a Greenback-loaded 4x12 sound different from a ceramic-speaker 2x12. The result is a sound that contains more of each cab's distinctive character while the common elements recede.
+When you invert one path and blend them, the shared elements (the fundamental pitch, the common frequency content) partially cancel. What's left is a signal that emphasizes the *differences* between the cabs: the specific resonance of each cabinet, the tonal character that makes a Greenback-loaded 4x12 (a cabinet with four 12-inch speakers) sound different from a ceramic-speaker 2x12. The result is a sound that contains more of each cab's distinctive character while the common elements recede.
 
 The practical effect: the tone sounds wider, more dimensional, and has a specific presence that's difficult to produce with a single cab block regardless of EQ or mic choice.
 
@@ -98,7 +98,7 @@ The mix level varies significantly between cab pairings. This is where experimen
 
 ## The Khruangbin Connection
 
-The inverted polarity cab technique appears in CustomTone presets built for Mark Speer's tone. The out-of-phase guitar character central to Khruangbin's sound involves the guitar's pickup wiring (Speer uses a modified pickup output for out-of-phase tones), but modeler builders approximate it using this cab polarity approach.
+The inverted polarity cab technique appears in CustomTone presets built for Mark Speer's tone. The out-of-phase guitar character (thin and hollow, from two pickups partly cancelling each other) central to Khruangbin's sound involves the guitar's pickup wiring (Speer uses a modified pickup output for out-of-phase tones), but modeler builders approximate it using this cab polarity approach.
 
 It's not a perfect recreation of the pickup-level phase relationship, but splitting to two cab paths with inverted polarity on one produces a similar spatial quality: that slightly hollow, wide, airy character that makes Khruangbin's guitar sit differently in a mix than a conventionally wired single-coil chain. If you've been trying to get that sound, this is worth exploring as a starting point alongside the [Khruangbin HX Stomp preset](/blog/khruangbin-hx-stomp-tone) details.
 
@@ -118,9 +118,9 @@ The HX Stomp's 6-block limit means the polarity trick costs two blocks (the two 
 
 The split/merge routing uses the routing infrastructure rather than DSP blocks on HX Stomp, so the parallel split itself doesn't count against your 6 blocks.
 
-**What doesn't fit:** A chain that needs compressor + drive + amp + two cabs + reverb + delay doesn't fit in 6 blocks. You'll need to either sacrifice the drive pedal block (run the amp higher and use the amp's gain), use the effects loop for an external reverb, or accept that one time-based block is more than enough for this approach.
+**What doesn't fit:** A chain that needs compressor + drive + amp + two cabs + reverb + delay doesn't fit in 6 blocks. You'll need to either sacrifice the drive pedal block (run the amp higher and use the amp's gain), use the effects loop (the send and return jacks) for an external reverb, or accept that one time-based block is more than enough for this approach.
 
-If you're running an HX Stomp as the centerpiece of a pedalboard with external pedals before and after, the constraint matters less. Use the external OD for drive, the external reverb for ambient treatment, and dedicate most of the HX Stomp's DSP to the amp + parallel cab arrangement.
+If you're running an HX Stomp as the centerpiece of a pedalboard with external pedals before and after, the constraint matters less. Use the external OD for drive, the external reverb for ambient treatment (long tails used as atmosphere), and dedicate most of the HX Stomp's DSP to the amp + parallel cab arrangement.
 
 ---
 
@@ -132,7 +132,7 @@ The most common problem with the polarity trick is over-cancellation, where too 
 
 **2. The Path B level is too high.** Drop Path B by 3 to 6dB from equal. The point of diminishing returns varies, but equal level is usually too much cancellation.
 
-**3. The mic positions are too similar.** The same microphone in the same position on two different cabs is less differentiated than a center SM57 on one cab and an off-axis ribbon on the other. Mic position is a significant variable in the technique's effectiveness.
+**3. The mic positions are too similar.** The same microphone in the same position on two different cabs is less differentiated than a center SM57 (the default guitar-cab mic, pointed at the middle of the cone) on one cab and an off-axis ribbon (angled or shifted toward the edge, which sounds darker) on the other. Mic position is a significant variable in the technique's effectiveness.
 
 If the tone still lacks foundation after adjusting, add an EQ block after the Merge and boost the low-mid range (around 180 to 300Hz). The polarity cancellation tends to thin this region more than others.
 

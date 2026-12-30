@@ -102,7 +102,7 @@ That's user reports and one relayed support answer, not documentation. What the 
 
 ## How Much Can Rounding Explain?
 
-I expected millisecond rounding to be the answer, because it's the obvious suspect: a dotted eighth at 74 BPM is 608.108 ms, and if the delay stores 608, every repeat is 0.108 ms early. Timing error in a delay accumulates linearly. If each pass through the buffer is off by e milliseconds, repeat n is off by n × e. Rounding to whole milliseconds caps e at 0.5 ms. Line 6 doesn't publish the internal resolution of the delay time; at the Helix's 48 kHz sample rate a one-sample step would be about 0.02 ms, so 0.5 ms is the pessimistic case.
+I expected millisecond rounding to be the answer, because it's the obvious suspect: a dotted eighth (three-quarters of a beat) at 74 BPM is 608.108 ms, and if the delay stores 608, every repeat is 0.108 ms early. Timing error in a delay accumulates linearly. If each pass through the buffer is off by e milliseconds, repeat n is off by n × e. Rounding to whole milliseconds caps e at 0.5 ms. Line 6 doesn't publish the internal resolution of the delay time; at the Helix's 48 kHz sample rate (how often it measures the audio each second) a one-sample step would be about 0.02 ms, so 0.5 ms is the pessimistic case.
 
 The other half of the math is how long the tail stays audible. Each repeat is quieter than the last by 20 × log₁₀(feedback) dB, so the number of repeats before the tail is 60 dB down depends almost entirely on how close to 100 percent the feedback is:
 

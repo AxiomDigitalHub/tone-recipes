@@ -125,11 +125,11 @@ faq:
       to reduce dynamic range.
 ---
 
-> **Quick read:** A compressor in a modeler preset can sit in three places — before the amp block, after the amp block, or in both positions. Pre-amp compression tightens the signal feeding the amp and adds sustain to held notes; post-amp compression evens out the signal going to FOH or in-ears. Both at once is the country and Nashville session approach. Attack time matters more than ratio — 3-10 ms before the amp, 10-30 ms after. The Helix LA Studio Comp and the Quad Cortex Optical Comp are both LA-2A-style models good for post-amp work; the Deluxe Comp and Solid State Comp are 1176-style models better for fast pre-amp tightening. Match the output gain of the compressor block to within ±1 dB of bypass so the gain structure does not shift when you engage it.
+> **Quick read:** A compressor in a modeler preset can sit in three places — before the amp block, after the amp block, or in both positions. Pre-amp compression tightens the signal feeding the amp and adds sustain to held notes; post-amp compression evens out the signal going to FOH (the main PA mix) or in-ears (the earphones you monitor through on stage). Both at once is the country and Nashville session approach. Attack time matters more than ratio — 3-10 ms before the amp, 10-30 ms after. The Helix LA Studio Comp and the Quad Cortex Optical Comp are both LA-2A-style models good for post-amp work; the Deluxe Comp and Solid State Comp are 1176-style models better for fast pre-amp tightening. Match the output gain of the compressor block to within ±1 dB of bypass so the gain structure, meaning how hard each stage hits the next, does not shift when you engage it.
 
 The signal chain question that comes up most often in the metal-modeler forum cycle is whether the compressor goes before or after the amp, and the answer is that both placements do different things and the choice is not arbitrary. Pre-amp compression changes the dynamic feed into the amp and modifies the way the amp distorts. Post-amp compression acts on the amp's output and shapes the dynamic envelope of the final signal. The two operations are not interchangeable, and a preset built for one purpose can be measurably wrong if the compressor is in the other position.
 
-The piece that follows lays out the three placements with measurements from a Helix Floor and a Quad Cortex, the parameter values that work for each placement, and a decision framework for which to pick. The compressor models referenced are the LA Studio Comp and Deluxe Comp on Helix and the Optical Comp and Solid State Comp on Quad Cortex, but the same principles apply to the equivalent blocks on Fractal Axe-FX III, Headrush MX5, and any other modeler with comparable DSP topology.
+The piece that follows lays out the three placements with measurements from a Helix Floor and a Quad Cortex, the parameter values that work for each placement, and a decision framework for which to pick. The compressor models referenced are the LA Studio Comp and Deluxe Comp on Helix and the Optical Comp and Solid State Comp on Quad Cortex, but the same principles apply to the equivalent blocks on Fractal Axe-FX III, Headrush MX5, and any other modeler with comparable DSP topology (how its digital processing is laid out).
 
 ## The Three Placements
 
@@ -173,7 +173,7 @@ The trade-off is the loss of dynamic expression. A compressor at this position w
 
 ## Post-Amp Compression
 
-The compressor after the amp and cab blocks acts on the mixed amp signal — the signal that would normally go to the speakers in a real rig. This is the placement that most closely resembles a studio compressor on a recorded guitar track.
+The compressor after the amp block and the cab block, which imitates the speaker and mic, acts on the mixed amp signal — the signal that would normally go to the speakers in a real rig. This is the placement that most closely resembles a studio compressor on a recorded guitar track.
 
 The use case is level control for FOH, in-ear monitors, or recording. A live rig where the modeler feeds the front-of-house mixer wants a signal with a controlled peak-to-RMS ratio so the FOH engineer is not constantly riding the channel fader. A 3:1 ratio, 20 ms attack, 100 ms release, 4-6 dB of gain reduction at the post-amp position evens out the level without changing the amp's tone significantly. The attack is slow enough that the pick transients pass through unchanged; the body of each note is compressed to a more consistent level.
 
@@ -196,7 +196,7 @@ Recommended settings for a Nashville-style two-comp chain:
 
 Total gain reduction across both stages: 6-8 dB. The signal feels controlled but not crushed. The pick attack is preserved by the slow attack on the post-amp comp. The dynamic range is reduced enough that the signal sits in a mix without level riding.
 
-Two-stage compression is overkill for rock and metal tones. The pre-amp compressor in a metal chain serves a specific purpose (tightening palm mutes), and adding a post-amp compressor adds level control that the noise gate and amp output already provide. The two-stage approach is a country and pop trick, not a metal trick.
+Two-stage compression is overkill for rock and metal tones. The pre-amp compressor in a metal chain serves a specific purpose (tightening palm mutes), and adding a post-amp compressor adds level control that the noise gate (which mutes the signal when you stop playing) and amp output already provide. The two-stage approach is a country and pop trick, not a metal trick.
 
 ## The Quad Cortex Output Compressor Decision
 

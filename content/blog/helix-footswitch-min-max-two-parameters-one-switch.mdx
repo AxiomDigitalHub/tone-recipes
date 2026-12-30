@@ -112,7 +112,7 @@ That second item is where the two systems meet.
 
 ## The Interaction Nobody Draws on the Diagram
 
-I expected to find a rule that a parameter is either snapshot-controlled or footswitch-controlled, one or the other, the way a block can only sit on one DSP path. The manual says the opposite. When you assign a parameter to a footswitch, "Snapshots are also assigned by default." Every snapshot then stores where that parameter was the last time you were in it.
+I expected to find a rule that a parameter is either snapshot-controlled or footswitch-controlled, one or the other, the way a block can only sit on one DSP path (one share of the unit's processing power). The manual says the opposite. When you assign a parameter to a footswitch, "Snapshots are also assigned by default." Every snapshot then stores where that parameter was the last time you were in it.
 
 Here's what that means in practice. Say snapshot 1 is your verse, and you press the turnaround switch, which raises the delay mix to 24%. Now change to snapshot 2. Helix recalls snapshot 2's stored delay mix, perhaps 16%. Go back to snapshot 1 and, with the global Snapshot Edits preference on its default of Recall, you may come back to 24%, because the manual counts a controller move inside a snapshot as a snapshot edit. With Snapshot Edits set to Discard, every snapshot returns to its saved state when you select it.
 
@@ -152,7 +152,7 @@ Two ways to stay under it:
 
 **Quad Cortex:** Neural DSP's 4.1.1 manual describes scenes, which store parameter values and block states, and stomp mode, where a footswitch toggles block bypass and "a single footswitch can be assigned to multiple device blocks." Hybrid mode lets the top and bottom rows of footswitches use different modes in the same preset. We found no footswitch min/max toggle for a single parameter in that manual. On the QC, build the turnaround as a stomp switch that turns on a boost and a second delay block with a higher mix, or as its own scene. The Scene Bypass Behavior setting decides whether stomp presses inside a scene get saved into it. Its default is "Always overwrite bypass state."
 
-**Pedalboard:** the analog version of a min/max switch is a pedal with two stored states, such as a delay with a footswitchable preset, or a loop switcher whose preset mode recalls several loops at once. Individual loop toggles work like stomps, and loop-switcher presets work like snapshots.
+**Pedalboard:** the analog version of a min/max switch is a pedal with two stored states, such as a delay with a footswitchable preset, or a loop switcher (a controller that keeps each pedal in its own switchable loop) whose preset mode recalls several loops at once. Individual loop toggles work like stomps, and loop-switcher presets work like snapshots.
 
 ## What to Check Before Sunday
 

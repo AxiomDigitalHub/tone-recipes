@@ -43,15 +43,31 @@ Whoever writes these says which meaning they intend, whatever their age.
 
 | Term | Watch out |
 |---|---|
+| bloom | A note swelling fuller just after the attack. Reverb tails are also said to bloom as they open up. |
+| headroom | How loud an amp gets before distorting. In recording, the space between your signal and digital clipping. |
+| breakup | Usually an amp starting to distort. Speakers break up too, when the cone is pushed past clean. |
+| quack | On a Strat, the hollow sound of pickup positions 2 and 4. On an acoustic, the brittle snap of an under-saddle piezo pickup. |
 | fixed bias | Sounds like it cannot be adjusted. It usually can; 'fixed' refers to how the bias voltage is supplied. |
+| rectifier | The part of an amp's power supply that turns AC into DC. In metal it nearly always means Mesa's Rectifier amps and cabs. |
 | NOS | To amp people, old tubes that were never used. At the Fender Custom Shop, a finish with no artificial ageing. |
+| open back | A cab with an open rear panel. Also a headphone type that leaks sound and has a wider feel. |
+| sweet spot | The setting where an amp sounds best. For speakers, the place to stand where they sound right. |
+| wet/dry | A two-amp rig with effects on one side only. 'Wet/dry balance' just means the effect mix. |
+| stacking | Usually one drive pedal into another. Players also stack amps, IRs, reverbs and loop layers. |
+| silicon | With fuzz, the transistor type (versus germanium). With overdrives, the clipping diodes. |
 | analog delay | On pedal forums this means bucket-brigade (BBD) delay only. Tape echo is analog too but is not what they mean. |
 | lo-fi | Praise on ambient pedalboards (warble, hiss, tape wear). An insult when aimed at a thin-sounding overdrive. |
 | trails | Only the repeats or reverb that ring on after you switch the effect off, not the reverb tail in general. |
+| buffer | On a pedalboard, a small circuit that drives the cable so the pickups don't have to. In recording and digital delay, the chunk of audio a computer or chip holds before processing it. |
+| impedance | For pedals and cables, how hard the guitar's signal is to drive. For amps, attenuators and cabs, the speaker load in ohms. |
+| DSP | A modeler's processing budget. On speakers and interfaces, the built-in processing itself. |
+| profile | A Kemper's snapshot of a real amp. Also used loosely for any saved EQ or correction curve. |
 | DI | On stage, a box that sends the guitar to the desk. In metal recording, the dry guitar track kept for reamping. On modeler forums, 'going direct' means the modeler straight to the PA. |
 | latency | Strictly, the delay between playing and hearing. Helix users also say it for the gap when switching presets. |
 | pad | In worship, a sustained synth bed under the band. In live sound, a switch that cuts an input's level. |
+| room mic | Live, a mic that feeds crowd and room sound to in-ears. In recording and IRs, a mic set well back from the cab. |
 | patch | To guitarists, a saved sound on a modeler. To sound engineers, the plan of which input goes to which channel. |
+| off-axis | A mic angled or moved off the speaker's centre. For FRFR and PA speakers, where the listener stands relative to the speaker. |
 | pick attack | Metal players boost it for definition. Worship swells exist to hide it. |
 | breakdown | In metal, the heavy half-time chug section. In worship, the band dropping to almost nothing. |
 

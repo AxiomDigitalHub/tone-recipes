@@ -82,7 +82,7 @@ faq:
       soundcheck.
 ---
 
-> **Quick read:** The NAMM 2026 coverage led with the Quad Cortex mini, but for someone who already owns a Quad Cortex, the news that matters is CorOS 4.0 — a free firmware update that brings the new utilities to the box you already play. The standout is Phase Doctor, a phase-alignment tool (Neural DSP says it's inspired by the Little Labs IBP) built for the dual-amp and parallel rigs that lose low end on merge. The mini is a smaller-format unit, not a more powerful one: a fly-rig question, not an upgrade. Install the firmware, verify your presets, and judge the mini on footprint alone.
+> **Quick read:** The NAMM 2026 coverage led with the Quad Cortex mini, but for someone who already owns a Quad Cortex, the news that matters is CorOS 4.0 — a free firmware update that brings the new utilities to the box you already play. The standout is Phase Doctor, a phase-alignment tool (Neural DSP says it's inspired by the Little Labs IBP) built for the dual-amp (two amp models at once) and parallel rigs that lose low end on merge. The mini is a smaller-format unit, not a more powerful one: a fly-rig question, not an upgrade. Install the firmware, verify your presets, and judge the mini on footprint alone.
 
 Most of the announcement traffic pointed at the smaller box. The buyer-intent question underneath it — *I already own a Quad Cortex; does any of this require me to do anything?* — got almost no coverage, because vendor PR and NAMM-floor videos are built to sell the new SKU, not to advise the existing owner. So here's that post.
 
@@ -109,13 +109,13 @@ A major firmware version is a strict addition for an existing owner — you get 
 
 ### Phase Doctor: the utility that earns the update
 
-Phase Doctor is a phase-alignment tool. Neural DSP states it's inspired by the Little Labs IBP Phase Alignment Tool, and its job is to correct misalignment between two signals — the exact failure mode you hit when you run two amp paths in parallel, or blend a real amp with a capture, and the merged result sounds thin instead of huge.
+Phase Doctor is a phase-alignment tool. Neural DSP states it's inspired by the Little Labs IBP Phase Alignment Tool, and its job is to correct misalignment between two signals — the exact failure mode you hit when you run two amp paths in parallel, or blend a real amp with a capture (a digital copy of real gear, frozen at one knob setting), and the merged result sounds thin instead of huge.
 
 The mechanism is worth understanding, because the tool only helps if you know what it's fixing. Two signals that arrive even slightly out of time with each other comb-filter on merge. A time offset as small as **0.3 ms** puts the first cancellation notch around **1.7 kHz**, and the low end goes hollow because the bass content is partially summing out of phase. You hear it as "where did my low end go" the instant you merge the paths.
 
 Before CorOS 4.0, the fix on a Quad Cortex was manual: a mono-sum test to expose the cancellation, then a polarity flip or a hand-dialed time offset on one path. The [dual-amp phase walkthrough](/blog/phase-cancellation-dual-amp-modeler-presets) covers that manual procedure, and it still works. Phase Doctor automates the alignment step. The [CorOS 4.0 Phase Doctor walkthrough](/blog/quad-cortex-phase-doctor-coros-4-walkthrough) goes block-by-block on the new tool itself.
 
-I'll be honest about my own expectation here. Walking into the NAMM coverage, I assumed the news that would matter to my rig would be new amp models or more DSP overhead — more horsepower, more captures per preset. What actually changed how my dual-amp presets behave was a *utility*, not a tone. Phase Doctor fixed a low-end cancellation in a parallel preset that I had been blaming on the cab block for two months. The thing that moved the needle wasn't a new sound. It was a measurement tool. That's the kind of update that doesn't make a flashy demo and matters more than the ones that do.
+I'll be honest about my own expectation here. Walking into the NAMM coverage, I assumed the news that would matter to my rig would be new amp models or more DSP overhead — more horsepower, more captures per preset. What actually changed how my dual-amp presets behave was a *utility*, not a tone. Phase Doctor fixed a low-end cancellation in a parallel preset that I had been blaming on the cab block (the speaker-and-mic simulation) for two months. The thing that moved the needle wasn't a new sound. It was a measurement tool. That's the kind of update that doesn't make a flashy demo and matters more than the ones that do.
 
 ### Who Phase Doctor does nothing for
 
@@ -125,11 +125,11 @@ The players who get the most from Phase Doctor:
 
 1. **Dual-amp and parallel rigs** — the primary target. Two paths merging is where phase problems live.
 2. **Real-amp-plus-capture blends** — a miked amp and a capture rarely land in perfect time alignment.
-3. **Stereo rigs feeding a mono PA** — anything that might collapse to mono downstream needs phase coherence, or it thins out the moment the front-of-house engineer sums it.
+3. **Stereo rigs feeding a mono PA** — anything that might collapse to mono downstream needs phase coherence, or it thins out the moment the front-of-house engineer (the one mixing for the audience) sums it.
 
 ### Three new reverbs: the free win everyone gets
 
-CorOS 4.0 also adds three reverbs, and unlike Phase Doctor they don't care how you route signal — a single-amp player gets the full benefit. Neural DSP lists them as **Nordic Concert Hall** (inspired by the Valhalla VintageVerb Concert Hall mode), **Studio Plate 70** (inspired by the Lexicon PCM70 rich-plate programs), and **Blossom** (inspired by the Strymon BigSky Bloom mode). That's a large hall, a studio plate, and a swelling ambient verb — three different jobs, not three flavors of the same thing.
+CorOS 4.0 also adds three reverbs, and unlike Phase Doctor they don't care how you route signal — a single-amp player gets the full benefit. Neural DSP lists them as **Nordic Concert Hall** (inspired by the Valhalla VintageVerb Concert Hall mode), **Studio Plate 70** (inspired by the Lexicon PCM70 rich-plate programs), and **Blossom** (inspired by the Strymon BigSky Bloom mode). That's a large hall, a studio plate, and a swelling ambient verb (a long wash used as atmosphere) — three different jobs, not three flavors of the same thing.
 
 If you've been running an external reverb after your Quad Cortex purely because the onboard options didn't cover the sound you wanted, the Bloom-style **Blossom** in particular is worth auditioning before you assume you still need the pedal. The update is genuinely additive here: new tools, no cost, no new hardware.
 

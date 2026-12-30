@@ -25,7 +25,7 @@ When you play through a modeler into a full-range speaker (studio monitors, FRFR
 
 Impulse responses and cab models are supposed to simulate that speaker behavior, including the roll-off. But poorly chosen cab models or suboptimal settings can leave too much high-end content in the signal. That's where fizz lives: the 4-8kHz band that a real guitar speaker would have filtered out naturally.
 
-I expected the cab sim to be a minor factor. What I found was that IR choice alone accounts for the majority of fizz complaints: more than gain staging, more than EQ, more than output routing.
+I expected the cab sim to be a minor factor. What I found was that IR choice alone accounts for the majority of fizz complaints: more than gain staging (how hard each step in the chain hits the next), more than EQ, more than output routing.
 
 Other contributing factors:
 
@@ -41,7 +41,7 @@ Add an **EQ block** at the very end of your signal chain (after the cab or IR bl
 
 Start at about 8kHz and sweep downward until the fizz disappears. Most players land somewhere around 6.5-7kHz. Go too low and the tone turns dark and airless, like recording through a blanket. The sweet spot is where the fizz is gone but the tone still has presence and dimension.
 
-On the [Helix](/platforms/helix), use a **Parametric EQ** block and set the high cut. On the [Quad Cortex](/platforms/quad_cortex), use the global EQ or an EQ block at the end of your chain. (Not sure which modeler is right for you? Our [Helix vs Quad Cortex comparison](/blog/helix-vs-quad-cortex) covers the key differences.)
+On the [Helix](/platforms/helix), use a **Parametric EQ** block and set the high cut (another name for a low-pass filter). On the [Quad Cortex](/platforms/quad_cortex), use the global EQ (it covers every preset at once) or an EQ block at the end of your chain. (Not sure which modeler is right for you? Our [Helix vs Quad Cortex comparison](/blog/helix-vs-quad-cortex) covers the key differences.)
 
 Many experienced modeler users leave a low-pass filter on every single patch. It sits that naturally in the signal architecture.
 
@@ -49,7 +49,7 @@ Many experienced modeler users leave a low-pass filter on every single patch. It
 
 Not all impulse responses are created equal. A poorly captured IR can leave fizzy frequencies intact or even emphasize them. If you're using the stock cab models that came with your modeler, try these changes:
 
-- **Switch the microphone model.** The SM57 on-axis is bright and can be fizzy with high-gain amps. Try moving the mic position off-axis, or switch to a **Ribbon 121** (Royer R-121 model). Ribbons have a naturally darker character; the high-end rolls off like shade falling across a room.
+- **Switch the microphone model.** The SM57 (the usual microphone for a guitar speaker) on-axis is bright and can be fizzy with high-gain amps. Try moving the mic position off-axis, or switch to a **Ribbon 121** (Royer R-121 model). Ribbons have a naturally darker character; the high-end rolls off like shade falling across a room.
 - **Move the mic position.** On-axis (pointed directly at the speaker cone center) captures the brightest tone. Off-axis or edge positions are warmer and less fizzy. Think of it as pointing a flashlight at a wall: dead center is harsh, angled is diffused.
 - **Try a third-party IR.** Companies that specialize in IRs capture speakers with meticulous mic placement and post-processing that tames fizz at the source. Even a free IR pack from a reputable source can be a massive upgrade over stock cabs.
 - **Blend two mics.** If your modeler supports dual-mic cab blocks, blend a bright mic (SM57) with a dark mic (Ribbon 121). The two frequency profiles fill each other's gaps.
@@ -66,7 +66,7 @@ Also check the amp model's **high cut** parameter if it has one in the advanced 
 
 ## Fix 4: Cut at 4-5kHz on the Global EQ
 
-There's a specific frequency range (roughly **4kHz to 5kHz**) where the nastiest, harshest fizz concentrates. This is the ice pick zone. A targeted cut here can clean up your tone without dulling it.
+There's a specific frequency range (roughly **4kHz to 5kHz**) where the nastiest, harshest fizz concentrates. This is the ice pick zone, where treble gets sharp enough to hurt. A targeted cut here can clean up your tone without dulling it.
 
 Use your modeler's **global EQ** to make a gentle cut in this range:
 

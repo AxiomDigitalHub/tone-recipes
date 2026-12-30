@@ -83,7 +83,7 @@ faq:
       so each contributes only its strength.
 ---
 
-There's a move that sounds like it should always work and almost never does the way you expect: take two amp sims you like, put them on the same guitar part, and turn them both up. More amp, more size, more everything. Except the first time you try it, the tone usually gets smaller. Flatter. The low end turns to fog and the thing you loved about each amp on its own goes missing in the middle.
+There's a move that sounds like it should always work and almost never does the way you expect: take two amp sims you like (plugins that imitate a whole amp), put them on the same guitar part, and turn them both up. More amp, more size, more everything. Except the first time you try it, the tone usually gets smaller. Flatter. The low end turns to fog and the thing you loved about each amp on its own goes missing in the middle.
 
 The amps aren't failing. The routing is. Two amps stacked full-range overlap instead of adding, and overlap in the low mids is where guitar tone goes to die. A better plugin won't fix it. Giving each amp a lane will.
 
@@ -116,13 +116,13 @@ When it clicks, the difference isn't subtle. The tone stops sounding like two am
 
 ## The Only Phase Check: Polarity
 
-Timing is handled. But two amp sims can still be out of *polarity* relative to each other: their tone stacks and cab models impart different phase shifts, so one might be pushing while the other pulls. When you sum them, that mismatch scoops out the shared low mids, and the symptom reads as "thin," not as "wrong."
+Timing is handled. But two amp sims can still be out of *polarity* relative to each other: their tone stacks (the circuits behind the bass, middle, and treble knobs) and cab models impart different phase shifts, so one might be pushing while the other pulls. When you sum them, that mismatch scoops out the shared low mids, and the symptom reads as "thin," not as "wrong."
 
 The check takes five seconds. Flip the polarity on one of the two amps and listen. One position will be clearly fuller in the low mids; the other will sound hollowed out. Keep the full one. That's the entire phase workflow for two in-the-box amps: no alignment, no measurement, only a polarity button and your ears. It's the same logic that governs stacking two mic'd cabs or a [close mic against a room mic](/blog/close-mic-plus-room-mic-guitar-cab-phase-blend), minus the timing half, because software gave you that for free.
 
 ## This Isn't a Plugin-Only Trick
 
-Everything above is a routing idea, not a plugin feature, so it moves onto hardware modelers cleanly. On a Helix, run two parallel paths, drop a different amp-and-cab block on each, and use the per-path EQ or a high-pass to carve the split: path A owns the lows, path B is high-passed for the air. On a Quad Cortex, the same thing lives in its parallel lanes. The crossover point, the role division and the polarity check are all identical.
+Everything above is a routing idea, not a plugin feature, so it moves onto hardware modelers cleanly. On a Helix, run two parallel paths (the same guitar sent down two routes at once), drop a different amp-and-cab block on each, and use the per-path EQ or a high-pass to carve the split: path A owns the lows, path B is high-passed for the air. On a Quad Cortex, the same thing lives in its parallel lanes. The crossover point, the role division and the polarity check are all identical.
 
 There is a line, though. Two sims give you precision and zero-latency convenience, but they're still two models of an amp. If what you're missing is real air moving in a room, that's the argument for bringing an actual cab into the blend, which is a different and slower workflow. Two sims are the fast, surgical version: total control over the frequency split, no mic, no room, no timing to fix.
 
@@ -130,7 +130,7 @@ There is a line, though. Two sims give you precision and zero-latency convenienc
 
 Be honest with yourself about whether you need this. Two amps only win when they do *different* jobs. If both cover the same ground (same voicing, same frequency emphasis), you're adding phase risk for nothing, and one good amp beats two mediocre ones every time. The blend earns its place when one amp gives you something the other can't: a tighter bottom, more top-end shimmer, a midrange voice with a different color. Split those two so each contributes only its strength, and the sum is more than either.
 
-If you can't name what the second amp is adding, you don't need the second amp. But when you can, when one plugin has the foundation and the other has the air, the frequency split is how you get both without the mud. Two amps, two lanes, one polarity flip. Then it sits in the mix like it was always one sound.
+If you can't name what the second amp is adding, you don't need the second amp. But when you can, when one plugin has the foundation and the other has the air, the frequency split is how you get both without the mud. Two amps, two lanes, one polarity flip. Then it sits in the mix, clear without crowding anyone, like it was always one sound.
 
 <SaveThisTone
   title="Start from a dialed-in amp"

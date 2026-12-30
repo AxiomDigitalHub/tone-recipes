@@ -27,7 +27,7 @@ image_alt: >-
   Ground Loops: When the $40 Box Beats the $250 Box"
 ---
 
-> **Quick read:** A buffer pedal ($40-150) fixes signal-line ground loops by re-referencing your guitar signal to the pedalboard's ground rail before it leaves the board. This is useful when the hum comes from impedance mismatch, long cable runs, or a too-busy true-bypass signal chain. A transformer DI ($150-300) fixes signal-line ground loops by galvanically isolating two grounds. This is useful when the hum comes from connecting two separately-grounded systems (modeler → audio interface, pedalboard → mixer with phantom power, amp → recording chain). They look similar in a parts catalog but they solve fundamentally different problems. Diagnose first: if the hum appears when you plug your modeler into your interface, you need a transformer DI. If the hum appears as a low-level buzz at the end of a long pedal chain, you need a buffer. Buying the wrong one wastes the money and doesn't fix the problem.
+> **Quick read:** A buffer pedal ($40-150) fixes signal-line ground loops by re-referencing your guitar signal to the pedalboard's ground rail before it leaves the board. This is useful when the hum comes from impedance mismatch (a fragile guitar signal weakened by whatever it's plugged into), long cable runs, or a too-busy true-bypass signal chain, where every pedal that's off is just more wire. A transformer DI ($150-300) fixes signal-line ground loops by galvanically isolating two grounds. This is useful when the hum comes from connecting two separately-grounded systems (modeler → audio interface, pedalboard → mixer with phantom power, amp → recording chain). They look similar in a parts catalog but they solve fundamentally different problems. Diagnose first: if the hum appears when you plug your modeler into your interface, you need a transformer DI. If the hum appears as a low-level buzz at the end of a long pedal chain, you need a buffer. Buying the wrong one wastes the money and doesn't fix the problem.
 
 The 2026 ground-loop tier sits roughly like this: at the top, $1,500-2,500 balanced power supplies (Furman P-2400 IT, Equi=Tech ET2R) for full rig isolation. In the middle, $200-400 ground-loop isolators (Hum X, Radial Twin-Iso, EBTECH ELQ) for power-line problems. At the bottom, $40-300 buffer pedals and transformer DIs for signal-line problems. Most of our existing coverage focuses on the middle and top tiers. The [Hum X / Twin-Iso / ELQ comparison](/blog/hum-x-vs-radial-twin-iso-vs-ebtech-elq) and the [balanced-power head-to-head](/blog/balanced-power-guitar-rigs-furman-equitech) cover the power-line side honestly. This post is the missing piece on the bottom tier: when do you need a buffer, when do you need a transformer DI, and when does your problem actually live somewhere else entirely.
 
@@ -64,7 +64,7 @@ A buffer does NOT fix:
 - Hum from a faulty cable
 - Hum from a single coil pickup (that's electromagnetic interference, not a ground loop)
 
-For a board with 5+ pedals, especially if any of them are true-bypass and there are long cable runs, a buffer is good practice regardless of whether you have a hum problem yet; it just makes the signal cleaner and the high end more consistent. The Boss FS-1 ($40) is the cheapest reliable option; the JHS Little Black Buffer ($90) is the next tier; the Strymon OB.1 ($150) adds a clean boost on top of the buffer for a small premium. All three do the same fundamental job.
+For a board with 5+ pedals, especially if any of them are true-bypass and there are long cable runs, a buffer is good practice regardless of whether you have a hum problem yet; it just makes the signal cleaner and the high end more consistent. The Boss FS-1 ($40) is the cheapest reliable option; the JHS Little Black Buffer ($90) is the next tier; the Strymon OB.1 ($150) adds a clean boost (more level, no distortion of its own) on top of the buffer for a small premium. All three do the same fundamental job.
 
 ## What a Transformer DI Actually Does
 
@@ -95,7 +95,7 @@ Plug just your guitar into your amp (or your modeler into your monitors), no oth
 **Step 2: Add the pedalboard.**
 Plug your full pedalboard between guitar and amp, all pedals bypassed. Power the pedalboard from its normal supply. If hum appears that wasn't there in step 1, the pedalboard is the source. Causes:
 - Long cable runs without a buffer (try a 6-foot cable instead of an 18-foot one to confirm)
-- A daisy-chain power supply linking pedals that should be isolated (try one isolated supply for all pedals)
+- A daisy-chain power supply (one adapter feeding several pedals through a shared cable) linking pedals that should be isolated (try one isolated supply, with electrically separate outputs, for all pedals)
 - A specific noisy pedal (bypass them one at a time and see when the hum drops)
 
 If you've ruled out the power supply and isolated the long-cable-run case, a buffer pedal at the input of the board (and sometimes a second buffer at the output) usually solves it. The Boss FS-1 at the input is the most common single-pedal solution.

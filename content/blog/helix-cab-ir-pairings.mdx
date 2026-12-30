@@ -82,7 +82,7 @@ faq:
 > **Start Here:** The three things that decide whether a Helix amp model sounds right:
 > 1. **The cab matches the amp it was built for.** The 3.80 cab list often has a capture from the same amp or maker. Use it first.
 > 2. **The mic position is set deliberately.** Center vs. edge, and distance, move the top end as much as a cab change does.
-> 3. **The cab block's filters are set.** Low Cut and High Cut are on every cab block, and Off is rarely the right setting.
+> 3. **The cab block's filters are set.** Low Cut and High Cut (one trims the lowest frequencies, the other the highest) are on every cab block, and Off is rarely the right setting.
 
 This guide has two parts. The first is the matching table: for each amp family, the cab Line 6 captured from the same amp or the same maker, read from the Helix 3.80 manual's amp and cab lists. The second is a set of starting mic and EQ settings by family, including the departures from the matched cab that are worth making.
 
@@ -132,7 +132,7 @@ The mic and EQ starting points in the second half are exactly that — starting 
 Two corrections to pairings that get repeated a lot, including in an earlier version of this guide:
 
 - **The Deluxe Reverb cab is not a C12N.** Helix's 1x12 US Deluxe is captured with an Oxford speaker. The C12N cab is the Twin's 2x12. If you've been pairing US Deluxe with a C12N because that's what "Fender clean" is supposed to use, try the matched cab — it's the speaker in the cab Line 6 actually captured for this amp.
-- **Not every Fender-family cab is a Jensen.** The Super Reverb 4x10 is captured with CTS alnico speakers; the Bassman 4x10 with P10Rs. They're both "Fender 4x10," and they're different speakers.
+- **Not every Fender-family cab is a Jensen.** The Super Reverb 4x10 is captured with CTS alnico speakers (alnico is the older magnet type, heard as softer than ceramic); the Bassman 4x10 with P10Rs. They're both "Fender 4x10," and they're different speakers.
 
 ---
 
@@ -149,7 +149,7 @@ Every cab block has the same core parameters: Mic, Distance (1 to 12 inches), Po
 | Brit 2204 | 4x12 1960A T75 or 4x12 Brit V30 | Toward the edge, 1–2 in | Cut 4–5 kHz by 2 dB; +1 dB at 400 Hz if thin |
 | Brit J45 Nrm | 4x12 Greenback20 | Toward the edge, 2–3 in | Cut around 6 kHz by 2 dB |
 
-The bright-channel Plexi carries a lot above 5 kHz. If it reads as ice-pick treble, check the Input block's Guitar In-Z setting before reaching for EQ. The manual's description: a lower value gives "some high frequency attenuation, lower gain, and an overall 'softer' feel," a higher value "full frequency response." Dropping In-Z one or two steps is the gentler fix, and the high cut can then be smaller.
+The bright-channel Plexi (the late-60s Marshall head with no master volume) carries a lot above 5 kHz. If it reads as ice-pick treble, meaning sharp enough to hurt, check the Input block's Guitar In-Z setting before reaching for EQ. The manual's description: a lower value gives "some high frequency attenuation, lower gain, and an overall 'softer' feel," a higher value "full frequency response." Dropping In-Z one or two steps is the gentler fix, and the high cut can then be smaller.
 
 ### Vox family
 
@@ -160,7 +160,7 @@ The bright-channel Plexi carries a lot above 5 kHz. If it reads as ice-pick treb
 | Essex A30 | 2x12 Silver Bell | Toward the edge, close | Cut 5–6 kHz by 1–2 dB |
 | Essex A15 | 1x12 Blue Bell | Center, close | Usually none |
 
-A Greenback cab under a Vox model works, and it gives up the bell-like top end the Blue Bell carries — the AC30 starts sounding like a small Marshall. Keep the alnico cabs for the Vox models unless that's the sound you want.
+A Greenback cab (Celestion's warm, woody Marshall-cab speaker) under a Vox model works, and it gives up the bell-like top end the Blue Bell carries — the AC30 starts sounding like a small Marshall. Keep the alnico cabs for the Vox models unless that's the sound you want.
 
 ### Fender family
 
@@ -172,7 +172,7 @@ A Greenback cab under a Vox model works, and it gives up the bell-like top end t
 | US Princess | 1x10 US Princess | Toward the edge, close | Usually none at low gain |
 | Tweed Blues Nrm | 4x10 Tweed P10R | Center, 1–2 in | Cut 250 Hz by 1 dB if it booms |
 
-The original Fender circuits were never scooped in the midrange, so don't EQ the mids out of the models. The 200–300 Hz cuts above are for cab boom, not for hollowing the middle. The Twin is the one to watch: its reference cab is an open-back 2x12, and a closed-back 4x12 under the US Double models sounds thicker and less airy than the amp ever did.
+The original Fender circuits were never scooped in the midrange, so don't EQ the mids out of the models. The 200–300 Hz cuts above are for cab boom (low end that hangs on after the note), not for hollowing the middle. The Twin is the one to watch: its reference cab is an open-back 2x12 (the rear panel is left unsealed), and a closed-back 4x12 (four 12-inch speakers in a sealed box) under the US Double models sounds thicker and less airy than the amp ever did.
 
 ### Mesa and modern high gain
 
@@ -183,7 +183,7 @@ The original Fender circuits were never scooped in the midrange, so don't EQ the
 | ANGL Meteor | 4x12 XXL V30 | Toward the edge, close | Cut 5 kHz by 2 dB |
 | Line 6 Badonk | 4x12 Brit V30 or 4x12 Uber V30 | Toward the edge, close | Cut 5 kHz by 3 dB |
 
-The Rectifier model has a lot of energy between 4 and 6 kHz. That's accurate to the amp, and it gets fatiguing over a set. Don't over-correct: past about 4 dB of cut at 5 kHz it turns dark and tubby and sits behind everything. Keep the V30 under it — a Greenback under a Rectifire piles up upper mids that are hard to EQ back out.
+The Rectifier model (Mesa's Dual Rectifier, a reference American high-gain amp) has a lot of energy between 4 and 6 kHz. That's accurate to the amp, and it gets fatiguing over a set. Don't over-correct: past about 4 dB of cut at 5 kHz it turns dark and tubby and sits behind everything. Keep the V30 (Celestion's Vintage 30, the default modern-metal speaker) under it — a Greenback under a Rectifire piles up upper mids that are hard to EQ back out.
 
 ### Clean platforms
 
@@ -197,9 +197,9 @@ Cartographer is based on the Ben Adrian Cartographer, which has no matched captu
 
 ### Two defaults for nearly every preset
 
-**Low Cut around 80 Hz on the cab block.** It removes content below the guitar's useful range that a PA subwoofer will happily reproduce. On drop tunings, lower it to about 55–60 Hz — [the low C and B fundamentals sit at 65.41 and 61.74 Hz](/blog/what-your-amps-speaker-size-decides-before-you-plug-in).
+**Low Cut around 80 Hz on the cab block.** It removes content below the guitar's useful range that a PA subwoofer will happily reproduce. On drop tunings (the lowest string tuned down below the rest), lower it to about 55–60 Hz — [the low C and B fundamentals sit at 65.41 and 61.74 Hz](/blog/what-your-amps-speaker-size-decides-before-you-plug-in).
 
-**High Cut between 6 and 8 kHz, by ear.** A real guitar speaker passes very little above about 5 kHz, and an IR at Off can carry more top than a speaker in a room ever does. Bring the High Cut down until the fizz goes and stop before the pick attack dulls.
+**High Cut between 6 and 8 kHz, by ear.** A real guitar speaker passes very little above about 5 kHz, and an IR at Off can carry more top than a speaker in a room ever does. Bring the High Cut down until the fizz (static-like harshness on top of the note) goes and stop before the pick attack, the snap as the pick meets the string, dulls.
 
 ---
 
@@ -213,7 +213,7 @@ A Cab > Dual block costs twice a single cab — about 6.67 units — and gives y
 
 **1. A 4x12 under a combo model.** The Deluxe Reverb, Princeton and AC15 models were built around their own 1x10, 1x12 and 2x12 cabinets. Pairing them with a 4x12 gives you the real sound of a combo's output driving a 4x12 — some players do exactly that on purpose — but it isn't the combo. For combo accuracy, use the matched cab from the table.
 
-**2. A Greenback under every high-gain amp.** The Greenback's upper-mid emphasis is what Plexi and JCM800 tones are built on. Under a Rectifire or a Bogner model it turns honky. Those amps were built around V30 cabs, and the matched cabs say so.
+**2. A Greenback under every high-gain amp.** The Greenback's upper-mid emphasis is what Plexi and JCM800 tones are built on. Under a Rectifire or a Bogner model it turns honky (nasal, like talking through a cardboard tube). Those amps were built around V30 cabs, and the matched cabs say so.
 
 [What a cab actually passes at the low end](/blog/guitar-speaker-low-end-rolloff-what-a-cab-actually-passes) is the companion to the filter defaults above, and [the preset-budget article](/blog/why-your-modeler-preset-wont-fit-what-to-cut-first) covers why a Legacy cab block left in an old preset is costing you about 6 DSP units for nothing.
 

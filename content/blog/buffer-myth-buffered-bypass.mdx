@@ -82,7 +82,7 @@ image_alt: >-
   signal chain and patch cables running between four bypassed pedals
 ---
 
-> **Start Here:** Buffered bypass preserves your signal level and frequency response through long cable runs and multi-pedal chains. True bypass routes your signal through zero circuitry when disengaged. Neither is universally better; the right choice depends on your chain length, what fuzzes you use, and how sensitive your pickups are to impedance loading. If you just want the practical decision guide, jump to [Which Setup Should You Use?](#which-setup-should-you-use). If you want to understand why the argument exists in the first place, start from the top.
+> **Start Here:** Buffered bypass, where the signal still runs through a small circuit when the pedal is off, preserves your signal level and frequency response through long cable runs and multi-pedal chains. True bypass routes your signal through zero circuitry when disengaged. Neither is universally better; the right choice depends on your chain length, what fuzzes you use, and how sensitive your pickups are to impedance loading (how much whatever they plug into weakens their signal). If you just want the practical decision guide, jump to [Which Setup Should You Use?](#which-setup-should-you-use). If you want to understand why the argument exists in the first place, start from the top.
 
 ---
 
@@ -124,7 +124,7 @@ I ran this test on my own board. All true bypass chain, measured at the amp: not
 
 ## The Fuzz Exception
 
-There is one context where the buffered bypass vs. true bypass question has a clear, specific answer: **fuzz pedals that use germanium transistors.**
+There is one context where the buffered bypass vs. true bypass question has a clear, specific answer: **fuzz pedals that use germanium transistors.** (Germanium is the older transistor type from 1960s fuzzes: warmer, and touchier about temperature.)
 
 Germanium fuzz circuits (the classic Fuzz Face topology in particular) are input-impedance-sensitive in a way that most other circuits are not, and the mechanism runs in the direction people usually get backwards. The fuzz is not being harmed by the buffer; the fuzz is being *deprived* of something. A germanium Fuzz Face input sits in the tens of kilohms against roughly 1 megohm for a modern amp, so it loads a passive pickup by around a factor of thirty, and that heavy damping of the pickup's resonant peak is a large part of what the pedal sounds like. Put a buffer in front and the pickup is no longer connected to that load — the fuzz now sees a few hundred ohms of buffer output, which is a source it cannot interact with at all. The result is flatter in a specific way: the peak that the fuzz used to be flattening is now arriving pre-flattened, and the guitar-volume cleanup, which depends entirely on that interaction, largely disappears.
 
@@ -138,7 +138,7 @@ Modern silicon fuzz circuits (and silicon Fuzz Face variants specifically) are l
 
 ## What "Tone Sucking" Actually Is
 
-The phrase "tone sucking" got applied loosely to buffered bypass circuits for so long that it became synonymous with buffering. But these are two different things.
+The phrase "tone sucking" (treble and life lost on the way through pedals and cables) got applied loosely to buffered bypass circuits for so long that it became synonymous with buffering. But these are two different things.
 
 Actual tone sucking from buffered bypass can occur in specific circumstances:
 

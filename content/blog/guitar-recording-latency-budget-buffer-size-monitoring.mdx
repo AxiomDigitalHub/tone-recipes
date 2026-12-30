@@ -97,7 +97,7 @@ Your buffer is the only one of these you can change. The other three are a fixed
 
 ## What the Buffer Actually Buys
 
-The buffer is a tradeoff. Small buffer, less latency, more CPU strain. Big buffer, more latency, more headroom for plugins. The budget, at a 48 kHz sample rate, in round terms:
+The buffer is a tradeoff. Small buffer, less latency, more CPU strain. Big buffer, more latency, more headroom (spare processing power) for plugins. The budget, at a 48 kHz sample rate (how many times per second the audio gets measured), in round terms:
 
 | Buffer (samples) | Buffer time, one way | Use it for |
 |---|---|---|
@@ -124,9 +124,9 @@ Someone always asks the obvious next question: if buffer size controls latency, 
 
 ## Palm Mutes Tell on You
 
-How much latency you can hear also depends on what you're playing. Take the same rig at a deliberately ugly buffer and play two things. A slow, sustained lead line over a pad. The lag is hard to pick out, because the notes are long and the attack is soft. Then a fast, palm-muted gallop on the low string. Instantly obvious. The chug arrives a hair behind your hand, the way a cheap Bluetooth speaker drags a podcast a frame behind the video.
+How much latency you can hear also depends on what you're playing. Take the same rig at a deliberately ugly buffer and play two things. A slow, sustained lead line over a pad. The lag is hard to pick out, because the notes are long and the attack is soft. Then a fast, palm-muted gallop on the low string. Instantly obvious. The chug (the percussive thump of that muted string) arrives a hair behind your hand, the way a cheap Bluetooth speaker drags a podcast a frame behind the video.
 
-That's the test that matters. Tight, percussive, low-string playing has a sharp transient and a fast rhythmic grid, so a few milliseconds of slip shows up as a feel that's dragging. Legato leads and ambient parts hide latency that would make a metal rhythm track unplayable. So budget for your hardest material: if you track djent or fast rhythm, you need a lower buffer than someone overdubbing swells, even on the same interface.
+That's the test that matters. Tight, percussive, low-string playing has a sharp transient and a fast rhythmic grid, so a few milliseconds of slip shows up as a feel that's dragging. Legato leads and ambient parts (long reverb and delay, no hard edges) hide latency that would make a metal rhythm track unplayable. So budget for your hardest material: if you track djent (clipped, palm-muted riffing on low-tuned strings) or fast rhythm, you need a lower buffer than someone overdubbing swells, where each note fades in from silence, even on the same interface.
 
 ## The Monitoring Fork (and the Comb-Filter Trap)
 

@@ -129,7 +129,7 @@ These get conflated constantly, and they have nothing in common except that both
 
 Feedback is a loop: sound (or a magnetic field) from the speaker gets back into the pickup and goes around again with gain. It has a threshold, which is why turning down makes it vanish rather than merely quieter. Hum has no loop and no threshold; it's a signal being added to yours, so it scales with whatever gain is downstream of where it entered and never has a point where it suddenly stops.
 
-If you're chasing something that builds while you hold a note and dies when you turn down, none of the fixes below apply. That's a gain-before-feedback problem, and it's solved with distance, orientation, and a narrow EQ cut at the offending resonance — not with a grounding fix.
+If you're chasing something that builds while you hold a note and dies when you turn down, none of the fixes below apply. That's a gain-before-feedback problem (how loud you can get before the howl starts), and it's solved with distance, orientation, and a narrow EQ cut at the offending resonance — not with a grounding fix.
 
 ## Step 1: Listen to the Hum and Identify the Frequency
 
@@ -174,7 +174,7 @@ This is **floating ground** — your amp or your guitar's bridge is not connecte
 
 **Fix in this order:**
 
-1. **Check the third pin on the amp's power cord.** If it's a two-prong plug or you have a ground-lift switch on the back, that's the entire problem. Plug into a three-prong outlet with the ground intact, switch off any ground lift, and the hum disappears.
+1. **Check the third pin on the amp's power cord.** If it's a two-prong plug or you have a ground-lift switch on the back (it disconnects the ground on purpose), that's the entire problem. Plug into a three-prong outlet with the ground intact, switch off any ground lift, and the hum disappears.
 2. **Test in another outlet.** If your apartment outlet has a broken ground (not uncommon in older buildings), the third pin is connected to nothing. Plug the rig into a known-good outlet and listen.
 3. **Verify the guitar's bridge ground is intact.** A bridge ground wire runs from a cavity inside the body to the bridge claw or trem block. If this wire has broken, the strings are floating and you become the antenna. A multimeter check from the bridge to the output jack sleeve confirms the connection.
 
@@ -214,13 +214,13 @@ If you play in front of a video wall regularly and you're on single-coils, the h
 
 ### If You Hear Broadband Hiss With No Fundamental Pitch
 
-This isn't hum; it's **noise floor**. Your gain structure is the problem.
+This isn't hum; it's **noise floor**, the faint hiss that's always there underneath your playing. Your gain structure is the problem.
 
 **Fix in this order:**
 
-1. **Lower your input gain stages and raise your output stages.** A high-gain plugin preset with input gain at 90% and master at 30% is a noisy preset. Try input at 30% and master at 90%. Same level in your DAW, much less noise.
+1. **Lower your input gain stages and raise your output stages.** A high-gain plugin preset with input gain at 90% and master (the overall volume, after the distortion) at 30% is a noisy preset. Try input at 30% and master at 90%. Same level in your DAW, much less noise.
 2. **Add a noise gate at the front of the chain.** A Fortin Zuul+ or any plugin's built-in noise gate, set with a fast attack and a threshold just above the noise floor.
-3. **Check your interface's input gain.** Your Scarlett (or whatever interface you're running) has its own input stage, and over-driving it adds hiss. Set the interface gain so that the loudest peak hits -12 dBFS, not 0.
+3. **Check your interface's input gain.** Your Scarlett (or whatever interface you're running) has its own input stage, and over-driving it adds hiss. Set the interface gain so that the loudest peak hits -12 dBFS, not 0. (dBFS is the level scale inside your computer, and 0 is the ceiling, so everything counts down from there.)
 
 **Don't buy:** Any hum-fixing product. Hiss is not hum.
 

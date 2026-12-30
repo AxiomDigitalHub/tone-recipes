@@ -80,7 +80,7 @@ faq:
       nothing to filter.
 ---
 
-Back a passive volume pedal off a little and the guitar gets quieter. Back it off a bit more and the top end goes soft, like someone laid a towel over the speaker. That second effect, usually written off as the pedal "sucking tone," is a first-order low-pass filter with a corner frequency you can calculate. The two numbers that set it are the pot's position and the cable *after* the pedal.
+Back a passive volume pedal off a little and the guitar gets quieter. Back it off a bit more and the top end goes soft, like someone laid a towel over the speaker. That second effect, usually written off as the pedal "sucking tone," is a first-order low-pass filter (it lets the lows through and trims the highs) with a corner frequency you can calculate. The two numbers that set it are the pot's position and the cable *after* the pedal.
 
 The quick answer, before the math:
 
@@ -90,7 +90,7 @@ The quick answer, before the math:
 | 250k passive | 62.5k | about 70–75% of travel | about 3.2 kHz | about 50 kHz |
 | 25k (for active signals) | 6.25k | about 70–75% of travel | about 32 kHz | well above audio |
 
-Cable figure: Mogami W2524, published at 130 pF per meter (39.7 pF per foot) at 1 kHz, so 20 feet is about 794 pF. "Short patch into a buffered pedal" assumes about 50 pF total, which is generous for a 6-inch patch and an input jack. These are best-case figures with an ideal source driving the pedal. A passive pickup in front makes them worse, as the section below on the guitar side explains.
+Cable figure: Mogami W2524, published at 130 pF per meter (39.7 pF per foot) at 1 kHz, so 20 feet is about 794 pF. "Short patch into a buffered pedal" (one with a small circuit that stays on even when the effect is off) assumes about 50 pF total, which is generous for a 6-inch patch and an input jack. These are best-case figures with an ideal source driving the pedal. A passive pickup in front makes them worse, as the section below on the guitar side explains.
 
 ## What the Volume Pedal Is Actually Doing
 
@@ -120,7 +120,7 @@ Double every resistance and halve every corner for a 500k pedal. Divide every re
 
 Two things fall out of that table.
 
-1. **The darkest point is in the swell, not the fade.** Peak source resistance arrives around 72 percent of travel, about 6 dB down. That's the region a volume swell passes through on its way to full, and the region a player "riding" the pedal a notch below full spends a lot of time in. At half travel the signal is already 20 dB down, and the corner has climbed back up.
+1. **The darkest point is in the swell, not the fade.** Peak source resistance arrives around 72 percent of travel, about 6 dB down. That's the region a volume swell (a note faded in from silence with the pedal) passes through on its way to full, and the region a player "riding" the pedal a notch below full spends a lot of time in. At half travel the signal is already 20 dB down, and the corner has climbed back up.
 2. **The filter moves while you move.** Sweep from heel to toe and the corner falls, bottoms out around three-quarters up, then disappears at the top. It's a moving low-pass glued to your level, which is why it reads as "the swell sounds dull on the way up" rather than as a fixed EQ change.
 
 The exact peak position depends on the pedal's mechanism. String-and-pulley designs and taper switches change how travel maps to resistance. Ernie Ball's 250k VP Jr, for example, has a micro-taper switch with two swell rates. On any audio-taper pedal, though, the peak stays in the upper half of the travel.
@@ -138,7 +138,7 @@ That's why the same pedal can be inaudible on one board and obvious on another. 
 | A few true-bypass pedals, then 20 ft to the amp | about 850 pF | about 3.0 kHz |
 | 20 ft of thinner 47.3 pF/ft cable (Mogami W2319) | about 946 pF | about 2.7 kHz |
 
-True-bypass pedals that are switched off are more wire, so they don't isolate anything. The capacitance keeps adding up until the signal reaches an input with an active stage behind it: a buffered pedal, a tuner with a buffer, or the amp. A passive volume pedal first on the board, followed directly by a buffered tuner, is driving roughly 50 pF and will barely touch the top end. The same pedal last on a true-bypass board, feeding 20 feet to the amp, is filtering down around 3 kHz at its worst point. That's well inside the range where pick attack and string definition live. (If you're using the pedal's tuner jack instead, that's a separate, always-on load, covered in [what a volume pedal's tuner out costs](/blog/volume-pedal-tuner-out-tone-loss-does-it-load).)
+True-bypass pedals that are switched off are more wire, so they don't isolate anything. The capacitance keeps adding up until the signal reaches an input with an active stage behind it: a buffered pedal, a tuner with a buffer, or the amp. A passive volume pedal first on the board, followed directly by a buffered tuner, is driving roughly 50 pF and will barely touch the top end. The same pedal last on a true-bypass board, feeding 20 feet to the amp, is filtering down around 3 kHz at its worst point. That's well inside the range where pick attack (the sharp front edge of each note) and string definition live. (If you're using the pedal's tuner jack instead, that's a separate, always-on load, covered in [what a volume pedal's tuner out costs](/blog/volume-pedal-tuner-out-tone-loss-does-it-load).)
 
 ## The Guitar Side: Load at Full Volume, Worse Corners Below
 
@@ -146,7 +146,7 @@ The table above treats whatever drives the pedal as an ideal source. A passive g
 
 **At full volume, the pedal is a load.** Toe down, there's no series resistance, but the whole pot track still sits across your pickup to ground, in parallel with the guitar's own pots. A guitar with a 250k volume pot and two 250k tone pots in circuit presents roughly 83k at treble frequencies, because a tone pot on 10 still hangs its full resistance to ground through a capacitor that is close to a short up there. Add a 250k pedal and the total drops to about 62.5k. A 500k pedal brings it to about 71k. A 25k pedal pulls it down to about 19k, which flattens the pickup's resonant peak at every pedal position, toe down included. That's the reason the low-value pedals are sold for active signals. Our [pot value piece](/blog/volume-pot-value-250k-vs-500k-what-it-loads) covers what that loading does to the pickup's resonance.
 
-**Partway down, the pickup adds to the series resistance.** With an ideal source the upper leg of the pot goes to a zero-impedance node. With a passive pickup it goes to an inductor, whose impedance rises with frequency. At treble frequencies that pushes the pedal's effective source resistance above the *x*(1 − *x*) figure and toward the resistance of the lower leg alone. So with a passive guitar in front, the corners in the travel table are the best case, and the real ones sit lower.
+**Partway down, the pickup adds to the series resistance.** With an ideal source the upper leg of the pot goes to a zero-impedance node. With a passive pickup it goes to an inductor, whose impedance (how strongly it resists the signal) rises with frequency. At treble frequencies that pushes the pedal's effective source resistance above the *x*(1 − *x*) figure and toward the resistance of the lower leg alone. So with a passive guitar in front, the corners in the travel table are the best case, and the real ones sit lower.
 
 ## How to Fix It (in Order of Effort)
 

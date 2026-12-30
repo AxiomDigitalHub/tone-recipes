@@ -145,12 +145,12 @@ The per-preset procedure:
 3. Touch and hold the cab block to bring up the parameters. Press the "Bypass" footswitch or use the bypass toggle in HX Edit. The block icon turns gray.
 4. The signal now passes through without speaker simulation. You should hear the raw power amp output through the FRFR, which will sound bright and slightly harsh because no top-end roll-off is happening yet.
 5. Add a parametric EQ block after the amp block. The 10-band Graphic EQ is fine but parametric is more precise.
-6. In the EQ, cut 4 kHz by 2 dB (Q of 1.0), cut 100 Hz by 1.5 dB (low shelf), and cut 1 kHz by 1 dB (Q of 0.7). These are the starting values for the Friedman ASM-12. For the Quilter Aviator Cub in Voice 2, halve all three cuts. For Voice 3 with V30 emulation, add another 1 dB cut at 2 kHz.
+6. In the EQ, cut 4 kHz by 2 dB (Q of 1.0), cut 100 Hz by 1.5 dB (low shelf), and cut 1 kHz by 1 dB (Q of 0.7). These are the starting values for the Friedman ASM-12. For the Quilter Aviator Cub in Voice 2, halve all three cuts. For Voice 3 with V30 emulation (the Vintage 30, a Celestion speaker with a strong upper-mid push), add another 1 dB cut at 2 kHz.
 7. Save the preset. Move to the next.
 
 Helix gives you 256 preset slots and most players have at least 40 active presets. Multiplying 30 seconds per preset by 40 presets gives you 20 minutes of rebuild work to convert the library. If you have 100 active presets, it is closer to an hour.
 
-The Helix Stomp and HX Stomp XL units have the same procedure but fewer DSP blocks available, so the parametric EQ takes a block slot that might already be allocated to a delay or reverb. On the Stomp, you may need to remove a second-tier effect block to make room for the EQ. The graphic EQ takes less DSP than the parametric but is less precise.
+The Helix Stomp and HX Stomp XL units have the same procedure but fewer DSP blocks available (DSP is the unit's processing power, and every block spends some), so the parametric EQ takes a block slot that might already be allocated to a delay or reverb. On the Stomp, you may need to remove a second-tier effect block to make room for the EQ. The graphic EQ takes less DSP than the parametric but is less precise.
 
 ## The Walkthrough: Quad Cortex
 
@@ -173,7 +173,7 @@ Tonex is a single-chain modeler where each Tone Model is a captured signal chain
 The fix for Tonex into a voiced FRFR is therefore not "bypass the cab" but "compensate with EQ." Tonex's editor and the hardware unit both have a 3-band EQ at the end of the chain. For voiced FRFR playback:
 
 1. Open the Tone Model.
-2. In the post-EQ section, cut Treble by 2 dB, cut Bass by 1.5 dB, cut Mid (frequency adjustment) by 1 dB.
+2. In the post-EQ section (the EQ that sits after the amp's distortion), cut Treble by 2 dB, cut Bass by 1.5 dB, cut Mid (frequency adjustment) by 1 dB.
 3. Save the Tone Model.
 
 You cannot fully cleanly separate the captured speaker from the voiced FRFR's speaker, but the EQ compensation gets the result close. For Tonex users, a flat-reference FRFR is the better long-term match because Tone Models cannot have their cab simulation bypassed.
@@ -197,7 +197,7 @@ The reality of running both FRFR and studio-direct contexts is that you need two
 
 The duplication is the price of running both contexts well. The alternative — using only one preset bank and switching the cab IR by hand each time you change playback systems — is more error-prone in the heat of a session.
 
-Some players use a snapshot or scene system to toggle the cab block between active and bypassed within a single preset. Helix snapshots and Cortex scenes both support per-block bypass settings. This works but the EQ correction also has to be toggled, which uses up snapshot/scene capacity and the gain staging between the two states needs to match. For most players, two preset banks is cleaner.
+Some players use a snapshot or scene system to toggle the cab block between active and bypassed within a single preset. Helix snapshots and Cortex scenes both support per-block bypass settings. This works but the EQ correction also has to be toggled, which uses up snapshot/scene capacity and the gain staging (how loud each block hits the next) needs to match between the two states. For most players, two preset banks is cleaner.
 
 ## What I Got Wrong the First Time
 

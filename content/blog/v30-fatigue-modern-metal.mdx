@@ -44,7 +44,7 @@ The V30 has three defining acoustic features:
 - **A secondary peak around 5 kHz** of about +3 dB, contributing to the speaker's "bite."
 - **A sharp rolloff above 5 kHz**, which limits the high-end extension.
 
-In a 1990s recording context, the 2.5–3.5 kHz peak was a feature. Console preamps and analog tape compressed and softened the upper midrange. The V30 added back the cut that the recording chain removed. When a Mesa Rectifier (which has its own moderate presence character around 3 kHz) was paired with a V30 cab and recorded to two-inch tape, the result was a controlled, present, aggressive guitar tone that sat in a mix without needing aggressive post-EQ.
+In a 1990s recording context, the 2.5–3.5 kHz peak was a feature. Console preamps and analog tape compressed and softened the upper midrange. The V30 added back the cut that the recording chain removed. When a Mesa Rectifier (which has its own moderate presence character around 3 kHz) was paired with a V30 cab and recorded to two-inch tape, the result was a controlled, present, aggressive guitar tone that sat in a mix without needing aggressive post-EQ (EQ applied after the amp, to the finished tone).
 
 The same chain run through a modern Pro Tools session with no tape, an SM57 directly into a clean preamp, and a transparent monitor signal path produces a different result. The V30's presence peak (which used to be partially absorbed by the analog chain) comes through fully, gets stacked with the preamp's natural EQ, and produces a frequency concentration that didn't exist on the records that defined the V30's reputation.
 
@@ -113,15 +113,15 @@ For high-gain players who find the T-75 too neutral and the V30 too aggressive, 
 
 ## Setting Up a Modeler Without V30s
 
-If you're running a Helix, Quad Cortex, or Tonex into FRFR speakers, the speaker selection happens through IR choice rather than physical hardware. The same analysis applies.
+If you're running a Helix, Quad Cortex, or Tonex into FRFR speakers (neutral, full-range ones that add no guitar-cab color), the speaker selection happens through IR choice rather than physical hardware. The same analysis applies.
 
 On the **Helix**: The 4x12 Brit T75 cab is the G12T-75 model. The 4x12 Mesa V30 cab is the V30 model, useful for clean and crunch passages, problematic at high-gain settings. Compare them with a high-gain preset and a real-time analyzer; the V30 cab will measurably increase the 2.5–3 kHz region.
 
-On the **Quad Cortex**: The Mesa V30 captures and Marshall T-75 captures show the same difference. For Fortin and 5150 III based presets, swap the V30 cab for a T-75 capture and re-compare.
+On the **Quad Cortex**: The Mesa V30 captures and Marshall T-75 captures (digital copies of the real cabs) show the same difference. For Fortin and 5150 III based presets, swap the V30 cab for a T-75 capture and re-compare.
 
 For **third-party IRs**: OwnHammer's "GnR" pack (G12T-75 captures from a vintage Marshall 1960A) and ML Sound Lab's "MIX" series both provide modern-context T-75 IRs. Use them as A/B references against your existing V30 IRs.
 
-The high-cut setting matters. With V30 IRs, players often run the high-cut at 6–7 kHz to tame the upper harshness. With T-75 or K-100 IRs, the high-cut can sit at 7–8 kHz without harshness, leaving more air in the tone.
+The high-cut setting, the point above which the filter removes everything, matters. With V30 IRs, players often run the high-cut at 6–7 kHz to tame the upper harshness. With T-75 or K-100 IRs, the high-cut can sit at 7–8 kHz without harshness, leaving more air in the tone.
 
 <SettingsGrid title="Modeler EQ Adjustments" subtitle="When Switching from V30 to T-75 IR">
   <Knob name="High Cut" value={8} max={12} unit="kHz" display="7–8 kHz (was 6 kHz with V30)" />

@@ -72,7 +72,7 @@ A standard-tuned low E string vibrates at 82 Hz. Drop D puts it at 73 Hz. Drop C
 
 The problem is not the tuning. The problem is that most players change their tuning without changing anything else. Same gain settings, same EQ, same cab impulse response (IR), same pedal chain. A signal chain optimized for standard tuning will not handle the additional energy below 100 Hz. It was never designed to. The frequencies that make drop tunings heavy are the same frequencies that make them muddy when unmanaged.
 
-Here is how to restructure your gain staging, EQ, filtering, and cab selection for every common drop tuning, with specific frequency targets and settings.
+Here is how to restructure your gain staging (how hard each stage in the chain drives the next), EQ, filtering, and cab selection for every common drop tuning, with specific frequency targets and settings.
 
 ## Why Lower Tunings Create More Mud
 
@@ -96,7 +96,7 @@ For standard tuning and Drop D, the classic settings work:
 
 For Drop C and below, the Tone knob becomes the critical variable. Push it to about 2 o'clock. The additional treble content compensates for the darker fundamental frequencies and preserves pick attack articulation through heavier preamp saturation.
 
-The Horizon Devices Precision Drive adds a dedicated attack control and a built-in noise gate, purpose-built for this exact application. If you are running Drop B or lower as your primary tuning, the Precision Drive's tighter low-end filtering gives you more control than a standard TS circuit. The gate alone saves a slot in the chain.
+The Horizon Devices Precision Drive adds a dedicated attack control and a built-in noise gate (it mutes the signal the moment you stop playing), purpose-built for this exact application. If you are running Drop B or lower as your primary tuning, the Precision Drive's tighter low-end filtering gives you more control than a standard TS circuit. The gate alone saves a slot in the chain.
 
 ## High-Pass Filtering Before the Amp
 
@@ -116,7 +116,7 @@ Target frequencies by tuning:
 
 The HPF should be a gentle slope; 12 dB/octave is sufficient. A 24 dB/octave slope sounds surgical and can thin out palm mutes. You want to remove the sub-bass energy that your cab cannot reproduce and your amp cannot process cleanly, not carve out the weight of the tone.
 
-I expected the HPF to make the tone feel thin. That is the common fear. What I found was the opposite. Removing content below 100 Hz on a Drop C signal made the palm mutes *heavier*. The low-end that was muddying the attack was gone, the transient punched through, and the perceived weight actually increased. The amp was no longer wasting headroom on frequencies the speaker could not reproduce. Counterintuitive, but measurable.
+I expected the HPF to make the tone feel thin. That is the common fear. What I found was the opposite. Removing content below 100 Hz on a Drop C signal made the palm mutes *heavier*. The low-end that was muddying the attack was gone, the transient punched through, and the perceived weight actually increased. The amp was no longer wasting headroom (the room it has left before it distorts) on frequencies the speaker could not reproduce. Counterintuitive, but measurable.
 
 ## Amp Gain: Less Than You Think
 
@@ -152,19 +152,19 @@ These three moves (two cuts and a boost) address the specific frequency imbalanc
 
 Your cab IR is the final EQ stage in the chain, and it matters more for drop tunings than for standard. An IR that works at 82 Hz may not work at 55 Hz.
 
-The critical factor is the low-frequency response of the captured cab. A 4x12 with Celestion V30 speakers rolls off steeply below about 75 Hz. An oversized 2x12 with Celestion Vintage 30s has a different low-frequency profile. The same amp settings through two different cab IRs will produce dramatically different results in Drop A.
+The critical factor is the low-frequency response of the captured cab. A 4x12 (four 12-inch speakers in one cabinet) with Celestion V30 speakers, the upper-mid-heavy Vintage 30 found in most modern metal cabs, rolls off steeply below about 75 Hz. An oversized 2x12 with Celestion Vintage 30s has a different low-frequency profile. The same amp settings through two different cab IRs will produce dramatically different results in Drop A.
 
 What to look for:
 
 - **Avoid IRs with extended low-frequency response.** Counterintuitive again: you do not want an IR that faithfully reproduces everything below 80 Hz. That content is mud. An IR that rolls off below 80-90 Hz does your filtering for you.
-- **Favor IRs captured with SM57 placement at the cone's edge.** Center-cone captures emphasize brightness and fizz. Edge captures are darker but with tighter low-end. For drop tunings, the tighter low-end matters more.
+- **Favor IRs captured with SM57 placement at the cone's edge.** Center-cone captures (the mic aimed at the middle of the speaker) emphasize brightness and fizz, the static-like edge on a distorted note. Edge captures are darker but with tighter low-end. For drop tunings, the tighter low-end matters more.
 - **Test at your actual tuning.** An IR that sounds massive on a standard-tuned E chord may turn to mush on a Drop A power chord. Always audition IRs with your lowest available note, palm-muted, at the gain level you actually play at.
 
 On a modeler, you can A/B cab IRs in seconds. Build a test preset with your amp, drive, and EQ dialed in, then swap IRs while playing palm mutes on the lowest string. The right IR will be immediately obvious. The palm mute will feel like it has a defined edge rather than a slow, pillowy decay.
 
 ## Noise Gate Settings for Tight Palm Mutes
 
-Drop tunings increase the noise floor. Lower-tension strings ring longer, produce more sympathetic vibration, and the higher gain stages required for perceived heaviness amplify everything between notes. A noise gate is not optional.
+Drop tunings increase the noise floor, the constant hiss sitting under everything you play. Lower-tension strings ring longer, produce more sympathetic vibration, and the higher gain stages required for perceived heaviness amplify everything between notes. A noise gate is not optional.
 
 Two parameters matter most:
 
@@ -239,7 +239,7 @@ The analog input on a modeler converts your signal before any block processes it
 
 What makes it hard to diagnose is that no meter in your preset can see it. The input block level, the amp block, the output meter — all of them read a signal that has already been converted. If the conversion went wrong, everything downstream is faithfully processing damaged material and reporting healthy numbers.
 
-The tell is that it does not respond to anything you adjust. Drop the amp block's Drive to zero and play the same hard downstroke. Amp-model saturation goes away, because that is what Drive controls. A thin, papery spit riding the front of the attack that stays exactly where it was is coming from ahead of the amp, and the fix is the input pad or input trim rather than anything in the chain. [The full walkthrough of that setting is here](/blog/modeler-input-pad-when-you-need-it), including what it costs when you turn it on without needing it.
+The tell is that it does not respond to anything you adjust. Drop the amp block's Drive to zero and play the same hard downstroke. Amp-model saturation goes away, because that is what Drive controls. A thin, papery spit riding the front of the attack that stays exactly where it was is coming from ahead of the amp, and the fix is the input pad or input trim (both turn the guitar down before it is converted to digital) rather than anything in the chain. [The full walkthrough of that setting is here](/blog/modeler-input-pad-when-you-need-it), including what it costs when you turn it on without needing it.
 
 This matters more in drop tunings than anywhere else, and it is why players sometimes report that a preset that sounded tight in standard tuning turns to fizz in Drop B while every block reads normal. The blocks are normal. The signal arriving at them is not.
 

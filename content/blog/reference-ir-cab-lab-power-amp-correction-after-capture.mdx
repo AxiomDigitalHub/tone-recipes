@@ -101,7 +101,7 @@ A cab impulse response captured through a real amp is a picture of two things at
 
 A reference IR is a measurement of the power amp on its own. You run the same sweep through the same amp at the same settings, and instead of recording the mic, you record the voltage at the amp's speaker terminals with a speaker-level DI.
 
-The logic is the same as a Mic + DI capture, just split across time. The mic-only IR is everything from the interface output to the mic: amp, then speaker, cab, mic and room. The reference IR is the first part on its own. Divide the first by the second and the amp cancels, leaving the speaker's response to a voltage. [What a speaker-level DI removes](/blog/speaker-level-di-cab-ir-capture-factor-out-power-amp) walks through why that division also takes out the amp's reaction to the speaker's impedance.
+The logic is the same as a Mic + DI capture, just split across time. The mic-only IR is everything from the interface output to the mic: amp, then speaker, cab, mic and room. The reference IR is the first part on its own. Divide the first by the second and the amp cancels, leaving the speaker's response to a voltage. [What a speaker-level DI removes](/blog/speaker-level-di-cab-ir-capture-factor-out-power-amp) walks through why that division also takes out the amp's reaction to the speaker's impedance, meaning how much the speaker pushes back against the amp at each frequency.
 
 Fractal's Axe-Fx III manual describes this directly in a note on mic-only captures. IRs made that way "will include any tonal coloration imparted by the power amp," and "Cab-Lab can remove this effect using a separate 'Reference IR' of just the power amp," then adds, reasonably, that if you have the DI at capture time "you might as well use 'Mic + DI'". A reference IR is the fix for captures you've already made.
 
@@ -111,7 +111,7 @@ A guitar speaker's impedance isn't flat. It peaks at the speaker's resonance in 
 
 So a mic-only IR captured through a tube amp has a bump at the speaker's resonance that isn't the speaker's own response. It's the amp leaning on that frequency. Load that IR after an amp model that simulates its own power amp and speaker interaction, and the bump arrives twice. The low end feels like it's standing in a doorway: present, but too big for the space it's in.
 
-I expected the reference IR to matter only for tube amps, since the usual advice is to capture through a flat solid-state amp and skip the problem. Fractal's own research says otherwise. In a 2014 forum post from its company account, Fractal wrote that "even so-called 'flat' power amps aren't all that flat and usually suffer from significant frequency response errors around the resonant frequency of the speaker and at the high frequencies." In another post that month, Fractal described a 30-foot speaker cable producing a 2 to 3 dB mid scoop, captured "a reference IR off the speaker," and corrected it to flat. The amp isn't the only thing between the interface and the speaker. The cable is too, and the reference catches both.
+I expected the reference IR to matter only for tube amps, since the usual advice is to capture through a flat solid-state amp and skip the problem. Fractal's own research says otherwise. In a 2014 forum post from its company account, Fractal wrote that "even so-called 'flat' power amps aren't all that flat and usually suffer from significant frequency response errors around the resonant frequency of the speaker and at the high frequencies." In another post that month, Fractal described a 30-foot speaker cable producing a 2 to 3 dB mid scoop (a dip in the middle of the sound), captured "a reference IR off the speaker," and corrected it to flat. The amp isn't the only thing between the interface and the speaker. The cable is too, and the reference catches both.
 
 ## In Cab-Lab 4
 
@@ -123,7 +123,7 @@ That's all the manual says. It doesn't describe the processing, and it lists no 
 
 Room EQ Wizard (REW) has no reference-IR feature by name, but its Trace Arithmetic does the division, and its help is explicit about what comes out: "If both the chosen traces have impulse responses, the result will also have an impulse response."
 
-1. **Import the old IR.** Load your mic-only IR into REW as a measurement. Call it A. Its sample rate has to match the reference, or be an integer multiple of it.
+1. **Import the old IR.** Load your mic-only IR into REW as a measurement. Call it A. Its sample rate (how many times a second the audio gets measured) has to match the reference, or be an integer multiple of it.
 2. **Rebuild the original chain.** Same amp, same channel and settings, same speaker cable, same cab. Put a speaker-level DI between the amp's speaker output and the cab, with the cab connected through the DI's thru jack. The mic isn't needed this time.
 3. **Measure the reference.** Sweep through the amp at the level you captured at, recording the DI's line output. Use the same timing reference you used for the original capture if REW had one, so the two measurements share a starting point. Call this B.
 4. **Divide A by B in Trace Arithmetic.**
@@ -138,9 +138,9 @@ REW also warns that division results are "typically not causal," meaning energy 
 
 The division only cancels what's in both measurements. Anything that changed between the original capture and the reference stays in the result, as an error. The list of things that have to match is longer than it looks:
 
-- **The amp and its settings.** Tone stack, presence, master, channel. A tube amp's response into a speaker shifts as you turn it up.
+- **The amp and its settings.** Tone stack (the bass, mid, and treble knobs), presence, master (the overall volume after the preamp), channel. A tube amp's response into a speaker shifts as you turn it up.
 - **The speaker cable.** Fractal's 2 to 3 dB scoop came from the cable alone.
-- **The speaker.** The amp's response depends on the impedance it sees, so the reference has to be taken with the same speaker connected. Fractal's wiring for Mic + DI keeps the real speaker on the DI's thru jack, and its 2014 reference was taken "off the speaker." A reactive load box standing in for the speaker gives you the amp's response into a simulated impedance, which isn't the curve the original capture saw.
+- **The speaker.** The amp's response depends on the impedance it sees, so the reference has to be taken with the same speaker connected. Fractal's wiring for Mic + DI keeps the real speaker on the DI's thru jack, and its 2014 reference was taken "off the speaker." A reactive load box, which stands in for the speaker so the amp can run silently, gives you the amp's response into a simulated impedance, which isn't the curve the original capture saw.
 - **The level.** Sweep at the same volume, or close to it.
 - **The DI.** Fractal's manual asks for a DI "specifically designed to work with speaker level signals" with no "on-board cabinet emulation." The Radial JDX, a common speaker-level DI, applies speaker emulation by design, so it would put a speaker curve into a measurement that's supposed to contain none.
 

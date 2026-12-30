@@ -64,11 +64,11 @@ The Tube Screamer has been on more pedalboards than any other drive pedal. Not b
 
 Each knob controls a specific parameter:
 
-- **Drive:** Controls the amount of signal clipping. At minimum, the signal passes mostly clean. At maximum, thick, compressed soft clipping. The clipping diodes are in the feedback loop of a JRC4558 op-amp, which means the transition from clean to saturated is gradual. Gain staging starts here.
+- **Drive:** Controls the amount of signal clipping. At minimum, the signal passes mostly clean. At maximum, thick, compressed soft clipping. The clipping diodes are in the feedback loop of a JRC4558 op-amp, which means the transition from clean to saturated is gradual. Gain staging, the job of setting how hard each stage hits the next, starts here.
 - **Tone:** A low-pass filter with a center frequency around 720 Hz. Counterclockwise cuts treble. Clockwise passes more high-frequency content. At about noon, it's flat relative to the circuit's voicing.
 - **Level** (also labeled Output or Volume): Output volume. This is the gain staging variable most players underestimate. A Tube Screamer with Drive at minimum and Level at maximum will slam an amp's front end with a hot, mid-boosted signal. The drive circuit doesn't need to clip anything for the pedal to do its job.
 
-The [TS808](/gear/ibanez-tube-screamer-ts808) has a built-in midrange hump centered around 720 Hz, with bass rolloff starting below 300 Hz and treble rolloff above 4 kHz. This EQ curve is baked into the circuit. It boosts mids, cuts low-end mud, and rolls off fizzy highs regardless of knob positions. That frequency shaping is the reason the pedal works in five different contexts.
+The [TS808](/gear/ibanez-tube-screamer-ts808) has a built-in midrange hump centered around 720 Hz, with bass rolloff starting below 300 Hz and treble rolloff above 4 kHz. This EQ curve is baked into the circuit. It boosts mids, cuts low-end mud, and rolls off fizzy highs (the harsh, static-like top of a distorted sound) regardless of knob positions. That frequency shaping is the reason the pedal works in five different contexts.
 
 On a Helix, the TS808 model is called [Scream 808](/helix/models/scream-808).
 
@@ -84,7 +84,7 @@ This is the most documented Tube Screamer application. [SRV](/recipe/srv-pride-a
 
 The result: the amp's own tubes clip harder, the midrange thickens, the bass tightens (thanks to the TS's low-end rolloff), and the overall tone gets louder and fatter without the fizz that comes from turning the amp's preamp gain higher. No pedal distortion is being added. The front end is being slammed harder. One caveat worth being precise about: a boost like this drives the *preamp* harder by default — it only pushes the power section into harder compression if the amp is already cranked toward power-tube breakup, which is exactly why SRV ran loud. The full distinction is in our breakdown of [whether a Tube Screamer gives you preamp or power-amp distortion](/blog/tube-screamer-front-preamp-or-power-amp-distortion). Either way, this is gain staging in its purest form.
 
-**Pair with:** A Fender Deluxe Reverb or Twin Reverb (or modeler equivalent) set at the edge of breakup. The amp needs to be already working when the TS kicks in.
+**Pair with:** A Fender Deluxe Reverb or Twin Reverb (or modeler equivalent) set at the edge of breakup (clean when you pick softly, gritty when you dig in). The amp needs to be already working when the TS kicks in.
 
 **Song reference:** Any SRV live performance. The Tube Screamer is always on, pushing the amp into that thick, mid-forward Texas overdrive. For the full Helix preset with amp settings, cab choice, and reverb, see our [SRV tone on Helix guide](/blog/srv-tone-on-helix).
 
@@ -124,7 +124,7 @@ Standard classic rock rhythm territory. Enough saturation for power chords, enou
 
 This is the configuration that put the Tube Screamer on every metal board in the last two decades. Low drive, high level, pushed into a high-gain amp (Mesa Rectifier, EVH 5150, Revv, or modeler equivalents).
 
-Here's why it works. High-gain amps produce significant low-frequency content below 150 Hz. The fizz lives at the extremes, and the mud lives in the low mids. The TS808's circuit rolls off bass below 300 Hz and boosts mids around 720 Hz. It functions as a surgical EQ: cutting low-end flub, pushing the midrange forward, and adding 8-12 dB of level to drive the preamp tubes harder.
+Here's why it works. High-gain amps produce significant low-frequency content below 150 Hz. The fizz lives at the extremes, and the mud lives in the low mids, the band just above the bass. The TS808's circuit rolls off bass below 300 Hz and boosts mids around 720 Hz. It functions as a surgical EQ: cutting low-end flub, pushing the midrange forward, and adding 8-12 dB of level to drive the preamp tubes (the small ones at the amp's front end) harder.
 
 I expected the Level knob to be the critical variable here (more signal hitting the preamp, more saturation). What I found was that the *Tone* knob matters more. The result: palm mutes tighten, chugs gain definition, and the low-end mud that makes high-gain amps sound unfocused gets filtered out before it hits the preamp. Less gain from the pedal, more mids, tighter response. This is why a Tube Screamer (TS9, TS808, Maxon OD808; the circuit variations are minor) appears on virtually every metal player's board.
 
@@ -140,7 +140,7 @@ The Tone knob at about 1 to 2 o'clock (slightly above center) preserves pick att
 - **Tone:** About 10 o'clock
 - **Level:** Around noon
 
-A less common but precisely useful configuration for recording direct or through a modeler. Drive is moderate (mild clipping, not saturated). Tone is rolled back to about 10 o'clock. This compensates for the brightness that direct signals and digital converters can introduce (typically a 2-3 dB bump above 5 kHz in most interfaces). Level is at unity gain.
+A less common but precisely useful configuration for recording direct or through a modeler. Drive is moderate (mild clipping, not saturated). Tone is rolled back to about 10 o'clock. This compensates for the brightness that direct signals and digital converters can introduce (typically a 2-3 dB bump above 5 kHz in most interfaces). Level is at unity gain, the same loudness out as in.
 
 The slightly darker tone setting tames digital harshness. The moderate drive adds second-order harmonics and mild compression without full saturation. It's a corrective application: smoothing the frequency response for direct recording rather than shaping tone for a live amp.
 

@@ -106,7 +106,7 @@ Fractal's manual describes the wiring in exactly those terms. The amp's speaker 
 
 ## The Impedance Question
 
-The obvious objection: a tube power amp doesn't deliver a flat voltage into a guitar speaker. Fractal's own Blocks Guide describes how low negative feedback gives a response that "follows speaker impedance curve", with emphasized bass and treble resonance, and its Speaker page talks about the impedance curve "influencing how the power amp reacts at different frequencies". The amp and speaker are a coupled system. Surely the DI can't separate them?
+The obvious objection: a tube power amp doesn't deliver a flat voltage into a guitar speaker, because the speaker's impedance (how much it resists the signal) changes with pitch. Fractal's own Blocks Guide describes how low negative feedback gives a response that "follows speaker impedance curve", with emphasized bass and treble resonance, and its Speaker page talks about the impedance curve "influencing how the power amp reacts at different frequencies". The amp and speaker are a coupled system. Surely the DI can't separate them?
 
 I expected that to be the method's blind spot: the DI would cancel the amp's EQ but leave the impedance interaction in the IR. Working through the signal path says otherwise. The interaction shows up as the amp putting more or less voltage across the speaker at certain frequencies. That voltage is precisely what the DI records. So when the speaker's resonance pulls the amp's output up around the low-frequency peak, the bump is in the DI signal and in the mic signal, and it divides out.
 
@@ -129,7 +129,7 @@ Everything after the speaker terminals stays, which is the point, but it include
 
 The DI has to tap the amp while the real speaker is connected. Fractal's X-Load LB-2 manual spells out how its Speaker Thru jack works: connecting a speaker "disconnects the internal load and connects the Amp In jack to the speaker instead", and the DI output stays active. That is the configuration Mic + DI needs: the amp sees the actual speaker, the DI reads the voltage across it, and the speaker makes sound for the mic.
 
-A reactive load box run without a speaker doesn't do that job. The amp is driving a simulated impedance, and the speaker you're trying to capture is silent. Two Notes' Torpedo Captor X manual, for example, describes its reactive load as simulating "the complex impedance of a real speaker"; that is a recording tool, not a capture reference. Its manual describes no reference-capture method.
+A reactive load box (a speaker stand-in that lets a tube amp run silently) run without a speaker doesn't do that job. The amp is driving a simulated impedance, and the speaker you're trying to capture is silent. Two Notes' Torpedo Captor X manual, for example, describes its reactive load as simulating "the complex impedance of a real speaker"; that is a recording tool, not a capture reference. Its manual describes no reference-capture method.
 
 The equipment checklist from Fractal's manual and the LB-2 manual:
 
@@ -138,7 +138,7 @@ The equipment checklist from Fractal's manual and the LB-2 manual:
 3. Matched impedance. The LB-2 is an 8-ohm device, rated to 100 W, and its manual warns that mismatching can damage the amp.
 4. Never connect the Speaker Thru to "any mic, instrument or line-level inputs".
 
-That last rule is easy to underrate, because the numbers are bigger than they feel:
+That last rule is easy to underrate, because the numbers are bigger than they feel, even next to line level (the strongest of those three signals):
 
 | Amp output into 8 ohms | Voltage across the speaker | Level |
 |---|---|---|

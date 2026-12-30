@@ -134,7 +134,7 @@ The residual is not just present or absent. It has a character, and the characte
 
 **It sounds like the original with most of it missing — a band, a region, a shelf.** The difference is frequency-dependent. What you are hearing is the EQ curve of the block, isolated. This is the most useful residual there is, because you can hear *where* a cab or an IR is doing its work rather than reading it off a plot. Two impulse responses that both sound plausible on a guitar will often null down to a narrow band of upper mids, which is the honest answer to what actually separates them.
 
-**It contains things that were not in the source at all.** Harmonics, grit, fizz above where the source had energy. That is nonlinearity, and it is a hard result: a nonlinear process cannot be nulled by any amount of level or time adjustment, because its output is not a filtered version of its input. Any saturation, any compression that is actually compressing, any clipping. If you are trying to null two amp sims against each other and the residual is full of harmonic content, you have confirmed they are genuinely different circuits rather than the same one voiced differently.
+**It contains things that were not in the source at all.** Harmonics, grit, fizz (that thin, staticky buzz riding on top of a distorted note) above where the source had energy. That is nonlinearity, and it is a hard result: a nonlinear process cannot be nulled by any amount of level or time adjustment, because its output is not a filtered version of its input. Any saturation, any compression that is actually compressing, any clipping. If you are trying to null two amp sims (plugins that imitate an amp in software) against each other and the residual is full of harmonic content, you have confirmed they are genuinely different circuits rather than the same one voiced differently.
 
 **It pulses, breathes, or sweeps.** The block is time-varying. Chorus, tremolo, phaser, any modulation. The residual moves at the LFO rate, which is a fast way to measure a modulation rate you cannot read off a knob.
 
@@ -148,7 +148,7 @@ I had assumed for a long time that a deeper null meant a smaller audible differe
 
 Two pairs of cab impulse responses. The first pair nulled to about minus 38 dB. The second pair nulled to about minus 52 dB — nearly fifteen decibels quieter, by the meter a much closer match. In a blind listening comparison I could pick the second pair apart easily and the first pair barely at all.
 
-The reason is in the residuals rather than the numbers. The first pair's difference was almost entirely a broad shelf below 100 Hz, in a region the cab was already rolling off and the mix was already high-passing. Large energy, no consequence. The second pair's difference was small in total energy but concentrated on the pick attack and sitting around 3 kHz, which is precisely where hearing is most sensitive and precisely where a guitar's identity lives.
+The reason is in the residuals rather than the numbers. The first pair's difference was almost entirely a broad shelf below 100 Hz, in a region the cab was already rolling off and the mix was already high-passing. Large energy, no consequence. The second pair's difference was small in total energy but concentrated on the pick attack, the very first instant of the note, and sitting around 3 kHz, which is precisely where hearing is most sensitive and precisely where a guitar's identity lives.
 
 Null depth measures the energy of a difference signal. Hearing does not weight energy evenly across frequency, and it weights transients far more heavily than steady state. The two measures agree often enough to be misleading and disagree often enough to matter.
 
@@ -166,7 +166,7 @@ So the number is for validating your setup — if you cannot get a plugin to nul
 
 **5. How much did that mic distance change do?** Two renders, one inch of movement apart, nulled. The residual shows you the comb pattern that the distance change created, which is the same mechanism behind [close-mic and room-mic blending](/blog/close-mic-plus-room-mic-guitar-cab-phase-blend) and a good way to build intuition for it.
 
-**6. Are my two parallel paths time-aligned?** Null one path against the other with the processing bypassed. If they do not cancel, you have a latency difference, and that is the measurement that makes [parallel amp routing](/blog/parallel-amp-routing-modeler) work instead of comb-filtering.
+**6. Are my two parallel paths time-aligned?** Parallel paths are two lanes your signal splits into and later rejoins, say one for each amp. Null one path against the other with the processing bypassed. If they do not cancel, you have a latency difference, and that is the measurement that makes [parallel amp routing](/blog/parallel-amp-routing-modeler) work instead of comb-filtering.
 
 ## The Limit Worth Stating Plainly
 

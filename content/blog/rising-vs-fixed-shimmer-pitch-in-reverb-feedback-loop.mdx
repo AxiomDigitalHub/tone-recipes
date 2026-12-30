@@ -118,8 +118,8 @@ Each pass through the loop pitches whatever is already there up another octave. 
 
 The obvious objection to a feedback loop containing a gain-preserving effect is that it should run away. It does not, for two reasons that compound:
 
-1. **The feedback coefficient is below unity.** Each lap is multiplied by something like 0.6-0.8, so lap four is already 15-25 dB down from lap one.
-2. **The damping filter attenuates the top end on every pass.** Every reverb regeneration path has a high cut. Since each lap moves the content an octave *higher* — directly into the region that filter is already pulling down — the attenuation per lap gets progressively worse.
+1. **The feedback coefficient is below unity.** Unity means the same level out as in. Here, each lap is multiplied by something like 0.6-0.8, so lap four is already 15-25 dB down from lap one.
+2. **The damping filter attenuates the top end on every pass.** Every reverb regeneration path has a high cut, a filter that takes off everything above its setting. Since each lap moves the content an octave *higher* — directly into the region that filter is already pulling down — the attenuation per lap gets progressively worse.
 
 Those two effects multiply. The practical result is that the climb dies out after three or four octaves regardless of how the feedback is set, which is why you can run this at high feedback without the thing becoming a fire alarm.
 
@@ -129,7 +129,7 @@ Those two effects multiply. The practical result is that the climb dies out afte
 
 Here is the constraint nobody mentions when they tell you to put a pitch block in the feedback loop: on a Helix or a Quad Cortex, **you cannot**.
 
-Both units build presets as directed signal paths that run forward. Block 3 feeds block 4; there is no routing primitive that lets block 4 feed audio back into block 3. Parallel paths split and re-merge, but they still only move downstream. And the reverb block's own regeneration loop is internal to the algorithm — it is not exposed as a routing point you can insert into. Neither of these is a firmware oversight. A user-configurable feedback loop is a stability and latency problem in a fixed-block-budget DSP architecture, and both manufacturers reasonably declined to open it.
+Both units build presets as directed signal paths that run forward. Block 3 feeds block 4; there is no routing primitive that lets block 4 feed audio back into block 3. Parallel paths split and re-merge, but they still only move downstream. And the reverb block's own regeneration loop is internal to the algorithm — it is not exposed as a routing point you can insert into. Neither of these is a firmware oversight. A user-configurable feedback loop is a stability and latency problem on a unit that has to fit every block inside a fixed budget of DSP (processing power), and both manufacturers reasonably declined to open it.
 
 So the "put the pitch in the feedback loop" advice, taken literally, describes what a Strymon or an Eventide does *internally* — where the algorithm designer controls the loop — and not something you can build inside a modeler preset. There are two honest ways around it.
 
@@ -160,7 +160,7 @@ Stage 2 re-pitches everything stage 1 produced, which means the output contains 
 
 Note the descending pitch mix (30% then 20%) and the descending high cuts. That is deliberate — it reproduces by hand the per-lap attenuation that a real feedback loop produces automatically. Set both stages to identical values and the +24 layer comes out too loud and too bright relative to the +12, which sounds artificial in a way that is hard to place until you fix it.
 
-The 250 Hz low cut carries over from the [fixed-shimmer build](/blog/shimmer-reverb-without-bigsky) and matters just as much here. Two stacked reverbs put twice as much low-mid energy into the wash.
+The 250 Hz low cut (it clears out the rumble below that point) carries over from the [fixed-shimmer build](/blog/shimmer-reverb-without-bigsky) and matters just as much here. Two stacked reverbs put twice as much low-mid energy into the wash.
 
 ### Build 3: In a DAW
 

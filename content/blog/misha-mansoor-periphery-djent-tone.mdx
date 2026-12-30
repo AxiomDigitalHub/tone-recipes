@@ -25,9 +25,9 @@ image_alt: a composition illustrating "Misha Mansoor / Periphery Djent Tone Reci
 > **Start Here:** Five structural elements define Misha Mansoor's djent tone. All five are required. Missing one produces a result that sounds like high-gain guitar instead of djent.
 > 1. **OD808 before the amp:** tightens the bass response, shapes the mids before the gain stage
 > 2. **High-pass filter below 80-100 Hz:** non-negotiable for extended-range guitars
-> 3. **Low-mid cut around 300-400 Hz:** removes the boxy mud that kills articulation
+> 3. **Low-mid cut around 300-400 Hz:** removes the boxy mud (an amp heard from inside a cardboard box) that kills articulation
 > 4. **Presence boost at 1-2 kHz:** this is the "clank" in the palm mutes
-> 5. **High-frequency cut above 5-6 kHz:** the fizz lives here; cut it
+> 5. **High-frequency cut above 5-6 kHz:** the fizz, static-like hash riding on top of the note, lives here; cut it
 
 ---
 
@@ -47,7 +47,7 @@ The core platform for Misha's recorded tone across Periphery's catalog is the Me
 
 This is worth stating plainly: the Periphery tone that defined djent was a modeled amp tone. If you're using a modeler to build this sound, you are using the same category of tool Misha used. There is no "I'd build the real thing but I only have a modeler" problem here. The modeler is the correct tool.
 
-On real iron, the Mesa/Boogie Dual Rectifier Modern channel (Tight or Bold voicing) is the correct platform. The voicing selector matters. The Tight voicing tightens the bass response in the power amp section and is the preferred setting for extended-range guitar work. Bold voicing adds power amp saturation that can get loose at high gain with low tunings.
+On real iron, the Mesa/Boogie Dual Rectifier Modern channel (Tight or Bold voicing) is the correct platform. The voicing selector matters. The Tight voicing tightens the bass response in the power amp section and is the preferred setting for extended-range guitar work. Bold voicing adds power amp saturation (distortion from the output tubes rather than the preamp) that can get loose at high gain with low tunings.
 
 ### Dual Rectifier Core Tone Settings
 
@@ -73,7 +73,7 @@ The OD808 (Maxon OD808 or Ibanez TS-808, same fundamental circuit) placed before
 
 1. **Boosts midrange content** before the signal reaches the amp's gain stages. The TS-style circuit has a characteristic midrange emphasis. When that mid-boosted signal hits a high-gain amp, the amp's gain stages saturate with more mid-frequency content in the signal. The result is a more focused, mid-forward character in the distorted output.
 
-2. **Tightens the bass response** by rolling off some low-frequency content before it hits the gain stage. Lower frequencies saturate more easily at high gain; reducing them before amplification produces a tighter, less saggy palm mute response.
+2. **Tightens the bass response** by rolling off some low-frequency content before it hits the gain stage. Lower frequencies saturate more easily at high gain; reducing them before amplification produces a tighter palm mute response with less sag, the soft, slightly late attack of an amp being pushed too hard to keep up.
 
 For djent on extended-range guitars, both effects are especially important. The lower tuning range of a 7-string or 8-string produces more low-frequency content than a standard 6-string. Without the OD808, that additional low-frequency content hits the Dual Rectifier's gain stages and produces mud. With the OD808, the pre-gain bass reduction keeps the low strings articulate under high gain.
 
@@ -85,7 +85,7 @@ For djent on extended-range guitars, both effects are especially important. The 
 | Level | About 2 to 3 o'clock | Boosting the amp input significantly |
 | Tone | Around noon | Flat |
 
-The drive control is critical here. Players who turn the drive up on the OD808 are adding a second distortion stage, which blurs the transient rather than tightening it. Drive near minimum, level elevated. The pedal's job is frequency shaping and gain staging, not adding saturation.
+The drive control is critical here. Players who turn the drive up on the OD808 are adding a second distortion stage, which blurs the transient rather than tightening it. Drive near minimum, level elevated. The pedal's job is frequency shaping and gain staging (setting how hard one stage hits the next), not adding saturation.
 
 The [gain staging guide for drop tunings](/blog/gain-staging-drop-tunings) covers the mechanics of why stacking a low-drive OD before a high-gain amp produces tighter results than running the amp alone at equivalent total gain.
 
@@ -166,12 +166,12 @@ The implications are direct: any modern modeler with a competent Dual Rectifier 
 
 #### Quad Cortex
 
-The Quad Cortex contains Mesa/Boogie captures and models that provide an accurate starting point. The neural capture engine is well-suited to the high-gain character of a Dual Rectifier.
+The Quad Cortex contains Mesa/Boogie captures (digital copies of a real amp at one fixed setting) and models that provide an accurate starting point. The neural capture engine is well-suited to the high-gain character of a Dual Rectifier.
 
 - **Amp block:** Mesa Dual Rectifier model, Modern/Tight channel. Gain around 60-65%, Bass around 30%, Mid around 45%, Treble around 55%, Presence around 60%.
 - **OD808 block before amp:** Drive at minimum (about 5%), Level around 65-70%, Tone at about 50%.
 - **EQ block after amp:** High-pass at 90-100 Hz, dip of 3-4 dB around 350 Hz, boost of 2-3 dB around 1.5 kHz, shelf cut or parametric cut above 5.5-6 kHz.
-- **Noise gate:** Before the amp block, threshold set just above the guitar's open-string noise floor. A tight gate is important for djent rhythm work; silence between notes is part of the sound.
+- **Noise gate:** Before the amp block, threshold set just above the guitar's open-string noise floor, the hiss and hum that remain when nothing is played. A tight gate is important for djent rhythm work; silence between notes is part of the sound.
 
 For a detailed walkthrough of building a modeler tone from scratch with proper gain staging and EQ placement, the [modeler tone dialing guide](/blog/how-to-dial-in-modeler-tone) covers the process systematically.
 
@@ -180,7 +180,7 @@ For a detailed walkthrough of building a modeler tone from scratch with proper g
 - **Amp block:** Placater Dirty (Friedman BE-100 model, captures similar rectifier-style character) or PV Panama (Peavey 5150, closer to the modern high-gain character). The Helix does not have a direct Dual Rectifier model but the Placater captures a similar gain architecture.
 - **Pre-amp block:** Minotaur (Klon-type) or Teemah (TS-type) with drive minimum, level elevated. The Teemah is the closer analog to the OD808 in terms of circuit character.
 - **EQ block:** Use a Parametric EQ with the same four-point shaping: high-pass, low-mid cut, presence boost, high-frequency cut.
-- **Cab/IR:** This is important. For the djent character, an IR (impulse response) of a Mesa/Boogie Rectifier 4x12 with Celestion V30 speakers will get closer than a stock Helix cab model. The IR captures the specific resonance of the cab that the modeled equivalent may soften.
+- **Cab/IR:** This is important. For the djent character, an IR (impulse response) of a Mesa/Boogie Rectifier 4x12 (a cab with four 12-inch speakers) with Celestion V30 speakers, which push hard in the upper mids, will get closer than a stock Helix cab model. The IR captures the specific resonance of the cab that the modeled equivalent may soften.
 
 The [signal chain order guide](/blog/signal-chain-order-guide) covers where to place the OD808, noise gate, and EQ blocks relative to the amp block for correct gain staging in a modeler signal path.
 
@@ -200,13 +200,13 @@ Starting amp block settings for the Recto Red Modern:
 | Depth | About 35% | Low-end tightening in the power amp section |
 | Master | About 50-55% | Power amp behavior |
 
-Pair with a TS808 model before the amp (drive minimum, level elevated) and the Parametric EQ block after the cab block for the four-point EQ shaping.
+Pair with a TS808 model before the amp (drive minimum, level elevated) and the Parametric EQ block after the cab block (the simulated speaker and mic) for the four-point EQ shaping.
 
 ---
 
 ## Budget Tier: No Modeler, Real Amp
 
-If you're working with a real amp that isn't a Dual Rectifier, the core principles still apply. The OD808 behavior works on any high-gain amp. The EQ shaping works in any EQ stage whether that's a graphic EQ pedal, the amp's own EQ controls, or an effects loop EQ.
+If you're working with a real amp that isn't a Dual Rectifier, the core principles still apply. The OD808 behavior works on any high-gain amp. The EQ shaping works in any EQ stage whether that's a graphic EQ pedal, the amp's own EQ controls, or an EQ in the effects loop, the pair of jacks between the preamp and the power amp.
 
 The Boss GE-7 (7-band graphic EQ) or MXR 10-Band EQ in the effects loop of a high-gain amp allows the same four-point EQ architecture on any platform with an effects loop. High-pass by cutting the lowest slider, dip the 320 Hz and 400 Hz sliders, boost around 1 kHz, and cut the highest frequency slider. The character won't be identical to a Dual Rectifier, but the frequency discipline will tighten virtually any high-gain tone.
 

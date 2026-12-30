@@ -134,9 +134,9 @@ If both paths sound great soloed but weak together, the problem is not the amps.
 
 Polarity is the cheap check, so do it first.
 
-Insert a polarity invert on one path — on Helix this is the Gain block's polarity option or a dedicated utility, on the Quad Cortex it is the phase switch on the block. Flip it. Listen to the mono sum. If the low end snaps back and the signal suddenly has body, you found it. Keep the flip. If it gets worse or does nothing, flip it back and move on. Polarity is binary; there is no in-between to dial.
+Insert a polarity invert on one path — on Helix this is the polarity option on the Gain block (a plain utility block for raising or lowering level) or a dedicated utility, on the Quad Cortex it is the phase switch on the block. Flip it. Listen to the mono sum. If the low end snaps back and the signal suddenly has body, you found it. Keep the flip. If it gets worse or does nothing, flip it back and move on. Polarity is binary; there is no in-between to dial.
 
-If polarity does not fix it, you have a time offset, and this is where I expected the answer to almost always be polarity and found out I was wrong. I had a dual-amp preset with matched, correct polarity that still sounded scooped in mono. Both paths were upright. The issue was that one path had a drive block and a parametric EQ and the other had neither, and the busier path was arriving roughly 0.3 ms late. That offset alone was carving a notch near 1.7 kHz — exactly where the pick attack lives, which is why it sounded dull rather than hollow. The EQ could not fill the notch because the notch moved with the note.
+If polarity does not fix it, you have a time offset, and this is where I expected the answer to almost always be polarity and found out I was wrong. I had a dual-amp preset with matched, correct polarity that still sounded scooped in mono. Both paths were upright. The issue was that one path had a drive block and a parametric EQ and the other had neither, and the busier path was arriving roughly 0.3 ms late. That offset alone was carving a notch near 1.7 kHz — exactly where the pick attack (the sharp front edge of the note) lives, which is why it sounded dull rather than hollow. The EQ could not fill the notch because the notch moved with the note.
 
 The fix for a time offset is a small delay on the *earlier* path to bring it into line with the later one.
 
@@ -151,7 +151,7 @@ On platforms with a sample-accurate time-align utility, use it instead of guessi
 
 ## When It's Two Physical Amps, Not Two Blocks
 
-The same cancellation happens in the analog world, and it's even easier to trip over because there's no editor screen to show you the routing. Run a signal into two real amps at once — a stereo rig, a wet/dry setup, an A/B split — and the two miked or DI'd outputs merge at the mixing desk exactly the way two modeler paths merge at the output bus. If one amp's signal is polarity-inverted relative to the other, the front-of-house mono sum guts the low end and nobody on stage can hear why.
+The same cancellation happens in the analog world, and it's even easier to trip over because there's no editor screen to show you the routing. Run a signal into two real amps at once — a stereo rig, a wet/dry setup (one amp for the plain guitar, one for the effects), an A/B split — and the two miked or DI'd outputs merge at the mixing desk exactly the way two modeler paths merge at the output bus. If one amp's signal is polarity-inverted relative to the other, the front-of-house mono sum guts the low end and nobody on stage can hear why.
 
 The diagnostic is the analog version of the mono-sum test, and it's blunt: **both amps together sound weaker than one amp alone.** If soloing either amp at the desk sounds fuller than the two summed, you have a polarity problem between them. The usual culprits are a reverse-wired cable somewhere in one path, two amps with opposite internal phase, or a transformer-isolation box that flips polarity as a side effect.
 
@@ -161,7 +161,7 @@ The fixes map one-to-one onto the modeler ones:
 - **A reverse-polarity cable.** If nothing in the chain offers a switch, a single polarity-inverting cable in one amp's path does the same job. It's binary, same as the block — there's no in-between to dial.
 - **Mic and DI alignment for the time offset.** The analog equivalent of unequal block latency is unequal *path length* — a mic 8 inches further back, or a DI'd amp arriving ahead of a miked one. Same 0.3 ms, same notch near 1.7 kHz. The fix is a sample delay on the early path at the desk, nudged until the sum is fullest.
 
-And if one of those "amps" is actually a real power section borrowed via an effects loop — a [preamp or modeler reamped through a real power amp and cab](/blog/reamping-through-the-effects-loop) — it lands in this same bus and follows the same rules. Wherever two copies of one guitar signal recombine, the mono sum is the judge.
+And if one of those "amps" is actually a real power section borrowed via an effects loop (its return jack feeds the power amp and skips the preamp) — a [preamp or modeler reamped through a real power amp and cab](/blog/reamping-through-the-effects-loop) — it lands in this same bus and follows the same rules. Wherever two copies of one guitar signal recombine, the mono sum is the judge.
 
 ## Why This Has to Happen Before You Compress
 

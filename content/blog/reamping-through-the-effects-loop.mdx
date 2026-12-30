@@ -88,11 +88,11 @@ faq:
       normal use.
 ---
 
-Most guitarists treat the effects loop as one thing: a place to put delay and reverb so the preamp doesn't smear them. But the loop is actually two separate access points to your amp's internals, and once you see them that way, a recording technique opens up that doesn't require a load box, a second amp, or any new hardware. The loop Send taps the signal *after* your preamp. The loop Return injects a signal *into* your power amp. That split lets you record your preamp by itself, and drive your power amp by itself — which is the whole basis of reamping through the loop.
+Most guitarists treat the effects loop as one thing: a place to put delay and reverb so the preamp doesn't smear them. But the loop is actually two separate access points to your amp's internals, and once you see them that way, a recording technique opens up that doesn't require a load box, a second amp, or any new hardware. The loop Send taps the signal *after* your preamp. The loop Return injects a signal *into* your power amp. That split lets you record your preamp by itself, and drive your power amp by itself — which is the whole basis of reamping (playing a recorded track back through an amp) through the loop.
 
 ## The Loop Is Two Taps, Not One
 
-Here's the part that's easy to miss. The signal path inside the amp goes: input → preamp + tone stack → **[loop Send → loop Return]** → power amp → speaker. The loop is an insert *between* the preamp and the power amp, so each jack sees a different signal:
+Here's the part that's easy to miss. The signal path inside the amp goes: input → preamp + tone stack (the bass, middle, and treble controls) → **[loop Send → loop Return]** → power amp → speaker. The loop is an insert *between* the preamp and the power amp, so each jack sees a different signal:
 
 | Jack | What it carries | What it lets you do |
 |---|---|---|
@@ -107,8 +107,8 @@ Run the loop Send into an audio interface and you're recording your amp's preamp
 
 Three things to get right:
 
-1. **Pad the level.** The Send is hot — frequently line level, sometimes hotter. Plugging it straight into an instrument input will clip the converter. Use a DI or reamp box, or a pad, and set the interface gain low. (This is the same level-mismatch problem that bites pedals in the loop; the [line-level vs. instrument-level breakdown](/blog/line-level-vs-instrument-level-effects-loop) is the reference.)
-2. **Expect it to sound unfinished.** A raw preamp DI is buzzy and harsh on its own, because you're hearing none of the things that civilize an amp: power-tube sag, speaker rolloff, room. That's not a problem — it's the point.
+1. **Pad the level.** The Send is hot — frequently line level (studio-gear strength, well above what a guitar puts out), sometimes hotter. Plugging it straight into an instrument input will clip the converter. Use a DI or reamp box, or a pad, and set the interface gain low. (This is the same level-mismatch problem that bites pedals in the loop; the [line-level vs. instrument-level breakdown](/blog/line-level-vs-instrument-level-effects-loop) is the reference.)
+2. **Expect it to sound unfinished.** A raw preamp DI is buzzy and harsh on its own, because you're hearing none of the things that civilize an amp: power-tube sag (the attack softening when the amp is pushed hard), speaker rolloff, room. That's not a problem — it's the point.
 3. **Finish it after.** Add a power-amp sim and a cab impulse response after the DI in your DAW. Now you have a finished tone you can completely reshape later — swap the cab IR, re-EQ, change the power-amp character — without ever re-recording the performance.
 
 The payoff is repeatability. The preamp DI is the *take*; everything downstream is a setting you can version and revisit. (If you want to hear the seam between the two stages first, [preamp vs. power-amp distortion: how to hear it](/blog/preamp-vs-power-amp-distortion-how-to-hear) isolates each one.)

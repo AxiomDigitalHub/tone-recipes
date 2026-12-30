@@ -88,7 +88,7 @@ image_alt: >-
   waveform measurement, patch cables forming a loopback
 ---
 
-> **The short version:** Adding blocks to a preset mostly does not add latency, because the unit computes the entire preset inside one fixed buffer period. The variable is block *type*, not block *count*, and only a short list of types cost anything — polyphonic pitch shifting above all. Where latency genuinely accumulates is at the converters: every lap out of the unit and back costs another conversion pair. And the failure you are most likely to actually hear is not lag at all, it is comb filtering from two parallel paths with unequal latency being summed.
+> **The short version:** Adding blocks to a preset mostly does not add latency, because the unit computes the entire preset inside one fixed buffer period (a buffer here is the small batch of audio it processes at once, not the pedal). The variable is block *type*, not block *count*, and only a short list of types cost anything — polyphonic pitch shifting above all. Where latency genuinely accumulates is at the converters: every lap out of the unit and back costs another conversion pair. And the failure you are most likely to actually hear is not lag at all, it is comb filtering from two parallel paths (one signal split into two lanes) with unequal latency being summed.
 
 The question arrives in a predictable form. Someone builds a preset with four blocks, likes it, expands it to fourteen, and reports that it feels slower. The assumed mechanism is that each block adds a small delay and that fourteen small delays are worse than four.
 

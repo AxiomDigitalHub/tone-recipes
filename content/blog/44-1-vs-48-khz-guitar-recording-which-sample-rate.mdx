@@ -108,11 +108,11 @@ The "clearer" thing usually traces back to a conversion. Resample one file with 
 A lot of good advice gets tangled on this point.
 
 - **Sample rate** (44.1 vs 48 vs 96 kHz) is how many times per second the audio is measured. It sets the highest frequency captured. Changing it uses sample-rate conversion.
-- **Bit depth** (24-bit vs 16-bit) is how finely each measurement is graded. It sets the noise floor and dynamic range. Reducing it uses *dithering*.
+- **Bit depth** (24-bit vs 16-bit) is how finely each measurement is graded. It sets the noise floor (the faint hiss sitting under everything) and dynamic range. Reducing it uses *dithering*.
 
 Dither is the low-level noise you add when you drop from a 24-bit mix to a 16-bit file so that quantization doesn't leave grainy little errors in the quiet parts. It has nothing to do with sample rate. You dither when you export to 16-bit for a CD; you don't dither when you go from 48 to 44.1. If you're making a CD from a 48 kHz, 24-bit session, you do both, in one export: resample to 44.1 *and* dither to 16-bit.
 
-Track at 24-bit regardless of your sample-rate choice, by the way. That's the setting that gives you headroom to record guitar without stressing your levels, and it's a separate lever from the one this whole post is about.
+Track at 24-bit regardless of your sample-rate choice, by the way. That's the setting that gives you headroom, meaning space left above your loudest notes before anything distorts, to record guitar without stressing your levels, and it's a separate lever from the one this whole post is about.
 
 ## The One Setting Habit That Prevents Most of This
 

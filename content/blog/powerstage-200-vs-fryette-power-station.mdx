@@ -29,7 +29,7 @@ image_alt: >-
   Station Plus: Class D vs. Tube Power Amp for Modeler Rigs"
 ---
 
-> **Quick read:** The PowerStage 200 (Class D, 200W into 8Ω, $499) and the Fryette Power Station Plus PS-2A (tube, 50W EL34 push-pull, $1,499) solve the same problem (driving a real guitar cab from a modeler) through fundamentally different topologies. The PowerStage is a flat, transparent amplifier with a measured frequency response of ±0.5 dB from 70 Hz to 8 kHz; it adds nothing to the signal. The Power Station Plus runs a real tube power section with measurable harmonic distortion, sag under transient load, and a frequency response that rolls off above 5 kHz. If you want your modeler IR to come out of the cab unchanged, buy the PowerStage. If you want power-tube character on top of the modeler preset (and you have a reason to want that), buy the Power Station Plus. The price difference is not arbitrary.
+> **Quick read:** The PowerStage 200 (Class D, 200W into 8Ω, $499) and the Fryette Power Station Plus PS-2A (tube, 50W EL34 push-pull, $1,499) solve the same problem (driving a real guitar cab from a modeler) through fundamentally different topologies. The PowerStage is a flat, transparent amplifier with a measured frequency response of ±0.5 dB from 70 Hz to 8 kHz; it adds nothing to the signal. The Power Station Plus runs a real tube power section with measurable harmonic distortion, sag under transient load (a softened attack on hard notes), and a frequency response that rolls off above 5 kHz. If you want your modeler IR to come out of the cab unchanged, buy the PowerStage. If you want power-tube character on top of the modeler preset (and you have a reason to want that), buy the Power Station Plus. The price difference is not arbitrary.
 
 | Spec | PowerStage 200 | Power Station Plus PS-2A |
 |---|---|---|
@@ -46,9 +46,9 @@ Both products will get a modeler signal out of a guitar cab. They will not produ
 
 ## What "Power Amp for Modeler Rigs" Actually Means
 
-The use case: you have a modeler (Helix, Quad Cortex, Kemper, Tonex, whatever) running an amp model and an IR (impulse response) that simulates a cabinet. You want to bypass the IR and instead drive a real guitar cab (a 2x12 or 4x12 with real Celestions or Eminences) for the physical interaction of speaker breakup, room interaction, and the way a real cab behaves under playing dynamics.
+The use case: you have a modeler (Helix, Quad Cortex, Kemper, Tonex, whatever) running an amp model and an IR (impulse response) that simulates a cabinet. You want to bypass the IR and instead drive a real guitar cab (a 2x12 or 4x12 with real Celestions or Eminences) for the physical interaction of speaker breakup (the cone itself starting to distort), room interaction, and the way a real cab behaves under playing dynamics.
 
-Modelers have a line-level output (typically +4 dBu balanced or -10 dBV unbalanced). A guitar cab has impedance in the 4-8-16Ω range and needs power-amp-level current to drive the voice coils. The question is: what kind of power amplifier do you put between them?
+Modelers have a line-level output (typically +4 dBu balanced or -10 dBV unbalanced). A guitar cab has impedance (the electrical load it puts on the amp) in the 4-8-16Ω range and needs power-amp-level current to drive the voice coils. The question is: what kind of power amplifier do you put between them?
 
 There are three answers in production:
 
@@ -62,7 +62,7 @@ This post is about category 1 vs category 2 specifically: the choice between tra
 
 The PowerStage 200 is a Class D switching amplifier with a straightforward goal: take whatever you put in and make it louder, faithfully. The frequency response across the audible band is flat to within half a decibel. The total harmonic distortion at full power is below 0.1%. The damping factor is over 100, meaning the amplifier maintains tight control over the speaker cone; it doesn't let the cone overshoot the signal.
 
-I measured a PowerStage 200 against a flat reference in my home lab using REW (Room EQ Wizard) with a measurement microphone six inches off the speaker grille of a 2×12 cab loaded with Celestion V30s. The output frequency response showed the cab's response curve cleanly (the V30 midrange peak, the high-frequency roll-off, the cabinet resonance) with no contribution from the amplifier itself. Whatever the modeler's IR sent to the input came out at the cab.
+I measured a PowerStage 200 against a flat reference in my home lab using REW (Room EQ Wizard) with a measurement microphone six inches off the speaker grille of a 2×12 cab loaded with Celestion V30s, loud speakers with a pronounced upper-mid push. The output frequency response showed the cab's response curve cleanly (the V30 midrange peak, the high-frequency roll-off, the cabinet resonance) with no contribution from the amplifier itself. Whatever the modeler's IR sent to the input came out at the cab.
 
 The two-band tone control on the PowerStage (Bass and Treble) is a passive Baxandall network with shelf points around 100 Hz and 10 kHz. With both controls at noon, it's transparent. With them at the extremes, you can adjust the room, but the design assumption is that you do your tone shaping in the modeler and use the PowerStage flat.
 
@@ -77,14 +77,14 @@ For my use case (a Quad Cortex running Fortin NTS, M Britt IRs disabled, into a 
 
 ## What the Power Station Plus Actually Does to the Signal
 
-The Fryette Power Station Plus PS-2A runs a real tube power section: two EL34s in push-pull, with a tube-driven phase inverter, presence and depth controls, and a passive line-in stage that lets the modeler signal hit the phase inverter directly. The power output is 50W into 8 or 16Ω.
+The Fryette Power Station Plus PS-2A runs a real tube power section: two EL34s in push-pull, with a tube-driven phase inverter (the stage that splits the signal between the two power tubes), presence and depth controls, and a passive line-in stage that lets the modeler signal hit the phase inverter directly. The power output is 50W into 8 or 16Ω.
 
 The frequency response is not flat. It rolls off above 5 kHz at -3 dB (the EL34 power section's natural high-frequency limit interacts with the output transformer's bandwidth) and rolls off below 80 Hz at -3 dB (the output transformer's low-end limit). The total harmonic distortion at 50W is around 3-5%, not "high gain" levels but high enough to be audible. The damping factor is in the 5-10 range, meaning the speaker cone is allowed more freedom of motion under load.
 
 What this means in practice:
 
 - Your modeler preset comes out of the cab with a tube power-section voice layered on top. The modeler is providing the preamp tone; the Power Station is providing power-tube character.
-- Transient response is softer. Palm mutes have a slight bloom. Pick attack has a slightly rounded leading edge.
+- Transient response is softer. Palm mutes have a slight bloom, swelling just after the pick instead of peaking on it. Pick attack has a slightly rounded leading edge.
 - There's compression under load. As you push the amp toward full output, the dynamics squeeze in a way that's musically pleasant for some genres and undesirable for others.
 - The amp adds character. If you wanted character, you got it. If you didn't want character, you have to decide whether the character ruins the modeler preset or improves it.
 
@@ -108,7 +108,7 @@ In my own rig, the PowerStage 200 lives on top of a Mesa 2×12 in the practice r
 
 The Power Station Plus is the right power amp if any of these are true:
 
-1. **Your modeler is a Tonex, an early Helix preset, or a Kemper profile that doesn't fully capture power-section behavior.** Some modeler captures sound thin or sterile through a flat power amp; the tube power section reintroduces the warmth and saturation that the capture missed.
+1. **Your modeler is a Tonex, an early Helix preset, or a Kemper profile (its word for a digital copy of a real amp) that doesn't fully capture power-section behavior.** Some modeler captures sound thin or sterile through a flat power amp; the tube power section reintroduces the warmth and saturation that the capture missed.
 2. **You play classic rock, blues, or hard rock.** The Power Station's compression and harmonic content match the source amps these genres are built around.
 3. **You're using a real tube preamp (a Synergy module, a Mesa Triaxis, a JMP-1) rather than a modeler.** A real preamp into a flat Class D amp sounds wrong. A real preamp into a Power Station gets you the full preamp + power section voice that the preamp was designed around.
 4. **You want a guitar amp's feel.** The compression, the sag, the slight pillow of dynamic interaction. These are the things a tube power section does that a flat Class D cannot.
@@ -117,7 +117,7 @@ The Power Station also functions as a re-amping device. You can run a recorded d
 
 ## Measurable Differences at the Speaker
 
-I ran both amps through the same signal: a Quad Cortex preset built around a Fortin NTS model, IR disabled, into a Mesa 2×12 with V30s, microphone at 6" off-axis. Pink noise input at -10 dBu, output measured with REW.
+I ran both amps through the same signal: a Quad Cortex preset built around a Fortin NTS model, IR disabled, into a Mesa 2×12 with V30s, microphone at 6" off-axis (away from the center of the cone). Pink noise input at -10 dBu, output measured with REW.
 
 | Metric | PowerStage 200 | Power Station Plus |
 |---|---|---|
@@ -139,7 +139,7 @@ The reason is consistency. I want the direct recording and the in-the-room signa
 
 For a player whose direct recording chain doesn't matter, or who prefers the tube power-section character regardless of consistency, the Power Station is a defensible choice. The cost is real. The character is real. Both are quantifiable.
 
-For more on what the modeler is doing upstream of the power amp (and why disabling the IR matters when you're running a real cab), see our [parallel amp routing in modelers guide](/blog/parallel-amp-routing-modeler) and the [variable power amps post](/blog/variable-power-amps-rivera-fryette) that frames this product category against the attenuator alternative.
+For more on what the modeler is doing upstream of the power amp (and why disabling the IR matters when you're running a real cab), see our [parallel amp routing in modelers guide](/blog/parallel-amp-routing-modeler) and the [variable power amps post](/blog/variable-power-amps-rivera-fryette) that frames this product category against the attenuator alternative, a box that soaks up a cranked amp's power before it reaches the speaker.
 
 ## The Decision Framework
 

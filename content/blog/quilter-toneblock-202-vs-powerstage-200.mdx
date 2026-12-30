@@ -39,7 +39,7 @@ image_alt: >-
 | EQ | Bass / Mid / Treble | Bass / Mid / Treble + Voicing knob |
 | Weight | 2.2 lb | 2.6 lb |
 
-I measured both of these units in my home studio with a calibrated Behringer ECM8000 measurement mic, a 200 W resistive load box (Suhr Reactive Load IR), and Room EQ Wizard for the frequency-response plots. The measurement protocol was: 1 kHz sine wave at –3 dBFS from a Quad Cortex output, run into each power amp at 75% output level, into the load, with the mic'd output of the load fed back through a Focusrite Scarlett 4i4 into REW. Then a logarithmic sine sweep from 20 Hz to 20 kHz at the same level for the response plots. The numbers above are what I measured at room temperature with both units fully warmed up after 30 minutes of program material at low level.
+I measured both of these units in my home studio with a calibrated Behringer ECM8000 measurement mic, a 200 W resistive load box (Suhr Reactive Load IR), and Room EQ Wizard for the frequency-response plots. The measurement protocol was: 1 kHz sine wave at –3 dBFS (just under 0, the digital ceiling) from a Quad Cortex output, run into each power amp at 75% output level, into the load, with the mic'd output of the load fed back through a Focusrite Scarlett 4i4 into REW. Then a logarithmic sine sweep from 20 Hz to 20 kHz at the same level for the response plots. The numbers above are what I measured at room temperature with both units fully warmed up after 30 minutes of program material at low level.
 
 The marketing material on these two amps describes them in language that obscures the actual difference. The PowerStage calls itself "transparent." The ToneBlock 202 calls itself "tube-like." Both descriptions are accurate, but they don't tell you what the amps actually do, and which one you should buy is determined by what you do, not by which adjective sounds more appealing.
 
@@ -49,7 +49,7 @@ Seymour Duncan's design brief for the PowerStage was straightforward: build a po
 
 The numbers bear this out. My measurement showed the PowerStage's frequency response at –0.3 dB at 80 Hz, +0.2 dB at 1 kHz, and –0.4 dB at 8 kHz, well within the manufacturer's spec. Total harmonic distortion at 75% output was 0.04% at 1 kHz, which is inaudible by a factor of ten (the human ear can resolve THD around 0.5% on guitar transients).
 
-What this means for the rig: a captured Mesa Rectifier through the PowerStage sounds exactly like the captured Mesa Rectifier through studio monitors, except louder and into a real cab. The cab does the cab-coupling work. The amp does the amplification work. There is no third character introduced by the power section.
+What this means for the rig: a captured Mesa Rectifier (the modeler's recording of how one real amp behaves) through the PowerStage sounds exactly like the captured Mesa Rectifier through studio monitors, except louder and into a real cab. The cab does the cab-coupling work. The amp does the amplification work. There is no third character introduced by the power section.
 
 This is the right tool for any signal chain where the modeler is already doing the power-amp simulation. Quad Cortex captures, Helix Cab Block IRs, Fractal full amp models, AmpliTube/Neural DSP plugins running into a load; all of these include the power-amp response in the model itself. Adding a tube-voiced power amp on top adds power-amp character a second time, which is what produces the audible compression and rolloff that makes "modeler through tube power amp" rigs sound smaller and softer than the same model through studio monitors.
 
@@ -129,7 +129,7 @@ You should buy the ToneBlock 202 if your signal chain matches one of these:
 
 1. **You run preamp pedals into a cab.** Friedman BE-OD, Bogner Burnley, Catalinbread Dirty Little Secret, Sansamp Classic, AMT pedals, Joyo American Sound. Any pedal that emulates a preamp without the power section. The Quilter completes the chain.
 2. **You like the Quilter sound and you're aware you're applying it on top of a captured signal.** The ToneBlock 202 voicing is consistent and pleasant. If you've A/B'd it against a transparent amp and prefer the Quilter colored signal, that's a legitimate aesthetic choice. Just understand what you're choosing.
-3. **You're running an older modeler whose power-amp simulation is not very good.** Some early Helix presets, some legacy Kemper profiles, and almost all rack-format preamps from the '90s either lack power-amp simulation or model it poorly. The ToneBlock 202 can be the right corrective.
+3. **You're running an older modeler whose power-amp simulation is not very good.** Some early Helix presets, some legacy Kemper profiles (Kemper's name for captures), and almost all rack-format preamps from the '90s either lack power-amp simulation or model it poorly. The ToneBlock 202 can be the right corrective.
 
 ## When the PowerStage 200 Is the Right Choice
 

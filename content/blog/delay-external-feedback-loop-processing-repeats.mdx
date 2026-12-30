@@ -90,14 +90,14 @@ Here's what's actually happening under the hood. A delay makes an echo, then fee
 
 ## A Filter in the Loop: Repeats That Darken as They Fade
 
-The cleanest place to start is a low-pass filter, because the result is intuitive and hard to get wrong.
+The cleanest place to start is a low-pass filter, which passes the lows and removes the highs, because the result is intuitive and hard to get wrong.
 
 1. **Patch the filter between the delay's feedback send and return.** Not in front of the delay and not after it. Inside the loop.
 2. **Set the delay first.** Feedback around 40–50%, enough for four to six audible repeats. Time to taste.
 3. **Roll the filter cutoff down to roughly 2–3 kHz.** Now each repeat loses a slice of top end that the previous one still had.
 4. **Listen to a single chord decay.** The attack is bright, the first repeat slightly less so, and by the fourth or fifth the echo is a dark hum with the treble sanded off.
 
-What you get sounds like a tape echo running out of high end as it degrades. That's the Roland Space Echo behavior where the repeats get *duller* as well as quieter, folding back into the mix instead of pinging on top of it. The difference from a normal delay is that your dry note keeps all its brightness. Only the tail darkens. It's the opposite of putting a filter after the delay, which would dull the dry signal and every repeat equally.
+What you get sounds like a tape echo (a delay that records onto a moving loop of tape) running out of high end as it degrades. That's the Roland Space Echo behavior where the repeats get *duller* as well as quieter, folding back into the mix instead of pinging on top of it. The difference from a normal delay is that your dry note keeps all its brightness. Only the tail darkens. It's the opposite of putting a filter after the delay, which would dull the dry signal and every repeat equally.
 
 Push the filter's resonance up and each repeat also gets a little vocal peak at the cutoff, so the tail seems to sweep as it dies. Small amounts. A resonant filter is adding gain at the peak frequency, and gain inside a feedback loop is how you get a screech instead of a decay.
 
@@ -119,7 +119,7 @@ It's the kind of crunch where the echo is falling apart on purpose, a controlled
 
 Modelers come with a limit here. A true recirculating external loop needs a delay that breaks its feedback path out to jacks. A handful do (the DOD Rubberneck, the Seymour Duncan Vapor Trail Deluxe, and the EHX Deluxe Memory Man are the common references), and a modular rig lets you patch it directly. Most delays, hardware or digital, seal that path and give you only input and output.
 
-On a Helix or a Quad Cortex, you don't get a per-block feedback send/return, so you can't build the infinite version. What you *can* do is approximate it by cascading stages: place a delay block, then a filter (or pitch, or drive), then a second delay block, then the same effect again. Each delay-plus-effect pair is one "generation," so two or three in series gives you repeats that get progressively more processed, 80% of the sweep without the runaway recirculation. It's not identical; the real loop's compounding is smoother and can be pushed to self-oscillation, which the cascade can't. But for a darkening or pitch-stepping tail in a preset, the cascade gets you there, and it's fully recallable, which the pedal spaghetti isn't.
+On a Helix or a Quad Cortex, you don't get a per-block feedback send/return, so you can't build the infinite version. What you *can* do is approximate it by cascading stages: place a delay block, then a filter (or pitch, or drive), then a second delay block, then the same effect again. Each delay-plus-effect pair is one "generation," so two or three in series gives you repeats that get progressively more processed, 80% of the sweep without the runaway recirculation. It's not identical; the real loop's compounding is smoother and can be pushed to self-oscillation (echoes feeding themselves until they howl), which the cascade can't. But for a darkening or pitch-stepping tail in a preset, the cascade gets you there, and it's fully recallable, which the pedal spaghetti isn't.
 
 If you want the runaway behavior specifically (repeats that build toward oscillation), that's the [controlled self-oscillation](/blog/controlled-delay-self-oscillation-ambient-noise-instrument) technique on the feedback *knob*, and it pairs naturally with an effect in the loop. And if you're stacking delay *lines* rather than processing one line's repeats, that's [cascading dual delay](/blog/cascading-dual-delay-bloom-dream-pop-shoegaze), a different routing with a different result.
 

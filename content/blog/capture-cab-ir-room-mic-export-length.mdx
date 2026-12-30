@@ -99,7 +99,7 @@ Here is what to export for each device. The reasons follow.
 | Fractal Axe-Fx III | Built-in IR capture; FullRes up to 1.37 s in cab slots 3 and 4 | Use the unit's capture, or bring a WAV in through Cab-Lab 4 |
 | Convolution plugin in a DAW | Whatever you give it | The full windowed capture |
 
-Those figures come from each maker's own page or manual. Two notes on the table. The Quad Cortex manual does not state a required sample rate; 1,024 samples only comes to its stated 21 ms at 48 kHz, so that is the rate to use. And the Two Notes numbers are from the C.A.B. M and OPUS manuals; the C.A.B. M+ manual was not available to check, so confirm against yours.
+Those figures come from each maker's own page or manual. Two notes on the table. The Quad Cortex manual does not state a required sample rate (how many times a second the audio gets measured); 1,024 samples only comes to its stated 21 ms at 48 kHz, so that is the rate to use. And the Two Notes numbers are from the C.A.B. M and OPUS manuals; the C.A.B. M+ manual was not available to check, so confirm against yours.
 
 ## The Default Export Puts the Peak One Second In
 
@@ -123,7 +123,7 @@ REW has the two controls that solve this in the same export dialog: an option to
 6. **Pick the bit depth the target asks for.** 24-bit PCM is accepted by everything in the table. Iridium accepts nothing else.
 7. **Check the file before loading it.** Open it in any audio editor. The spike should be within the first few dozen samples, and the file should end in silence.
 
-REW's default sweep is 256k samples, which its help says works well for most purposes. A longer sweep buys a lower noise floor; it does not change anything about the export.
+REW's default sweep is 256k samples, which its help says works well for most purposes. A longer sweep buys a lower noise floor (less background hiss under the measurement); it does not change anything about the export.
 
 ## Flight Time Eats the Slot
 
@@ -139,7 +139,7 @@ A room mic adds a second kind of lead-in, and this one is real: the time the sou
 
 At 3 m, a Quad Cortex slot spends 41 percent of its length on silence. In a short slot, trim it: have REW set t=0 at the IR start, or place t=0 at the sample where the direct sound begins.
 
-The delay is not meaningless, though. If the room IR runs in a parallel path beside a close-mic IR, that 8.7 ms offset is part of what makes two mics sound like two distances. You can keep it without paying for it in samples. Trim the IR, then put a plain delay block set to 8.7 ms, with no feedback and 100 percent mix, on the room path. The delay block does the waiting and the slot holds only sound.
+The delay is not meaningless, though. If the room IR runs in a parallel path, its own lane beside a close-mic IR (one made with the mic right up at the speaker), that 8.7 ms offset is part of what makes two mics sound like two distances. You can keep it without paying for it in samples. Trim the IR, then put a plain delay block set to 8.7 ms, with no feedback and 100 percent mix, on the room path. The delay block does the waiting and the slot holds only sound.
 
 On a 500 ms device none of this is tight. 420 samples out of 24,000 is nothing... leave the flight time in the file if you like.
 
@@ -153,7 +153,7 @@ So a room-mic capture in a Helix or Quad Cortex is a distance and early-reflecti
 
 The sweep has to reach the speaker through a power amp, and that amp ends up in the IR. Fractal's Axe-Fx III manual is the clearest first-party statement on this. Its mic-only method "requires a flat, neutral, full-range power amp," typically a solid-state pro-audio amp and not a guitar amp, and it says IRs made that way include whatever coloration the power amp adds. Its second method records a speaker-level DI along with the mic and "factors out" the amp, so that a regular guitar amp can be used. What that division removes, and why it also cancels the amp's reaction to the speaker, is worked through in [capturing a cab IR through a tube amp](/blog/speaker-level-di-cab-ir-capture-factor-out-power-amp).
 
-With REW and one mic you are doing the mic-only method. A clean solid-state power amp is the honest choice. Keep the level moderate. An IR describes a linear system, and a speaker pushed into breakup during the sweep is not one.
+With REW and one mic you are doing the mic-only method. A clean solid-state power amp is the honest choice. Keep the level moderate. An IR describes a linear system, and a speaker pushed into breakup (loud enough that the speaker itself starts to distort) during the sweep is not one.
 
 ## Before You Sweep
 

@@ -101,9 +101,9 @@ image_alt: >-
   its black grille cloth and corner hardware lit from the side
 ---
 
-> **Short answer:** The Celestion G12T-75 is a 75-watt, 12-inch guitar speaker. Marshall put it in the 1960A 4x12 in the late 1970s because 100-watt JCM heads were too much for 25-watt Greenbacks. It is smoother in the upper mids than a V30, but it does not go lower than a Greenback.
+> **Short answer:** The Celestion G12T-75 is a 75-watt, 12-inch guitar speaker. Marshall put it in the 1960A 4x12 (one cabinet, four 12-inch speakers) in the late 1970s because 100-watt JCM heads were too much for 25-watt Greenbacks, the older Celestions it replaced. It is smoother in the upper mids than a V30 (Celestion's Vintage 30, the loud, upper-mid-heavy standard for modern rock and metal), but it does not go lower than a Greenback.
 
-> **The engineering summary:** The G12T-75 was specified for Marshall's 1960 cabinet series in the late 1970s because 100-watt JCM heads exceeded what Greenbacks could handle reliably at stage volume. It offers a 75-watt power rating and a smoother upper-midrange response, with less of the 2–3kHz presence peak that characterizes the V30. What it does *not* offer is deeper low-end reach — Celestion's published figures put its resonance higher than the Greenback's, and the extra weight players hear is headroom rather than extension. For high-gain playing where palm mute clarity is the priority, that combination works in your favor, assuming the amp's preamp character isn't already peaked in the same region.
+> **The engineering summary:** The G12T-75 was specified for Marshall's 1960 cabinet series in the late 1970s because 100-watt JCM heads exceeded what Greenbacks could handle reliably at stage volume. It offers a 75-watt power rating and a smoother upper-midrange response, with less of the 2–3kHz presence peak that characterizes the V30. What it does *not* offer is deeper low-end reach — Celestion's published figures put its resonance higher than the Greenback's, and the extra weight players hear is headroom (how loud it plays before it compresses and distorts) rather than extension. For high-gain playing where palm mute clarity is the priority, that combination works in your favor, assuming the amp's preamp character isn't already peaked in the same region.
 
 The confusion starts with the name. The [1960A](/gear/marshall-1960a) is one of the most iconic guitar cabinets in history. Angus Young has one. James Hetfield has a stack of them. When players imagine "Marshall tone," they're often imagining the sound of a 1960A. What most of them don't realize is that the speaker in that cabinet changed between the classic Super Lead era ([Greenbacks](/gear/marshall-4x12-greenback), 1960s–early 1970s) and the JCM800 era (G12T-75, late 1970s onward). The reason for the change tells you almost everything you need to know about how to use the cabinet correctly.
 
@@ -153,7 +153,7 @@ That distinction matters for the drop-tuned case specifically, because neither s
 
 ## Why This Matters for High-Gain Playing
 
-High-gain preamps (JCM800, 5150 series, Rectifier-type circuits, and their modeled equivalents) already have significant character in the upper-midrange. The Rectifier preamp, in particular, has a specific EQ curve that peaks in the 2–4kHz region that accounts for much of its cut and sizzle.
+High-gain preamps (JCM800, 5150 series, Rectifier-type circuits, and their modeled equivalents) already have significant character in the upper-midrange. The Rectifier preamp (Mesa's high-gain amp line, not the power-supply part it is named after), in particular, has a specific EQ curve that peaks in the 2–4kHz region that accounts for much of its cut and sizzle.
 
 If you run a Rectifier-type preamp into V30s, you're stacking the preamp's upper-mid peak with the speaker's upper-mid peak. At moderate gain levels, this creates definition and cut that works well for classic rock and alt-rock applications. At the gain settings used for modern high-gain metal (60–80% gain, tight EQ, extended low tunings), the stacked peaks create a frequency concentration that can [feel fatiguing after 15–20 minutes of palm muting](/blog/v30-fatigue-modern-metal).
 
@@ -165,7 +165,7 @@ This is why many high-gain players who started with [Mesa Rectifier cabs](/gear/
 
 ## Speaker IRs: The Modeler Equivalent
 
-If you're running a modeler through FRFR speakers or direct to interface, you're making this choice through [IR (impulse response)](/blog/impulse-response-ir-guide) selection. The IR is the speaker's acoustic footprint — its frequency and phase response — captured in digital form.
+If you're running a modeler through FRFR speakers (full-range, flat-response cabs that add no color of their own) or direct to interface, you're making this choice through [IR (impulse response)](/blog/impulse-response-ir-guide) selection. The IR is the speaker's acoustic footprint — its frequency and phase response — captured in digital form.
 
 One caveat that applies to every IR comparison, including this one: an impulse response captures the speaker *and* the cabinet *and* the microphone *and* its exact position *and* the room, fused into a single file. The low-frequency end is where mic distance and nearby boundaries matter most, so two captures of the same T-75 cab can differ meaningfully below 150 Hz without either being wrong. Published driver specs describe the driver; an IR describes one capture of one cab.
 
@@ -183,7 +183,7 @@ For the right cab to pair with each Helix amp model, see the [Helix cab and IR p
   <Knob name="Mic Type" value={5} display="SM57 mix/off-axis" />
 </SettingsGrid>
 
-Run the low cut between 80–100Hz and the high cut at 5–6kHz to prevent harshness without pulling the air out of the tone. Note that on a real T-75 the speaker's own 85 Hz resonance is already doing most of what a 100 Hz low cut would do — the filter earns its place on a modeler feeding a full-range system, where no physical driver is in the chain to roll off the bottom for you.
+Run the low cut (it removes everything below its setting) between 80–100Hz and the high cut (the same filter, working from the top down) at 5–6kHz to prevent harshness without pulling the air out of the tone. Note that on a real T-75 the speaker's own 85 Hz resonance is already doing most of what a 100 Hz low cut would do — the filter earns its place on a modeler feeding a full-range system, where no physical driver is in the chain to roll off the bottom for you.
 
 Hear it in a recipe: [Dimebag's Cemetery Gates tone](/recipe/dimebag-cemetery-gates-clean-to-crushing) runs a Randall 4x12 loaded with G12T-75s.
 
@@ -193,7 +193,7 @@ Hear it in a recipe: [Dimebag's Cemetery Gates tone](/recipe/dimebag-cemetery-ga
 
 One configuration that appears frequently in metal production is mixing G12T-75s and V30s in the same 4x12 cabinet: typically two T-75s in the bottom rows and two V30s in the top rows.
 
-The logic: the T-75s carry the power handling and the V30s add presence and upper-mid definition. You get a cab that holds together at volume with enough presence character to cut through a mix, and the V30's upper-mid peak is partially diluted because it's sharing the cabinet with two speakers that don't have it.
+The logic: the T-75s carry the power handling and the V30s add presence and upper-mid definition. You get a cab that holds together at volume with enough presence character to cut through a mix (stay audible over bass and drums), and the V30's upper-mid peak is partially diluted because it's sharing the cabinet with two speakers that don't have it.
 
 Worth noting the published resonances here too — the V30 is 75 Hz and the T-75 is 85 Hz, so a mixed cab is also a mix of two different low-end corners rather than an average of one. For high-gain players who find the pure T-75 sound too neutral but the pure V30 sound too aggressive, the mix is worth investigating. If you go that route, [which speaker you put the microphone on](/blog/which-speaker-to-mic-multi-speaker-cab) stops being a detail and becomes the actual tonal decision.
 

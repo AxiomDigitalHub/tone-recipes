@@ -90,11 +90,11 @@ Harsh guitar is almost always one narrow band getting out of hand — usually so
 
 ## Static EQ: A Fixed Cut, Always On
 
-A static EQ cut is exactly what it sounds like. You set minus 3 dB at 3 kHz with some bandwidth, and that reduction is present on every note, at every dynamic level, for the entire song. Simple, predictable, cheap on CPU, and available in every rig on earth.
+A static EQ cut is exactly what it sounds like. You set minus 3 dB at 3 kHz with some bandwidth, and that reduction is present on every note, at every dynamic level, for the entire song. Simple, predictable, cheap on CPU (it uses little of the unit's processing power), and available in every rig on earth.
 
 Static EQ is the correct answer when the problem is constant:
 
-- A fizz shelf above 6 kHz that's there whether you play soft or hard.
+- A fizz shelf (a layer of static-like distortion) above 6 kHz that's there whether you play soft or hard.
 - A resonant peak in a cab or IR that rings on every note.
 - A broadly-too-bright amp model you want to shave a few dB off across the board.
 
@@ -106,7 +106,7 @@ A dynamic EQ places a band exactly like a parametric EQ, but instead of a fixed 
 
 This is the tool for intermittent harshness:
 
-- The tone is fine until you dig in, and *then* the 3.5 kHz ice-pick jumps out.
+- The tone is fine until you dig in, and *then* the 3.5 kHz ice-pick (treble sharp enough to hurt) jumps out.
 - Open chords ring harsh but single-note lines are fine.
 - The guitar and a vocal both crowd 3 kHz, and you only want the guitar to move out of the way when the vocal is loud (that's a sidechained dynamic EQ, and it's how mixers keep both present).
 
@@ -134,7 +134,7 @@ Here's the data on settings once you've picked your tool:
 
 ## The Surprised-Discovery Part
 
-I assumed, going in, that dynamic EQ was simply the more sophisticated tool and would always win a head-to-head. So I measured it. I took a high-gain rhythm tone with a constant fizz shelf sitting around 7 kHz and set up both: a static high cut, and a dynamic band chasing the same region.
+I assumed, going in, that dynamic EQ was simply the more sophisticated tool and would always win a head-to-head. So I measured it. I took a high-gain rhythm tone with a constant fizz shelf sitting around 7 kHz and set up both: a static high cut (a filter that removes everything above its setting), and a dynamic band chasing the same region.
 
 The dynamic band did essentially nothing useful. The fizz never dropped below the threshold — it was constant, by definition — so the dynamic EQ sat there engaged full-time, which is a static cut with a slower reaction time and more latency. The static high cut removed the same harshness with less phase artifact and no threshold to babysit. Pick attack was cleaner with the dumber tool.
 

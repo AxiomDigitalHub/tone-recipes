@@ -255,7 +255,8 @@
    "usage": "Framed as the reward that follows sag: less 'blam', more swell. Also used for pickups and sustaining lead tones.",
    "sources": [
     "https://www.tdpri.com/threads/how-do-you-define-sag-in-an-amplifier-sound.712654/"
-   ]
+   ],
+   "watchOut": "A note swelling fuller just after the attack. Reverb tails are also said to bloom as they open up."
   },
   {
    "term": "tight",
@@ -349,7 +350,8 @@
     "https://www.reddit.com/r/guitarpedals/comments/18wftu5/eli5_is_a_transparent_overdrive_and_a_clean_boost/",
     "https://thegearforum.com/threads/gain-staging-done-correctly-everyone-is-wrong.6797/",
     "https://forum.fractalaudio.com/threads/lesson-in-gain-staging.209155/"
-   ]
+   ],
+   "watchOut": "How loud an amp gets before distorting. In recording, the space between your signal and digital clipping."
   },
   {
    "term": "breakup",
@@ -371,7 +373,8 @@
    "sources": [
     "https://www.reddit.com/r/Guitar/comments/bk9m0j/discussion_fender_tweed_vs_brownface_vs_blackface/",
     "https://www.tdpri.com/threads/vox-chime-does-it-exist-outside-of-internet-forums.1060273/"
-   ]
+   ],
+   "watchOut": "Usually an amp starting to distort. Speakers break up too, when the cone is pushed past clean."
   },
   {
    "term": "edge of breakup",
@@ -977,7 +980,8 @@
    "usage": "TDPRI consensus: quack is specifically positions 2 and 4 on a five-way switch and needs no special wiring.",
    "sources": [
     "https://www.tdpri.com/threads/quack-spank-twang-experts-what-wiring-should-i-opt-for-on-my-master-built-strat.1006302/"
-   ]
+   ],
+   "watchOut": "On a Strat, the hollow sound of pickup positions 2 and 4. On an acoustic, the brittle snap of an under-saddle piezo pickup."
   },
   {
    "term": "spank",
@@ -1165,7 +1169,8 @@
    "sources": [
     "https://www.tdpri.com/threads/how-do-you-define-sag-in-an-amplifier-sound.712654/",
     "https://www.marshallforum.com/threads/fixed-or-cathode-bias-what-is-the-deal.127415/"
-   ]
+   ],
+   "watchOut": "The part of an amp's power supply that turns AC into DC. In metal it nearly always means Mesa's Rectifier amps and cabs."
   },
   {
    "term": "master volume",
@@ -1684,7 +1689,8 @@
    "sources": [
     "https://www.marshallforum.com/threads/v30-vs-creamback.116460/page-2",
     "https://www.reddit.com/r/Guitar/comments/bk9m0j/discussion_fender_tweed_vs_brownface_vs_blackface/"
-   ]
+   ],
+   "watchOut": "A cab with an open rear panel. Also a headphone type that leaks sound and has a wider feel."
   },
   {
    "term": "PAF",
@@ -2165,7 +2171,8 @@
    "sources": [
     "https://www.mylespaul.com/threads/attenuators-and-amps-with-a-master-volume.234674/",
     "https://forum.seymourduncan.com/threads/plexi-to-jump-or-not-bright-caps.85391/"
-   ]
+   ],
+   "watchOut": "The setting where an amp sounds best. For speakers, the place to stand where they sound right."
   },
   {
    "term": "bedroom levels",
@@ -2484,7 +2491,8 @@
    "sources": [
     "https://www.reddit.com/r/guitarpedals/comments/1nwklnh/what_exactly_is_a_pedal_platform_amp/",
     "https://forum.kemper-amps.com/forum/thread/68330-nam-a2-vs-kemper-after-dust-has-settled/"
-   ]
+   ],
+   "watchOut": "A two-amp rig with effects on one side only. 'Wet/dry balance' just means the effect mix."
   },
   {
    "term": "G12H",
@@ -2901,7 +2909,8 @@
     "https://www.reddit.com/r/guitarpedals/comments/1hi5znb/npd_mxr_sugar_drive_i_just_dont_get_why_people/",
     "https://www.reddit.com/r/guitarpedals/comments/1eyrfo6/whats_the_point_of_a_klon/",
     "https://www.reddit.com/r/guitarpedals/comments/10jyuga/confused_about_power_supplies_vs_daisy_chains/"
-   ]
+   ],
+   "watchOut": "Usually one drive pedal into another. Players also stack amps, IRs, reverbs and loop layers."
   },
   {
    "term": "gain staging",
@@ -3228,7 +3237,8 @@
    "sources": [
     "https://www.reddit.com/r/guitarpedals/comments/ctgpel/germanium_vs_silicone_fuzz/",
     "https://gearspace.com/threads/silicon-fuzz-vs-germanium-fuzz.1412424/"
-   ]
+   ],
+   "watchOut": "With fuzz, the transistor type (versus germanium). With overdrives, the clipping diodes."
   },
   {
    "term": "Fuzz Face",
@@ -3981,7 +3991,8 @@
    "sources": [
     "https://gearspace.com/threads/true-bypass-verse-buffered-pedals.769044/",
     "https://www.reddit.com/r/guitarpedals/comments/1iatslq/tone_suck_from_pedalboard_requesting_feedback/"
-   ]
+   ],
+   "watchOut": "On a pedalboard, a small circuit that drives the cable so the pickups don't have to. In recording and digital delay, the chunk of audio a computer or chip holds before processing it."
   },
   {
    "term": "tone suck",
@@ -4032,7 +4043,8 @@
     "https://gearspace.com/threads/true-bypass-verse-buffered-pedals.769044/",
     "https://www.reddit.com/r/guitarpedals/comments/1iatslq/tone_suck_from_pedalboard_requesting_feedback/",
     "https://www.reddit.com/r/pedalboards/comments/1lduq20/rate_my_first_pedalboard_should_i_make_any/"
-   ]
+   ],
+   "watchOut": "For pedals and cables, how hard the guitar's signal is to drive. For amps, attenuators and cabs, the speaker load in ohms."
   },
   {
    "term": "signal chain",
@@ -4597,7 +4609,8 @@
    "sources": [
     "https://line6.com/support/topic/32090-greyed-out-amps/",
     "https://forum.fractalaudio.com/threads/gapless-scene-amp-channel-changes.212697/"
-   ]
+   ],
+   "watchOut": "A modeler's processing budget. On speakers and interfaces, the built-in processing itself."
   },
   {
    "term": "DSP limit",
@@ -5068,7 +5081,8 @@
     "https://unity.neuraldsp.com/t/modeling-vs-captures-i-am-not-clear-on-this/10743",
     "https://thegearforum.com/threads/line-6-helix-stadium-talk.10275/page-195",
     "https://forum.kemper-amps.com/forum/thread/68330-nam-a2-vs-kemper-after-dust-has-settled/"
-   ]
+   ],
+   "ambiguous": true
   },
   {
    "term": "model (vs capture)",
@@ -5112,7 +5126,8 @@
    "sources": [
     "https://forum.kemper-amps.com/forum/thread/67194-what-is-a-liquid-merged-profile/",
     "https://forum.kemper-amps.com/forum/thread/68330-nam-a2-vs-kemper-after-dust-has-settled/"
-   ]
+   ],
+   "watchOut": "A Kemper's snapshot of a real amp. Also used loosely for any saved EQ or correction curve."
   },
   {
    "term": "studio / direct / merged profile",
@@ -6457,7 +6472,8 @@
    "sources": [
     "https://gearspace.com/threads/recording-guitars-through-amp-vs-recording-guitar-using-a-di-box.634699/page-2",
     "https://forum.fractalaudio.com/threads/lesson-in-gain-staging.209155/"
-   ]
+   ],
+   "ambiguous": true
   },
   {
    "term": "room / early reflections",
@@ -6996,7 +7012,8 @@
    "sources": [
     "https://www.reddit.com/r/WorshipGuitar/comments/1qsyuj2/first_time_with_click_and_cues_to_iem_mix/",
     "https://www.reddit.com/r/worshipleaders/comments/17cki9m/in_ear_monitors/"
-   ]
+   ],
+   "watchOut": "Live, a mic that feeds crowd and room sound to in-ears. In recording and IRs, a mic set well back from the cab."
   },
   {
    "term": "Planning Center",
@@ -8049,7 +8066,8 @@
     "https://sevenstring.org/threads/2-sm57s-how-would-ya-use-em.154051/",
     "https://ultimatemetal.com/threads/quad-tracking-guitars.359939/"
    ],
-   "contested": true
+   "contested": true,
+   "watchOut": "A mic angled or moved off the speaker's centre. For FRFR and PA speakers, where the listener stands relative to the speaker."
   },
   {
    "term": "cut through the mix",

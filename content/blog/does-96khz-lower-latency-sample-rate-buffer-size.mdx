@@ -82,7 +82,7 @@ faq:
       feel under your fingers.
 ---
 
-Open your interface's control panel, switch the sample rate from 48 kHz to 96 kHz at the same buffer setting, and the reported latency number drops. That looks like a free win. It isn't free, and it isn't as big as the number suggests. The buffer's share of the delay does get shorter — but the part of the round-trip you can't see barely moves, and you just doubled your CPU load to get there.
+Open your interface's control panel, switch the sample rate (how often the audio is measured each second) from 48 kHz to 96 kHz at the same buffer setting, and the reported latency number drops. That looks like a free win. It isn't free, and it isn't as big as the number suggests. The buffer's share of the delay, the wait while each chunk of audio fills up, does get shorter — but the part of the round-trip you can't see barely moves, and you just doubled your CPU load to get there.
 
 Here is what actually happens when you raise the sample rate, measured rather than assumed, and the lever that costs you far less for a bigger result.
 
@@ -125,7 +125,7 @@ Two milliseconds of improvement. That's about the same as one foot of air betwee
 
 ## What You Paid: Double the CPU
 
-At 96 kHz your interface produces twice as many samples every second as it does at 48 kHz. Every amp sim, every cab IR, every plugin in the signal path has to process all of them in real time. Processing load roughly doubles.
+At 96 kHz your interface produces twice as many samples every second as it does at 48 kHz. Every amp sim (an amp modeled in software on the computer), every cab IR, every plugin in the signal path has to process all of them in real time. Processing load roughly doubles.
 
 While tracking, that's the wrong direction. The whole point of a low-latency setting is to run a small buffer without crackles, and a small buffer at a doubled sample rate is exactly when the CPU runs out of headroom. You'll hit dropouts sooner, run fewer plugins, and — on many interfaces — discover that the smallest sample buffer you rely on at 48 kHz isn't even offered at 96 kHz. The theoretical low-latency setting the higher rate promised isn't on the menu.
 

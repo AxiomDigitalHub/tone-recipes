@@ -121,14 +121,14 @@ The Helix ships with IR-based cab simulations under names like "412 Greenback 25
 The stock cabs have specific characteristics:
 
 **Strengths:**
-- Balanced, non-hyped frequency response; they sit well in a mix without aggressive post-EQ
-- Good low-end definition on the 4x12 options
+- Balanced, non-hyped frequency response; they sit well in a mix without aggressive post-EQ (EQ added after the amp and cab)
+- Good low-end definition on the 4x12 options (cabinets with four 12-inch speakers)
 - Fast to use: no file management, no loading, no organizing
 
 **Weaknesses:**
-- Limited microphone variety: most stock cabs simulate one mic position, typically an SM57 on-axis or near-center
+- Limited microphone variety: most stock cabs simulate one mic position, typically an SM57 (the default guitar-cab mic) on-axis, pointed straight at the speaker, or near-center
 - Less character: the stock cabs are designed to be broadly useful, which means they avoid the distinctive colorations that make specific cab/mic combinations interesting
-- The British-sounding cabs (Greenbacks, Vintage 30s) are competent but don't have the midrange presence that makes those speakers distinctive in a live context
+- The British-sounding cabs (Greenbacks, the warm 1960s Marshall speaker, and the louder Vintage 30s) are competent but don't have the midrange presence that makes those speakers distinctive in a live context
 
 I expected the stock cabs to be noticeably inferior and was willing to write that. What I actually found was that in a solo listening context, the gap between stock and good third-party IRs was real but smaller than I assumed. In a mix context (listening to the guitar against drums and bass), the gap narrowed further. This doesn't mean third-party IRs don't matter. It means the stock cabs aren't embarrassing.
 
@@ -158,7 +158,7 @@ I expected the official Celestion capture to sound definitively better. It sound
 
 ### Fremen and Community IRs: Free, Variable, Occasionally Excellent
 
-Community-sourced IRs vary dramatically in quality, and this is where the due-diligence requirement is highest. Some of the Fremen pack IRs I tested were excellent, particularly the 4x12 Mesa Rectifier cab captures, which had a defined low end and controlled high-end response that sat well in a mix. Some others were clearly captured in non-ideal conditions and introduced room artifacts that shouldn't appear in a cab simulation.
+Community-sourced IRs vary dramatically in quality, and this is where the due-diligence requirement is highest. Some of the Fremen pack IRs I tested were excellent, particularly the 4x12 Mesa Rectifier cab captures (the oversized cabinet most modern-metal IRs copy), which had a defined low end and controlled high-end response that sat well in a mix. Some others were clearly captured in non-ideal conditions and introduced room artifacts that shouldn't appear in a cab simulation.
 
 **Verdict:** Worth downloading the free packs and auditioning them. Have a systematic screening process: load each IR, run a reference tone through it, check for obvious peaks or problems before committing time to a full listen.
 
@@ -207,7 +207,7 @@ Line 6's knowledge base says HX Edit converts any WAV you import to 48 kHz mono 
 5. In your preset, replace any cab block with an "IR" block and select the imported file.
 6. Level-match against your existing cab block before A/B comparison.
 
-A note on sample length: Helix plays 2,048 samples, about 43 ms. Some third-party packs include longer captures (4096 or even 8192 samples), and HX Edit shortens those on import. For a close-mic cab that loses nothing you'd notice. For a room-mic capture it removes the decay, and the [long IR post](/blog/long-ir-500ms-room-mic-capture-what-it-adds) has the numbers. Ownhammer provides Helix-length versions in their packs.
+A note on sample length: Helix plays 2,048 samples, about 43 ms. Some third-party packs include longer captures (4096 or even 8192 samples), and HX Edit shortens those on import. For a close-mic cab that loses nothing you'd notice. For a room-mic capture (a mic set back to record the space along with the speaker) it removes the decay, and the [long IR post](/blog/long-ir-500ms-room-mic-capture-what-it-adds) has the numbers. Ownhammer provides Helix-length versions in their packs.
 
 <SaveThisTone
   title="Every recipe ships a Helix preset"

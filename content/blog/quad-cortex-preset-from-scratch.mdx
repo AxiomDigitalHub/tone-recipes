@@ -41,7 +41,7 @@ That's a working preset. Everything below builds on that foundation.
 
 ## Why Build From Scratch Instead of Editing a Factory Preset?
 
-Factory presets on the Quad Cortex are demo content. They're engineered to sound impressive in isolation: heavily processed, ambient, and optimized for solo playback through studio monitors at moderate volume. In a live FOH mix, or in a recording session where your guitar has to share frequency space with anything else, they fall apart.
+Factory presets on the Quad Cortex are demo content. They're engineered to sound impressive in isolation: heavily processed, ambient (soaked in long reverb and delay), and optimized for solo playback through studio monitors at moderate volume. In a live FOH mix, or in a recording session where your guitar has to share frequency space with anything else, they fall apart.
 
 Building from scratch forces you to understand what each block is actually doing. That knowledge pays back every time you need to edit a preset later, or diagnose why something stopped working.
 
@@ -66,7 +66,7 @@ The Quad Cortex supports up to 8 processing blocks per row, with an optional par
 
 ### What "After the Amp" Actually Means
 
-The amp block in a modeler is simulating the preamp and power amp sections together. Everything you place after it is, in real-world terms, post-power-amp, equivalent to running through an amp's effects loop. Modulation, delay, and reverb belong there. Drive pedals belong before the amp. This isn't a stylistic preference; it's how these effects physically interact with a signal, and the modeling reflects that.
+The amp block in a modeler is simulating the preamp and power amp sections together. Everything you place after it is, in real-world terms, post-power-amp, equivalent to running through an amp's effects loop (the jacks for patching effects in after the amp's distortion). Modulation, delay, and reverb belong there. Drive pedals belong before the amp. This isn't a stylistic preference; it's how these effects physically interact with a signal, and the modeling reflects that.
 
 ---
 
@@ -115,7 +115,7 @@ The cab block is one of the most significant tone decisions in the whole preset.
 
 **Match the cab to the amp era.** A JCM800-style amp model running through a modern Friedman 4x12 IR will sound wrong (tonally coherent but historically misaligned). Match the cab's character to the amp's vintage era as a starting point, then adjust from there.
 
-**Start with a single mic position.** The Quad Cortex lets you blend multiple mics on a single cab IR. Resist this until you have a solid single-mic baseline. An SM57 at 0° on the cap edge is a reliable neutral starting point.
+**Start with a single mic position.** The Quad Cortex lets you blend multiple mics on a single cab IR. Resist this until you have a solid single-mic baseline. An SM57 (the standard close mic for guitar speakers) at 0° on the cap edge is a reliable neutral starting point.
 
 **Use the virtual mic positioning.** The cab block includes distance and angle controls. Starting at the cap edge (the dome-cone intersection) gives you the most balanced position; moving toward the center adds bite, moving toward the edge softens the high-mids.
 
@@ -174,7 +174,7 @@ These three blocks all go after the cab and EQ. The conventional order (modulati
 
 ## When Your Preset Sounds Right at Home but Wrong at the Gig
 
-This is the most common advanced-user problem on any modeler. The preset sounds full and balanced through your studio monitors. At rehearsal, it either disappears into the low-mids or stabs uncomfortably in the 3-4 kHz range.
+This is the most common advanced-user problem on any modeler. The preset sounds full and balanced through your studio monitors. At rehearsal, it either disappears into the low-mids (the range that gives guitar its body, and its mud) or stabs uncomfortably in the 3-4 kHz range.
 
 The issue is that your ears compensate for the room when you're building. You're not hearing the preset in isolation; you're hearing the preset plus your room's acoustic response. Then at the gig, the room is different, the PA is different, and the preset does something unexpected.
 
@@ -199,7 +199,7 @@ Neural Captures are recordings of specific physical amps fed through the Quad Co
 The output block at the end of each preset chain has a level control specifically for this. Set both presets to produce the same output level by ear at unity, or use a metering plugin if you're recording. The Quad Cortex does not have an automatic level-matching feature, so this requires a manual comparison.
 
 **Does the Quad Cortex work with the 4-cable method for running with a real amp?**
-Yes. The 4CM setup lets you use the Quad Cortex's effects while using your real amp's preamp and power amp stages, or run the modeler's amp sim through your amp's power section only. The routing options are flexible. See [the 4-cable method explained](/blog/4-wire-method-explained) for the specific setup.
+Yes. The 4CM setup (four cables, so some effects sit in front of the amp and others in its loop) lets you use the Quad Cortex's effects while using your real amp's preamp and power amp stages, or run the modeler's amp sim through your amp's power section only. The routing options are flexible. See [the 4-cable method explained](/blog/4-wire-method-explained) for the specific setup.
 
 <SaveThisTone
   title="Pick a tone to chase"

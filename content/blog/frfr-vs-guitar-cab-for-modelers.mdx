@@ -72,7 +72,7 @@ faq:
 
 > **Quick Decision Guide:**
 > - Playing live through a PA and need a personal monitor? **FRFR**
-> - Want the traditional amp-in-the-room feel? **Guitar cab** (with cab sim OFF)
+> - Want the traditional amp-in-the-room feel, a real cab pushing air near you? **Guitar cab** (with cab sim OFF)
 > - Recording and mixing at a desk? **Studio monitors**
 > - Can't decide? Start with FRFR. It's the most versatile option
 
@@ -82,7 +82,7 @@ faq:
 
 FRFR stands for Full Range, Flat Response. It's a speaker system that reproduces the entire frequency spectrum without coloring the sound, like a PA speaker or studio monitor designed for guitar use.
 
-A traditional guitar cabinet does the opposite. A Celestion V30 in a 4x12 has a pronounced midrange peak, a steep high-frequency rolloff above 5kHz, and a resonant low end shaped by the cabinet volume. That coloration is part of the sound of a real amp rig. When you play a Marshall through a 4x12, you're hearing the amp *and* the cabinet together.
+A traditional guitar cabinet does the opposite. A Celestion V30 (the loud Vintage 30 speaker in a lot of rock and metal cabs) in a 4x12 (a cabinet that holds four 12-inch speakers) has a pronounced midrange peak, a steep high-frequency rolloff above 5kHz, and a resonant low end shaped by the cabinet volume. That coloration is part of the sound of a real amp rig. When you play a Marshall through a 4x12, you're hearing the amp *and* the cabinet together.
 
 This distinction matters because your modeler's amp models already include cabinet simulation (IR blocks or built-in cab models). If you run a modeler with cab sim ON into a guitar cabinet, you're hearing a simulated cabinet through a real cabinet. That's double filtering that almost always sounds muffled and wrong.
 
@@ -122,7 +122,7 @@ This consistency is the biggest advantage. You build a preset at home through st
 | Low cut on cab/IR | 80Hz: removes sub-bass rumble that FRFR reproduces but guitar cabs don't |
 | High cut on cab/IR | 8-12kHz: roll off fizzy top end |
 
-The [Helix](/platforms/helix) has a global Output setting; make sure it's set to **Line** when using FRFR. The [Quad Cortex](/platforms/quad_cortex) output is line level by default. If your FRFR sounds harsh or fizzy, the problem is usually the IR's high-frequency content. Apply a low-pass filter at 8-10kHz on your cab/IR block. The [fizzy modeler fix guide](/blog/why-modeler-tone-sounds-fizzy) covers this in detail.
+The [Helix](/platforms/helix) has a global Output setting; make sure it's set to **Line** when using FRFR. The [Quad Cortex](/platforms/quad_cortex) output is line level (the stronger signal mixers and powered speakers expect, not guitar strength) by default. If your FRFR sounds harsh or fizzy, the problem is usually the IR's high-frequency content. Apply a low-pass filter, which rolls off everything above the point you set, at 8-10kHz on your cab/IR block. The [fizzy modeler fix guide](/blog/why-modeler-tone-sounds-fizzy) covers this in detail.
 
 ### FRFR Placement Tips
 

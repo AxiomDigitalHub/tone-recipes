@@ -104,7 +104,7 @@ faq:
       two small pedals.
 ---
 
-> **Quick read:** A high-impedance DI is the first fix for acoustic piezo tone problems. A buffer pedal upstream of the DI is the secondary fix that becomes useful only when the cable run between the guitar and the DI is long enough to cause audible high-frequency loss — typically 15 feet or more. The buffer's job is impedance bridging at the source: it converts the piezo's 10 megohm source impedance to a low-impedance signal that travels through cable without losing top end. Three pedals cover three different use cases. The JHS Buffered Splitter ($179) has a 10 megohm input designed for passive piezo, plus two transformer-isolated outputs for split feeds. The Boss FA-1 reissue ($109) is a 1 megohm-input clone of the famous FA-1 with a 2-band EQ. The TC Electronic BonaFide ($65) is a generic 1 megohm buffer that works fine for magnetic pickups but is borderline for a passive piezo. Add a buffer if your cable run is long. Skip it if your acoustic has an onboard preamp — that is already a buffer.
+> **Quick read:** A high-impedance DI is the first fix for acoustic piezo tone problems. A buffer pedal upstream of the DI is the secondary fix that becomes useful only when the cable run between the guitar and the DI is long enough to cause audible high-frequency loss — typically 15 feet or more. The buffer's job is impedance bridging at the source (impedance is, roughly, how easily a signal gets weakened by whatever it plugs into): it converts the piezo's 10 megohm source impedance to a low-impedance signal that travels through cable without losing top end. Three pedals cover three different use cases. The JHS Buffered Splitter ($179) has a 10 megohm input designed for passive piezo, plus two transformer-isolated outputs for split feeds. The Boss FA-1 reissue ($109) is a 1 megohm-input clone of the famous FA-1 with a 2-band EQ. The TC Electronic BonaFide ($65) is a generic 1 megohm buffer that works fine for magnetic pickups but is borderline for a passive piezo. Add a buffer if your cable run is long. Skip it if your acoustic has an onboard preamp — that is already a buffer.
 
 The acoustic piezo DI piece established that input impedance is the primary specification when picking a DI for a passive piezo pickup. Ten megohm at the DI input preserves the high-frequency content. One megohm rolls off the top. That post solved the impedance bridging at the DI side and ended there.
 
@@ -160,7 +160,7 @@ The Buffered Splitter is the only pedal in the active-acoustic category that spe
 
 The dual output is the second reason to pick this pedal. An acoustic player gigging through a stage amp for monitor and an FOH console for the audience needs both signals, and the typical Y-cable split creates a ground loop that hums at 60 Hz. The Buffered Splitter's transformer outputs isolate the two paths electrically, which means the stage amp ground and the FOH ground are independent. The hum goes away.
 
-The noise floor measures at -118 dB referenced to the unity output level, which is essentially the noise floor of the input transistor — quiet enough that you cannot hear the buffer itself with the signal muted. The frequency response is flat to within 0.5 dB from 20 Hz to 20 kHz. The pedal runs on standard 9V power and draws about 35 mA.
+The noise floor measures at -118 dB referenced to the unity output level (same level out as in), which is essentially the noise floor of the input transistor — quiet enough that you cannot hear the buffer itself with the signal muted. The frequency response is flat to within 0.5 dB from 20 Hz to 20 kHz. The pedal runs on standard 9V power and draws about 35 mA.
 
 The build is solid — JHS uses the same enclosure as their drive pedals, which is heavier than the dual-output Boss or TC equivalents and feels more roadworthy. The two output jacks are at the top of the pedal alongside the input, which keeps the cable routing tidy when the pedal is on a board.
 
@@ -172,7 +172,7 @@ The FA-1 is the legendary preamp Boss made from 1983 to 1986, famously used by T
 
 The 1 megohm input is the trade-off. For a magnetic pickup or for an active acoustic preamp's output, 1 megohm is fine. For a passive piezo, 1 megohm is below the threshold that fully preserves the high end — about 0.8 dB of high-frequency loss at 10 kHz on the piezo input alone, before any cable loading. That makes the FA-1 a buffer that works well for almost everything except the specific case this article is about, which is the passive-piezo source.
 
-Where the FA-1 is the right pick is the player who has an acoustic with an onboard preamp (already buffered) and wants the FA-1's EQ as a tone-shaping option. The high-shelf boost flatters most magnetic and onboard-preamp acoustic signals by adding the "sparkle" that direct-acoustic signals often lack. The low-shelf cut tames boomy single-coil-style piezo signals. Both are useful even when the buffer function is redundant.
+Where the FA-1 is the right pick is the player who has an acoustic with an onboard preamp (already buffered) and wants the FA-1's EQ as a tone-shaping option. The high-shelf boost flatters most magnetic and onboard-preamp acoustic signals by adding the "sparkle" that direct-acoustic signals often lack. The low-shelf cut tames boomy (loose, bass-heavy) single-coil-style piezo signals. Both are useful even when the buffer function is redundant.
 
 The reissue circuit is essentially identical to the 1983 original, which is verified by anyone who has compared them side by side. The 2025 build uses surface-mount components instead of the original through-hole, but the audio path is equivalent. The noise floor is about -110 dB, the frequency response is flat outside the EQ, and the EQ is fixed-frequency (10 kHz shelf and 100 Hz shelf, no sweep).
 
@@ -192,7 +192,7 @@ The case for the BonaFide is the player who needs a buffer cheaply and is feedin
 
 If your acoustic has an onboard preamp — Fishman PowerArc, LR Baggs Anthem, K&K Mini with the optional preamp, Taylor ES2 — you do not need a pedal buffer. The onboard preamp is a buffer plus an EQ already built into the guitar. The output of that preamp is low-impedance and survives any cable run without high-frequency loss.
 
-Adding a pedal buffer downstream of an active onboard preamp does three things, all bad: it adds noise (every active circuit adds some), it adds a possible failure point (more power to draw, more components to die), and it adds another level shift that affects the gain staging downstream. The signal is already in the form a long cable can handle. Leave it alone.
+Adding a pedal buffer downstream of an active onboard preamp does three things, all bad: it adds noise (every active circuit adds some), it adds a possible failure point (more power to draw, more components to die), and it adds another level shift that affects the gain staging downstream, meaning how hard each later stage gets hit. The signal is already in the form a long cable can handle. Leave it alone.
 
 The case where it gets confusing is when the player has been told to "always use a buffer at the start of the chain" by a general-purpose pedalboard guide, and they install a buffer in an acoustic rig where the source is already buffered. This is unnecessary and worth removing. Diagnose the source impedance first. If the output of the guitar is already low-impedance (anything with an active battery-powered preamp inside is), skip the buffer.
 
@@ -201,7 +201,7 @@ The case where it gets confusing is when the player has been told to "always use
 The fastest way to know if your acoustic rig benefits from a buffer is the A/B comparison with a short cable.
 
 1. Tune the guitar and set the rig as you normally play.
-2. Play a passage with rich high-frequency content — open chords with a lot of overtone bloom, harmonics, or fast picking on the high strings.
+2. Play a passage with rich high-frequency content — open chords with a lot of overtone bloom (the way a held note fills out just after the pick lands), harmonics, or fast picking on the high strings.
 3. Swap the long cable for a 6-foot cable directly from the guitar to the DI or the amp.
 4. Play the same passage.
 

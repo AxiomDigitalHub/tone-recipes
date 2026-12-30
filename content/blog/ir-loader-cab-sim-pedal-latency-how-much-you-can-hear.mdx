@@ -79,7 +79,7 @@ faq:
       and not worth paying for. Spend the money on IR quality instead.
 ---
 
-Every IR loader and cab-sim pedal adds latency. It has to. The signal hits an analog-to-digital converter, runs through a convolution engine, and comes back out a digital-to-analog converter, and none of that is instant. The question is not whether there is latency. The question is how much, whether you can hear it, and where it actually does damage. The forum answer to all three is usually wrong, so I put four boxes on the bench and measured them.
+Every IR loader and cab-sim pedal (a box that imitates a speaker cabinet and the mic in front of it) adds latency. It has to. The signal hits an analog-to-digital converter, runs through a convolution engine, and comes back out a digital-to-analog converter, and none of that is instant. The question is not whether there is latency. The question is how much, whether you can hear it, and where it actually does damage. The forum answer to all three is usually wrong, so I put four boxes on the bench and measured them.
 
 Here is the data, and here is the method so you can get your own.
 
@@ -98,7 +98,7 @@ Two findings up front. First, the four boxes on my bench all came in low enough 
 
 "Latency" gets used for two failure modes that have nothing to do with each other. Separate them and the whole topic gets simple.
 
-**Question one: does the pedal lag my playing?** This is about monitoring round-trip. You pick a string, the sound travels through the chain, you hear it back. If that total trip is long enough, your timing falls apart. The literature puts the onset of that feeling around 10 ms and the clearly-objectionable point past 20 ms. A cab pedal contributing 1 to 3 ms one-way is not the limiting factor in that budget — your converters and any DAW buffer dwarf it. The exception is the handful of boxes that measure 6 to 9 ms. Stack one of those on top of a monitoring round-trip and you can cross into feelable territory, which is the entire reason you measure your specific pedal instead of assuming it lives at the good end of the range.
+**Question one: does the pedal lag my playing?** This is about monitoring round-trip. You pick a string, the sound travels through the chain, you hear it back. If that total trip is long enough, your timing falls apart. The literature puts the onset of that feeling around 10 ms and the clearly-objectionable point past 20 ms. A cab pedal contributing 1 to 3 ms one-way is not the limiting factor in that budget — your converters and any DAW buffer (the slice of audio a computer collects before processing it, not the pedalboard kind) dwarf it. The exception is the handful of boxes that measure 6 to 9 ms. Stack one of those on top of a monitoring round-trip and you can cross into feelable territory, which is the entire reason you measure your specific pedal instead of assuming it lives at the good end of the range.
 
 **Question two: does it cause comb filtering?** This is about summation. Comb filtering happens when you add a signal to a delayed copy of itself. A single pedal in a straight series chain has nothing to sum against, so it cannot comb-filter. The instant you split your signal and recombine two paths at different delays, even a 1 ms gap carves notches across the spectrum.
 
@@ -120,7 +120,7 @@ Note the direction. **Lower latency pushes the first notch higher**, into territ
 
 ## How to Measure Your Own Box
 
-You do not need my numbers. You need yours, because latency varies by firmware, sample rate, and convolution block size. The loopback offset test takes ten minutes.
+You do not need my numbers. You need yours, because latency varies by firmware, sample rate (how many times per second the audio is measured), and convolution block size. The loopback offset test takes ten minutes.
 
 1. **Build a dry reference.** Split your signal before the pedal so one copy bypasses it entirely. A simple Y-split or an interface loopback works. This copy is time-zero.
 2. **Feed a sharp transient.** A click, a single hard muted pick hit, anything with a fast leading edge. Smear the transient and you smear the measurement.
@@ -128,7 +128,7 @@ You do not need my numbers. You need yours, because latency varies by firmware, 
 4. **Zoom to the sample level** on the transient. You will see the dry spike, then the processed spike a little to the right.
 5. **Count the sample offset** between the two leading edges and convert. At 48 kHz, 1 ms is 48 samples; at 44.1 kHz it is 44.1. So a 53-sample gap at 48 kHz is about 1.1 ms.
 
-That offset is your pedal's one-way latency, converters included. If the box has a true-bypass or analog-dry-through option, measure with it both on and off — the difference tells you what the DSP path itself costs.
+That offset is your pedal's one-way latency, converters included. If the box has a true-bypass (switched off, the signal skips the circuit entirely) or analog-dry-through option, measure with it both on and off — the difference tells you what the DSP path, the digital processing itself, costs.
 
 Why bother when manufacturers rarely publish the number? Because the spread between units is enormous and nobody advertises the bad end of it. Published and bench figures put boxes like the Flamma Cab Loader and the NUX Mini Studio around 1 ms, while a Hotone Omni IR has measured near 6.9 ms and a Sonicake unit near 9 ms. That is close to a 9x range across the category. A 1 ms box and a 9 ms box are both "an IR loader," and only one of them is safe to ignore. The spec sheet will not tell you which one you bought. The transient offset will.
 
@@ -138,7 +138,7 @@ I expected the cheap box to embarrass itself. The premise of the test was that a
 
 The gap was about 1.4 ms. Both boxes landed under 3 ms one-way, both were miles under the feel threshold, and in a blind series-chain comparison I could not pick them apart by feel at all. The transient was intact either way — the converters were not stealing my attack. The "tighter" boutique reputation was not latency. It was the IRs.
 
-The latency that actually caused me a problem was self-inflicted. I had the cab pedal running in parallel with a dry DI so I could reamp later, and that summed track sounded hollow. I assumed a bad IR. It was the 1.1 ms path difference putting a notch at 454 Hz, exactly where the math said it would be. The fix was not a lower-latency pedal. It was time-aligning the two tracks by 53 samples. The spec on the box was never the variable. The delta between my two paths was.
+The latency that actually caused me a problem was self-inflicted. I had the cab pedal running in parallel with a dry DI (the plain guitar, recorded with no amp or cab) so I could reamp later, meaning play that clean track back through an amp, and that summed track sounded hollow. I assumed a bad IR. It was the 1.1 ms path difference putting a notch at 454 Hz, exactly where the math said it would be. The fix was not a lower-latency pedal. It was time-aligning the two tracks by 53 samples. The spec on the box was never the variable. The delta between my two paths was.
 
 ## When the Lower-Latency Box Is Worth It
 
@@ -149,7 +149,7 @@ So is latency a real spec to shop on? Sometimes.
 - Reamping a cab pedal against a retained dry track
 - Wet/dry or stereo rigs where one side is processed and one is not
 - Running two cab-sim devices in parallel for a blended tone
-- Sending one split to front-of-house and one to a real power amp and cab
+- Sending one split to front-of-house (the PA mix the audience hears) and one to a real power amp and cab
 
 In all of these, the offset between paths is what notches your tone, and a box that measures 0.6 ms gives you a first notch up near 830 Hz instead of down at 250 Hz. That is a meaningful difference.
 

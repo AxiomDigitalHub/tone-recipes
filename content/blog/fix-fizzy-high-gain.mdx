@@ -20,7 +20,7 @@ image: /images/blog/fix-fizzy-high-gain.jpg
 image_alt: a composition illustrating "Fix Your Fizzy High Gain in 2 Minutes"
 ---
 
-Fizzy high-gain distortion is a frequency problem, not a gear problem. The 4-8kHz range is where pick attack lives, where string noise accumulates, and where most amp designs fail to self-regulate under heavy gain. Solve the frequency problem, and the tone follows.
+Fizzy high-gain distortion, the harsh static riding on top of the note, is a frequency problem, not a gear problem. The 4-8kHz range is where pick attack lives, where string noise accumulates, and where most amp designs fail to self-regulate under heavy gain. Solve the frequency problem, and the tone follows.
 
 This post is specifically about high-gain distortion (metal, djent, hard rock). If your fizz is happening at lower gain levels or on a modeler with no real amp in the chain, see [Why Your Modeler Tone Sounds Fizzy](/blog/why-modeler-tone-sounds-fizzy). Different mechanism, different fixes.
 
@@ -43,7 +43,7 @@ This post is specifically about high-gain distortion (metal, djent, hard rock). 
 
 **Problem:** Fizz on every note, sustain sounds like radio static.
 
-**Cause:** Every additional gain stage amplifies the noise floor along with the signal. Past a certain threshold, the 5-6kHz content compounds faster than the fundamental frequencies. You're not adding definition; you're adding artifacts.
+**Cause:** Every additional gain stage amplifies the noise floor, the constant hiss under your playing, along with the signal. Past a certain threshold, the 5-6kHz content compounds faster than the fundamental frequencies. You're not adding definition; you're adding artifacts.
 
 **Fix:** Dial the gain back to about 7-8 o'clock and play harder. If the tone collapses when you reduce gain, the problem is pick attack, not gain level. A proper right-hand attack delivers transient energy that does not depend on the gain knob to feel heavy. If your palm mute doesn't feel like a hydraulic press, your gain structure is wrong, not your gain setting.
 
@@ -67,7 +67,7 @@ The measurement that surprised me: when I ran FFT analysis on my 5150 III at dif
 
 **Cause:** Real guitar speakers are loudspeakers with a resonant frequency response that rolls off sharply above 4-5kHz. They filter the signal by physics. A poor-quality or wrong-application IR preserves high-frequency content that a real speaker would have attenuated. This is one of the places where modeler fizz and real-amp fizz share a root cause: the speaker behavior is either absent or incorrect.
 
-**Fix:** Load an IR captured from a closed-back cabinet with a dynamic microphone positioned slightly off-axis. Off-axis IR captures naturally attenuate the high-frequency peak that a straight-on microphone emphasizes. Verify the IR has meaningful rolloff above 5kHz before using it in a high-gain context. Many IR packs label this explicitly. If they don't, load it into your DAW and check the frequency response curve before committing.
+**Fix:** Load an IR captured from a closed-back cabinet (sealed rear panel) with a dynamic microphone positioned slightly off-axis, meaning angled or shifted away from the center of the speaker. Off-axis IR captures naturally attenuate the high-frequency peak that a straight-on microphone emphasizes. Verify the IR has meaningful rolloff above 5kHz before using it in a high-gain context. Many IR packs label this explicitly. If they don't, load it into your DAW and check the frequency response curve before committing.
 
 For more on cab IR selection in the context of modelers, see [Helix vs Quad Cortex](/blog/helix-vs-quad-cortex).
 
@@ -99,7 +99,7 @@ I use a Maxon OD808 in this position permanently. It is always on. For detailed 
 
 ## Fix 6: Account for FRFR and Studio Monitor Exposure
 
-**Problem:** Tone sounds controlled through a guitar cab but fizzy and harsh through studio monitors or an FRFR speaker.
+**Problem:** Tone sounds controlled through a guitar cab but fizzy and harsh through studio monitors or an FRFR speaker (full-range, flat-response, built to add no color of its own).
 
 **Cause:** A real guitar speaker does not reproduce frequencies above roughly 5kHz with any meaningful efficiency. When you move to a flat-response monitor or an FRFR system, every frequency your amp generates is now audible. The 4-8kHz content that your guitar speaker was passively filtering is suddenly in full playback. This is not your monitor being unfair; it is your monitor being accurate.
 

@@ -89,7 +89,7 @@ faq:
       trade, not housekeeping.
 ---
 
-> **Start Here:** Standard tuning's low E is 82.41 Hz. Drop A is A1 at 55 Hz, drop G# is 51.91 Hz, drop F# is 46.25 Hz. Every tuning step down moves your fundamental frequencies closer to the range where cab resonance, EQ cuts, and amp voicing behave differently — and closer to the low-cut you set for standard tuning and forgot about. The settings that work for standard tuning do not work for drop tuning without adjustment.
+> **Start Here:** Standard tuning's low E is 82.41 Hz. Drop A is A1 at 55 Hz, drop G# is 51.91 Hz, drop F# is 46.25 Hz. Every tuning step down moves your fundamental frequencies closer to the range where cab resonance, EQ cuts, and amp voicing behave differently — and closer to the low-cut (the filter that discards the lowest frequencies) you set for standard tuning and forgot about. The settings that work for standard tuning do not work for drop tuning without adjustment.
 
 | Tuning | Lowest fundamental | Primary problem frequency | Recommended low-cut | What that low-cut costs the fundamental | Recommended mid cut |
 |---|---|---|---|---|---|
@@ -101,7 +101,7 @@ faq:
 | 8-string standard | F#1 — 46.25 Hz | Subsonic content, severe buildup | 80–90 Hz | −10.4 to −12.7 dB | Cut 100–150 Hz by 3–4 dB |
 | 8-string dropped to E | E1 — 41.20 Hz | Subsonic content, severe buildup | 80–90 Hz | −12.3 to −14.0 dB | Cut 100–150 Hz by 3–4 dB |
 
-The cost column assumes a 12 dB per octave slope with the stated frequency as the −3 dB point, which is what the preset at the bottom of this page uses. Double the slope to 24 dB per octave and every figure below the corner roughly doubles: the same 80 Hz filter goes from −5.8 dB to −9.5 dB on a drop-B low string, and from −12.3 dB to −24 dB on an eight-string's dropped E. The full arithmetic, and why a steeper filter is actually *gentler* above the corner, is worked through in [how high you can high-pass an electric guitar](/blog/high-pass-filter-electric-guitar-how-high).
+The cost column assumes a 12 dB per octave slope (how steeply the filter falls away) with the stated frequency as the −3 dB point, which is what the preset at the bottom of this page uses. Double the slope to 24 dB per octave and every figure below the corner roughly doubles: the same 80 Hz filter goes from −5.8 dB to −9.5 dB on a drop-B low string, and from −12.3 dB to −24 dB on an eight-string's dropped E. The full arithmetic, and why a steeper filter is actually *gentler* above the corner, is worked through in [how high you can high-pass an electric guitar](/blog/high-pass-filter-electric-guitar-how-high).
 
 Read that column before you copy the low-cut recommendation. Eighty hertz is a reasonable default in standard tuning because it sits just under the fundamental. By the time you are in drop A it is half an octave *above* the fundamental, and it is no longer removing rumble — it is a deliberate decision to let the bass own the bottom octave and let the guitar live on its second harmonic. In a dense mix with a bass player, that is usually correct. In a two-guitar instrumental with no bass, it will hollow the track out.
 
@@ -123,9 +123,9 @@ This is not a subjective problem. It's measurable with a spectrum analyzer, whic
 
 ### Problem 1: Low-End Buildup (60–200Hz)
 
-This is the fundamental problem. In drop tunings, your low string's fundamental frequency drops into a range where most guitar speakers have significant natural resonance — typically 80–120Hz for Celestion Vintage 30s, slightly higher for G12M Greenbacks. When the fundamental aligns with the cab's resonant frequency, the low end blooms and sustains in a way that sounds huge on its own and completely indistinct in a mix.
+This is the fundamental problem. In drop tunings, your low string's fundamental frequency drops into a range where most guitar speakers have significant natural resonance — typically 80–120Hz for Celestion Vintage 30s (the loud, upper-mid-heavy default in metal cabs), slightly higher for G12M Greenbacks (Celestion's older, lower-powered design). When the fundamental aligns with the cab's resonant frequency, the low end blooms (swells after the pick attack instead of stopping with it) and sustains in a way that sounds huge on its own and completely indistinct in a mix.
 
-**The fix:** A high-pass filter (low-cut) set to remove content below 80–90Hz. Most amp blocks and cab blocks allow this. Additionally, a narrow parametric cut at the specific resonant frequency — identified by ear as the frequency where palm mutes sound most flabby — reduces the buildup without removing all low-end presence.
+**The fix:** A high-pass filter (low-cut) set to remove content below 80–90Hz. Most amp blocks and cab blocks (the modeler's stand-in for speaker and mic) allow this. Additionally, a narrow parametric cut at the specific resonant frequency — identified by ear as the frequency where palm mutes sound most flabby — reduces the buildup without removing all low-end presence.
 
 Start here:
 - High-pass filter: 80Hz (leave it at 80Hz for most drop tunings; only go above 80Hz for 8-string)
@@ -143,7 +143,7 @@ When I first tuned my ESP 7-string to drop A, I spent two sessions convinced the
 
 ### Problem 3: Upper Harmonic Fizz (4–8kHz)
 
-This problem exists at all tunings but gets worse in drop tunings because the ratio of useful harmonic content to fizzy artifact content changes. In standard tuning at high gain, the 4–6kHz range has guitar pick attack and harmonic detail. In drop B or below, there's less useful content in this range because the fundamental and primary harmonics are lower. The high-frequency content is more artifact than information.
+This problem exists at all tunings but gets worse in drop tunings because the ratio of useful harmonic content to fizzy artifact content (thin static riding on top of the note) changes. In standard tuning at high gain, the 4–6kHz range has guitar pick attack and harmonic detail. In drop B or below, there's less useful content in this range because the fundamental and primary harmonics are lower. The high-frequency content is more artifact than information.
 
 **The fix:** Shelf cut or high-pass starting at 6–7kHz, 2–3dB reduction. This is standard practice for high-gain tones and is even more important in drop tunings. The content you're removing isn't contributing to the tone — it's adding digital fizz and listener fatigue.
 
@@ -231,7 +231,7 @@ Here's a working starting point for a 7-string guitar in drop B, running through
   ]}
 />
 
-100Hz and 220Hz cuts use a Q of 2.0 and 1.5 respectively. The 5kHz cut is a shelf. Adjust the 100Hz and 220Hz cuts by ear after playing palm mutes at your specific drop tuning — the resonant frequencies shift slightly depending on the specific guitar, pickup, and scale length.
+100Hz and 220Hz cuts use a Q of 2.0 and 1.5 respectively. The 5kHz cut is a shelf. Adjust the 100Hz and 220Hz cuts by ear after playing palm mutes at your specific drop tuning — the resonant frequencies shift slightly depending on the specific guitar, pickup, and scale length (the vibrating length of the string, nut to bridge).
 
 <SaveThisTone
   title="Start your drop-B high-gain preset"

@@ -23,7 +23,7 @@ image: /images/blog/tube-screamer-before-high-gain-amp.jpg
 image_alt: a composition illustrating "Why the Tube Screamer Before a High"
 ---
 
-> **Start Here:** A Tube Screamer in front of a high-gain amp is not a hack or a workaround. It is a deliberate gain-staging technique. The TS808 does three things to the signal before it hits the amp's preamp: it compresses transients, it boosts midrange (around 720Hz), and it raises the input level. Each of these interacts with the amp's gain structure in a way that produces a tighter, more focused, more mix-ready distortion tone than either the pedal or the amp can produce alone.
+> **Start Here:** A Tube Screamer in front of a high-gain amp is not a hack or a workaround. It is a deliberate gain-staging technique, a way of controlling how hard one stage hits the next. The TS808 does three things to the signal before it hits the amp's preamp: it compresses transients, it boosts midrange (around 720Hz), and it raises the input level. Each of these interacts with the amp's gain structure in a way that produces a tighter, more focused, more mix-ready distortion tone than either the pedal or the amp can produce alone.
 
 ---
 
@@ -35,7 +35,7 @@ image_alt: a composition illustrating "Why the Tube Screamer Before a High"
 
 **Guitar:** Any, but results are most pronounced on humbuckers, especially with active pickups
 
-**Position:** TS808 goes in front of the amp input (first in the signal chain). Not in the effects loop.
+**Position:** TS808 goes in front of the amp input (first in the signal chain). Not in the effects loop, whose jacks sit after the preamp.
 
 This is not complicated. The complexity is in understanding *why* it works.
 
@@ -47,7 +47,7 @@ Before explaining the interaction with the amp, let's establish exactly what the
 
 **The TS808's frequency response is not flat.** The output filter network introduces a bandpass characteristic: it rolls off bass below approximately 200Hz and boosts the mid-frequency region centered around 720Hz by roughly 6-10dB relative to the original signal. The exact frequency center and boost amount vary by TS variant, but the mid emphasis is consistent across all Tube Screamers.
 
-**The clipping character is soft.** The TS808 uses silicon diodes in the op-amp feedback loop. This produces asymmetric, gradual clipping. The signal starts to clip gently before it hard-clips. The result is compression and harmonic saturation that feels like a slight gain increase but behaves more like a natural limiter.
+**The clipping character is soft.** The TS808 uses silicon diodes, the parts that do the clipping, in the op-amp feedback loop. This produces asymmetric, gradual clipping. The signal starts to clip gently before it hard-clips. The result is compression and harmonic saturation that feels like a slight gain increase but behaves more like a natural limiter.
 
 **The level control can raise input level significantly.** With Drive low and Level high, the TS808 hits the next gain stage harder without adding much of its own gain character. This is the "clean boost into high-gain amp" configuration.
 
@@ -170,7 +170,7 @@ Different high-gain amps respond differently to the TS808 because their preamp a
 
 Amp modelers that accurately model the behavior of high-gain preamp circuits respond to the same techniques that physical amps respond to. The Scream 808 on the Helix and the TS808 model on the QC behave correctly. They apply the same frequency modifications to the signal before it hits the modeled preamp stages.
 
-The advantage on a modeler: you can verify the interaction by using the Global EQ or a spectrum analyzer block to measure the frequency response before and after adding the TS808. The bass rolloff below 200Hz and the midrange lift around 700-800Hz are visible in the spectrum display. What you see is exactly what the amp model is receiving.
+The advantage on a modeler: you can verify the interaction by using the Global EQ (one EQ applied to the output of every preset) or a spectrum analyzer block to measure the frequency response before and after adding the TS808. The bass rolloff below 200Hz and the midrange lift around 700-800Hz are visible in the spectrum display. What you see is exactly what the amp model is receiving.
 
 This is why I find the TS808-into-amp technique more controllable on a modeler than on a physical amp. On a physical amp, you're adjusting by ear. On a modeler, you can verify.
 

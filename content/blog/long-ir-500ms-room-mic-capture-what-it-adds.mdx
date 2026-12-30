@@ -70,7 +70,7 @@ faq:
       because the IR slot can't carry it.
 ---
 
-You load a room-mic IR into a modeler expecting a cab in a room, and you get a cab at a distance with the room switched off. The IR slot's length is why. Here is what a short slot keeps, what it drops, and what to do.
+You load a room-mic IR (one captured with the microphone set well back from the cab) into a modeler expecting a cab in a room, and you get a cab at a distance with the room switched off. The IR slot's length is why. Here is what a short slot keeps, what it drops, and what to do.
 
 A cab impulse response (IR) on a Helix lasts 42.7 ms. On a Quad Cortex, 21.3 ms. The Boss IR-200 takes files up to 500 ms, and the Axe-Fx III Mark II's FullRes mode goes to 1.37 seconds.
 
@@ -135,11 +135,11 @@ Boss gives a different reason for its 500 ms support: bass response. That's the 
 
 ## A Long Slot Doesn't Lengthen a Short File
 
-Most commercial cab IRs are close-mic captures, often made in treated rooms and trimmed short. If the file is 2,048 samples of speaker and mic, a 500 ms slot plays 2,048 samples of speaker and mic. Nothing is added.
+Most commercial cab IRs are close-mic captures (the microphone right up against the speaker), often made in treated rooms and trimmed short. If the file is 2,048 samples of speaker and mic, a 500 ms slot plays 2,048 samples of speaker and mic. Nothing is added.
 
 To see what you have:
 
-1. Open the WAV in any audio editor and read its length in samples and its sample rate. Length divided by sample rate is the duration: 2,048 / 48,000 = 42.7 ms; 24,000 / 48,000 = 500 ms.
+1. Open the WAV in any audio editor and read its length in samples and its sample rate (how many samples make up one second). Length divided by sample rate is the duration: 2,048 / 48,000 = 42.7 ms; 24,000 / 48,000 = 500 ms.
 2. Look at the waveform. A close-mic IR is a spike followed by a few milliseconds of ripple. A room-mic IR has a delayed first spike and a visible tail.
 3. If the file is longer than your device's slot, the device shortens it: to 2,048 samples on a Helix and 1,024 on a Quad Cortex. Trim a copy to that length in the editor to see what's left.
 

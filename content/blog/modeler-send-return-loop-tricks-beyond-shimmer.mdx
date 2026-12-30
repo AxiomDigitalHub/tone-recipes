@@ -88,7 +88,7 @@ image_alt: >-
 ---
 
 > **The Short Version**
-> A patch cable from a send back to a return is the only way to create a feedback path on a modeler whose signal paths run forward only. Wire Send 1 to Return 1, set a parallel path's input to that return and its output to that send, and put the effect you want to regenerate in between. Start the return level at 20 percent. Four things become possible that no internal routing can produce: repeats that never decay, a filter that self-oscillates, reverb that grows instead of fading, and modulation that compounds. The failure mode you have to design around is not runaway oscillation — it is noise.
+> A patch cable from a send back to a return is the only way to create a feedback path on a modeler whose signal paths run forward only. Wire Send 1 to Return 1, set a parallel path's input to that return and its output to that send, and put the effect you want to regenerate in between. Start the return level at 20 percent. Four things become possible that no internal routing can produce: repeats that never decay, a filter that self-oscillates (feeds on its own output until it rings by itself), reverb that grows instead of fading, and modulation that compounds. The failure mode you have to design around is not runaway oscillation — it is noise.
 
 Every block in a modeler preset feeds the block after it. That is the whole architecture, and it is the reason a long list of effects that exist on pedalboards and in DAWs simply cannot be built inside a Helix or a Quad Cortex preset: they all require a signal to arrive somewhere it has already been.
 
@@ -115,13 +115,13 @@ How many loops you have to work with depends on the unit. Helix Floor and Rack g
 
 Put a delay block inside the loop with its own internal feedback at zero. The delay is now a pure single-repeat device, and the *loop* provides the regeneration. Two things change relative to a normal delay.
 
-The first is that you can exceed unity. Delay blocks cap feedback at 100 percent, which means the repeats always eventually stop. A loop at 101 percent does not, and a loop at exactly 100 percent gives you a sustaining bed you can play over — the closest thing to a freeze function on a unit that does not have one.
+The first is that you can exceed unity, the point where each lap comes back exactly as loud as it left. Delay blocks cap feedback at 100 percent, which means the repeats always eventually stop. A loop at 101 percent does not, and a loop at exactly 100 percent gives you a sustaining bed you can play over — the closest thing to a freeze function on a unit that does not have one.
 
 The second is more useful in practice: anything else you put on that path gets applied *again on every repeat*. A pitch shifter, a filter, a bitcrusher, a low cut. The repeats do not just fade, they transform. That is the difference between a delay and an evolving texture, and it is not reachable with a delay block's own feedback control because that feedback happens inside the algorithm, before your other blocks see it.
 
 ### 2. A Filter That Self-Oscillates
 
-A resonant filter with enough Q and enough loop gain will sing. Put a filter block in the loop, set resonance high, and bring the return level up until the loop starts ringing at the filter's cutoff. Sweep the cutoff and you get the sound of a modular synth filter being played — a pure tone that tracks your knob or expression pedal rather than your strings.
+A resonant filter with enough Q and enough loop gain will sing. Put a filter block in the loop, set resonance high, and bring the return level up until the loop starts ringing at the filter's cutoff. Sweep the cutoff and you get the sound of a modular synth filter being played — a pure tone that tracks your knob or expression pedal (a foot rocker that turns a knob for you) rather than your strings.
 
 This one is genuinely impossible internally. Filter blocks on these units have no feedback parameter at all, because a filter is a forward process. The oscillation is a property of the loop, not of the block.
 
@@ -146,7 +146,7 @@ Do this before you play anything through it, with your monitoring turned down.
 1. **Cable the send to the return.** Nothing else yet.
 2. **Set the return level to 0%.** Confirm silence.
 3. **Set the send level to unity** (or whatever your unit calls 0 dB). Leave it there permanently. Adjust the return, not the send — one variable is easier to reason about than two.
-4. **Put a high cut at 4-6 kHz inside the loop, before the send.** Do this now, not later.
+4. **Put a high cut at 4-6 kHz inside the loop, before the send.** That is a filter that removes everything above the point you set. Do this now, not later.
 5. **Bring the return up in 10 percent steps**, playing a single note at each step and listening to what happens after you stop.
 6. **Stop when the tail behaves the way you want.** For the four applications above that is somewhere between 40 and 70 percent.
 
@@ -178,4 +178,4 @@ If you need the preset to be reliable on a stage where someone else might repatc
 
 And if you have one loop and you use it for a real pedal, that is a fair trade to keep making. The cable trick buys you effects you cannot otherwise have, but it buys them with the only analog insert point you own.
 
-What it changes, if you do build it, is the class of things you can even attempt. The four applications above are the useful ones, but the general principle is that any forward-only block becomes a regenerating block the moment its output can reach its own input. Most of what a modeler cannot do is a routing limitation rather than a DSP limitation — and this is the one routing limitation you can defeat with hardware.
+What it changes, if you do build it, is the class of things you can even attempt. The four applications above are the useful ones, but the general principle is that any forward-only block becomes a regenerating block the moment its output can reach its own input. Most of what a modeler cannot do is a routing limitation rather than a DSP (processing power) limitation — and this is the one routing limitation you can defeat with hardware.

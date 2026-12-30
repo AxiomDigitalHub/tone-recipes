@@ -87,9 +87,9 @@ For pure silent recording, leave the "To Cab" output disconnected. The amp's ene
 
 The Captor has two outputs: a balanced 1/4" TRS line output (sometimes also an XLR DI output, depending on variant). One of these connects to your audio interface's line input.
 
-If your interface has a 1/4" line input (most do; Focusrite, MOTU, RME, Apollo all support this), use a 1/4" TRS cable. The Captor's output level is line-level, not mic-level, so you don't need preamp gain. Set the interface's input level so the Captor's signal peaks around -12 dBFS to -6 dBFS at the loudest part of your playing. Leave headroom. Tube amps push line-level outputs harder than people expect.
+If your interface has a 1/4" line input (most do; Focusrite, MOTU, RME, Apollo all support this), use a 1/4" TRS cable. The Captor's output level is line-level, not mic-level (line is much the stronger signal), so you don't need preamp gain. Set the interface's input level so the Captor's signal peaks around -12 dBFS to -6 dBFS (0 is the digital ceiling) at the loudest part of your playing. Leave headroom, meaning space under that ceiling for a harder hit. Tube amps push line-level outputs harder than people expect.
 
-If your interface only has XLR mic inputs, you can use the Captor X's XLR DI output (some passive Captors don't have XLR, so check your variant) and set the preamp gain to its lowest setting. Don't engage the +48V phantom power; the Captor is a passive output and phantom power can damage some passive electronics.
+If your interface only has XLR mic inputs, you can use the Captor X's XLR DI output (some passive Captors don't have XLR, so check your variant) and set the preamp gain to its lowest setting. Don't engage the +48V phantom power (voltage the interface sends up the mic cable to run other gear); the Captor is a passive output and phantom power can damage some passive electronics.
 
 Common mistake: people plug the Captor into the interface's instrument-level "Hi-Z" input. Don't. The Hi-Z input is for guitars and basses (high impedance, low signal level). The Captor outputs at line level (low impedance, much higher signal). Using a Hi-Z input creates impedance mismatch and either a hot signal that distorts the interface preamp or a thin/small signal depending on how the interface handles it. Use a line input.
 
@@ -99,7 +99,7 @@ Common mistake: people plug the Captor into the interface's instrument-level "Hi
 
 This is where the workflow goes from "I have a signal" to "I have a recordable guitar tone." Without a cabinet impulse response, the Captor's DI signal is the raw amp output (what the amp's preamp and power section produced before the speaker shaped it). Speakers do enormous frequency-domain work (rolloff above 5 kHz, presence peaks in the 2–4 kHz range, specific resonance signatures from the cabinet itself). Without an IR, you're hearing the amp without that shaping, which sounds harsh, brittle, and nothing like a recorded guitar tone.
 
-Open your DAW. Create an audio track with the Captor's input as the source. Add an IR loader plugin as the first insert on that track. Load a cabinet IR file (.wav format, usually 24-bit/48 kHz). Set the IR loader's mix to 100% wet. The signal flows: Captor DI → IR convolution → output bus.
+Open your DAW. Create an audio track with the Captor's input as the source. Add an IR loader plugin as the first insert on that track. Load a cabinet IR file (.wav format, usually 24-bit/48 kHz). Set the IR loader's mix to 100% wet, meaning none of the unprocessed signal gets through. The signal flows: Captor DI → IR convolution → output bus.
 
 Recommended free IR loaders:
 - **Ignite Amps NadIR**: free, Mac/PC/Linux, supports stereo IRs, simple interface
@@ -116,7 +116,7 @@ For the rest of this guide I'll assume Captor 8 (no built-in IR) workflow, since
 
 This is the step where most people stall. There are thousands of free IRs available, and choosing the right one for your amp is the difference between a recording that sounds like the amp you actually own and one that sounds like a generic high-gain tone someone else built.
 
-Match the IR to what your amp's real cabinet would be. If you're recording a Marshall JCM800 head and you'd normally pair it with a 4×12 loaded with V30s or Greenbacks, choose an IR of that exact cabinet configuration. Most IR libraries are organized by cabinet model (Marshall 1960A, Mesa Rectifier 4×12, Vox AC30 2×12) and microphone type (SM57, R121, U87) and microphone position (cap edge, center, off-axis).
+Match the IR to what your amp's real cabinet would be. If you're recording a Marshall JCM800 head and you'd normally pair it with a 4×12 loaded with V30s or Greenbacks (Celestion's loud, upper-mid-heavy Vintage 30 and its woodier 1960s speaker), choose an IR of that exact cabinet configuration. Most IR libraries are organized by cabinet model (Marshall 1960A, Mesa Rectifier 4×12, Vox AC30 2×12) and microphone type (SM57, R121, U87) and microphone position (cap edge, center, off-axis).
 
 For a starting point that almost always works:
 - Cabinet: Match what the amp would actually be paired with
@@ -163,7 +163,7 @@ For overdubs and re-amping, the Captor's DI signal can also be recorded dry (wit
 
 **The signal sounds thin and harsh.** You probably haven't loaded an IR, or the IR is at less than 100% mix. The Captor DI without speaker emulation is brittle; it needs the IR's frequency shaping to sound like a guitar tone.
 
-**The signal is distorted at the interface.** Reduce the amp's master volume or the interface input gain. The Captor outputs a healthy line-level signal; you don't need to push the interface preamp.
+**The signal is distorted at the interface.** Reduce the amp's master volume (the level control after the preamp) or the interface input gain. The Captor outputs a healthy line-level signal; you don't need to push the interface preamp.
 
 **The signal is too quiet.** Check that you're using a line input, not a Hi-Z input. Hi-Z inputs typically attenuate line-level signals by ~20 dB. Switch to the line input and the level should normalize.
 

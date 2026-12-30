@@ -139,13 +139,13 @@ This is the presence range: where guitar lives in a mix and where it either cuts
 
 ### Upper Mids: 2–4 kHz
 
-Pick attack, bite, and presence live here. This range determines how defined and articulate the patch sounds. Too much and it becomes harsh and fatiguing. Too little and the patch sounds soft and undefined.
+Pick attack (the instant the pick hits the string), bite, and presence live here. This range determines how defined and articulate the patch sounds. Too much and it becomes harsh and fatiguing. Too little and the patch sounds soft and undefined.
 
 **Default starting point:** Flat. Adjust based on amp model character. Bright models (Vox-style, tweed-style) may need a slight cut; dark models (some Mesa Boogie-style) may need a slight boost.
 
 ### Highs: 6–10 kHz
 
-This is where digital fizz lives. Cab IR quality matters enormously here. A good IR will have already rolled off the excessive high-frequency content that raw amp models produce. If you're hearing fizz or harshness above 6 kHz, the first fix is a better IR or a different cab model, not an EQ cut. But if you've optimized the IR and there's still residual edge, a gentle cut here helps.
+This is where digital fizz lives (harsh, thin treble that a real guitar speaker would not reproduce). Cab IR quality matters enormously here. A good IR will have already rolled off the excessive high-frequency content that raw amp models produce. If you're hearing fizz or harshness above 6 kHz, the first fix is a better IR or a different cab model, not an EQ cut. But if you've optimized the IR and there's still residual edge, a gentle cut here helps.
 
 **Default starting point:** Slight cut, -1 to -2 dB. Don't cut more than -3 dB here; you'll start losing air and the patch will sound like it has a blanket over it.
 
@@ -182,7 +182,7 @@ These models already have a natural high-end brightness. The default starting sh
 
 ### Mid-Gain British Models (Plexi, JCM800-style)
 
-These models tend toward a natural mid-forward character. The starting shape often works well, with minor low-mid adjustment if the model feels congested.
+These models tend toward a natural mid-forward character (strong midrange, the opposite of scooped). The starting shape often works well, with minor low-mid adjustment if the model feels congested.
 
 | Adjustment | Change from starting shape |
 |---|---|
@@ -228,7 +228,7 @@ The practical solution is to build patches through headphones first (which typic
 
 Helix has a built-in 5-band EQ block that maps closely to the approach above. The Parametric EQ block gives you more control over Q width, which is useful for surgical low-mid cuts.
 
-One note: the Helix's Output block has a global EQ that some players use for monitoring correction. Don't use the Output EQ for patch-level corrections; it affects all patches simultaneously and makes individual patch adjustment impossible. Save the Output EQ for global monitoring correction (like adding a low-cut for headphone use), and use the in-patch EQ block for everything else.
+One note: the Helix's Output block (the final stop in the chain) has a global EQ that some players use for monitoring correction. Don't use the Output EQ for patch-level corrections; it affects all patches simultaneously and makes individual patch adjustment impossible. Save the Output EQ for global monitoring correction (like adding a low-cut for headphone use), and use the in-patch EQ block for everything else.
 
 ### Quad Cortex
 
@@ -244,9 +244,9 @@ Fractal units have very powerful 10-band graphic EQ and parametric EQ blocks. Th
 
 Everything above is *static* EQ — a fixed cut or boost that's present on every note. That's the right tool for the constant problems this guide targets: a monitoring imbalance, a too-bright cab, a low-mid buildup. Those don't come and go, so a fixed correction is exactly what they need.
 
-What a modeler EQ block can't do is *dynamic* EQ — cutting a band only when it spikes and leaving it alone the rest of the time. Neither the Helix nor the Quad Cortex ships a true dynamic-EQ block. So when the harshness is intermittent — an ice-pick that only jumps out on hard-picked accents, or a guitar that only needs to move out of a vocal's way when the vocal is loud — the static block over-corrects: a cut deep enough to catch the spikes dulls every soft note. That work belongs downstream, in a DAW plugin or on the FOH console. The full breakdown of when each one wins is in [dynamic EQ vs. static EQ for taming harsh guitar](/blog/dynamic-eq-vs-static-eq-taming-harsh-guitar).
+What a modeler EQ block can't do is *dynamic* EQ — cutting a band only when it spikes and leaving it alone the rest of the time. Neither the Helix nor the Quad Cortex ships a true dynamic-EQ block. So when the harshness is intermittent — an ice-pick (a stab of painfully sharp treble) that only jumps out on hard-picked accents, or a guitar that only needs to move out of a vocal's way when the vocal is loud — the static block over-corrects: a cut deep enough to catch the spikes dulls every soft note. That work belongs downstream, in a DAW plugin or on the FOH console. The full breakdown of when each one wins is in [dynamic EQ vs. static EQ for taming harsh guitar](/blog/dynamic-eq-vs-static-eq-taming-harsh-guitar).
 
-Two places this same EQ block earns its keep beyond amp tones: carving the low-mids out of a long reverb tail so [shimmer sits as a pad instead of mush](/blog/shimmer-reverb-without-bigsky), and taming the piezo quack when you [run an acoustic through the modeler as a DI](/blog/acoustic-guitar-through-modeler-worship-di) with the amp and cab switched off. Same block, same subtractive thinking — different signal.
+Two places this same EQ block earns its keep beyond amp tones: carving the low-mids out of a long reverb tail so [shimmer sits as a pad instead of mush](/blog/shimmer-reverb-without-bigsky), and taming the piezo quack (that pickup's nasal, plasticky snap) when you [run an acoustic through the modeler as a DI](/blog/acoustic-guitar-through-modeler-worship-di) with the amp and cab switched off. Same block, same subtractive thinking — different signal.
 
 <SaveThisTone
   title="Every recipe ships a Helix preset"

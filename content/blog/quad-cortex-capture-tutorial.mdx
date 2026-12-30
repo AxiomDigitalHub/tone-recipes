@@ -22,7 +22,7 @@ image_alt: a composition illustrating "Quad Cortex Capture Tutorial"
 ---
 
 > **Start Here: The 20-Minute Capture Workflow:**
-> 1. Connect your amp's speaker out to a reactive load/attenuator; connect load's line out to QC Capture input
+> 1. Connect your amp's speaker out to a reactive load/attenuator (the box that stands in for the speaker); connect load's line out to QC Capture input
 > 2. On QC: Device Settings → Capture → name the capture
 > 3. Set input level (signal should hit around -12 to -6 dBFS during normal playing)
 > 4. Play the capture tone sweep when prompted (QC plays a test signal through your amp automatically)
@@ -63,7 +63,7 @@ Recommended options:
 - **Suhr Reactive Load IR:** built-in IR processing, flexible output options
 - **Boss Waza Tube Amp Expander:** all-in-one with attenuation and line out
 
-If you're capturing a combo amp with the speaker connected and also using a mic, you can mic the speaker directly without a load box; the speaker IS your load. But you'll need an audio interface for the mic signal, and the QC Capture input wants line level, not mic level.
+If you're capturing a combo amp with the speaker connected and also using a mic, you can mic the speaker directly without a load box; the speaker IS your load. But you'll need an audio interface for the mic signal, and the QC Capture input wants line level, not mic level (line is the strongest of the standard signal strengths, mic the weakest).
 
 **2. A cable connecting your reactive load's line out to the QC**
 
@@ -94,7 +94,7 @@ Amp head speaker out
 → Quad Cortex Input 3 or 4 (the capture inputs)
 ```
 
-The QC has four inputs. Inputs 1 and 2 are the standard guitar inputs; Inputs 3 and 4 have a higher input impedance and are better suited for line-level signals. For capturing, use Input 3 or 4.
+The QC has four inputs. Inputs 1 and 2 are the standard guitar inputs; Inputs 3 and 4 have a higher input impedance (they load down the incoming signal less) and are better suited for line-level signals. For capturing, use Input 3 or 4.
 
 Set your reactive load's output level control to approximately 50% as a starting point. You'll adjust based on the level reading in the Capture screen.
 
@@ -104,7 +104,7 @@ Dial in the amp settings you want to capture *before* you open the Capture scree
 
 Be intentional here. Are you capturing:
 - A clean tone? Set the amp clean.
-- A crunch tone? Set it to your medium-gain sweet spot.
+- A crunch tone? Set it to your medium-gain sweet spot (where the amp sounds and feels best).
 - A high-gain lead tone? Set it there.
 
 Each setting you want as a separate starting point requires a separate capture. Some players do multiple captures of the same amp (clean, crunch, and lead) and build a preset that chains the appropriate capture for each context.
@@ -128,9 +128,9 @@ For capturing an amp head through a load box: select **Amp**.
 
 The Capture screen shows an input meter. Your goal is to have the signal hitting approximately **-12 to -6 dBFS** during normal playing (not clipping, not too quiet).
 
-Play your normal playing dynamics: chords, single notes, pick attack variations. The meter should peak around -12 to -6 without hitting the red.
+Play your normal playing dynamics: chords, single notes, pick attack variations (light, then digging in). The meter should peak around -12 to -6 without hitting the red.
 
-If the signal is too hot: reduce the reactive load's output level, or reduce the amp's master volume.  
+If the signal is too hot: reduce the reactive load's output level, or reduce the amp's master volume (the volume control that comes after the preamp).  
 If the signal is too quiet: increase the reactive load's output level.
 
 **Common mistake:** Capturing at too-low a level produces a capture with more noise floor present in the result. Too high a level clips the QC's input and produces a harsh, unpleasant capture. The -12 to -6 range is well-established from the Neural DSP community's testing.

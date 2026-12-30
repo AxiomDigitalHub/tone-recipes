@@ -90,7 +90,7 @@ image_alt: >-
   a plant behind it under teal and purple light
 ---
 
-There is a number that gets repeated so often it has stopped being examined. High-pass your electric guitars at 100 Hz. Sometimes 120. It appears in every mixing tutorial as the first move you make on a guitar track, framed as housekeeping — you're sweeping out the stuff down there that the guitar doesn't use.
+There is a number that gets repeated so often it has stopped being examined. High-pass your electric guitars at 100 Hz, meaning filter out everything below that. Sometimes 120. It appears in every mixing tutorial as the first move you make on a guitar track, framed as housekeeping — you're sweeping out the stuff down there that the guitar doesn't use.
 
 The open low E is 82.41 Hz. The advice puts the filter above it.
 
@@ -110,7 +110,7 @@ And the strings above it, for scale — open A is 110 Hz, open D is 146.83 Hz, o
 
 ## What Each Corner Costs
 
-These are Butterworth responses, where the stated frequency is the −3 dB point. Twelve dB per octave first, twenty-four second.
+These are Butterworth responses, where the stated frequency is the −3 dB point. Twelve dB per octave first, twenty-four second. That per-octave figure is the slope, or how steeply the filter drops away once you're below the corner.
 
 | Lowest note | 80 Hz | 100 Hz | 120 Hz | 155 Hz |
 |---|---|---|---|---|
@@ -120,7 +120,7 @@ These are Butterworth responses, where the stated frequency is the −3 dB point
 | B1 — 61.74 Hz | −5.8 / −9.5 | −9.0 / −16.8 | −11.8 / −23.1 | −16.1 / −32.0 |
 | A1 — 55.00 Hz | −7.4 / −13.2 | −10.8 / −20.8 | −13.7 / −27.1 | −18.1 / −36.0 |
 
-The thing to read off that table is not any single number. It's the shape. Move the corner from 80 to 120 Hz in standard tuning and the fundamental goes from barely touched to down 7 dB. Do the same thing in drop C and you've gone from −5 to −11. The filter didn't change. Your tuning decided what the filter was worth.
+The thing to read off that table is not any single number. It's the shape. Move the corner from 80 to 120 Hz in standard tuning and the fundamental goes from barely touched to down 7 dB. Do the same thing in drop C, where the lowest string is tuned down from E to C, and you've gone from −5 to −11. The filter didn't change. Your tuning decided what the filter was worth.
 
 And notice the 155 Hz column against the E2 row. Twenty-two dB at the steeper slope. At that point the fundamental isn't reduced, it's gone, and what you're hearing when you play an open low E is its second harmonic at 165 Hz doing the work of the root. Sometimes that's exactly what a dense mix wants. It is not housekeeping.
 
@@ -141,9 +141,9 @@ So the slope question and the frequency question aren't separate. Steep and low 
 
 This is the part that doesn't generalize, and it's why "high-pass guitars at 100" can be both good advice and a waste of a filter depending on what's feeding it.
 
-**A mic'd cabinet has already been filtered.** A 12-inch guitar speaker in a sealed or open-back box is a bandpass device with its own low-frequency rolloff, and a dynamic mic in front of it adds another. By the time the signal reaches your preamp, most of what a 60 to 80 Hz filter would have removed isn't there. What you're catching at that point is stand rumble, footfall through the floor, and the low-frequency thump of air moving in the room — real problems, small in level. A gentle filter around 60 to 70 Hz usually covers it.
+**A mic'd cabinet has already been filtered.** A 12-inch guitar speaker in a sealed or open-back box (open-back just means the rear isn't closed up) is a bandpass device with its own low-frequency rolloff, and a dynamic mic in front of it adds another. By the time the signal reaches your preamp, most of what a 60 to 80 Hz filter would have removed isn't there. What you're catching at that point is stand rumble, footfall through the floor, and the low-frequency thump of air moving in the room — real problems, small in level. A gentle filter around 60 to 70 Hz usually covers it.
 
-**A modeler's full-range output has not been filtered the same way.** A cab block or an impulse response is a frequency response, and what it passes below 80 Hz depends entirely on which one you loaded. Some IRs are honest about the cabinet's rolloff and some are captured in a way that leaves more weight down there than a real box would produce in a room. This is the case where a deliberate filter does the most work, and it's also the case where you can hear it best — if you're monitoring on [headphones with a lift in the low end](/blog/bedroom-modeler-headphone-frequency-response), you may be making the decision against a response that isn't telling you the truth.
+**A modeler's full-range output has not been filtered the same way.** A cab block (the part of a preset that plays the role of speaker and mic) or an impulse response is a frequency response, and what it passes below 80 Hz depends entirely on which one you loaded. Some IRs are honest about the cabinet's rolloff and some are captured in a way that leaves more weight down there than a real box would produce in a room. This is the case where a deliberate filter does the most work, and it's also the case where you can hear it best — if you're monitoring on [headphones with a lift in the low end](/blog/bedroom-modeler-headphone-frequency-response), you may be making the decision against a response that isn't telling you the truth.
 
 Worth knowing what your platform gives you here: the Helix Low Cut parameter on cab and IR blocks sweeps from off up to 500 Hz, and Line 6 describes its purpose as removing rumble. Five hundred hertz is nearly three octaves above the open low E. That range exists because the same parameter serves other jobs, but it's a reminder that the control will happily go somewhere that has nothing to do with rumble.
 
@@ -159,7 +159,7 @@ Worth knowing what your platform gives you here: the Helix Low Cut parameter on 
 | 90 to 130 Hz | Body, proximity, the low end of power chords | Room for bass and kick. This is the real trade |
 | Above 130 Hz | The notes of the part itself, not resonance | You are now arranging, not filtering |
 
-The row that matters is 70 to 90. That's where the word "thin" starts applying, and it's also where every standard recommendation sits. The reason the advice works despite crossing the fundamental is that a full arrangement already has a bass and a kick drum occupying that space, and two instruments fighting over 82 Hz sounds worse than one of them losing gracefully. But if the guitar is the only low-mid source in the track — a solo part, a duo, an ambient piece with no bass — the filter you copied from a rock mixing tutorial is taking something you needed.
+The row that matters is 70 to 90. That's where the word "thin" starts applying, and it's also where every standard recommendation sits. The reason the advice works despite crossing the fundamental is that a full arrangement already has a bass and a kick drum occupying that space, and two instruments fighting over 82 Hz sounds worse than one of them losing gracefully. But if the guitar is the only low-mid source in the track — a solo part, a duo, an ambient piece that's all long reverb and no bass — the filter you copied from a rock mixing tutorial is taking something you needed.
 
 ## A Way to Pick the Number in Ninety Seconds
 
@@ -175,6 +175,6 @@ Step 4 is the whole method. You're not listening for the guitar to sound better 
 
 If what you're chasing is mud, a high-pass is the wrong tool and you'll hurt the track reaching for it. Thickness that makes a mix feel congested lives around 200 to 400 Hz — above any filter corner you should be using, and the reason a general [EQ approach for guitar](/blog/guitar-eq-guide) starts with a cut there rather than a filter. Setting the corner high enough to reach 300 Hz means passing through the fundamental of every open string below the G.
 
-Two different moves, two different regions. The filter handles what's below the instrument. A cut handles what the instrument has too much of. Ask a front-of-house engineer for the wrong one and you'll get a polite no; ask [in the terms they can act on](/blog/what-to-ask-the-sound-tech-guitar-worship) and you'll get the fix.
+Two different moves, two different regions. The filter handles what's below the instrument. A cut handles what the instrument has too much of. Ask a front-of-house engineer (the person mixing what the audience hears) for the wrong one and you'll get a polite no; ask [in the terms they can act on](/blog/what-to-ask-the-sound-tech-guitar-worship) and you'll get the fix.
 
 And if you're tracking low, the numbers in the second table are worth re-reading before you touch anything — because most low-tuned guitar problems that look like filter problems are actually [gain staging problems](/blog/gain-staging-drop-tunings) wearing a filter's clothes. A part that was never clean at 65 Hz doesn't get clean by having 65 Hz removed. It just gets smaller.

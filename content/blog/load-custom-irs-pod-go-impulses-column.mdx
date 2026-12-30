@@ -80,7 +80,7 @@ image_alt: >-
 > **The Fix in One Line**
 > A shared POD Go preset sounds thin because its IR block points at an empty slot. Open **POD Go Edit → IMPULSES**, drag the IR WAV into the slot the preset expects, then confirm the IR block is pointed at that slot.
 
-You loaded a preset someone built (a worship patch, a high-gain preset, a recipe you downloaded) and it sounds wrong: thin, buzzy, honky, like there's no speaker in the signal at all. Before you start rebuilding the amp block, know that there isn't a speaker in the signal. The IR block is pointing at an empty slot, and this is the most common way a shared POD Go preset arrives broken.
+You loaded a preset someone built (a worship patch, a high-gain preset, a recipe you downloaded) and it sounds wrong: thin, buzzy, honky (nasal and boxy), like there's no speaker in the signal at all. Before you start rebuilding the amp block, know that there isn't a speaker in the signal. The IR block is pointing at an empty slot, and this is the most common way a shared POD Go preset arrives broken.
 
 What follows is the mechanism under the hood, and how to load your own impulse responses so it doesn't happen to you.
 
@@ -100,7 +100,7 @@ The obvious guess here is a firmware or version mismatch, because the editor *sh
 2. **Click the IMPULSES tab.** You'll see the full list of 128 slots, most of them empty on a fresh unit.
 3. **Drag your IR WAV file into a numbered slot.** Note the number. That number is what a preset references.
 4. **Go back to your preset and select the IR block.** In the block's model list, choose the slot you just loaded. The block can only point at a slot that already has an IR in it, which is why loading comes first.
-5. **Set the block's Low Cut and High Cut.** These are your fizz and flub controls: a high cut around 7 to 8 kHz tames the top, a low cut around 80 to 100 Hz cleans up the bottom. This is the same job the fixed Preset EQ does on a [POD Go worship build](/blog/pod-go-worship-setup-snapshots-presets), applied right at the cab.
+5. **Set the block's Low Cut and High Cut.** These are your fizz and flub controls (flub is loose, undefined low end): a high cut around 7 to 8 kHz tames the top, a low cut around 80 to 100 Hz cleans up the bottom. This is the same job the fixed Preset EQ does on a [POD Go worship build](/blog/pod-go-worship-setup-snapshots-presets), applied right at the cab.
 
 The block now has a real cab in it and the fizz is gone.
 
@@ -113,7 +113,7 @@ This matters most if you came from a Quad Cortex, where IRs and captures ride al
 ## The Format Details That Bite People
 
 - **Use IRs made for cabs.** POD Go truncates each IR to roughly 2048 samples (about 42 ms at 48 kHz). Cab IRs are short by design, so this is fine. A long reverb-style or room IR will get cut off and won't sound the way it does as a DAW plugin.
-- **48 kHz, mono WAV** is the safe target. POD Go will import other sample rates, but matching the engine's rate avoids resampling artifacts.
+- **48 kHz, mono WAV** is the safe target. POD Go will import other sample rates (how often per second the audio is measured), but matching the engine's rate avoids resampling artifacts.
 - **One IR, one job.** The IR block is your speaker. If a preset still sounds off after the IR loads, the problem has moved downstream (amp EQ, or a stray high cut) and is no longer the cab. That's a different diagnosis; start with [why modeler tone sounds fizzy](/blog/why-modeler-tone-sounds-fizzy) or the broader [fix for thin modeler tone](/blog/fix-thin-modeler-tone).
 
 If you want to understand what the cab block is doing before you start swapping IRs, [Helix cab models decoded](/blog/helix-cab-models-decoded) covers the same modeling engine POD Go runs. The speakers and mics are shared across the family. Load the right IR into the right slot, and a shared preset stops being a guessing game.
