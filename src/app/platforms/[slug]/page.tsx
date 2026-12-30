@@ -18,6 +18,7 @@ import GuideIndex, { type GuideRow } from "@/components/blog/GuideIndex";
 import { thumbFor, TOPICS } from "@/lib/gear/thumbs";
 import { platformJsonLdSet } from "@/lib/seo/jsonld";
 import { PLATFORM_PRESET_COPY } from "@/lib/data/platform-preset-copy";
+import { isLibrary } from "@/lib/library";
 
 export function generateStaticParams() {
   return getAllPlatforms().map((p) => ({ slug: p.id }));
@@ -497,6 +498,25 @@ export default async function PreviewPlatformDetail({
             {methodology.map((para) => (
               <p key={para}>{para}</p>
             ))}
+          </div>
+        </section>
+      )}
+
+      {/* The reference library: this page is for settings, that one is for how
+          the unit works. See docs/HELIX_KATANA_LIBRARY.md. */}
+      {isLibrary(slug) && (
+        <section className="fk-wrap fk-pillar-cta">
+          <div className="fk-tile fk-pillar-ctatile">
+            <div>
+              <h2 className="fk-t3">Want to know how it works?</h2>
+              <p className="fk-body fk-muted">
+                The {platform.label} library has the user guide by task, what the models are based on,
+                tips, and the best tutorials.
+              </p>
+            </div>
+            <Link href={`/${slug}`} className="fk-btn fk-btn-secondary">
+              Open the {platform.label} library
+            </Link>
           </div>
         </section>
       )}

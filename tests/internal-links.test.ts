@@ -6,6 +6,7 @@ import { getNewsSlugs } from "@/lib/news";
 import { artists, gearItems, songs, toneRecipes } from "@/lib/data";
 import { getAllPlatforms } from "@/lib/data/platforms";
 import { PILLARS } from "@/lib/pillars";
+import { libraryPaths } from "@/lib/library";
 
 /**
  * Every internal markdown link in content/blog and content/news must point
@@ -32,6 +33,8 @@ const dynamic: Record<string, Set<string>> = {
   guides: new Set(PILLARS.map((p) => p.slug)),
 };
 
+const library = new Set(libraryPaths());
+
 /** A static route exists if src/app/<path> holds a page or route file. */
 function staticRouteExists(p: string): boolean {
   const dir = path.join(APP, p);
@@ -44,6 +47,7 @@ function resolves(href: string): boolean {
   const clean = href.split(/[?#]/)[0].replace(/\/+$/, "");
   if (clean === "") return true; // homepage or a bare #anchor
   const parts = clean.split("/").filter(Boolean);
+  if (parts[0] === "helix" || parts[0] === "katana") return library.has(clean);
   if (parts.length === 2 && dynamic[parts[0]]) return dynamic[parts[0]].has(parts[1]);
   if (/\.(png|jpe?g|webp|avif|gif|svg|pdf|hlx|json|xml|txt|mp3|wav)$/i.test(clean)) {
     return fs.existsSync(path.join(ROOT, "public", clean)) || staticRouteExists(clean);

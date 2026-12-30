@@ -64,7 +64,8 @@ function isNavActive(pathname: string, linkHref: string): boolean {
       pathname.startsWith("/blog/") ||
       pathname === "/platforms" ||
       pathname.startsWith("/platforms/") ||
-      pathname.startsWith("/guides/")
+      pathname.startsWith("/guides/") ||
+      /^\/(helix|katana)(\/|$)/.test(pathname)
     );
   }
   if (linkHref === "/news") {
