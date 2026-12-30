@@ -2,14 +2,16 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/constants";
+import { buildIgLinks, fetchZernioPosts, SAVED_POSTS, todayInPostTimezone, type IgLink } from "@/lib/social/ig-links";
 import IgSignup from "./IgSignup";
 
 /**
  * /ig: the link-in-profile page for Instagram (docs/social-strategy/council/03).
- * Lists the latest posts published by the social v2 pipeline (read from Zernio,
- * server-side, hourly) with UTM-tagged links, plus the newsletter signup that
- * records utm_source/utm_content. Without ZERNIO_API_KEY in the server env it
- * falls back to fixed hub links, so the page never breaks.
+ * Lists each recent and upcoming post with a UTM-tagged link, plus the newsletter
+ * signup that records utm_source/utm_content. Posts come from the committed
+ * src/data/ig-posts.json, topped up hourly from Zernio when the server has
+ * ZERNIO_API_KEY (src/lib/social/ig-links.ts). The hub links only show if both
+ * are empty.
  */
 export const revalidate = 3600;
 
@@ -26,13 +28,6 @@ interface Tile {
   kicker: string;
 }
 
-const KICKER: Record<string, string> = {
-  sunday_sound: "Sunday sound",
-  knob_card: "Knob card",
-  worship_rig: "Worship rig",
-  fix_it: "Fix-it",
-};
-
 const FALLBACK: Tile[] = [
   { href: "/platforms/helix", title: "Helix settings for every sound", kicker: "Helix" },
   { href: "/guides/amp-settings-and-tone", title: "Amp settings guides", kicker: "Guides" },
@@ -48,42 +43,30 @@ function utm(path: string, content: string): string {
   return `${u.pathname}${u.search}`;
 }
 
-async function latestTiles(): Promise<Tile[]> {
-  const key = process.env.ZERNIO_API_KEY;
-  if (!key) return [];
-  try {
-    const res = await fetch("https://zernio.com/api/v1/posts?status=published&limit=30", {
-      headers: { Authorization: `Bearer ${key}` },
-      next: { revalidate: 3600 },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) return [];
-    const data = (await res.json()) as { posts?: { metadata?: Record<string, unknown> }[] } | { metadata?: Record<string, unknown> }[];
-    const posts = Array.isArray(data) ? data : (data.posts ?? []);
-    const seen = new Set<string>();
-    const tiles: Tile[] = [];
-    for (const p of posts) {
-      const m = p.metadata ?? {};
-      const path = typeof m.sourcePath === "string" && m.sourcePath.startsWith("/") ? m.sourcePath : null;
-      const slot = typeof m.slotId === "string" ? m.slotId : null;
-      if (!path || !slot || seen.has(path)) continue;
-      seen.add(path);
-      tiles.push({
-        href: utm(path, slot),
-        title: typeof m.headline === "string" ? m.headline : path,
-        kicker: KICKER[String(m.format)] ?? "Settings",
-      });
-      if (tiles.length >= 12) break;
-    }
-    return tiles;
-  } catch {
-    return [];
-  }
+const toTile = (l: IgLink): Tile => ({ href: utm(l.path, l.slotId), title: l.title, kicker: l.kicker });
+
+function TileList({ tiles }: { tiles: Tile[] }) {
+  return (
+    <ul className="fkp-iglist">
+      {tiles.map((t) => (
+        <li key={t.href}>
+          <Link href={t.href} className="fk-tile fkp-iglink">
+            <span className="fkp-iglink-text">
+              <span className="fk-caption">{t.kicker}</span>
+              <span className="fk-t3">{t.title}</span>
+            </span>
+            <ChevronRight size={20} strokeWidth={1.75} aria-hidden />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default async function IgPage() {
-  const tiles = await latestTiles();
-  const list = tiles.length ? tiles : FALLBACK.map((t) => ({ ...t, href: utm(t.href, "bio-hub") }));
+  const today = todayInPostTimezone();
+  const { live, upcoming } = buildIgLinks(SAVED_POSTS, await fetchZernioPosts(today), today);
+  const tiles = live.length || upcoming.length ? live.map(toTile) : FALLBACK.map((t) => ({ ...t, href: utm(t.href, "bio-hub") }));
   return (
     <div className="fk-wrap fkp-page">
       <div className="fkp-textcol">
@@ -93,19 +76,13 @@ export default async function IgPage() {
             Tap a post for every block and knob, plus versions for other rigs.
           </p>
         </header>
-        <ul className="fkp-iglist">
-          {list.map((t) => (
-            <li key={t.href}>
-              <Link href={t.href} className="fk-tile fkp-iglink">
-                <span className="fkp-iglink-text">
-                  <span className="fk-caption">{t.kicker}</span>
-                  <span className="fk-t3">{t.title}</span>
-                </span>
-                <ChevronRight size={20} strokeWidth={1.75} aria-hidden />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <TileList tiles={tiles} />
+        {upcoming.length > 0 && (
+          <section className="fkp-igsection">
+            <h2 className="fk-t2">Coming up</h2>
+            <TileList tiles={upcoming.map(toTile)} />
+          </section>
+        )}
         <IgSignup />
       </div>
     </div>
