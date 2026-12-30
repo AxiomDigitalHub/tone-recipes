@@ -708,6 +708,8 @@
 .fk-preview .fkp-iglink { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; color: var(--fk-ink); text-decoration: none; }
 .fk-preview .fkp-iglink-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .fk-preview .fkp-iglink svg { flex-shrink: 0; color: var(--fk-ink-3); }
+.fk-preview .fkp-igsection { margin-top: 40px; }
+.fk-preview .fkp-igsection h2 { margin: 0 0 16px; }
 .fk-preview .recipe-feedback.fkp-feedback h3 { font-family: var(--fk-sans); font-weight: 600; color: var(--fk-ink); }
 
 /* Dates set in mono never break mid-date. */

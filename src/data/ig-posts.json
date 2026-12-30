@@ -1,0 +1,219 @@
+[
+  {
+    "slotId": "2026-11-30-knob_card",
+    "format": "knob_card",
+    "path": "/blog/boss-katana-settings-guide-every-genre",
+    "headline": "Your Katana sounds great at home and harsh at church.",
+    "entityKey": "post:boss-katana-settings-guide-every-genre"
+  },
+  {
+    "slotId": "2026-12-01-sunday_sound",
+    "format": "sunday_sound",
+    "path": "/recipe/moore-way-maker",
+    "headline": "Your Way Maker delay is fighting the drummer.",
+    "entityKey": "song:way-maker-leeland"
+  },
+  {
+    "slotId": "2026-12-02-knob_card",
+    "format": "knob_card",
+    "path": "/blog/celestion-g12t-75-1960a",
+    "headline": "The G12T-75 has less low end than a Greenback.",
+    "entityKey": "post:celestion-g12t-75-1960a"
+  },
+  {
+    "slotId": "2026-12-03-new_tone",
+    "format": "new_tone",
+    "path": "/recipe/bellamy-hysteria-guitar",
+    "headline": "Your Hysteria tone is probably carrying too much gain.",
+    "entityKey": "song:hysteria-muse"
+  },
+  {
+    "slotId": "2026-12-04-worship_rig",
+    "format": "worship_rig",
+    "path": "/blog/predelay-by-tempo-sync-reverb-decay-to-song",
+    "headline": "At 75 BPM, a sixteenth-note predelay is 200 ms.",
+    "entityKey": "post:predelay-by-tempo-sync-reverb-decay-to-song"
+  },
+  {
+    "slotId": "2026-12-07-knob_card",
+    "format": "knob_card",
+    "path": "/blog/expression-pedal-pot-value-10k-25k-50k-modeler",
+    "headline": "Your expression pedal is maxed out before you're halfway down.",
+    "entityKey": "post:expression-pedal-pot-value-10k-25k-50k-modeler"
+  },
+  {
+    "slotId": "2026-12-08-sunday_sound",
+    "format": "sunday_sound",
+    "path": "/blog/king-of-kings-hillsong-guitar-tone-helix",
+    "headline": "King of Kings hands the electric a turnaround about every 30 seconds.",
+    "entityKey": "post:king-of-kings-hillsong-guitar-tone-helix"
+  },
+  {
+    "slotId": "2026-12-09-knob_card",
+    "format": "knob_card",
+    "path": "/blog/jumping-amp-channels-what-the-patch-cable-actually-does",
+    "headline": "Helix has no jumped blackface Fender, and the circuit explains why.",
+    "entityKey": "post:jumping-amp-channels-what-the-patch-cable-actually-does"
+  },
+  {
+    "slotId": "2026-12-10-new_tone",
+    "format": "new_tone",
+    "path": "/recipe/garcia-china-cat-sunflower-lead",
+    "headline": "The squeeze on Europe '72's China Cat Sunflower came from tape.",
+    "entityKey": "song:china-cat-sunflower-grateful-dead"
+  },
+  {
+    "slotId": "2026-12-11-worship_rig",
+    "format": "worship_rig",
+    "path": "/blog/double-time-bpm-68-vs-136-worship-tempo-sync",
+    "headline": "Your synced delay is running twice as fast as the song.",
+    "entityKey": "post:double-time-bpm-68-vs-136-worship-tempo-sync"
+  },
+  {
+    "slotId": "2026-12-14-knob_card",
+    "format": "knob_card",
+    "path": "/blog/hx-stomp-polarity-trick",
+    "headline": "Your HX Stomp sounds thin with only one cab.",
+    "entityKey": "post:hx-stomp-polarity-trick"
+  },
+  {
+    "slotId": "2026-12-15-sunday_sound",
+    "format": "sunday_sound",
+    "path": "/blog/battle-belongs-phil-wickham-guitar-tone-helix",
+    "headline": "Your Battle Belongs bridge sounds flat by the third time through.",
+    "entityKey": "post:battle-belongs-phil-wickham-guitar-tone-helix"
+  },
+  {
+    "slotId": "2026-12-16-knob_card",
+    "format": "knob_card",
+    "path": "/blog/one-amp-two-sounds-volume-knob-settings",
+    "headline": "The usual edge-of-breakup advice leaves your clean sound dull.",
+    "entityKey": "post:one-amp-two-sounds-volume-knob-settings"
+  },
+  {
+    "slotId": "2026-12-17-new_tone",
+    "format": "new_tone",
+    "path": "/recipe/buchanan-sweet-dreams-lead",
+    "headline": "Your Sweet Dreams swells hit full volume instead of blooming.",
+    "entityKey": "song:sweet-dreams-roy-buchanan"
+  },
+  {
+    "slotId": "2026-12-18-worship_rig",
+    "format": "worship_rig",
+    "path": "/blog/piezo-di-for-acoustic-guitar-input-impedance",
+    "headline": "A standard DI box dulls your passive acoustic pickup.",
+    "entityKey": "post:piezo-di-for-acoustic-guitar-input-impedance"
+  },
+  {
+    "slotId": "2026-12-22-sunday_sound",
+    "format": "sunday_sound",
+    "path": "/blog/bethel-music-guitar-tone-helix",
+    "headline": "A 400 ms delay is too fast for Goodness of God.",
+    "entityKey": "artist:bethel-music"
+  },
+  {
+    "slotId": "2026-12-23-knob_card",
+    "format": "knob_card",
+    "path": "/blog/country-telecaster-tone-settings",
+    "headline": "Scooping the mids takes the cut out of a country Tele.",
+    "entityKey": "post:country-telecaster-tone-settings"
+  },
+  {
+    "slotId": "2026-12-24-new_tone",
+    "format": "new_tone",
+    "path": "/recipe/cobain-serve-the-servants-riff",
+    "headline": "Nirvana's main amp on In Utero was a Fender Quad Reverb.",
+    "entityKey": "song:serve-the-servants-nirvana"
+  },
+  {
+    "slotId": "2026-12-25-worship_rig",
+    "format": "worship_rig",
+    "path": "/blog/guitar-tone-in-ear-monitors",
+    "headline": "Your guitar sounds dry and lifeless in your in-ears.",
+    "entityKey": "post:guitar-tone-in-ear-monitors"
+  },
+  {
+    "slotId": "2026-12-28-knob_card",
+    "format": "knob_card",
+    "path": "/blog/boss-katana-hidden-settings",
+    "headline": "Your Boss Katana cuts off your quiet notes.",
+    "entityKey": "post:boss-katana-hidden-settings"
+  },
+  {
+    "slotId": "2026-12-29-sunday_sound",
+    "format": "sunday_sound",
+    "path": "/blog/same-god-elevation-worship-guitar-tone-helix",
+    "headline": "Same God isn't in the same key on every recording.",
+    "entityKey": "post:same-god-elevation-worship-guitar-tone-helix"
+  },
+  {
+    "slotId": "2026-12-30-knob_card",
+    "format": "knob_card",
+    "path": "/blog/worship-guitar-tone-boss-katana",
+    "headline": "Too much bass makes a Boss Katana sound boxy through the PA.",
+    "entityKey": "post:worship-guitar-tone-boss-katana"
+  },
+  {
+    "slotId": "2026-12-31-new_tone",
+    "format": "new_tone",
+    "path": "/recipe/cantrell-dam-that-river-riff",
+    "headline": "Your Dam That River riff turns to mud when you tune down.",
+    "entityKey": "song:dam-that-river-alice-in-chains"
+  },
+  {
+    "slotId": "2027-01-01-worship_rig",
+    "format": "worship_rig",
+    "path": "/blog/helix-midi-clock-playback-click-worship",
+    "headline": "Your Helix delay drifts off the click on long swells.",
+    "entityKey": "post:helix-midi-clock-playback-click-worship"
+  },
+  {
+    "slotId": "2027-01-04-knob_card",
+    "format": "knob_card",
+    "path": "/blog/khruangbin-hx-stomp-tone",
+    "headline": "Free HX Stomp settings for Khruangbin's guitar sound.",
+    "entityKey": "post:khruangbin-hx-stomp-tone"
+  },
+  {
+    "slotId": "2027-01-05-sunday_sound",
+    "format": "sunday_sound",
+    "path": "/blog/jireh-elevation-maverick-city-guitar-tone-helix",
+    "headline": "Free guitar settings for \"Jireh\" by Elevation Worship.",
+    "entityKey": "post:jireh-elevation-maverick-city-guitar-tone-helix"
+  },
+  {
+    "slotId": "2027-01-06-fix_it",
+    "format": "fix_it",
+    "path": "/blog/why-delay-sounds-muddy",
+    "headline": "Delay sound muddy? Turn this knob down.",
+    "entityKey": "post:why-delay-sounds-muddy"
+  },
+  {
+    "slotId": "2027-01-07-new_tone",
+    "format": "new_tone",
+    "path": "/recipe/felder-one-of-these-nights-solo",
+    "headline": "Free Helix settings for the Eagles' \"One of These Nights\" solo.",
+    "entityKey": "song:one-of-these-nights-eagles"
+  },
+  {
+    "slotId": "2027-01-08-worship_rig",
+    "format": "worship_rig",
+    "path": "/blog/dotted-eighth-delay-no-tap-tempo",
+    "headline": "Free chart: match your delay to your song's tempo.",
+    "entityKey": "post:dotted-eighth-delay-no-tap-tempo"
+  },
+  {
+    "slotId": "2027-01-09-this_or_that",
+    "format": "this_or_that",
+    "path": "/recipe/hetfield-disposable-heroes-rhythm",
+    "headline": "Which Metallica guitar sound would you play?",
+    "entityKey": "pair:hetfield-disposable-heroes-rhythm+hetfield-creeping-death-rhythm"
+  },
+  {
+    "slotId": "2027-01-10-new_tone",
+    "format": "new_tone",
+    "path": "/recipe/keuning-when-you-were-young-lead",
+    "headline": "Free Helix settings for \"When You Were Young\" by The Killers.",
+    "entityKey": "song:when-you-were-young-the-killers"
+  }
+]

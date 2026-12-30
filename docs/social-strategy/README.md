@@ -26,7 +26,7 @@ Three agents debated the rebuild of the autoposter: Mara Quinn (Marketing Lead),
 ## Code
 - `scripts/social/run.ts` runs the pipeline: `plan | gate | render | publish | reconcile | metrics | digest | status`. It is dry-run by default and refuses `--live` until `config.profileReady` is set.
 - Tests are in `tests/social-gate.test.ts`.
-- `src/app/ig/` is the link page.
+- `src/app/ig/` is the link page. It lists the posts saved in `src/data/ig-posts.json`, plus anything newer from Zernio when the server has `ZERNIO_API_KEY`. After each `publish --live`, run `npx tsx scripts/social/save-ig-posts.ts` and commit the file, so the page is right even without Zernio.
 - The proposed scheduled-task text is `PROPOSED_SKILL.md`. It is not installed yet.
 
 ## Experiments and the AI line (2026-11-30)
