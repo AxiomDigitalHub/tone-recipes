@@ -21,7 +21,16 @@ platform gets one of two treatments, fixed per platform in code:
 | Mode | What goes out | Platforms | Why |
 |---|---|---|---|
 | **full** | Whole article, "Originally published on F&K" at top and bottom, cross-domain `rel=canonical` to our URL | Medium, Hashnode | Their APIs set the canonical for us (`canonicalUrl` / `originalArticleURL`) |
-| **excerpt** | Hero, description, up to 4 takeaways, "Read the full guide" link | Blogger, WordPress.com | No per-post cross-domain canonical, so a full copy would compete with the original |
+| **excerpt** | Hero, description, every takeaway, the first short table, one link at the end | Blogger, WordPress.com | No per-post cross-domain canonical, so a full copy would compete with the original |
+
+WordPress.com's rules ban blogs that exist mainly to send traffic elsewhere or
+boost SEO, and it suspends them. So a short version has to answer the question
+by itself. An article with under three takeaways and no table of 14 rows or
+fewer is passed over there (`skipped_thin` in the run output).
+
+Both blogs also have their own scheduled posts (WordPress.com through
+2027-01-18, Blogger through 2027-01-14). Turn this on after those finish, or
+set `SYNDICATE_PER_RUN=1`, so new posts don't arrive in a burst.
 
 Timing guards:
 - **Full copies wait 7 days** (`SYNDICATE_DELAY_DAYS`) after our publish date
@@ -62,7 +71,7 @@ then set the row to `published` or delete it.
    | Platform | Env vars | How to get them |
    |---|---|---|
    | Medium | `MEDIUM_TOKEN` | Settings → Security and apps → Integration tokens. **Medium stopped issuing new tokens in 2023.** If the account has none, skip this and use Medium's manual "Import a story" (it also sets the canonical). |
-   | Hashnode | `HASHNODE_TOKEN`, `HASHNODE_PUBLICATION_ID` | Create a blog (custom domain optional), then Settings → Developer → Personal Access Token. The publication id is in the blog dashboard URL. |
+   | Hashnode | `HASHNODE_TOKEN`, `HASHNODE_PUBLICATION_ID` | **The API is a paid feature now, so leave this off unless that changes.** Create a blog (custom domain optional), then Settings → Developer → Personal Access Token. The publication id is in the blog dashboard URL. |
    | Blogger | `BLOGGER_BLOG_ID`, `BLOGGER_CLIENT_ID`, `BLOGGER_CLIENT_SECRET`, `BLOGGER_REFRESH_TOKEN` | Google Cloud OAuth client (Desktop type) with the Blogger API enabled. Get a refresh token once for scope `https://www.googleapis.com/auth/blogger` (OAuth Playground with "use your own credentials" works). **Set the OAuth consent screen to "In production"**, or Google expires the refresh token after 7 days. The blog id is in the Blogger dashboard URL. |
    | WordPress.com | `WORDPRESS_TOKEN`, `WORDPRESS_SITE` | Register an app at developer.wordpress.com/apps and run the OAuth flow once for a token (they don't expire). `WORDPRESS_SITE` is the site domain, e.g. `faderandknob.wordpress.com`. |
 
