@@ -1,3 +1,5 @@
+import { makeDspInfrastructure } from "./generate-hlx";
+
 /**
  * Worship Set Pack Generator
  *
@@ -9,6 +11,14 @@
  *   Compressor → Klon (Minotaur) → Scream 808 → Essex A30 → 2x12 Blue Bell →
  *   70s Chorus → Transistor Tape (1/4) → Digital Delay (dotted 1/8) →
  *   Plate Reverb → Glitz Reverb
+ *
+ * A Helix path holds eight blocks, so the chain runs over both: everything
+ * through the cab on path 1, everything after it on path 2.
+ *
+ * Snapshot format, from scripts/reference-preset.hlx (a real HX Edit export
+ * that uses all eight): a block's on/off is a plain true or false. A knob
+ * that moves is declared once in `controller` and then given a value in
+ * every snapshot. Anything else is not the format Helix writes.
  *
  * Snapshot layout (names match the Helix snapshot LCD — 8 chars max):
  *   1. CLEAN    - Base clean, subtle reverb + quarter note delay
@@ -26,11 +36,11 @@
 /* ------------------------------------------------------------------ */
 
 interface BlockDef {
-  key: string;           // "block0", "block1", etc.
+  key: string;           // our own id, used by SNAPSHOTS below
   model: string;         // Helix model ID
   type: number;          // 0=stomp, 1=amp, 2=cab, 7=time-based
-  position: number;      // position on DSP path
-  defaultEnabled: boolean;
+  dsp: "dsp0" | "dsp1";  // Helix path 1 or path 2
+  position: number;      // slot on that path, 0-7
   defaultParams: Record<string, number | boolean>;
 }
 
@@ -39,41 +49,42 @@ const BLOCKS: BlockDef[] = [
     key: "block0",
     model: "HD2_CompressorDeluxeComp",
     type: 0,
+    dsp: "dsp0",
     position: 0,
-    defaultEnabled: true,
     defaultParams: {
       Threshold: -36, Ratio: 2, Knee: 6, Attack: 0.012,
-      Release: 0.1, Mix: 0.74, Level: 0, bypass: false,
+      Release: 0.1, Mix: 0.74, Level: 0,
     },
   },
   {
     key: "block1",
     model: "HD2_DistMinotaur",
     type: 0,
+    dsp: "dsp0",
     position: 1,
-    defaultEnabled: false,
     defaultParams: {
-      Gain: 0.3, Tone: 0.55, Level: 0.5, bypass: false,
+      Gain: 0.3, Tone: 0.55, Level: 0.5,
     },
   },
   {
     key: "block2",
     model: "HD2_DistScream808",
     type: 0,
+    dsp: "dsp0",
     position: 2,
-    defaultEnabled: false,
     defaultParams: {
-      Gain: 0.35, Tone: 0.5, Level: 0.5, bypass: false,
+      Gain: 0.35, Tone: 0.5, Level: 0.5,
     },
   },
   {
     key: "block3",
     model: "HD2_AmpEssexA30",
     type: 1,
+    dsp: "dsp0",
     position: 3,
-    defaultEnabled: true,
     defaultParams: {
-      Drive: 0.35, Bass: 0.5, Mid: 0.55, Treble: 0.6,
+      // No Mid: the Top Boost AC30 doesn't have one, and neither does the model.
+      Drive: 0.35, Bass: 0.5, Treble: 0.6,
       Presence: 0.5, ChVol: 0.6, Master: 1,
       Bias: 0.55, BiasX: 0.5, Sag: 0.5, Hum: 0.5, Ripple: 0.5,
     },
@@ -82,67 +93,66 @@ const BLOCKS: BlockDef[] = [
     key: "block4",
     model: "HD2_Cab2x12BlueBell",
     type: 2,
+    dsp: "dsp0",
     position: 4,
-    defaultEnabled: true,
     defaultParams: {
-      Mic: 5, Distance: 1, Position: 0.49,
-      LowCut: 19.9, HighCut: 16000,
+      // This cab really does spell it with a space (15 of 15 factory presets).
+      Distance: 1, LowCut: 19.9, "High Cut": 16000,
     },
   },
   {
     key: "block5",
     model: "HD2_Chorus70sChorus",
-    type: 7,
-    position: 5,
-    defaultEnabled: false,
+    type: 0,
+    dsp: "dsp1",
+    position: 0,
     defaultParams: {
-      Speed: 0.3, Depth: 0.4, Mix: 0.35, Level: 0,
-      Predelay: 0, TempoSync1: 0, bypass: false,
+      // The CE-1 has one chorus knob. It has no speed or depth of its own.
+      ChorusIntensity: 0.4, Mix: 0.35, Level: 0, TempoSync1: false,
     },
   },
   {
     key: "block6",
     model: "HD2_DelayTransistorTape",
     type: 7,
-    position: 6,
-    defaultEnabled: true,
+    dsp: "dsp1",
+    position: 1,
     defaultParams: {
       Time: 0.5, Feedback: 0.35, Mix: 0.25, Level: 0,
-      Headroom: 0, Flutter: 0.3, WowFlutter: 0.15,
-      TempoSync1: 0, bypass: false,
+      Headroom: 0, WowFlutter: 0.15, TempoSync1: false,
     },
   },
   {
     key: "block7",
     model: "HD2_DelayVintageDigitalV2",
     type: 7,
-    position: 7,
-    defaultEnabled: false,
+    dsp: "dsp1",
+    position: 2,
     defaultParams: {
       Time: 0.375, Feedback: 0.4, Mix: 0.3, Level: 0,
-      Modulation: 0, TempoSync1: 0, bypass: false,
+      Depth: 0, TempoSync1: false,
     },
   },
   {
     key: "block8",
     model: "HD2_ReverbPlate",
     type: 7,
-    position: 8,
-    defaultEnabled: true,
+    dsp: "dsp1",
+    position: 3,
     defaultParams: {
       Decay: 0.43, Mix: 0.23, Predelay: 0.07,
-      LowCut: 125, HighCut: 6500, Level: 0, bypass: false,
+      LowCut: 125, HighCut: 6500, Level: 0,
     },
   },
   {
     key: "block9",
     model: "HD2_ReverbGlitz",
     type: 7,
-    position: 9,
-    defaultEnabled: false,
+    dsp: "dsp1",
+    position: 4,
     defaultParams: {
       Decay: 0.7, Mix: 0.4, Predelay: 0.05,
-      LowCut: 200, HighCut: 5000, Level: 0, bypass: false,
+      LowCut: 200, HighCut: 5000, Level: 0,
     },
   },
 ];
@@ -292,7 +302,7 @@ const SNAPSHOTS: SnapshotDef[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/*  DT / Powercab / Infrastructure (same as generate-hlx.ts)           */
+/*  DT / Powercab (same as generate-hlx.ts)                             */
 /* ------------------------------------------------------------------ */
 
 const DT_SECTION = {
@@ -308,44 +318,47 @@ const POWERCAB_SECTION = {
   "@powercab_userir": 0, "@powercab_speaker": 0,
 };
 
-function makeDspInfrastructure(isPath1: boolean) {
-  return {
-    inputA: {
-      "@input": isPath1 ? 1 : 0,
-      "@model": "HD2_AppDSPFlow1Input",
-      noiseGate: false, decay: 0.5, threshold: -48,
-    },
-    inputB: {
-      "@input": 0, "@model": "HD2_AppDSPFlow2Input",
-      noiseGate: false, decay: 0.5, threshold: -48,
-    },
-    outputA: { "@model": "HD2_AppDSPFlowOutput", "@output": isPath1 ? 1 : 0, pan: 0.5, gain: 0 },
-    outputB: { "@model": "HD2_AppDSPFlowOutput", "@output": 0, pan: 0.5, gain: 0 },
-    split: {
-      "@model": "HD2_AppDSPFlowSplitY", "@position": 0, "@enabled": true,
-      "@no_snapshot_bypass": false, BalanceA: 0.5, BalanceB: 0.5, bypass: false,
-    },
-    join: {
-      "@model": "HD2_AppDSPFlowJoin", "@position": 10, "@enabled": true,
-      "@no_snapshot_bypass": false, "A Level": 0, "B Level": 0,
-      "A Pan": 0, "B Pan": 1, "B Polarity": false, Level: 0,
-    },
-  };
-}
-
 /* ------------------------------------------------------------------ */
 /*  Generator                                                          */
 /* ------------------------------------------------------------------ */
 
+/** Helix Floor and LT's number for "this knob follows the snapshots". */
+const SNAPSHOT_CONTROLLER = 19;
+
+/** Block keys in the file count from block0 on each path. */
+const fileKey = (block: BlockDef) => `block${block.position}`;
+
+/** Every knob that at least one snapshot moves, per block. */
+const movingParams = (block: BlockDef) => [
+  ...new Set(SNAPSHOTS.flatMap((s) => Object.keys(s.blockOverrides[block.key].params ?? {}))),
+];
+
+/** A block's knobs in one snapshot: its base settings plus that snapshot's changes. */
+const paramsIn = (block: BlockDef, snap: SnapshotDef) => ({
+  ...block.defaultParams,
+  ...snap.blockOverrides[block.key].params,
+});
+
 export function generateWorshipSetPack(presetName: string = "FK Worship"): string {
-  // Build DSP0 with all blocks
-  const dsp0: Record<string, unknown> = makeDspInfrastructure(true);
+  const dsps: Record<BlockDef["dsp"], Record<string, unknown>> = {
+    dsp0: makeDspInfrastructure(true),
+    dsp1: makeDspInfrastructure(false),
+  };
+  // Path 1 feeds path 2, and path 2 goes to the outputs.
+  (dsps.dsp0.outputA as Record<string, unknown>)["@output"] = 2;
+
+  const controller: Record<BlockDef["dsp"], Record<string, Record<string, unknown>>> = {
+    dsp0: {},
+    dsp1: {},
+  };
 
   for (const block of BLOCKS) {
+    // The preset loads on snapshot 1, so the blocks are written in its
+    // state. Helix stores the active snapshot in both places.
     const entry: Record<string, unknown> = {
       "@model": block.model,
       "@position": block.position,
-      "@enabled": block.defaultEnabled,
+      "@enabled": SNAPSHOTS[0].blockOverrides[block.key].enabled,
       "@path": 0,
       "@type": block.type,
       "@no_snapshot_bypass": false,
@@ -355,50 +368,46 @@ export function generateWorshipSetPack(presetName: string = "FK Worship"): strin
     if (block.type === 1) entry["@bypassvolume"] = 1;
     if (block.type === 7) entry["@trails"] = true;
 
-    for (const [key, value] of Object.entries(block.defaultParams)) {
-      if (key === "bypass") continue; // bypass is not a param, it's enable state
-      entry[key] = typeof value === "number" ? parseFloat(value.toFixed(6)) : value;
-    }
+    dsps[block.dsp][fileKey(block)] = { ...entry, ...paramsIn(block, SNAPSHOTS[0]) };
 
-    dsp0[block.key] = entry;
+    const moving = movingParams(block);
+    if (moving.length > 0) {
+      controller[block.dsp][fileKey(block)] = Object.fromEntries(
+        moving.map((param) => [
+          param,
+          // Every knob we move runs 0 to 1.
+          { "@min": 0, "@max": 1, "@controller": SNAPSHOT_CONTROLLER, "@snapshot_disable": false },
+        ]),
+      );
+    }
   }
 
-  // Build snapshots
-  function makeSnapshot(snapDef: SnapshotDef, index: number) {
-    const snap: Record<string, unknown> = {
+  function makeSnapshot(snapDef: SnapshotDef) {
+    const blocks: Record<string, Record<string, boolean>> = { dsp0: {}, dsp1: {} };
+    const controllers: Record<string, Record<string, unknown>> = { dsp0: {}, dsp1: {} };
+
+    for (const block of BLOCKS) {
+      blocks[block.dsp][fileKey(block)] = snapDef.blockOverrides[block.key].enabled;
+
+      const values: Record<string, number | boolean> = paramsIn(block, snapDef);
+      const moving = movingParams(block);
+      if (moving.length > 0) {
+        controllers[block.dsp][fileKey(block)] = Object.fromEntries(
+          moving.map((param) => [param, { "@fs_enabled": false, "@value": values[param] }]),
+        );
+      }
+    }
+
+    return {
       "@name": snapDef.name,
       "@tempo": 120,
       "@valid": true,  // ALL snapshots are valid in a set pack
       "@pedalstate": 2,
       "@ledcolor": snapDef.ledColor,
       "@custom_name": true,
+      blocks,
+      controllers,
     };
-
-    // Block enable/disable states for this snapshot
-    const blockStates: Record<string, Record<string, unknown>> = {};
-
-    for (const block of BLOCKS) {
-      const override = snapDef.blockOverrides[block.key];
-      if (!override) continue;
-
-      const blockSnap: Record<string, unknown> = {
-        "@enabled": override.enabled,
-      };
-
-      // Add param overrides if any
-      if (override.params) {
-        for (const [key, value] of Object.entries(override.params)) {
-          blockSnap[key] = typeof value === "number" ? parseFloat(value.toFixed(6)) : value;
-        }
-      }
-
-      blockStates[block.key] = blockSnap;
-    }
-
-    snap.blocks = { dsp0: blockStates };
-    snap.controllers = {};
-
-    return snap;
   }
 
   const hlx = {
@@ -406,9 +415,11 @@ export function generateWorshipSetPack(presetName: string = "FK Worship"): strin
       meta: {
         name: presetName.slice(0, 32),
         application: "HX Edit",
-        build_sha: "39f7f9a",
+        // Same pair as generate-hlx.ts, which notes that HX Edit refused
+        // files carrying older values.
+        build_sha: "7d01f5e",
         modifieddate: Math.floor(Date.now() / 1000),
-        appversion: 58785792,
+        appversion: 58851328,
       },
       device: 2162692,
       tone: {
@@ -439,16 +450,18 @@ export function generateWorshipSetPack(presetName: string = "FK Worship"): strin
           "@DtSelect": 2, "@PowercabMode": 0,
           "@PowercabSelect": 2, "@PowercabVoicing": 0,
         },
-        snapshot0: makeSnapshot(SNAPSHOTS[0], 0),
-        snapshot1: makeSnapshot(SNAPSHOTS[1], 1),
-        snapshot2: makeSnapshot(SNAPSHOTS[2], 2),
-        snapshot3: makeSnapshot(SNAPSHOTS[3], 3),
-        snapshot4: makeSnapshot(SNAPSHOTS[4], 4),
-        snapshot5: makeSnapshot(SNAPSHOTS[5], 5),
-        snapshot6: makeSnapshot(SNAPSHOTS[6], 6),
-        snapshot7: makeSnapshot(SNAPSHOTS[7], 7),
-        dsp0,
-        dsp1: makeDspInfrastructure(false),
+        snapshot0: makeSnapshot(SNAPSHOTS[0]),
+        snapshot1: makeSnapshot(SNAPSHOTS[1]),
+        snapshot2: makeSnapshot(SNAPSHOTS[2]),
+        snapshot3: makeSnapshot(SNAPSHOTS[3]),
+        snapshot4: makeSnapshot(SNAPSHOTS[4]),
+        snapshot5: makeSnapshot(SNAPSHOTS[5]),
+        snapshot6: makeSnapshot(SNAPSHOTS[6]),
+        snapshot7: makeSnapshot(SNAPSHOTS[7]),
+        controller,
+        footswitch: {},
+        dsp0: dsps.dsp0,
+        dsp1: dsps.dsp1,
       },
     },
     meta: { original: 0, pbn: 0, premium: 0 },
