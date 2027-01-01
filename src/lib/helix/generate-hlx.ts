@@ -154,7 +154,7 @@ function buildBlockEntry(
   // Caller can override the @type when promoting a legacy cab to its
   // WithPan variant (cab2 → cab4). The override determines both the
   // emitted @type AND which param-filter applies.
-  const blockType = typeOverride ?? getBlockType(block.block_category);
+  const blockType = typeOverride ?? block.hlx?.type ?? getBlockType(block.block_category);
   const isEnabled = block.enabled !== false;
 
   const entry: Record<string, unknown> = {
@@ -295,7 +295,9 @@ export function planHelixChain(translation: PlatformTranslation): HelixChainPlan
   // Our layout for new recipes: path 1 ends at the amp, and path 2A holds the
   // cab and everything after it. Both paths fill from the left.
   if (translation.helix_layout === "amp-ends-path-1") {
-    const pathOneLength = ampIndex + 1;
+    // The last amp, so a chain that swaps amps by snapshot keeps both on path 1.
+    const lastAmp = renderable.findLastIndex(({ block }) => getBlockType(block.block_category) === 1);
+    const pathOneLength = lastAmp + 1;
     if (pathOneLength === 0) throw new Error("helix_layout: the chain has no amp that loads");
     const place = (slot: ResolvedBlock, position: number): PlannedSlot => ({ ...slot, position });
     const dsp0Slots = renderable.slice(0, pathOneLength).map(place);
@@ -396,6 +398,9 @@ export function planHelixChain(translation: PlatformTranslation): HelixChainPlan
  * this has to change if `device` below ever does.
  */
 const SNAPSHOT_CONTROLLER = 19;
+
+/** Expression pedals 1 and 2. 2 is in scripts/reference-preset.hlx; 1 is in docs/HLX_EXEMPLAR_ANALYSIS.md. */
+const EXPRESSION_CONTROLLER = { EXP1: 1, EXP2: 2 } as const;
 
 type DspKey = "dsp0" | "dsp1";
 /** dsp -> block key -> param -> value. The shape both controller maps use. */
@@ -563,9 +568,27 @@ export function generateHelixPreset(
   // value in every snapshot. Layout matches scripts/reference-preset.hlx,
   // a real HX Edit export that uses all eight snapshots.
   const controller: ParamTree<Record<string, unknown>> = {};
+  // A knob on an expression pedal is declared the same way, and real presets
+  // give it a value in every snapshot too.
+  const pedalValues: ParamTree<Record<string, unknown>> = {};
+  for (const [dspKey, slots, dsp] of [["dsp0", dsp0Slots, dsp0], ["dsp1", dsp1Slots, dsp1]] as const) {
+    slots.forEach(({ block }, i) => {
+      for (const [param, pedal] of Object.entries(block.hlx?.expression ?? {})) {
+        const value = (dsp[`block${i}`] as Record<string, unknown>)[param];
+        if (typeof value !== "number") throw new Error(`${block.block_name} has no knob called ${param} for ${pedal}`);
+        ((controller[dspKey] ??= {})[`block${i}`] ??= {})[param] = {
+          "@controller": EXPRESSION_CONTROLLER[pedal],
+          "@min": 0,
+          "@max": 1,
+          "@snapshot_disable": false,
+        };
+        ((pedalValues[dspKey] ??= {})[`block${i}`] ??= {})[param] = { "@fs_enabled": false, "@value": value };
+      }
+    });
+  }
   const partStates = parts.map((part) => {
     const states: Partial<Record<DspKey, Record<string, boolean>>> = {};
-    const values: ParamTree<Record<string, unknown>> = {};
+    const values: ParamTree<Record<string, unknown>> = structuredClone(pedalValues);
     for (const [dspKey, slots] of [["dsp0", dsp0Slots], ["dsp1", dsp1Slots]] as const) {
       slots.forEach((slot, i) => {
         const block = part.blocks[blocks.indexOf(slot.block)];
@@ -573,6 +596,9 @@ export function generateHelixPreset(
         (states[dspKey] ??= {})[`block${i}`] = isEnabled;
         for (const setting of part.moving[block.block_name] ?? []) {
           const param = normalizeParamName(setting, slot.modelId);
+          if (block.hlx?.expression?.[param]) {
+            throw new Error(`${block.block_name} ${param} can't follow both a pedal and the snapshots`);
+          }
           const value = entry[param];
           if (typeof value !== "number") {
             throw new Error(`Snapshot "${part.name}": ${block.block_name} has no knob called ${setting}`);
@@ -627,7 +653,7 @@ export function generateHelixPreset(
       if (Object.keys(snapshotDsp0).length > 0) blocksMap.dsp0 = snapshotDsp0;
       if (Object.keys(snapshotDsp1).length > 0) blocksMap.dsp1 = snapshotDsp1;
       snap.blocks = blocksMap;
-      snap.controllers = {};
+      snap.controllers = pedalValues;
     }
     return snap;
   }
