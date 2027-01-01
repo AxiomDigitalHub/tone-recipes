@@ -13365,7 +13365,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Volume: 10, Cut: 5 },
         notes:
-          "May plugs into the Normal channel, not Top Boost, with the volume all the way up. That channel has no bass or treble knobs, so you shape the top end with the Rangemaster and the Cut control. Push it with the booster and you get his overdrive. The chiming character of the AC30 combined with the treble booster's bite creates May's signature singing tone.",
+          "May plugs into the Normal channel, not Top Boost, with the volume all the way up. That channel has no bass or treble knobs, so you shape the top end with the Rangemaster and the Cut control. Push the channel with the booster and you get his overdrive. The chiming character of the AC30 combined with the treble booster's bite creates May's signature singing tone.",
       },
       {
         position: 3,
@@ -88908,7 +88908,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "hendrix-all-along-the-watchtower-lead",
   created_at: "2026-12-29",
   description:
-    "This recipe is for the wah part of the solo in All Along the Watchtower. Engineer Eddie Kramer remembers Jimi Hendrix using a Gibson Flying V for the solo, not his usual Strat. He has also described the microphones, compression, and reverb he used on Hendrix's guitar. The cranked Marshall, the Fuzz Face, and the Vox wah are our picks, based on the gear Hendrix used most in this period.",
+    "This recipe is for the wah part of the solo in All Along the Watchtower. Engineer Eddie Kramer remembers Jimi Hendrix using a Gibson Flying V for the solo, not his usual Strat. He has also described the microphones, compression, and reverb he used on Hendrix's guitar. The cranked Marshall, the Fuzz Face, and the Vox wah are our picks, based on the gear Hendrix used most in this period. The settings are ours, too.",
   tone_context: "solo",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -89030,7 +89030,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 3, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compression", settings: { Threshold: -24, Ratio: 2.5, Attack: 25, Release: 200, Mix: 45, Level: 0 }, notes: "Light, to even out the wah's loud and quiet ends the way Kramer's recorded compression would." },
         { position: 4, block_name: "Brit Plexi 100 Bright", block_category: "Amp", original_gear: "Our pick: Marshall Super Lead", settings: { Gain: 6.5, Bass: 4, Mid: 7, Treble: 6, Presence: 5, Master: 8.5 }, notes: "Loud Master and moderate Gain, so the power section does part of the work and single notes stay clear." },
         { position: 5, block_name: "4x12 Green 25", block_category: "Cab", original_gear: "Our pick: Marshall 4x12", settings: { Mic: "67 Condenser", Distance: 4, Position: 0.35, LowCut: 90, HighCut: 7500, Level: 0 }, notes: "Choose the U67-style condenser, because that's the mic Sound on Sound names. Back it off a few inches so it doesn't get boomy." },
-        { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Studio reverb", settings: { Decay: 1.8, Predelay: 30, Mix: 20, Level: 0 }, notes: "Kramer describes the reverb, and the plate is our pick. Lower Mix if your room already echoes." },
+        { position: 6, block_name: "Plate Reverb", block_category: "Reverb", original_gear: "Studio reverb", settings: { Decay: 1.8, Predelay: 30, Mix: 20, Level: 0 }, notes: "Kramer mentions reverb, and the plate is our pick. Lower Mix if your room already echoes." },
       ],
       notes:
         "Wah, fuzz, comp, Plexi, Greenback cab, and plate, in the same order as the Helix version. The wah needs an expression pedal to work for this part.",
@@ -89088,7 +89088,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "deville-nothin-but-a-good-time-lead",
   created_at: "2026-12-29",
   description:
-    "C.C. DeVille's lead tone on Nothin' But a Good Time is bright, tight, and sustained. In a 1990 interview, DeVille named a Crate, a Marshall JTM45, and a Soldano as his studio amps, and said he mostly played Jackson guitars. Our pick for this lead is the Soldano with a bridge humbucker, because it holds long notes without a pedal.",
+    "C.C. DeVille's lead tone on Nothin' But a Good Time is bright, tight, and sustained. In a 1990 interview, DeVille named a Crate, a Marshall JTM45, and a Soldano as his studio amps, and said he mostly played Jackson guitars. Our pick for this lead is the Soldano with a bridge humbucker, because it holds long notes without a pedal. The settings are ours, too.",
   tone_context: "lead",
   attribution_confidence: "documented",
   guitar_specs: {
@@ -89153,7 +89153,7 @@ export const toneRecipes: ToneRecipe[] = [
       is_in_effects_loop: true,
       settings: { Mix: "low" },
       notes:
-        "DeVille told Vintage Guitar his rack included a PCM 70 for delay. Our pick for this lead. It stays quiet, so held notes sound bigger and fast ones stay clean.",
+        "DeVille told Vintage Guitar his rack included a PCM 70 for delay. It's our pick for this lead, and it stays quiet, so held notes sound bigger and fast ones stay clean.",
     },
     {
       position: 5,
@@ -89265,7 +89265,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "bones-owens-keep-it-close-lead",
   created_at: "2026-12-29",
   description:
-    "Keep It Close starts slow and bluesy, then builds to a thick, loud guitar sound. Our picks for the guitar, amp, and pedal come from the rig Bones Owens showed Premier Guitar in February 2021: a Gibson ES-355 and a Klon into an Echopark head with a voice like an early Marshall JTM45.",
+    "Keep It Close starts slow and bluesy, then builds to a thick, loud guitar sound. Our picks for the guitar, amp, and pedal come from the rig Bones Owens showed Premier Guitar in February 2021: a Gibson ES-355 and a Klon into an Echopark head with a voice like an early Marshall JTM45. The settings are ours, too.",
   tone_context: "lead",
   attribution_confidence: "pool",
   guitar_specs: {
@@ -89429,7 +89429,7 @@ export const toneRecipes: ToneRecipe[] = [
   slug: "deville-ride-the-wind-rhythm",
   created_at: "2026-12-29",
   description:
-    "The rhythm guitar on Ride the Wind is full chords with a clear pick attack. Our picks for the amp and guitar come from a 1990 interview, the year the album came out, in which C.C. DeVille named a Marshall JTM45 as one of his studio amps and said he mostly played Jacksons.",
+    "The rhythm guitar on Ride the Wind is full chords with a clear pick attack. Our picks for the amp and guitar come from an interview in 1990, the year the album came out, in which C.C. DeVille named a Marshall JTM45 as one of his studio amps and said he mostly played Jacksons. The settings are ours, too.",
   tone_context: "rhythm",
   attribution_confidence: "pool",
   guitar_specs: {
