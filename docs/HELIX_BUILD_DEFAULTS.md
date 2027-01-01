@@ -11,10 +11,11 @@ these rules is `edge-where-the-streets-have-no-name` in `src/lib/data/index.ts`.
 
 | Path | Blocks, in order |
 |---|---|
-| 1 | Volume pedal, first EQ, compressor, boost or drives, amp |
+| 1 | Volume pedal, wah if the song has one, first EQ, compressor, boost or drives, amp |
 | 2A | Cab, delays, reverb, last EQ |
 
-Path 1 ends at the amp. Set `helix_layout: "amp-ends-path-1"` on the recipe's
+Path 1 ends at the amp. If the song swaps amps by snapshot, both amps stay on
+path 1. Set `helix_layout: "amp-ends-path-1"` on the recipe's
 `helix` translation. Each path holds eight blocks.
 
 ## The two EQs
@@ -87,6 +88,8 @@ We don't make HX Stomp files yet. The generator always writes a Helix LT preset.
 | Mic, position, and angle | Dropped on every single-mic cab, the new ones included. | `hlx: { params: { Mic: 0, Position: 0.39, Angle: 0 } }` |
 | The EQs | "Cali Q Graphic" has no model ID on file, so the block is left out of the download. They aren't added for you either. | `hlx: { model: "HD2_CaliQ" }` |
 | Boost and drive pedals | `Gain` and `Level` go out on a 0 to 10 scale, and real presets use 0 to 1. | `hlx: { params: { Gain: 0.07, Level: 0.83 } }` |
+| Wah | Loads stuck in one spot, because no pedal moves it. | `hlx: { expression: { Pedal: "EXP1" } }` |
+| Chorus, phaser, flanger, tremolo, and rotary | Written as block type 7. Every real preset we have uses 0. We don't know what a Helix does with the wrong one. | `hlx: { type: 0 }` |
 | Stereo blocks | Everything goes out mono. | `hlx: { stereo: true }` |
 | Block spacing | Blocks fill each path from the left, with no gaps. | Nothing. It doesn't change the sound. |
 

@@ -76,6 +76,13 @@ export interface PlatformBlock {
     trails?: boolean;
     /** Raw file values: a 0 to 10 knob set below 1, list choices, and knobs the page leaves out. */
     params?: Record<string, number | boolean>;
+    /** Knobs an expression pedal moves, such as a wah's `{ Pedal: "EXP1" }`. Without it, a wah loads stuck in one spot. */
+    expression?: Record<string, "EXP1" | "EXP2">;
+    /**
+     * 0 for a chorus, phaser, flanger, tremolo, or rotary. Every real preset we
+     * have uses 0 there, and the generator still writes 7 unless this says so.
+     */
+    type?: 0;
   };
 }
 
@@ -109,8 +116,8 @@ export interface PlatformTranslation {
    */
   tempo_bpm?: number;
   /**
-   * "amp-ends-path-1": path 1 ends at the amp, and path 2A holds the cab and
-   * everything after it. Our layout for every new Helix recipe (see
+   * "amp-ends-path-1": path 1 ends at the last amp, and path 2A holds the cab
+   * and everything after it. Our layout for every new Helix recipe (see
    * docs/HELIX_BUILD_DEFAULTS.md). Left out, the older split applies.
    */
   helix_layout?: "amp-ends-path-1";
