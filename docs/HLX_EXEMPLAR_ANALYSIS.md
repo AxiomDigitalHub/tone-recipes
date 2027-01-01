@@ -382,7 +382,7 @@ All amp models share these core parameters:
 | Position | float | 0.0-1.0 | 0.17-0.29 | Mic position |
 | Distance | float | 1-5 | 1-3 | Mic distance |
 | Angle | int | 0-45 | 0 or 45 | Mic angle |
-| Mic | int | 0-16 | 0 (57 Dyn), 3 (421 Dyn), 5 (67 Cond), 9 (160 Ribbon), 10 (4038 Ribbon) | Mic model index |
+| Mic | int | 0-11 | See the mic table in HELIX_BUILD_DEFAULTS.md | Mic model index |
 | LowCut | float | 19.9-2000 | 19.9-90 | Low cut frequency |
 | HighCut | float | 2000-20100 | 5000-12000 | High cut frequency |
 | Level | float | -20 to 20 | 0 | Output level |
@@ -991,7 +991,7 @@ Based on analysis of block positions across all presets, sorted by frequency:
 #### HD2_CabMicIr_4x12Greenback25WithPan (Marshall 4x12 Greenback)
 | Parameter | Sweet Spot |
 |-----------|-----------|
-| Mic | 0 (57 Dyn) primary, 5 (67 Cond) secondary |
+| Mic | 0 (57 Dynamic) primary, 5 (121 Ribbon) secondary |
 | Position | 0.20-0.26 |
 | Distance | 2-3 |
 | Angle | 0 or 45 |

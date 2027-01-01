@@ -47,6 +47,16 @@ Use the new cabs only. Their model IDs start with `HD2_CabMicIr_`. Give each
 one a mic, a position, a distance, an angle, a low cut, and a high cut. Say in
 the notes when the mic placement is our pick and not from a source.
 
+The file stores the mic as a number, in the order Line 6 lists the 12 guitar cab
+mics in its [3.50 release notes](https://kb.line6.com/helix-3-50-release-notes):
+
+| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 57 Dynamic | 421 Dynamic | 7 Dynamic | 906 Dynamic | 30 Dynamic | 121 Ribbon | 160 Ribbon | 4038 Ribbon | 84 Ribbon | 414 Cond | 47 Cond FET | 67 Cond |
+
+Matching the numbers to that order is our reading. The factory presets use 0 to
+11, which fits. Bass cabs have a different list.
+
 ## The delays
 
 Write `Time` as a note value (`"1/8 Dotted"`, `"1/4"`) and set `tempo_bpm`, so
