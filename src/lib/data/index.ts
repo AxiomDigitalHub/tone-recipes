@@ -8714,7 +8714,7 @@ export const toneRecipes: ToneRecipe[] = [
             settings: { Time: "1/4 Triplet", Feedback: 25, Mix: 20 },
             hlx: {
               stereo: true,
-              params: { Depth: 0, Rate: 0.2, BitDepth: 4, SampleRate: 3, Headroom: 0, Scale: 0.75, Level: 0 },
+              params: { Depth: 0, Rate: 0.2, BitDepth: 4, SampleRate: 3, Headroom: 0, Scale: 1, Level: 0 },
             },
             notes:
               "A short echo tucked behind the intro and the leads. It follows your tap tempo. It's off for the verse, chorus, and breakdown, where it would blur the chords.",

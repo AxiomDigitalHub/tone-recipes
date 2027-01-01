@@ -61,6 +61,8 @@ describe("Sweet Child O' Mine download", () => {
     const echo = chain.find((b) => b.model === ECHO)!.block;
     expect(echo.TempoSync1).toBe(true);
     expect(echo.SyncSelect1).toBe(7); // quarter-note triplet
+    // In stereo, Scale sets the right side's time as a share of the left. 1 keeps both on the note.
+    expect([echo["@stereo"], echo.Scale]).toEqual([true, 1]);
     expect(tone.global["@tempo"]).toBe(125);
     for (let i = 0; i < 6; i++) expect(tone[`snapshot${i}`]["@tempo"]).toBe(125);
   });
