@@ -87,7 +87,7 @@ describe("song-part snapshots", () => {
         for (const p of paths(tone.controller)) {
           const [d, b, k] = p.split(".");
           const c = tone.controller[d][b][k];
-          expect(c["@controller"]).toBe(19);
+          expect([1, 2, 19]).toContain(c["@controller"]); // EXP 1, EXP 2, or the snapshots
           names.forEach((_, i) => {
             const v = tone[`snapshot${i}`].controllers[d][b][k]["@value"];
             expect(v).toBeGreaterThanOrEqual(c["@min"]);
