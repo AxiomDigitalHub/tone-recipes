@@ -118,6 +118,12 @@ function moodForPost(authorSlug: string, slug: string): string | undefined {
 /* -------------------------------------------------------------------------- */
 
 const SUBJECT_OVERRIDES: Record<string, string> = {
+  "boss-katana-line-out-air-feel-rec-live-blend":
+    "close-up of a small plain black combo guitar amplifier seen from behind on a small club stage, one plain black cable running from a jack on its blank rear metal panel across the floor to a plain black metal stage box, soft colored stage light haze behind, no other amplifiers, no road cases, no signs, smooth unmarked surfaces, no guitar, no logos, no badges, no text, no numbers, no lettering",
+  "see-a-victory-elevation-worship-guitar-tone-helix":
+    "a plain matte black floor multi-effects unit with blank footswitches on the edge of a wooden stage in an empty church, one plain cable curling away from it, rows of out-of-focus empty wooden chairs and morning window light behind, no amplifiers, no road cases, no people, smooth unmarked surfaces, no guitar, no logos, no badges, no text, no numbers, no lettering",
+  "best-katana-settings-tube-amp":
+    "tight close-up of three softly glowing orange vacuum tubes standing in the open back of an old tweed-covered guitar amplifier, warm light on worn fabric and bare metal, no front panel, no second amplifier, no toys, no figurines, smooth unmarked surfaces, no guitar, no logos, no badges, no labels, no text, no numbers, no lettering",
   "same-god-elevation-worship-guitar-tone-helix":
     "tight close-up of the lower body of a plain solid dark walnut electric guitar with two plain metal pickups lying on an empty wooden church platform beside a plain matte black floor multi-effects unit with four blank footswitches, background only soft out-of-focus amber haze and empty wooden pews, no amplifiers, no speaker cabinets, no road cases, headstock out of frame, smooth unmarked surfaces, no logos, no badges, no text, no numbers, no lettering",
   "o-come-to-the-altar-elevation-worship-guitar-tone-helix":

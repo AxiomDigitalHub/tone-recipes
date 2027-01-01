@@ -10116,3 +10116,75 @@ works because the floor unit hides it. Leave the guitar out of future prompts.
 | AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
 | BI1 | katana-line-out-air-feel-rec-live-blend-which | Katana LINE OUT Air Feel: REC, LIVE, or BLEND? | "katana line out air feel," "katana line out to pa," "katana rec out settings" | Jess Kowalski or Elena Ruiz (cap check) | 4 — Modeler Masterclass | **Surfaced by BH1/R1:** Air Feel shapes LINE OUT, PHONES/REC OUT, and USB, and the 50 has no LINE OUT. **Gate 7 guard:** value tables from the MkII and Gen 3 guides (A), CUSTOM mic type/position/distance, model-by-model jack table, what mutes the speaker. No listening claims. |
 | BI2 | see-a-victory-elevation-worship-guitar-tone-helix | See a Victory Guitar Tone on the Line 6 Helix (Elevation Worship) | "see a victory guitar tone," "see a victory helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster | MultiTracks key/BPM/meter/map and versions; Elevation chart from `elevationworship.com/resources/<song-slug>`. Derive a hook not in the used list (now also: borrowed-chord tail clash, one held note). Rig-free unless an official playthrough names gear. |
+
+---
+
+## Daily Run — 2027-01-01 (2 new posts + 1 refresh/factual correction)
+
+### Posts published: see-a-victory-elevation-worship-guitar-tone-helix, boss-katana-line-out-air-feel-rec-live-blend
+
+**Velocity:** `persona-velocity.ts` reported **4 posts in 7 days** (Nathan 2,
+Dev 2). BI2 → Nathan (2 → 3, **now at cap**). BI1 → Jess (0 → 1). AT3 still
+deferred.
+
+**Gate 7 guards met** (documents fetched and read this run):
+- **BI1:** Tone Studio Gen 3 guide p.13 (A, with screenshot): Air Feel values,
+  the three outputs it covers, CUSTOM controls and the values shown. Gen 3
+  reference p.3 to 6 and block diagrams p.24 to 25 (A), MkII manual p.7 (A):
+  jacks by model, VOLUME not MASTER at LINE OUT, XLR muted by the 1/4-inch jack,
+  Bluetooth and AUX joining after the LINE OUT split. Katana-25 Tone Studio page
+  (A, related model): CUSTOM overrides the presets. The MkII guide shows a LINE
+  OUT SETTING page but doesn't describe it. General audio knowledge, not Boss: the
+  stereo-cable cancellation warning and mic-position moves. **Gate 5:** REC is the
+  distant mic, not the dry one.
+- **BI2:** MultiTracks (A, page titles checked): At Midnight Bb/77.5/4/4/6:02;
+  MultiTracks.com Session A/77.5/5:27; Brian Ortize Ab/78/3:50; Worship Together
+  medley B/77.5/4:44. Three electric parts. Elevation number chart (A): 5 absent
+  from intro and verse, Bridge 1 x4, Bridge 2 x2, outro stops on 4. Beat-4 rhythm
+  is written out only in the instrumental bars. Rig marked "our pick".
+  **Non-commodity hooks (new templates): "open strings cover both bridge
+  chords," "six-pass build," and "ends on the 4."**
+
+### SERP analysis
+
+From WebSearch, not a live Google results page.
+
+| Post | Target query | Top results | Gap our post fills | AI Overview? F&K cited? |
+|---|---|---|---|---|
+| boss-katana-line-out-air-feel-rec-live-blend | "boss katana line out air feel REC LIVE BLEND which setting PA" | Roland PDFs (Gen 3, MkI v2, Katana-25), Sweetwater setup guides, Guitar Chalk, Steel Guitar Forum | Manuals define the values in a line each. Ours says which to use, by jack and model. | Not observable. |
+| see-a-victory-elevation-worship-guitar-tone-helix | "see a victory elevation worship guitar tone helix patch" | PraiseCharts paid patches (Helix, HX Stomp, POD Go, Fractal), Worship Tutorials (Resurrecting) | Only paid patches. Ours: version table, bridge bar map, ending. | Not observable. |
+| best-katana-settings-tube-amp (R1) | "boss katana settings sound like tube amp" | Wikipedia, Guitar World (Chapman tip), Guitar Chalk, Boss articles | No page gives five named amps with knob positions and the 50's missing knob. | Not observable. |
+
+### Refreshes
+
+| # | Slug | What changed | Why |
+|---|---|---|---|
+| R1 | best-katana-settings-tube-amp | **Factual correction + rewrite.** Removed a 5 W mode that doesn't exist, Brown as a variation of Crunch, Presence for the 50, the "40% of the amp" figure, and first-person test claims. Added a settings table, MASTER and Power Control steps, NS and T-SCREAM names, and Rob Chapman's JCM800 settings (Guitar World). Gain, Bass, Middle, and Treble unchanged. PRESENCE at 12 o'clock for sounds 3 to 5 is new (Boss's suggested midpoint). New hero (old one had fake Boss and Fender logos). `updated: 2027-01-01`. Byline kept (Jess). | Closes debt #81. |
+
+Also (no `updated:` bumps): `worship-guitar-tone-boss-katana` told readers to match
+channels with MASTER, which the Katana doesn't save per channel; now VOLUME. See a
+Victory row in `worship-guitar-tone-helix` and link in
+`elevation-worship-guitar-tone-helix`.
+
+**Ten-pass edit:** all ten on each piece, with three cold readers.
+
+**Image pipeline note:** Flux 2 Pro, about $0.24 (four renders). The first Katana
+render had an Ampeg-style badge. Moving to a tubes-only subject fixed it.
+
+**Refresh debt carried forward** (items 1–18, 20–22, 24–30, 33–35, 37–40, 42–46,
+49–57, 59–61, 63–74, 76–78, 80 unchanged; **#81 closed**):
+82. **NEW: `worship-guitar-tone-boss-katana`** still uses invented decibel figures
+    and a body-level claim that the LINE OUT skips power amp character. Check it
+    against the block diagrams and give it a full refresh.
+
+### 2 New Topic Ideas (genuinely distinct questions, not keyword variants — per Gate 7 / Playbook §6)
+
+> Drained 2 (BI1, BI2), AT3 still deferred, added 2 — **queue now at 3.**
+> **Nathan is at cap until the 12-25 post ages out.** Rejected as re-slices:
+> (a) "Katana-50 to PA" — BI1 section; (b) "Katana JCM800 settings" — R1 section.
+
+| # | Slug | Title | Target queries | Writer | Pillar | AEO / non-commodity hook |
+|---|---|---|---|---|---|---|
+| AT3 | contactless-expression-pedal-magnetic-optical-modeler | (carried, see 11-09 deferral note) | — | Sean Nakamura | 4 | Needs a third first-party sensor-pedal doc before build. |
+| BJ1 | stereo-headphone-out-into-mixer-guitar-disappears | Why Your Guitar Disappears When You Run a Headphone Jack Into a Mixer | "headphone out to mixer no sound," "stereo cable into mono input guitar thin" | Jess Kowalski or Elena Ruiz (cap check) | 1 — Signal chain | **Surfaced by BI1:** a balanced input subtracts one side of a stereo plug from the other. **Gate 7 guard:** two first-party sources (mixer or cable maker), a cable table by device (Katana-50, headphone amps, small modelers). |
+| BJ2 | rattle-elevation-worship-guitar-tone-helix | RATTLE! Guitar Tone on the Line 6 Helix (Elevation Worship) | "rattle elevation worship guitar tone," "rattle helix patch" | Nathan Cross (cap check) or fk-staff | 3 — Worship cluster | MultiTracks key/BPM/meter/map and versions; Elevation chart from `elevationworship.com/resources/<song-slug>`. Derive a hook not in the used list (now also: open strings cover both bridge chords, six-pass build, ends on the 4). |
