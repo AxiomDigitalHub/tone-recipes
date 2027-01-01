@@ -81,7 +81,7 @@ The recording date is sacrosanct; the gear must match.
 | `iommi-iron-man-doom-riff` | [iommi-iron-man-doom-riff.md](iommi-iron-man-doom-riff.md) | 2026-04-27 | Mostly Verified |
 | `mayer-slow-dancing-burning-room` | [mayer-slow-dancing-burning-room.md](mayer-slow-dancing-burning-room.md) | 2026-04-30 | Verified |
 | `page-stairway-to-heaven-clean-build` | [page-stairway-to-heaven-clean-build.md](page-stairway-to-heaven-clean-build.md) | 2026-04-30 | Mostly Verified |
-| `slash-sweet-child-o-mine-lead` | [slash-sweet-child-o-mine-lead.md](slash-sweet-child-o-mine-lead.md) | 2026-04-30 | Mostly Verified |
+| `slash-sweet-child-o-mine-lead` | [slash-sweet-child-o-mine-lead.md](slash-sweet-child-o-mine-lead.md) | 2026-12-31 | Mostly Verified |
 | `clapton-layla-lead` | [clapton-layla-lead.md](clapton-layla-lead.md) | 2026-04-30 | Verified |
 | `cobain-teen-spirit-grunge` | [cobain-teen-spirit-grunge.md](cobain-teen-spirit-grunge.md) | 2026-04-30 | Verified |
 | `edge-where-the-streets-have-no-name` | [edge-where-the-streets-have-no-name.md](edge-where-the-streets-have-no-name.md) | 2026-04-30 | Verified |

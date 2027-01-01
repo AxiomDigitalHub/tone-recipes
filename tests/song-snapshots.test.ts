@@ -15,6 +15,7 @@ const FIRST_SET: Record<string, string[]> = {
   "greenwood-creep-clean-to-crunch": ["VERSE", "CHORUS"],
   "moore-way-maker": ["VERSE", "CHORUS"],
   "schon-send-her-my-love-lead": ["INTRO", "SOLO"],
+  "slash-sweet-child-o-mine-lead": ["INTRO", "VERSE", "CHORUS", "SOLO 1", "SOLO 2", "BREAKDOWN"],
   "deville-nothin-but-a-good-time-lead": ["RHYTHM", "SOLO"],
 };
 
