@@ -166,14 +166,17 @@ function buildBlockEntry(
     "@no_snapshot_bypass": false,
   };
 
-  if (blockType === 0 || blockType === 7) entry["@stereo"] = false;
+  if (blockType === 0 || blockType === 7) entry["@stereo"] = block.hlx?.stereo ?? false;
   if (blockType === 1) entry["@bypassvolume"] = 1;
-  if (blockType === 7) entry["@trails"] = true;
+  if (blockType === 7) entry["@trails"] = block.hlx?.trails ?? true;
 
   // Legacy single-mic cabs (@type: 2) reject params that belong to
   // the WithPan dual-cab format. Filter the recipe's settings down to
   // the 5 valid keys before emitting; the others (Mic, Position, etc.)
   // are silently dropped during import anyway and just clutter the file.
+  // The newer cabs (HD2_CabMicIr_*) are @type 2 too, and they do take Mic,
+  // Position, and Angle. This filter drops those, so a recipe has to give
+  // them in `hlx.params` for now.
   const isLegacyCab = blockType === 2;
 
   // A delay time written as a note value follows the tap tempo. `Time` is
@@ -207,7 +210,14 @@ function buildBlockEntry(
     }
   }
 
+  Object.assign(entry, block.hlx?.params);
+
   return { entry, isEnabled };
+}
+
+/** The Helix model a block loads as, or null if its name isn't a verified one. */
+function modelFor(block: PlatformTranslation["chain_blocks"][number]): string | null {
+  return block.hlx?.model ?? resolveModelId(block.block_name);
 }
 
 /** A chain block whose `block_name` resolved to a verified Helix model ID. */
@@ -251,9 +261,9 @@ export function planHelixChain(translation: PlatformTranslation): HelixChainPlan
 
   // Filter to verified model IDs only (no silent Minotaur fallbacks).
   const renderable = blocks
-    .map((block) => ({ block, modelId: resolveModelId(block.block_name) }))
+    .map((block) => ({ block, modelId: modelFor(block) }))
     .filter((x): x is { block: typeof blocks[0]; modelId: string } => x.modelId !== null);
-  const skipped = blocks.filter((b) => resolveModelId(b.block_name) === null);
+  const skipped = blocks.filter((b) => modelFor(b) === null);
 
   // Amp+cab combo (scaffolding — currently disabled by default).
   // Factory corpus shows 34/256 presets use a single-DSP topology where
@@ -280,6 +290,18 @@ export function planHelixChain(translation: PlatformTranslation): HelixChainPlan
       ...renderable.slice(0, ampIndex + 1),
       ...renderable.slice(ampIndex + 2),
     ];
+  }
+
+  // Our layout for new recipes: path 1 ends at the amp, and path 2A holds the
+  // cab and everything after it. Both paths fill from the left.
+  if (translation.helix_layout === "amp-ends-path-1") {
+    const pathOneLength = ampIndex + 1;
+    if (pathOneLength === 0) throw new Error("helix_layout: the chain has no amp that loads");
+    const place = (slot: ResolvedBlock, position: number): PlannedSlot => ({ ...slot, position });
+    const dsp0Slots = renderable.slice(0, pathOneLength).map(place);
+    const dsp1Slots = renderable.slice(pathOneLength).map(place);
+    if (dsp0Slots.length > 8 || dsp1Slots.length > 8) throw new Error("helix_layout: a Helix path holds 8 blocks");
+    return { renderable, skipped, dsp0Slots, dsp1Slots, cabSibling: null, needsSplit: dsp1Slots.length > 0 };
   }
 
   // Helix LT caps each DSP path at 8 positions (0-7); position 8 is the

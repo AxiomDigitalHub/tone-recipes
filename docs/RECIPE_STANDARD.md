@@ -285,6 +285,10 @@ standard** documented in
 translation is the reference; other platforms aim for the closest
 equivalent.
 
+For a new Helix recipe, start from
+[HELIX_BUILD_DEFAULTS.md](HELIX_BUILD_DEFAULTS.md): the two-path layout, the
+two EQs, the new cabs, and the delays on tap tempo.
+
 ### F1 · `helix-block-count` · warn
 Helix `chain_blocks.length >= 6` — at least: comp + amp + cab +
 reverb + drive + one of (volume pedal | EQ | delay | wah).

@@ -448,7 +448,8 @@ interface InventoryEntry {
 const MANUAL_OVERRIDES: Record<string, { modelId: string; params?: Record<string, { type: string; min?: number; max?: number; booleanLikely: boolean }> }> = {
   "Dynamic Plate": { modelId: "VIC_DynPlate" },
   "Dynamic Room": { modelId: "VIC_ReverbDynRoom" },
-  "Dynamic Hall": { modelId: "VIC_ReverbDynHall" },
+  // Line 6's ID says "Rotating". Checked against a user export on 2026-12-31.
+  "Dynamic Hall": { modelId: "VIC_ReverbRotating" },
   "Dynamic Ambience": { modelId: "VIC_ReverbDynAmbience" },
   "Dynamic Bloom": { modelId: "VIC_ReverbDynBloom" },
   // HD2_EQSimpleTilt — verified from user export 2026-04-26. Not in

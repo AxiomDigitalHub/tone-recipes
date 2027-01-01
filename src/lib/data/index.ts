@@ -9236,10 +9236,33 @@ export const toneRecipes: ToneRecipe[] = [
       helix: {
         // 126 BPM: en.wikipedia.org/wiki/Where_the_Streets_Have_No_Name
         tempo_bpm: 126,
+        helix_layout: "amp-ends-path-1",
+        tuned_by_ear: true,
+        // Tuned by ear on a real Helix, 2026-12-31. That preset is
+        // tests/fixtures/streets-daniel.hlx, and a test holds the two together.
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { "Pedal Position": 1.0 }, notes: "Expression pedal for real-time volume control." },
+          {
+            position: 1,
+            block_name: "Volume Pedal",
+            block_category: "Volume/Pan",
+            original_gear: "Volume pedal",
+            settings: { Pedal: 1.0 },
+            hlx: { params: { VolumeTaper: false } },
+            notes: "Expression pedal for real-time volume control.",
+          },
           {
             position: 2,
+            block_name: "Cali Q Graphic",
+            block_category: "EQ",
+            original_gear: "Our addition: pickup EQ",
+            enabled: false,
+            hlx: { model: "HD2_CaliQ" },
+            settings: { "80Hz": 0, "240Hz": 0, "750Hz": 0, "2200Hz": 0, "6600Hz": 0, Level: 0 },
+            notes:
+              "This one is for your pickups. It's flat and off when the preset loads, so turn it on only if your guitar needs it. Too dark: raise 2200Hz. Too bright: lower 6600Hz, then 2200Hz. Too thick: lower 240Hz. Move one slider at a time, 1 or 2 dB at first. It sits before the boost and the amp, so a big lift here also adds breakup.",
+          },
+          {
+            position: 3,
             block_name: "Deluxe Comp",
             block_category: "Compressor",
             original_gear: "Studio compressor",
@@ -9247,100 +9270,134 @@ export const toneRecipes: ToneRecipe[] = [
             notes: "Transparent compression for even dynamics.",
           },
           {
-            position: 3,
-            block_name: "Essex A30 TB",
-            block_category: "Amp",
-            original_gear: "Vox AC30",
-            settings: {
-              Drive: 6.5,
-              Bass: 4.0,
-              Mid: 6.0,
-              Treble: 7.0,
-              Presence: 6.0,
-              Master: 1,
-              Bias: 0.5,
-              BiasX: 0.5,
-              Sag: 0.5,
-              Hum: 0.5,
-              Ripple: 0.5,
-              "Ch Vol": 6.0,
-            },
-            notes:
-              "Helix's AC30 model. Keep it just on the edge of breakup for chimey sparkle with a touch of grit.",
-          },
-          {
             position: 4,
-            block_name: "Elephant Man",
-            block_category: "Delay",
-            original_gear: "Korg SDD-3000 / Memory Man",
-            settings: { Time: "1/8 Dotted", Feedback: 40, Mix: 40 },
+            block_name: "Top Secret OD",
+            block_category: "Distortion",
+            original_gear: "Our pick: DOD OD-250",
+            enabled: true,
+            settings: { Gain: 0.7, Level: 8.3 },
+            hlx: { params: { Gain: 0.07, Level: 0.83 } },
             notes:
-              "Set to dotted eighth note and sync to the song's tempo via tap tempo. This is the critical block. The Elephant Man adds modulation to the repeats for a warmer, more organic wash.",
+              "Used as a boost. Gain is almost off and Level is up, so the breakup comes from the amp. It's off for the intro and on for everything else. This is our choice for the sound, and not a pedal we can place on the record.",
           },
           {
             position: 5,
-            block_name: "Simple Delay",
-            block_category: "Delay",
-            original_gear: "Secondary delay",
-            settings: { Time: "1/4", Feedback: 25, Mix: 20 },
+            block_name: "A30 Fawn Brt",
+            block_category: "Amp",
+            original_gear: "Vox AC30",
+            settings: {
+              Drive: 6.8,
+              Bass: 4.0,
+              Treble: 5.9,
+              Cut: 6.6,
+              Presence: 4.4,
+              Master: 10,
+              "Ch Vol": 8.0,
+              Bias: 6.7,
+              BiasX: 5.0,
+              Sag: 5.5,
+              Hum: 4.4,
+              Ripple: 5.0,
+            },
             notes:
-              "A second delay adds depth. Place after the first delay in the chain for cascading repeats.",
+              "Helix's fawn AC30, bright channel. Treble and Presence sit a little low so the picked notes chime without getting sharp. Drive stays put for the whole song, and the boost adds the extra breakup.",
           },
           {
             position: 6,
-            block_name: "Searchlights",
-            block_category: "Reverb",
-            original_gear: "Hall reverb",
-            settings: { Mix: 25, Decay: 2.5, LowCut: 125, HighCut: 6500, Predelay: 40 },
-            notes:
-              "Hall reverb after the delays adds the shimmering wash that completes The Edge's atmospheric sound. Pre-delay keeps it from muddying the rhythmic delay patterns.",
-          },
-          {
-            position: 7,
             block_name: "2x12 Blue Bell",
             block_category: "Cab",
             original_gear: "Vox 2x12 Celestion Blue",
-            settings: { Mic: 5, Distance: 1, Position: 0.49, Angle: 0, LowCut: 19.9, HighCut: 16000, Level: 0, Pan: 0.5, Delay: 0 },
+            settings: { Mic: "57 Dynamic", Distance: 2.75, Position: 0.39, Angle: 0, LowCut: 90, HighCut: 15000, Level: 0 },
+            hlx: { model: "HD2_CabMicIr_2x12BlueBell", params: { Mic: 0, Position: 0.39, Angle: 0 } },
             notes:
-              "The Blue Bell cab matches the Celestion Blue Alnico speakers in the AC30.",
+              "The newer Blue Bell cab, with one dynamic mic off the center of the speaker. The mic placement is our pick.",
+          },
+          {
+            position: 7,
+            block_name: "Elephant Man",
+            block_category: "Delay",
+            original_gear: "Korg SDD-3000 / Memory Man",
+            settings: { Time: "1/8 Dotted", Feedback: 39, Mix: 41, Depth: 4.5, Spread: 10 },
+            hlx: { stereo: true, params: { Level: 0, Noise: 0.1, Scale: 1, Headroom: 0, Mode: false } },
+            notes:
+              "The dotted eighth that makes the pattern, in stereo and spread wide. It follows your tap tempo. The Elephant Man adds modulation to the repeats for a warmer, more organic wash.",
+          },
+          {
+            position: 8,
+            block_name: "Vintage Digital",
+            block_category: "Delay",
+            original_gear: "Secondary delay",
+            settings: { Time: "1/4", Feedback: 34, Mix: 44 },
+            hlx: { params: { Depth: 0.2, Rate: 0.2, BitDepth: 4, SampleRate: 3, Headroom: 0, Scale: 0.75, Level: 0 } },
+            notes:
+              "A quarter-note delay fed by the first one, so the repeats cascade. It follows your tap tempo too, and it's off for the bridge.",
+          },
+          {
+            position: 9,
+            block_name: "Dynamic Hall",
+            block_category: "Reverb",
+            original_gear: "Hall reverb",
+            settings: { Mix: 39, Decay: 2.5, Predelay: 50, LowCut: 125, HighCut: 6500, Level: 0 },
+            hlx: {
+              trails: false,
+              params: { RoomSize: 2, Diffusion: 0.7, Damping: 3720, BassFreq: 100, BassBoost: 0, Motion: 0.29 },
+            },
+            notes:
+              "A big hall after the delays, set wet. Pre-delay keeps it from muddying the delay pattern.",
+          },
+          {
+            position: 10,
+            block_name: "Cali Q Graphic",
+            block_category: "EQ",
+            original_gear: "Our addition: final EQ",
+            enabled: false,
+            hlx: { model: "HD2_CaliQ" },
+            settings: { "80Hz": 0, "240Hz": 0, "750Hz": 0, "2200Hz": 0, "6600Hz": 0, Level: 0 },
+            notes:
+              "This one is for the finished sound, after the delays and the reverb. It's flat and off when the preset loads. Use it when the breakup feels right but the whole tone doesn't suit your speakers or your room. Too dark: raise 2200Hz a little. Too bright: lower 6600Hz. Too thick: lower 240Hz. Start with 1 or 2 dB. It won't change how much the amp breaks up.",
           },
         ],
         notes:
-          "Both delays follow your tap tempo, and the preset loads at the song's 126 BPM. The hall reverb after the delays completes the atmospheric wash. Practice picking steady eighth notes and letting the delay create the rhythm. The download has five snapshots, and their amp settings are our picks.",
-        // The third verse follows a fan's tab of a 2001 Boston show:
-        // u2interference.com/threads/where-the-streets-have-no-name-live-version.158296
-        // It notes no other change between parts. Every Drive number is our pick.
+          "We tuned these settings by ear. They aren't the Edge's documented settings. The two EQs are off when you load it, and they're there to fit the preset to your pickups and your speakers. Both delays follow your tap tempo, and the preset loads at the song's 126 BPM. Practice picking steady eighth notes and letting the delay create the rhythm. The download has five snapshots: the boost is off for the intro, and the quarter-note delay is off for the bridge.",
         snapshots: [
           {
             name: "INTRO",
-            notes: "The cleanest of the five, so each picked note and its repeats stay clear. Use it for the outro too.",
-            changes: [{ block: "Essex A30 TB", settings: { Drive: 6.0 } }],
+            notes: "Boost off, so each picked note and its repeats stay clear. Use it for the outro too.",
+            changes: [
+              { block: "Top Secret OD", enabled: false },
+              { block: "Vintage Digital", enabled: true },
+            ],
           },
           {
             name: "VERSE",
-            notes: "A little more breakup for the fast muted strumming, with both delays still on.",
-            changes: [{ block: "Essex A30 TB", settings: { Drive: 6.5 } }],
+            notes: "Boost on for the fast muted strumming, with both delays still on.",
+            changes: [
+              { block: "Top Secret OD", enabled: true },
+              { block: "Vintage Digital", enabled: true },
+            ],
           },
           {
             name: "CHORUS",
-            notes: "The same strumming, opened up. The amp is pushed a bit harder so the chords ring.",
-            changes: [{ block: "Essex A30 TB", settings: { Drive: 7.0 } }],
+            notes: "The same sound as the verse. Open up your strumming and let the chords ring.",
+            changes: [
+              { block: "Top Secret OD", enabled: true },
+              { block: "Vintage Digital", enabled: true },
+            ],
           },
           {
             name: "BRIDGE",
             notes: "The muted strumming before the last chorus. The quarter-note delay is off, so the strums stay tight.",
             changes: [
-              { block: "Essex A30 TB", settings: { Drive: 6.5 } },
-              { block: "Simple Delay", enabled: false },
+              { block: "Top Secret OD", enabled: true },
+              { block: "Vintage Digital", enabled: false },
             ],
           },
           {
             name: "VERSE 3",
-            notes: "The most breakup, with both delays off. Use it for the first six bars of the third verse, then go back to VERSE.",
+            notes: "The same sound as the verse, on its own switch for the third verse.",
             changes: [
-              { block: "Essex A30 TB", settings: { Drive: 7.5 } },
-              { block: "Elephant Man", enabled: false },
-              { block: "Simple Delay", enabled: false },
+              { block: "Top Secret OD", enabled: true },
+              { block: "Vintage Digital", enabled: true },
             ],
           },
         ],

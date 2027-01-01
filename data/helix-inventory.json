@@ -23876,7 +23876,7 @@
     {
       "helixName": "Dynamic Hall",
       "category": "reverb",
-      "modelId": "VIC_ReverbDynHall",
+      "modelId": "VIC_ReverbRotating",
       "realWorldGear": "Line 6 Original",
       "manufacturer": "",
       "verified": true,

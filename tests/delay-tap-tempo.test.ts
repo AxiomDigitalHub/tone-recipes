@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getRecipeBySlug, toneRecipes } from "@/lib/data";
+import { recipeToBlocks } from "@/components/v3/recipe-to-blocks";
+import { dialsFor } from "@/lib/gear/recipe-gear";
 import { generateHelixPreset } from "@/lib/helix/generate-hlx";
 import { parseNoteValue } from "@/lib/helix/model-map";
 import type { PlatformTranslation } from "@/types/recipe";
@@ -24,14 +26,14 @@ describe("delays on tap tempo", () => {
     for (let i = 0; i < 8; i++) expect(tone[`snapshot${i}`]["@tempo"]).toBe(126);
     expect(delays(tone).map((d) => [d["@model"], d.TempoSync1, d.SyncSelect1, Math.round(d.Time * 1000)])).toEqual([
       ["HD2_DelayElephantMan", true, 8, 357],
-      ["HD2_DelaySimpleDelay", true, 6, 476],
+      ["HD2_DelayVintageDigitalV2", true, 6, 476],
     ]);
   });
 
-  it("Streets: the reverb pre-delay is 40 ms", () => {
-    const tone = toneOf(getRecipeBySlug("edge-where-the-streets-have-no-name")!.platform_translations.helix!);
-    const reverb = Object.values<any>(tone.dsp0).find((b) => b?.["@model"] === "HD2_ReverbSearchlights");
-    expect(reverb.Predelay).toBe(0.04);
+  it("the page shows the note value, not milliseconds", () => {
+    const times = recipeToBlocks(getRecipeBySlug("edge-where-the-streets-have-no-name")!, "helix")
+      .flatMap((b) => dialsFor(b).filter((d) => d.key === "Time").map((d) => d.display));
+    expect(times).toEqual(["1/8 Dotted", "1/4"]);
   });
 
   it("every recipe with a note-value delay names the song's tempo, and every one of its delays syncs", () => {

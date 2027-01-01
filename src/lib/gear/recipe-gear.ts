@@ -145,7 +145,7 @@ export function dialsFor(block: PreviewBlockData): DialSpec[] {
         const ms = gateDecayMs(v);
         return { key, label: controlLabel(key), display: `${trim(ms, 0)} ms`, frac: clamp01(ms / 1000) };
       }
-      return { key, label: controlLabel(key), display: controlDisplay(v, r), frac: fracOf(key, v, r) };
+      return { key, label: controlLabel(key), display: block.texts?.[key] ?? controlDisplay(v, r), frac: fracOf(key, v, r) };
     });
 }
 

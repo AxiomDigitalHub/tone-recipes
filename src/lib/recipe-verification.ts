@@ -430,10 +430,18 @@ export function verifyRecipe(recipe: ToneRecipe): RecipeVerification {
     (p) => recipe.platform_translations?.[p] != null,
   );
 
-  const notChecked = [
-    "Nobody played this through a real amp. There is no human listening test behind any number on this page.",
-    "The settings are reasoned from the sources below, not measured off the record.",
-  ];
+  const byEar = (Object.keys(recipe.platform_translations ?? {}) as Platform[])
+    .filter((p) => recipe.platform_translations[p]?.tuned_by_ear)
+    .map(platformLabel);
+  const notChecked = byEar.length > 0
+    ? [
+        `Only the ${byEar.join(" and ")} settings were tuned by ear. Nobody played the other versions on this page.`,
+        "The other settings are reasoned from the sources below, not measured off the record.",
+      ]
+    : [
+        "Nobody played this through a real amp. There is no human listening test behind any number on this page.",
+        "The settings are reasoned from the sources below, not measured off the record.",
+      ];
   if (!recipe.audio_demo) {
     notChecked.push("No audio has been rendered for this recipe yet, so you cannot hear it before you load it.");
   }

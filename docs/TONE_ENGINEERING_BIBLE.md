@@ -229,7 +229,7 @@ Having all three available in one preset means one preset covers an entire setli
 | Ganymede | HD2_ReverbGanymede | Deep space verb |
 | Dyn Ambience | VIC_ReverbDynAmbience | Dynamic ambience |
 | Dyn Room | VIC_ReverbDynRoom | Dynamic room |
-| Rotating | VIC_ReverbRotating | Rotary reverb |
+| Dynamic Hall | VIC_ReverbRotating | Large hall |
 
 #### Other
 

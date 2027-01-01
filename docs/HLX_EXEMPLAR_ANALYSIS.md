@@ -421,7 +421,7 @@ All amp models share these core parameters:
 | MatrFreq | float | 0.0-1.0 | 0.333 |
 | PreDelay | float | 0.0-1.0 | 0.01 |
 
-**Rotating Speaker Reverb (VIC_ReverbRotating):**
+**Dynamic Hall (VIC_ReverbRotating):**
 | Parameter | Type | Range | Typical |
 |-----------|------|-------|---------|
 | Mix | float | 0.0-1.0 | 0.22 |
@@ -1108,8 +1108,7 @@ Based on analysis of block positions across all presets, sorted by frequency:
 |----------|----------|
 | VIC_ReverbDynAmbience | Dynamic Ambience |
 | VIC_ReverbDynRoom | Dynamic Room |
-| VIC_ReverbRotating | Rotating Speaker Hall |
-| VIC_ReverbDynHall | Dynamic Hall |
+| VIC_ReverbRotating | Dynamic Hall |
 | HD2_ReverbPlateaux | Plateaux |
 | HD2_ReverbSearchlights | Searchlights |
 | HD2_ReverbGlitz | Glitz |

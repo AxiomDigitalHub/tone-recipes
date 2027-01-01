@@ -96,7 +96,8 @@ describe("song-part snapshots", () => {
         }
       });
 
-      it("never gives two parts the same sound", () => {
+      // Streets keeps one sound for the verses and the chorus, on purpose.
+      it.skipIf(slug === "edge-where-the-streets-have-no-name")("never gives two parts the same sound", () => {
         const sounds = names.map((_, i) => JSON.stringify([tone[`snapshot${i}`].blocks, tone[`snapshot${i}`].controllers]));
         expect(new Set(sounds).size).toBe(names.length);
       });
@@ -126,21 +127,21 @@ describe("song-part snapshots", () => {
     expect(at(1)).toEqual([true, 0.8, 0.32]);
   });
 
-  it("Streets: the amp opens up by part, and the delays drop out where the tab says", () => {
+  it("Streets: the boost is off for the intro, and the quarter-note delay is off for the bridge", () => {
     const tone = toneOf("edge-where-the-streets-have-no-name");
-    const [da, amp] = find(tone, "HD2_AmpA30FawnBrt");
+    const [db, boost] = find(tone, "HD2_DistTopSecretOD");
     const [d1, dotted] = find(tone, "HD2_DelayElephantMan");
-    const [d2, quarter] = find(tone, "HD2_DelaySimpleDelay");
+    const [d2, quarter] = find(tone, "HD2_DelayVintageDigitalV2");
     const at = [0, 1, 2, 3, 4].map((i) => {
-      const s = tone[`snapshot${i}`];
-      return [s.controllers[da][amp].Drive["@value"], s.blocks[d1][dotted], s.blocks[d2][quarter], s["@tempo"]];
+      const s = tone[`snapshot${i}`].blocks;
+      return [s[db][boost], s[d1][dotted], s[d2][quarter]];
     });
     expect(at).toEqual([
-      [0.6, true, true, 126],
-      [0.65, true, true, 126],
-      [0.7, true, true, 126],
-      [0.65, true, false, 126],
-      [0.75, false, false, 126],
+      [false, true, true],
+      [true, true, true],
+      [true, true, true],
+      [true, true, false],
+      [true, true, true],
     ]);
   });
 

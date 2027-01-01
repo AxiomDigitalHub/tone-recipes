@@ -65,6 +65,18 @@ export interface PlatformBlock {
    *     LowCut: Hz, HighCut: Hz, Level: dB, Delay: int }
    */
   cabSibling?: Record<string, string | number | boolean>;
+  /**
+   * What goes in the Helix file when `settings` can't say it. `settings`
+   * stays what a player reads off the unit, and these win in the download.
+   */
+  hlx?: {
+    /** Exact model ID, when two Helix models share one name. Copy it from a real export. */
+    model?: string;
+    stereo?: boolean;
+    trails?: boolean;
+    /** Raw file values: a 0 to 10 knob set below 1, list choices, and knobs the page leaves out. */
+    params?: Record<string, number | boolean>;
+  };
 }
 
 /**
@@ -96,6 +108,14 @@ export interface PlatformTranslation {
    * before the player taps.
    */
   tempo_bpm?: number;
+  /**
+   * "amp-ends-path-1": path 1 ends at the amp, and path 2A holds the cab and
+   * everything after it. Our layout for every new Helix recipe (see
+   * docs/HELIX_BUILD_DEFAULTS.md). Left out, the older split applies.
+   */
+  helix_layout?: "amp-ends-path-1";
+  /** A person dialed these settings in by ear on the real unit. */
+  tuned_by_ear?: boolean;
   /**
    * Song parts, in the order they come up. Helix only for now. The first
    * one is what the preset loads on.
