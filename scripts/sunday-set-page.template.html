@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sunday set builder</title>
+<meta name="claude:search" content="A private first draft of a tool for church guitarists. Type a worship set list and download one Line 6 Helix preset for each song, with a snapshot for each part at the song's tempo. It starts from a built-in rig or the player's own .hlx file. Song cards show the eight Helix switches.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171214);--ink:light-dark(#1d1416,#f6eeec);--soft:light-dark(#6a5a5d,#b9a7a8);--line:light-dark(#dccfcf,#43363a);--band:light-dark(#6b1426,#4a0e1b);--panel:light-dark(#faf3ef,#211a1c);--go:light-dark(#6b1426,#f0b429);--go-ink:light-dark(#fff,#1d1416);--warn:light-dark(#8a4b00,#ffc766);
+--pad:light-dark(#2f6fb0,#6fb0ee);--clean:light-dark(#4d8f7c,#7fd0b8);--lift:light-dark(#d08a00,#f0b429);--build:light-dark(#c05a1f,#f08a4b);--big:light-dark(#b3202c,#f0606a);--lead:light-dark(#8244a8,#c58be6);--other:light-dark(#6a5a5d,#b9a7a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:26px}h3{font-size:20px}
+p{margin:0;max-width:66ch}
+.in{max-width:1100px;margin:auto;padding:0 20px}
+header{background:var(--band);color:#fff;padding:34px 0 30px}header p{margin-top:10px;font-size:18px}header small{display:block;margin-top:14px;font-size:14px;color:#f3d9d9}
+section{padding:30px 0 6px}section>.in>p{margin-top:6px;color:var(--soft)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}
+textarea{min-height:88px;resize:vertical}
+label{display:block;font-size:14px;color:var(--soft)}label>*{margin-top:3px;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-weight:600}
+button.go{background:var(--go);color:var(--go-ink);border-color:transparent;font-size:18px;padding:12px 24px}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--lift);outline-offset:2px}
+.rigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+.rig{display:block;border:2px solid var(--line);border-radius:8px;padding:14px 16px;cursor:pointer;color:var(--ink);font-size:16px}
+.rig:has(:checked){border-color:var(--go);background:var(--panel)}
+.rig input[type=radio]{width:20px;min-height:20px;height:20px;margin:0 8px 0 0;vertical-align:-4px;accent-color:var(--go)}
+.rig b{font-size:18px}.rig span{display:block;color:var(--soft);margin-top:4px}
+.rig input[type=file]{margin-top:10px;padding:9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border-left:6px solid var(--c);background:var(--panel);padding:6px 12px;border-radius:4px}.chip small{color:var(--soft);font-size:14px}
+.song{border:1px solid var(--line);border-radius:10px;margin-top:18px;overflow:clip}
+.song>*{padding-inline:16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 76px 92px 92px auto;gap:10px;align-items:end;background:var(--panel);padding-block:14px}
+.move{display:flex;gap:6px}.move button{padding:8px 12px}
+.feet{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding-block:16px 4px}
+.foot{text-align:center;font:600 14px/1.15 "Barlow Semi Condensed",sans-serif;overflow-wrap:anywhere}
+.foot i{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;border:5px solid var(--c);font:700 18px/1 "Barlow Semi Condensed",sans-serif}
+.foot.none{color:var(--soft);opacity:.45}.foot.none i{border-width:2px;border-color:var(--line)}
+.order{padding-block:10px 4px}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding-block:10px 14px}
+.part{border-left:6px solid var(--c);background:var(--panel);border-radius:4px;padding:8px 10px}
+.part div{display:flex;justify-content:space-between;gap:6px;font-weight:600}.part div span{color:var(--soft);font-weight:500;font-size:14px;white-space:nowrap}
+.part select{min-height:44px;margin-top:6px;padding:6px}
+.say{padding-block:0 14px;color:var(--soft);font-size:15px}.say b{color:var(--warn);font-weight:600}.say p+p{margin-top:6px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin:18px 0 10px}
+.out{background:var(--panel);margin-top:28px;padding:28px 0 36px}.out ol{margin:14px 0 0;padding-left:22px;max-width:66ch}.out li{margin-top:6px}
+.out h3{margin-top:24px}.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:16px}
+#error,#rigError{color:var(--warn);font-weight:600;margin-top:10px}
+@media(max-width:720px){.top{grid-template-columns:repeat(3,minmax(0,1fr))}.top>:first-child,.top>.move{grid-column:1/-1}.feet{grid-template-columns:repeat(4,minmax(0,1fr))}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.add{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="in">
+<h1>Sunday set builder</h1>
+<p>Type this week's songs and get a Helix preset for each one, with a switch for every part, in the order your church plays it.</p>
+<small>First draft, only for you. Nobody has loaded these presets on a real Helix yet.</small>
+</div></header>
+
+<section><div class="in">
+<h2>1. Pick your sound</h2>
+<div class="rigs">
+<label class="rig"><input type="radio" name="rig" id="rigHouse" checked><b>Our rig</b><span>Your Streets amp, boost, comp, and cab, with slower delays and a second drive for big choruses.</span></label>
+<label class="rig"><input type="radio" name="rig" id="rigOwn"><b>My own preset</b><span>Any Helix preset with a few named snapshots. Your sounds stay exactly as you made them.</span><input type="file" id="file" accept=".hlx" aria-label="Choose a .hlx file"></label>
+</div>
+<p id="rigError" role="alert"></p>
+<div class="chips" id="sounds"></div>
+</div></section>
+
+<section><div class="in">
+<h2>2. Build the set</h2>
+<p>Change anything that isn't how your church plays it. Add bars in brackets, like V1 (16), to get a cue file for your tracks too.</p>
+<div id="songs"></div>
+<div class="add"><label>Add songs, one on each line. Key and tempo are optional for songs we know.<textarea id="paste" placeholder="Holy Forever, Db, 72"></textarea></label><button id="addSongs">Add to the set</button></div>
+<p>Songs we know: <span id="known"></span>.</p>
+</div></section>
+
+<div class="out"><div class="in">
+<h2>3. Load it on your Helix</h2>
+<div class="row"><button class="go" id="save">Download the set</button><span id="saved" role="status"></span></div>
+<p id="error" role="alert"></p>
+<ol>
+<li>Open the zip file. You'll see one Helix file for each song, and a stage sheet.</li>
+<li>Plug in your Helix by USB and open HX Edit.</li>
+<li>Drag the song files onto empty preset slots, one at a time. Dropping one on a full slot replaces what's there.</li>
+<li>Set the footswitches to eight snapshots, and play through each song.</li>
+</ol>
+<h3>What to listen for</h3>
+<ol>
+<li>Does each preset open with an amp and a cab? On our rig, the volume pedal is on EXP 2, so a pedal left heel down is silent.</li>
+<li>Is any switch a lot louder or softer than the one before it?</li>
+<li>In the 6/8 songs, do the echoes land with your strumming?</li>
+<li>Which sound wouldn't you use on Sunday? That's the one to fix first.</li>
+</ol>
+</div></div>
+
+<script>
+/* The engine, from src/lib/helix/sunday-set/engine.ts with its types removed. */
+const engine = (() => {
+/*ENGINE*/
+return { SOUND_IDS, readPreset, soundsIn, matchSounds, readParts, suggestSounds, buildSong, cueFile, stageSheet, zip };
+})();
+const HOUSE = /*HOUSE*/null;
+const KNOWN = /*KNOWN*/null;
+</script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const METERS = ["4/4", "6/8", "3/4", "12/8"];
+const ABOUT = { PAD: "swells and prayer", CLEAN: "verses", LIFT: "first choruses", BUILD: "bridges going up", BIG: "last choruses", LEAD: "melody lines" };
+const KEEP = "sunday-set-1";
+let state = { own: null, ownName: "", useOwn: false, songs: [] };
+let base = HOUSE, sounds = [], match = {};
+
+const setBase = () => {
+  base = state.useOwn && state.own ? state.own : HOUSE;
+  sounds = engine.soundsIn(base);
+  match = engine.matchSounds(sounds);
+};
+// A part remembers the job it does (job), and the sound picked by hand, if any (pick).
+const soundOf = (p) => (p.pick != null && sounds[p.pick] ? p.pick : match[p.job]);
+const colorOf = (i) => {
+  const id = base === HOUSE ? sounds[i].name.toLowerCase() : engine.SOUND_IDS.find((x) => match[x] === i);
+  return `var(--${id ?? "other"})`;
+};
+const readOrder = (text, old = [], jobs) => {
+  const parts = engine.readParts(text);
+  const guess = jobs && jobs.length === parts.length ? jobs : engine.suggestSounds(parts.map((p) => p.label));
+  const count = {}, before = {};
+  for (const p of old) { const n = (count[p.label] = (count[p.label] ?? 0) + 1); before[`${p.label}#${n}`] = p; }
+  const now = {};
+  return parts.map((p, i) => {
+    const n = (now[p.label] = (now[p.label] ?? 0) + 1), was = before[`${p.label}#${n}`];
+    return { ...p, job: was?.job ?? guess[i], pick: was?.pick ?? null };
+  });
+};
+const findKnown = (title) => KNOWN.find((k) => k.title.toLowerCase() === title.trim().toLowerCase());
+const makeSong = (title, key, bpm) => {
+  const k = findKnown(title);
+  const order = k?.parts ?? "I V1 C V2 C B B C E";
+  return { title: k?.title ?? title.trim(), key: key || k?.key || "", bpm: bpm || k?.bpm || 72, meter: k?.meter ?? "4/4", order, parts: readOrder(order, [], k?.sounds) };
+};
+const forEngine = (s) => ({ title: s.title || "Song", key: s.key, bpm: Number(s.bpm), meter: s.meter, parts: s.parts.map((p) => ({ label: p.label, bars: p.bars, sound: soundOf(p) })) });
+
+const remember = () => { try { localStorage.setItem(KEEP, JSON.stringify(state)); } catch {} window.claude?.hot?.snapshot(() => state); };
+
+const drawSounds = () => {
+  $("rigHouse").checked = !state.useOwn; $("rigOwn").checked = state.useOwn;
+  $("sounds").innerHTML = state.useOwn && !state.own
+    ? "Choose a preset file above, and its sounds show up here."
+    : sounds.map((s, i) => `<span class="chip" style="--c:${colorOf(i)}"><b>${esc(s.name)}</b>${base === HOUSE ? ` <small>${ABOUT[s.name]}</small>` : ""}</span>`).join("") +
+      (sounds.length === 1 ? "<p>This preset has one sound, so every part will use it. Add a few named snapshots in HX Edit first.</p>" : "");
+};
+
+const detail = (s, i) => {
+  let built, problem = "";
+  try { built = engine.buildSong(base, forEngine(s), i + 1); } catch (e) { problem = e.message; }
+  if (!built) return { feet: "", parts: "", say: `<p><b>${esc(problem)}</b></p>` };
+  const { snapshots, steps } = built.plan;
+  const feet = Array.from({ length: 8 }, (_, n) => {
+    const f = snapshots[n];
+    return f ? `<div class="foot" style="--c:${colorOf(f.sound)}"><i>${n + 1}</i>${esc(f.name)}</div>` : `<div class="foot none"><i>${n + 1}</i>not used</div>`;
+  }).join("");
+  const parts = s.parts.map((p, j) => {
+    const at = soundOf(p), stay = j > 0 && soundOf(s.parts[j - 1]) === at;
+    return `<div class="part" style="--c:${colorOf(at)}"><div>${esc(p.label)}<span>${stay ? "stay" : `press ${steps[j] + 1}`}</span></div>
+<select id="p${i}-${j}" data-song="${i}" data-part="${j}" aria-label="Sound for ${esc(p.label)}">${sounds.map((x, n) => `<option value="${n}"${n === at ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div>`;
+  }).join("");
+  const ok = built.delays.filter((d) => !d.problem).map((d) => `${d.name} plays ${/^[aeiou]/.test(d.note) ? "an" : "a"} ${d.note}${d.ms ? ` (${d.ms} ms)` : ""}`);
+  const bars = s.parts.filter((p) => p.bars).length;
+  const say = [
+    ok.length ? `<p>Delays: ${esc(ok.join(", and "))}.</p>` : "",
+    ...built.delays.filter((d) => d.problem).map((d) => `<p><b>${esc(d.problem)}</b></p>`),
+    bars === s.parts.length ? "<p>You'll get a track cue file for this song.</p>" : bars ? `<p>${s.parts.length - bars} parts still need bars before this song gets a track cue file.</p>` : "",
+  ].join("");
+  return { feet, parts, say };
+};
+
+const drawSongs = () => {
+  $("songs").innerHTML = state.songs.map((s, i) => {
+    const d = detail(s, i);
+    return `<article class="song" id="song${i}"><div class="top">
+<label>Song ${i + 1}<input id="t${i}" data-song="${i}" data-field="title" list="titles" value="${esc(s.title)}"></label>
+<label>Key<input id="k${i}" data-song="${i}" data-field="key" value="${esc(s.key)}"></label>
+<label>Tempo<input id="b${i}" data-song="${i}" data-field="bpm" type="number" inputmode="decimal" min="30" max="240" step="0.5" value="${esc(s.bpm)}"></label>
+<label>Time<select id="m${i}" data-song="${i}" data-field="meter">${METERS.map((m) => `<option${m === s.meter ? " selected" : ""}>${m}</option>`).join("")}</select></label>
+<div class="move"><button data-song="${i}" data-do="up" aria-label="Move ${esc(s.title)} up"${i ? "" : " disabled"}>↑</button><button data-song="${i}" data-do="down" aria-label="Move ${esc(s.title)} down"${i < state.songs.length - 1 ? "" : " disabled"}>↓</button><button data-song="${i}" data-do="remove">Remove</button></div></div>
+<div class="feet">${d.feet}</div>
+<label class="order">Order<input id="o${i}" data-song="${i}" data-field="order" value="${esc(s.order)}"></label>
+<div class="parts">${d.parts}</div><div class="say">${d.say}</div></article>`;
+  }).join("") || "<p>No songs yet. Add one below.</p>";
+  $("save").disabled = !state.songs.length;
+};
+const redo = (i) => {
+  const d = detail(state.songs[i], i), card = $(`song${i}`);
+  card.querySelector(".feet").innerHTML = d.feet; card.querySelector(".parts").innerHTML = d.parts; card.querySelector(".say").innerHTML = d.say;
+};
+const draw = () => { setBase(); drawSounds(); drawSongs(); remember(); };
+
+$("songs").addEventListener("change", (e) => {
+  const { song, part, field } = e.target.dataset;
+  if (song == null) return;
+  const s = state.songs[song];
+  if (part != null) {
+    const pick = Number(e.target.value), p = s.parts[part];
+    if (base === HOUSE) { p.job = sounds[pick].name.toLowerCase(); p.pick = null; } else p.pick = pick;
+    redo(song); remember(); $(`p${song}-${part}`).focus(); return;
+  }
+  const value = e.target.value;
+  if (field === "title" && findKnown(value) && findKnown(value).title !== s.title) { state.songs[song] = makeSong(value); draw(); return; }
+  s[field] = field === "bpm" ? Number(value) : value;
+  if (field === "order") s.parts = readOrder(value, s.parts);
+  redo(song); remember();
+});
+$("songs").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-do]");
+  if (!b) return;
+  const i = Number(b.dataset.song), [s] = state.songs.splice(i, 1);
+  if (b.dataset.do !== "remove") state.songs.splice(i + (b.dataset.do === "up" ? -1 : 1), 0, s);
+  draw();
+});
+$("addSongs").onclick = () => {
+  for (const line of $("paste").value.split("\n")) {
+    const bits = line.replace(/^\s*\d+[.)]\s+/, "").split(/[|\t;]|,(?!\d{3})/).map((x) => x.trim()).filter(Boolean);
+    if (!bits.length) continue;
+    const key = bits.slice(1).find((x) => /^[A-G][b#♭♯]?m?$/.test(x));
+    const bpm = bits.slice(1).map((x) => Number(x.replace(/\s*bpm$/i, ""))).find((n) => n >= 30 && n <= 240);
+    state.songs.push(makeSong(bits[0], key, bpm));
+  }
+  $("paste").value = ""; draw();
+};
+$("rigHouse").onchange = () => { state.useOwn = false; draw(); };
+$("rigOwn").onchange = () => { state.useOwn = true; draw(); };
+$("file").onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  $("rigError").textContent = "";
+  try {
+    const preset = engine.readPreset(await f.text());
+    for (const s of state.songs) for (const p of s.parts) p.pick = null;
+    state.own = preset; state.ownName = f.name; state.useOwn = true; draw();
+  } catch (err) { $("rigError").textContent = err.message; }
+};
+
+const README = `SUNDAY SET, FIRST DRAFT
+
+LOAD IT
+1. Plug in your Helix by USB and open HX Edit.
+2. Drag each .hlx file onto an empty preset slot, one at a time.
+   Dropping one on a full slot replaces what's there.
+3. Set the footswitches to eight snapshots.
+
+WHAT'S HERE
+  01, 02, 03...      One Helix preset for each song, in order.
+  STAGE SHEET.txt    Each part, and the switch to press.
+  Track cues         Only for songs where you typed the bars. Each file sends
+                     control change 69 on MIDI channel 1, which picks a Helix
+                     snapshot. Put it on a MIDI track that starts on bar 1.
+
+NOT CHECKED YET
+Nobody has loaded these on a real Helix or heard them. The loudness of each
+switch is a guess. Try them at home before Sunday.
+`;
+const makeZip = () => {
+  const bytes = (s) => new TextEncoder().encode(s), files = [], set = [];
+  state.songs.forEach((s, i) => {
+    const song = forEngine(s), built = engine.buildSong(base, song, i + 1);
+    set.push({ song, built });
+    files.push({ name: built.file, data: bytes(JSON.stringify(built.hlx, null, 2)) });
+    const cues = engine.cueFile(song, built.plan);
+    if (cues) files.push({ name: `Track cues/${built.file.replace(/\.hlx$/, " cues.mid")}`, data: cues });
+  });
+  files.push({ name: "STAGE SHEET.txt", data: bytes(engine.stageSheet(set, sounds.map((s) => s.name))) }, { name: "READ ME.txt", data: bytes(README) });
+  return engine.zip(files);
+};
+window.makeZip = makeZip;
+let downloads;
+window.claude?.use?.("downloads").then((d) => { downloads = d; }).catch(() => {});
+$("save").onclick = async () => {
+  $("error").textContent = ""; $("saved").textContent = "";
+  if (state.useOwn && !state.own) { $("error").textContent = "Choose your preset file in step 1, or switch to our rig."; return; }
+  let data;
+  try { data = makeZip(); } catch (e) { $("error").textContent = e.message; return; }
+  if (!downloads) { $("error").textContent = "This view can't save files. Open the page in a browser on your computer, and try again."; return; }
+  try {
+    await downloads.save({ filename: "Sunday set.zip", data });
+    $("saved").textContent = "Saved. Look in your downloads folder.";
+  } catch (e) {
+    $("error").textContent = e?.code === "declined" ? "Nothing was saved." : "That didn't save. Open the page in a browser on your computer, and try again.";
+  }
+};
+
+const start = (kept) => {
+  if (!kept?.songs) { try { kept = JSON.parse(localStorage.getItem(KEEP)); } catch {} }
+  if (kept?.songs) state = { ...state, ...kept };
+  else state.songs = ["Battle Belongs", "Graves Into Gardens", "Way Maker", "Goodness of God"].map((t) => makeSong(t));
+  document.body.insertAdjacentHTML("beforeend", `<datalist id="titles">${KNOWN.map((k) => `<option value="${esc(k.title)}">`).join("")}</datalist>`);
+  $("known").textContent = KNOWN.map((k) => k.title).join(", ").replace(/, ([^,]*)$/, ", and $1");
+  draw();
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+}
+</script>
+</body></html>
