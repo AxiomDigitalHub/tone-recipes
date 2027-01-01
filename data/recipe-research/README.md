@@ -90,7 +90,7 @@ The recording date is sacrosanct; the gear must match.
 | `knopfler-sultans-of-swing-clean` | [knopfler-sultans-of-swing-clean.md](knopfler-sultans-of-swing-clean.md) | 2026-04-30 | Verified |
 | `mayer-gravity-super-clean-dynamic` | [mayer-gravity-super-clean-dynamic.md](mayer-gravity-super-clean-dynamic.md) | 2026-04-30 | Verified |
 | `page-whole-lotta-love-heavy-riff` | [page-whole-lotta-love-heavy-riff.md](page-whole-lotta-love-heavy-riff.md) | 2026-05-01 | Verified |
-| `slash-welcome-to-jungle-aggressive-riff` | [slash-welcome-to-jungle-aggressive-riff.md](slash-welcome-to-jungle-aggressive-riff.md) | 2026-05-01 | Mostly Verified |
+| `slash-welcome-to-jungle-aggressive-riff` | [slash-welcome-to-jungle-aggressive-riff.md](slash-welcome-to-jungle-aggressive-riff.md) | 2026-12-31 | Mostly Verified |
 | `srv-little-wing-hendrix-tribute` | [srv-little-wing-hendrix-tribute.md](srv-little-wing-hendrix-tribute.md) | 2026-05-01 | Verified |
 | `srv-pride-and-joy-rhythm` | [srv-pride-and-joy-rhythm.md](srv-pride-and-joy-rhythm.md) | 2026-04-30 | Verified |
 | `srv-texas-flood-slow-blues-lead` | [srv-texas-flood-slow-blues-lead.md](srv-texas-flood-slow-blues-lead.md) | 2026-05-01 | Verified |

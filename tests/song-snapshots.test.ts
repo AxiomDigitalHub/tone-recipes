@@ -15,6 +15,7 @@ const FIRST_SET: Record<string, string[]> = {
   "greenwood-creep-clean-to-crunch": ["VERSE", "CHORUS"],
   "moore-way-maker": ["VERSE", "CHORUS"],
   "schon-send-her-my-love-lead": ["INTRO", "SOLO"],
+  "slash-welcome-to-jungle-aggressive-riff": ["OPENING", "INTRO", "VERSE", "CHORUS", "SOLO", "V3 WAH", "CLEAN", "BREAKDOWN"],
   "deville-nothin-but-a-good-time-lead": ["RHYTHM", "SOLO"],
 };
 
@@ -96,8 +97,9 @@ describe("song-part snapshots", () => {
         }
       });
 
-      // Streets keeps one sound for the verses and the chorus, on purpose.
-      it.skipIf(slug === "edge-where-the-streets-have-no-name")("never gives two parts the same sound", () => {
+      // These two keep one sound for more than one part, on purpose.
+      const sharesSounds = ["edge-where-the-streets-have-no-name", "slash-welcome-to-jungle-aggressive-riff"];
+      it.skipIf(sharesSounds.includes(slug))("never gives two parts the same sound", () => {
         const sounds = names.map((_, i) => JSON.stringify([tone[`snapshot${i}`].blocks, tone[`snapshot${i}`].controllers]));
         expect(new Set(sounds).size).toBe(names.length);
       });

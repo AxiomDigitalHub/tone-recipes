@@ -1,0 +1,99 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { getRecipeBySlug } from "@/lib/data";
+import { generateHelixPreset } from "@/lib/helix/generate-hlx";
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const helix = getRecipeBySlug("slash-welcome-to-jungle-aggressive-riff")!.platform_translations.helix!;
+const tone: any = JSON.parse(generateHelixPreset(helix, "Test")).data.tone;
+const corpus: any = JSON.parse(readFileSync(path.resolve(__dirname, "../data/helix-corpus/models.json"), "utf8")).models;
+
+const chain = ["dsp0", "dsp1"].flatMap((dsp) =>
+  Object.entries<any>(tone[dsp])
+    .filter(([key]) => key.startsWith("block"))
+    .map(([key, block]) => ({ dsp, key, block, model: block["@model"] as string }))
+    .sort((a, b) => a.block["@position"] - b.block["@position"]));
+
+const WAH = "HD2_WahFassel";
+const BOOST = "HD2_DistTopSecretOD";
+const AMP = "HD2_AmpBritPlexiBrt";
+const SHORT = "HD2_DelayVintageDigitalV2";
+const LONG = "HD2_DelaySimpleDelay";
+const PLATE = "VIC_DynPlate";
+const find = (model: string) => chain.find((b) => b.model === model)!;
+const knob = (i: number, model: string, name: string) => {
+  const b = find(model);
+  return tone[`snapshot${i}`].controllers[b.dsp][b.key][name]["@value"];
+};
+
+describe("Welcome to the Jungle download", () => {
+  it("has every block on the right path, in order", () => {
+    expect(chain.map((b) => `${b.dsp} ${b.model}`)).toEqual([
+      "dsp0 HD2_VolPanVol", `dsp0 ${WAH}`, "dsp0 HD2_CaliQ", "dsp0 HD2_CompressorDeluxeComp", `dsp0 ${BOOST}`, `dsp0 ${AMP}`,
+      "dsp1 HD2_CabMicIr_4x12BritV30", `dsp1 ${SHORT}`, `dsp1 ${LONG}`, `dsp1 ${PLATE}`, "dsp1 HD2_CaliQ",
+    ]);
+  });
+
+  it("turns on what each part needs, and nothing else", () => {
+    const switched = [WAH, BOOST, SHORT, LONG, PLATE, "HD2_CompressorDeluxeComp", "HD2_CaliQ"];
+    const parts = Object.fromEntries([...Array(8).keys()].map((i) => [
+      tone[`snapshot${i}`]["@name"],
+      {
+        on: chain.filter((b) => switched.includes(b.model) && tone[`snapshot${i}`].blocks[b.dsp][b.key]).map((b) => b.model),
+        volume: knob(i, "HD2_VolPanVol", "Pedal"),
+        level: knob(i, AMP, "ChVol"),
+      },
+    ]));
+    expect(parts).toEqual({
+      OPENING: { on: [BOOST, LONG, PLATE], volume: 1, level: 0.7 },
+      INTRO: { on: [BOOST, SHORT], volume: 1, level: 0.7 },
+      VERSE: { on: [BOOST], volume: 1, level: 0.7 },
+      CHORUS: { on: [BOOST], volume: 1, level: 0.7 },
+      SOLO: { on: [BOOST], volume: 1, level: 0.8 },
+      "V3 WAH": { on: [WAH, BOOST], volume: 1, level: 0.7 },
+      CLEAN: { on: [], volume: 0.3, level: 0.7 },
+      BREAKDOWN: { on: [BOOST, LONG, PLATE], volume: 1, level: 0.7 },
+    });
+  });
+
+  it("puts the wah on the expression pedal", () => {
+    const wah = find(WAH);
+    expect(tone.controller[wah.dsp][wah.key].Pedal["@controller"]).toBe(1);
+  });
+
+  it("keeps both EQs flat and off in every part", () => {
+    const eqs = chain.filter((b) => b.model === "HD2_CaliQ");
+    expect(eqs).toHaveLength(2);
+    for (const eq of eqs) {
+      for (const k of ["80Hz", "240Hz", "750Hz", "2200Hz", "6600Hz", "Level"]) expect(eq.block[k]).toBe(0);
+      for (let i = 0; i < 8; i++) expect(tone[`snapshot${i}`].blocks[eq.dsp][eq.key]).toBe(false);
+    }
+  });
+
+  it("keeps both delays on tap tempo, at the intro's tempo", () => {
+    expect([SHORT, LONG].map((m) => [find(m).block.TempoSync1, find(m).block.SyncSelect1])).toEqual([[true, 9], [true, 8]]);
+    expect(tone.global["@tempo"]).toBe(101);
+    for (let i = 0; i < 8; i++) expect(tone[`snapshot${i}`]["@tempo"]).toBe(101);
+  });
+
+  // The factory presets we hold don't use the Marshall V30 cab, so it's held
+  // to the knobs and ranges of the Mesa one. The low cut of 90 Hz is from
+  // Daniel's Streets preset.
+  const SAME_KIND: Record<string, string> = { HD2_CabMicIr_4x12BritV30: "HD2_CabMicIr_4x12CaliV30" };
+  const OUTSIDE_ON_PURPOSE = new Set(["HD2_CabMicIr_4x12BritV30 LowCut", "HD2_CabMicIr_4x12BritV30 Position"]);
+
+  it("uses only knobs the real models have, inside the range real presets use", () => {
+    for (const { model, block } of chain) {
+      const known = corpus[SAME_KIND[model] ?? model].params;
+      for (const [name, value] of Object.entries(block)) {
+        if (name.startsWith("@")) continue;
+        const label = `${model} ${name}`;
+        expect(Object.keys(known), label).toContain(name);
+        if (typeof value !== "number" || OUTSIDE_ON_PURPOSE.has(label)) continue;
+        expect(value, label).toBeGreaterThanOrEqual(known[name].min - 1e-4);
+        expect(value, label).toBeLessThanOrEqual(known[name].max + 1e-4);
+      }
+    }
+  });
+});
