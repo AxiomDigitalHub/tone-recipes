@@ -1,5 +1,6 @@
 import type { PlatformTranslation } from "@/types/recipe";
 import { resolveModelId, scaleParamValue, normalizeParamName, withPanVariant } from "./model-map";
+import { resolveSnapshots } from "./snapshots";
 
 /**
  * Param keys (post-normalization) that must be emitted as JSON booleans
@@ -352,10 +353,28 @@ export function planHelixChain(translation: PlatformTranslation): HelixChainPlan
   return { renderable, skipped, dsp0Slots, dsp1Slots, cabSibling, needsSplit };
 }
 
+/**
+ * Helix's own number for "this knob follows the snapshots", on a Floor or
+ * an LT (our files are LT files). HX Stomp uses 9 and Stomp XL uses 12, so
+ * this has to change if `device` below ever does.
+ */
+const SNAPSHOT_CONTROLLER = 19;
+
+type DspKey = "dsp0" | "dsp1";
+/** dsp -> block key -> param -> value. The shape both controller maps use. */
+type ParamTree<T> = Partial<Record<DspKey, Record<string, Record<string, T>>>>;
+
 export function generateHelixPreset(
-  translation: PlatformTranslation,
+  source: PlatformTranslation,
   presetName: string,
 ): string {
+  // Song parts, when the recipe has them. The preset loads on the first
+  // one, so the blocks themselves are written in that part's state: Helix
+  // stores the active snapshot in both places, and they have to agree.
+  const parts = resolveSnapshots(source);
+  const translation: PlatformTranslation = parts.length > 0
+    ? { ...source, chain_blocks: parts[0].blocks }
+    : source;
   const blocks = translation.chain_blocks;
   const { skipped, dsp0Slots, dsp1Slots, cabSibling, needsSplit } =
     planHelixChain(translation);
@@ -500,8 +519,58 @@ export function generateHelixPreset(
     );
   }
 
+  // Song parts. Block on/off goes in each snapshot as plain true/false. A
+  // knob that moves has to be declared once in `controller`, then given a
+  // value in every snapshot. Layout matches scripts/reference-preset.hlx,
+  // a real HX Edit export that uses all eight snapshots.
+  const controller: ParamTree<Record<string, unknown>> = {};
+  const partStates = parts.map((part) => {
+    const states: Partial<Record<DspKey, Record<string, boolean>>> = {};
+    const values: ParamTree<Record<string, unknown>> = {};
+    for (const [dspKey, slots] of [["dsp0", dsp0Slots], ["dsp1", dsp1Slots]] as const) {
+      slots.forEach((slot, i) => {
+        const block = part.blocks[blocks.indexOf(slot.block)];
+        const { entry, isEnabled } = buildBlockEntry(block, slot.modelId, slot.position);
+        (states[dspKey] ??= {})[`block${i}`] = isEnabled;
+        for (const setting of part.moving[block.block_name] ?? []) {
+          const param = normalizeParamName(setting, slot.modelId);
+          const value = entry[param];
+          if (typeof value !== "number") {
+            throw new Error(`Snapshot "${part.name}": ${block.block_name} has no knob called ${setting}`);
+          }
+          ((values[dspKey] ??= {})[`block${i}`] ??= {})[param] = {
+            "@fs_enabled": false,
+            "@value": value,
+          };
+          const declared = (((controller[dspKey] ??= {})[`block${i}`] ??= {})[param] ??= {
+            "@controller": SNAPSHOT_CONTROLLER,
+            "@min": 0,
+            "@max": 1,
+            "@snapshot_disable": false,
+          });
+          declared["@min"] = Math.min(declared["@min"] as number, value);
+          declared["@max"] = Math.max(declared["@max"] as number, value);
+        }
+      });
+    }
+    return { states, values };
+  });
+
   // Snapshot builder
   function makeSnapshot(name: string, index: number) {
+    const part = partStates[index];
+    if (part) {
+      return {
+        "@name": parts[index].name,
+        "@tempo": 120,
+        "@valid": true,
+        "@pedalstate": 2,
+        "@ledcolor": 0,
+        "@custom_name": true,
+        blocks: part.states,
+        controllers: part.values,
+      };
+    }
     const isFirst = index === 0;
     const snap: Record<string, unknown> = {
       "@name": name,
@@ -593,7 +662,7 @@ export function generateHelixPreset(
         // verified HX Edit export. Empty objects mean "no expression
         // pedal or footswitch label assignments" — HX Edit accepts
         // this and lets the user assign them after import.
-        controller: {},
+        controller,
         footswitch: {},
         dsp0,
         dsp1,

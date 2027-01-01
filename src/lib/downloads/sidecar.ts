@@ -1,5 +1,6 @@
 import type { ToneRecipe, PlatformTranslation } from "@/types/recipe";
 import { formatNote } from "@/lib/format-note";
+import { snapshotCards } from "@/lib/helix/snapshots";
 
 /**
  * Sidecar assets bundled with every preset download (the "download pack").
@@ -67,6 +68,34 @@ export function buildToneNotes(
   if (translation.notes) {
     lines.push("The chain in one breath:");
     lines.push(wrap(formatNote(translation.notes)));
+    lines.push("");
+  }
+
+  const parts = snapshotCards(translation);
+  if (parts.length > 0) {
+    lines.push("The parts of the song:");
+    lines.push(
+      wrap(
+        `This preset has ${parts.length} snapshots saved in it. A snapshot is one ` +
+          `saved version of the same preset, so you can go from one part of the ` +
+          `song to the next with a footswitch and no gap in the sound.`,
+      ),
+    );
+    lines.push("");
+    parts.forEach((part, i) => {
+      lines.push(`${i + 1}. ${part.name}`);
+      lines.push(wrap(part.notes, "   "));
+      for (const row of part.rows) lines.push(`   - ${row.label}: ${row.value}`);
+      lines.push("");
+    });
+    lines.push(
+      wrap(
+        "To put snapshots on your footswitches (Helix Floor and LT): press MENU, " +
+          "open Global Settings, then Footswitches, and set Preset Mode Switches " +
+          "to 8 Snapshots.",
+      ),
+    );
+    if (parts.length > 3) lines.push(wrap("An HX Stomp has room for three snapshots."));
     lines.push("");
   }
 
