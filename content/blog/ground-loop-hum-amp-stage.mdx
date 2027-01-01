@@ -31,10 +31,11 @@ takeaways:
   - >-
     Work the fix in order: (1) put your amp on the same circuit as the PA, (2)
     lift the ground at the DI box, (3) measure the venue's neutral-to-ground
-    voltage, (4) for touring rigs, use an isolation-transformer power
-    conditioner.
+    voltage, (4) for touring rigs, carry your own isolator.
   - >-
-    Break the loop on the signal side, at the DI or an inline isolator.
+    Break the loop on the signal side, at the DI or an inline isolator. If you
+    have to treat the power side, use an Ebtech Hum X on the amp's cord, because
+    it keeps the safety ground connected.
   - >-
     If the hum drops when you touch your strings, that isn't a ground loop. It's
     your pickups and your body picking up noise from the room, and it means the
@@ -50,22 +51,25 @@ faq:
       from the room and passes it to the pickups. The strings connect through
       the bridge ground wire to the cable shield, so touching them drains that
       noise away. It's normal, and it doesn't point to a ground loop. To check
-      for a loop, unplug the cable that feeds the PA. If the hum stops, the loop
-      ran through that connection.
+      for a loop, listen at the amp's own speaker and unplug the cable that
+      feeds the PA. If the amp stops humming, the loop ran through that
+      connection.
   - q: My amp's third prong looks fine but the hum is bad. Should I have it tested?
     a: >-
-      Yes. A multimeter on continuity mode between the amp's chassis (any
+      Yes. Unplug the amp from the wall first. Then a multimeter on continuity
+      mode between the amp's chassis (any
       unpainted screw on the back) and the third prong on the power cable should
-      read near zero ohms. If it reads open, high, or intermittent, the safety
+      read near zero ohms. If it reads open, high, or intermittent, don't use the amp until a tech
+      has fixed it, because the safety
       ground inside the amp isn't actually connected. Take it to a tech — it's a
       10-minute repair.
-  - q: Will an isolation transformer between amp and wall work like a power conditioner with isolated ground?
+  - q: Will a power conditioner or an isolation transformer stop ground loop hum?
     a: >-
-      Yes, electrically. The isolation transformer inside a power conditioner is
-      what does the ground-isolation work. A standalone medical-grade isolation
-      transformer works identically for around the same money. The trade-off is
-      rack-mountability and the integrated surge protection a power conditioner
-      includes, which is why the conditioner form factor usually wins for touring.
+      Usually not. Electrical code requires the box and everything plugged into
+      it to stay connected to the safety ground, so the path that causes the
+      loop is still there. Buy a conditioner for surge protection and noise
+      filtering. For the loop itself, use a DI ground lift, an audio isolator,
+      or a Hum X.
   - q: Why does this happen more in churches and old buildings than new ones?
     a: >-
       Older buildings often have grandfathered electrical code allowing longer
@@ -81,7 +85,7 @@ faq:
       the DI — for example between two amps in a stereo or wet/dry/wet rig.
 ---
 
-> **The fix order:** If your rig is silent at home and hums on stage, you have a ground loop between your amp and the venue's electrical system, not a broken pedal. Diagnose in this order: (1) plug your amp into the same circuit as the PA console, (2) lift the ground on your DI box (not your amp), (3) check the venue's neutral-to-ground voltage, (4) install a power conditioner with isolated ground. **Never lift the ground on your amp itself.** Three-prong amp grounds exist to keep you alive.
+> **The fix order:** If your rig is silent at home and hums on stage, you have a ground loop between your amp and the venue's electrical system, not a broken pedal. Diagnose in this order: (1) plug your amp into the same circuit as the PA console, (2) lift the ground on your DI box (not your amp), (3) check the venue's neutral-to-ground voltage, (4) if you tour, carry your own isolator. **Never lift the ground on your amp itself.** Three-prong amp grounds exist to keep you alive.
 
 I have set up the same Vox AC30 in the same church four hundred times. It is silent every Sunday. I take that exact rig to a friend's church for a Wednesday night service, plug into a different stage circuit, and it hums like a refrigerator with a broken fan. Same amp, same cables, same pedalboard, same guitar. Different building, different problem.
 
@@ -95,7 +99,7 @@ Here is how to find it and how to fix it.
 
 The short version: your amp is grounded through its third prong to the building's electrical ground. Your PA is grounded through its third prong to the building's electrical ground. If those two ground points are at slightly different voltages (which happens often in older buildings, in venues with multiple electrical panels, or anywhere the wiring runs long distances), current will flow between them through the path of least resistance.
 
-When you plug a guitar cable from your amp into a DI box that goes to the PA, you create that path. The current flowing between the two ground references rides along the shield of your guitar cable and shows up at the amp's input as 60 Hz hum.
+When you run a cable from your amp's line out or DI out to the PA, you create that path. The current flowing between the two ground references rides along the shield of that cable and shows up as 60 Hz hum.
 
 The hum has nothing to do with your guitar, your pedals, or your amp's circuit quality. A perfectly clean signal chain will produce a perfect ground loop hum the moment you connect a grounded amp to a grounded PA across two different power circuits.
 
@@ -109,7 +113,7 @@ Before doing anything else, walk through this sequence. The order matters becaus
 
 ### Step 1: Same Circuit
 
-The single most effective ground loop fix is plugging your amp into the same wall circuit that powers the PA console. If both grounds reference the same point on the same circuit, there is no voltage difference for current to flow across.
+The single most effective ground loop fix is plugging your amp into the same wall circuit that powers the PA console. If both grounds reference the same point on the same circuit, there is very little voltage difference left to push current through the loop.
 
 This is harder than it sounds in a real venue. Most stages have multiple outlets running off multiple circuits. The PA, the lighting rig, the monitor world, and the stage outlets are usually on separate breakers. Ask the sound engineer which outlets are tied to the console power. Run a 20-foot extension cable from that circuit to your amp position if you have to.
 
@@ -119,11 +123,13 @@ This fix costs nothing and works about half the time. It should always be the fi
 
 If you can't share a circuit with the PA, the next step is to break the ground loop somewhere in the signal path that isn't the amp's safety ground. The best place is at the DI box.
 
-Most quality passive DI boxes (Radial JDI, Whirlwind IMP, Countryman Type 85) have a "ground lift" switch. Engaging this switch disconnects the ground reference between the DI's input (your amp's signal) and its output (the PA's XLR cable). The signal still passes; only the ground reference is broken. This kills the loop without compromising your amp's safety ground.
+Feed the DI from your amp's line out. Don't run a speaker output into an ordinary DI. If a speaker output is all you have, use a DI built to take one, and keep your speaker cabinet connected too: a DI [is not a load box](https://www.radialeng.com/wp-content/uploads/2026/06/JDI-Manual-WEB-06-2026.pdf), and a tube amp running without a speaker can be damaged.
 
-If the DI doesn't have a ground lift switch, you can use a "hum eliminator" inline (Ebtech HE-2 for line-level signals, Radial JDX for amp-level). These do the same job: break the ground reference at a non-amp point in the chain. If you run two amps and the loop is between *them* rather than between the amp and the PA, a dedicated isolation box is the cleaner fix — our [Humdinger vs. Buzzkill vs. DIY comparison](/blog/humdinger-vs-buzzkill-vs-diy-isolation-box) sorts out which one your rig needs.
+Most quality DI boxes (Radial JDI, Whirlwind IMP, Countryman Type 85) have a "ground lift" switch. Engaging this switch disconnects the ground reference between the DI's input (your amp's signal) and its output (the PA's XLR cable). The signal still passes; only the ground reference is broken. This kills the loop without compromising your amp's safety ground.
 
-This fix costs $5-15 if you don't already own a DI with a ground lift, and it fixes another 30-40% of the cases that step 1 didn't catch.
+If the DI doesn't have a ground lift switch, you can use a "hum eliminator" inline, such as the Ebtech HE-2 for line-level signals. It does the same job: it breaks the ground reference at a non-amp point in the chain. If you run two amps and the loop is between *them* rather than between the amp and the PA, a dedicated isolation box is the cleaner fix — our [Humdinger vs. Buzzkill vs. DIY comparison](/blog/humdinger-vs-buzzkill-vs-diy-isolation-box) sorts out which one your rig needs.
+
+If the engineer's DI already has a ground lift, this fix is free, and it catches a good share of the cases that step 1 didn't.
 
 ### Step 3: Check the Venue's Neutral-to-Ground Voltage
 
@@ -131,15 +137,18 @@ If steps 1 and 2 don't solve it, you may be dealing with a venue that has a real
 
 Set the multimeter to AC voltage. Touch the probes to the neutral slot (the wider slot on a US outlet) and the ground (the round hole). The reading should be under 1 volt, ideally under 0.5 volts. If you're reading 3, 5, or 10 volts neutral-to-ground, the venue has a wiring issue that no amount of ground lifting on your end will fully fix.
 
-This is the point at which you tell the venue's tech crew or building manager that there's an electrical problem and either find a different outlet, postpone the service, or accept that the rig is going to hum until it's fixed. It is not your job to make a building's electrical system safe; it is your job to know when you have crossed that line.
+This is the point at which you tell the venue's tech crew or building manager that there's an electrical problem and find an outlet that tests properly. If there isn't one, don't plug the amp in until it's fixed. It is not your job to make a building's electrical system safe; it is your job to know when you have crossed that line.
 
-### Step 4: Power Conditioner With Isolated Ground
+### Step 4: Carry Your Own Isolator
 
-If you tour with the same rig across multiple venues and ground loops are a recurring problem, a power conditioner with an isolated ground transformer (Furman P-1800 PF, ETA SystemsII PD-15, or similar) is the durable fix. These devices include an isolation transformer that physically separates your amp's ground from the venue's ground.
+If you tour with the same rig and ground loops keep coming back, carry the fix with you. Two small boxes cover it:
 
-The cost is real: a quality isolation-transformer power conditioner runs $400-1,000. For a touring guitarist who plays 100+ services or shows a year, it pays for itself in clean recordings and in not getting yelled at by the FOH engineer. For a Sunday-only church guitarist who plays one venue, this is overkill.
+- **On the audio cable:** a DI with a ground lift, or a line-level isolator like the Ebtech HE-2. Try this one first.
+- **On the amp's power cord:** an Ebtech Hum X, about $80 to $90. It [filters the hum out of the ground line while keeping the safety ground connected](https://cdn.shopify.com/s/files/1/0290/4132/8221/files/morley_humx.pdf). It's rated for 6 amps, so check the current draw on the back of your amp.
 
-I do not own one. I solve almost every venue ground loop with steps 1 and 2 and the occasional Step 3 conversation with the building manager.
+A rack power conditioner won't do this job. The Furman P-1800 PF has ["isolated outlet banks,"](https://jbanda.com/wp-content/uploads/2021/09/Furman_P-1800PFR_Datasheet.pdf) which keep noise from passing between the things plugged into it. Your amp's ground still runs to the venue's ground, and for your safety it has to. A conditioner earns its rack space with surge protection and noise filtering. For a Sunday-only church guitarist who plays one venue, it's overkill.
+
+I don't carry a conditioner. I solve almost every venue ground loop with steps 1 and 2 and the occasional Step 3 conversation with the building manager.
 
 ---
 
@@ -165,7 +174,7 @@ Some hum sources look like ground loops but aren't. If the diagnostic above does
 
 **Pedalboard power supply hum.** Daisy-chained power supplies create their own loops at the pedal level. This sounds like venue ground loop hum but it's there at home too. You may have just gotten used to it. An isolated-output power supply (Voodoo Lab Pedal Power, Strymon Zuma, Cioks DC7) eliminates this. Our [pedalboard power supply post](/blog/pedalboard-power-supply-isolation) covers the diagnostic order for board-level noise.
 
-**Amp tubes that have gotten microphonic.** A tube approaching end-of-life can produce a low hum that sounds like a ground loop but is actually the tube itself oscillating. The diagnostic is simple: if the hum changes when you tap on the amp's chassis with a pencil while it's running, you have a microphonic tube, not a ground loop. Replace the suspect preamp tube ($15-25) and the problem goes away.
+**Amp tubes that have gotten microphonic.** A worn preamp tube can [rattle, buzz, and ring](https://robrobinette.com/Tube_Guitar_Amp_Troubleshooting.htm) along with the amp's own vibration. It sounds more like ringing than a steady low hum. If tapping the amp's chassis with a pencil while it's running sets the noise off or changes it, you have a microphonic tube, not a ground loop. Replace the suspect preamp tube ($15-25) and the problem goes away.
 
 **A bad pedal.** Sometimes a pedal's internal voltage regulator fails and the pedal injects 60 Hz noise into the signal even when bypassed. The diagnostic is removing pedals one at a time until the hum stops. Aging Boss pedals from the 1980s with electrolytic capacitors past their service life are common offenders.
 
@@ -177,7 +186,7 @@ Not every ground loop is fixable in 20 minutes. Sometimes you've done the diagno
 
 Here's what I've learned from playing through that situation about a hundred times: the congregation does not hear the hum. The ear masks low-level continuous noise the moment any other sound is present. Your guitar tone, the keys pad, the vocal mic, even the ambient room noise of a building full of people. All of it covers a low hum completely. The only person in the room who hears your hum is you, because you know it's there and you're listening for it.
 
-That is not permission to stop trying to fix the problem. It is permission to start the service when it's time and revisit the troubleshooting after rehearsal. Worship and live performance both run on rolling hour-by-hour adjustments; very few problems get solved at the moment they appear. Get to "quiet enough" and play. Fix the rest on Tuesday.
+That is not permission to stop trying to fix the problem. It is permission to start the service when it's time and revisit the troubleshooting afterward. Worship and live performance both run on rolling hour-by-hour adjustments; very few problems get solved at the moment they appear. Get to "quiet enough" and play. Fix the rest on Tuesday.
 
 ---
 
