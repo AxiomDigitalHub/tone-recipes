@@ -74608,7 +74608,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             position: 4,
-            block_name: "A-30 Fawn Brt",
+            block_name: "A30 Fawn Brt",
             block_category: "Amp",
             original_gear: "Vox AC30 Top Boost",
             settings: {
