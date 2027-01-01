@@ -67,6 +67,26 @@ export interface PlatformBlock {
   cabSibling?: Record<string, string | number | boolean>;
 }
 
+/**
+ * One part of the song, saved as a snapshot in the Helix download.
+ *
+ * `changes` lists only what differs from the chain as written. Each change
+ * names its block by `block_name`, so a renamed block fails the tests
+ * instead of silently changing nothing.
+ */
+export interface SongSnapshot {
+  /** Shown on the Helix screen. Ten characters at most. */
+  name: string;
+  /** What this part sounds like and why, for the page and the tone notes. */
+  notes: string;
+  changes: {
+    block: string;
+    enabled?: boolean;
+    /** Same names and scales as the block's own `settings`. */
+    settings?: Record<string, number>;
+  }[];
+}
+
 export interface PlatformTranslation {
   chain_blocks: PlatformBlock[];
   notes: string;
@@ -76,6 +96,11 @@ export interface PlatformTranslation {
    * before the player taps.
    */
   tempo_bpm?: number;
+  /**
+   * Song parts, in the order they come up. Helix only for now. The first
+   * one is what the preset loads on.
+   */
+  snapshots?: SongSnapshot[];
 }
 
 export type Platform = "pedalboard" | "helix" | "quad_cortex" | "tonex" | "fractal" | "kemper" | "katana";
