@@ -99,3 +99,11 @@ describe("syndication content", () => {
     expect(normalizeTags(POST.tags, 5)).toEqual(["guitar setup", "helix"]);
   });
 });
+
+describe("extractByClass on the redesign's blog page", () => {
+  it("finds the article in .fk-prose", () => {
+    const page = `<div class="fk-guide-main"><div class="fk-prose"><p>Body.</p></div></div><section class="post-faq">FAQ</section>`;
+    expect(extractByClass(page, "fk-prose")).toBe("<p>Body.</p>");
+    expect(extractByClass(page, "post-body")).toBeNull();
+  });
+});
