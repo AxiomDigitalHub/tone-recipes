@@ -13365,7 +13365,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Volume: 10, Cut: 5 },
         notes:
-          "May plugs into the Normal channel, not Top Boost, with the volume all the way up. That channel has no bass or treble knobs, so the Rangemaster and the Cut control shape the top end. Pushed by the booster, it produces a harmonically rich overdrive. The chiming character of the AC30 combined with the treble booster's bite creates May's signature singing tone.",
+          "May plugs into the Normal channel, not Top Boost, with the volume all the way up. That channel has no bass or treble knobs, so you shape the top end with the Rangemaster and the Cut control. Push it with the booster and you get his overdrive. The chiming character of the AC30 combined with the treble booster's bite creates May's signature singing tone.",
       },
       {
         position: 3,
