@@ -71,8 +71,9 @@ faq:
       between them has no effect on what your band hears in their ears.
   - q: What external switches work with the HX Stomp?
     a: >-
-      Any standard TS-to-TS dual footswitch. Line 6 makes a specific one, but a
-      generic dual switch around $30 works fine. It adds two more footswitch
+      A dual momentary footswitch connected with a TRS (stereo) cable. A
+      generic dual switch around $30 works fine. A plain TS cable reaches
+      only one of its two switches. The dual switch adds two more footswitch
       functions to the unit, which is enough to cover clean, lead, and ambient
       without changing modes.
 ---
@@ -108,7 +109,6 @@ This matters more than most comparisons acknowledge. The HX Stomp and Helix LT r
 - Amp models (including all the Fender, Vox, Marshall, and boutique options)
 - Effects algorithms (every reverb, delay, chorus, and drive)
 - IR loading (128 custom IR slots on both)
-- Signal routing architecture
 - HX Edit software and preset sharing
 
 If you build a worship preset on the HX Stomp, it will sound identical on the Helix LT. The tone is not a variable in this decision. That's worth saying clearly, because it's easy to assume the larger unit sounds better. It doesn't. It just does more.
@@ -119,7 +119,7 @@ If you build a worship preset on the HX Stomp, it will sound identical on the He
 
 The HX Stomp runs up to 8 simultaneous DSP blocks (raised from the original 6 in firmware 3.0, so make sure yours is updated). The Helix LT runs up to 32.
 
-For a standard worship clean tone (amp model, a light drive for leads, delay, reverb, maybe a chorus), you're looking at five to six blocks. The HX Stomp handles that with room to spare. A Vox AC30 model with a Strymon-style delay, a BigSky-style reverb, and a JHS Morning Glory equivalent lands you around six blocks, comfortably inside the eight.
+For a standard worship clean tone (amp model, a light drive for leads, delay, reverb, maybe a chorus), you're looking at five to six blocks. The HX Stomp handles that with room to spare. A Vox AC30 model with a Strymon-style delay, a BigSky-style reverb, and a JHS Morning Glory equivalent lands you at four blocks, or about six with a compressor and one more effect, comfortably inside the eight.
 
 Where the Stomp starts to strain: when you want ambient swells alongside your clean tone alongside your lead drive alongside a longer tail reverb, plus a [shimmer pad](/blog/shimmer-reverb-guitar-settings-helix) built from a pitch block into its own reverb. Stack all of that and you're past eight blocks, and the Stomp will ask you to make sacrifices.
 
@@ -131,7 +131,7 @@ The Helix LT never makes you choose. You can build a preset with parallel reverb
 
 The HX Stomp has three footswitches. The Helix LT has twelve.
 
-Three footswitches sounds limiting until you understand how the Stomp uses them. In Stomp mode, each switch toggles an individual effect. In Preset mode, you navigate patches. With an external dual switch (a $30 accessory), you can control up to five functions.
+Three footswitches sounds limiting until you understand how the Stomp uses them. In Stomp mode, each switch toggles an individual effect. In Preset mode, you navigate patches. With an external dual switch (a $30 accessory), you can control up to five functions. That switch uses [the same jack as an expression pedal](https://www.fullcompass.com/common/files/59569-HXStompUserGuide.pdf). A Y-cable splits the jack in two, so you can have one external switch and one pedal, but not both switches and a pedal.
 
 The honest reality for most Sunday morning worship guitarists: you're switching between two or three sounds (clean, lead, ambient swell). Three to five footswitches handles that. You don't need twelve.
 
@@ -156,7 +156,7 @@ The Stomp can accept an expression pedal via its EXP jack. So it's not absent; i
 Both units have stereo I/O. Both work as audio interfaces via USB. The Helix LT has XLR outputs for direct to PA. The HX Stomp's outputs are 1/4-inch jacks, so you run it into a DI box, or use balanced TRS cables where the mixer takes them.
 
 The Helix LT adds:
-- Two expression pedal inputs (vs. one on the Stomp)
+- A built-in expression pedal, plus a jack for a second one (the Stomp has no built-in pedal, and its one jack takes up to two with a Y-cable)
 - A dedicated variax input (if you use Line 6 guitars)
 - More send/return options for integrating external pedals
 
@@ -194,9 +194,9 @@ The calculus is straightforward: what does your actual Sunday morning rig requir
 
 ## The Tier Below Both: POD Go
 
-Before you land on the HX Stomp, it's worth knowing there's a cheaper Line 6 option under it, because for a lot of volunteers it's the right one. The POD Go runs around $500 (US street price in December 2026) and uses the same HX models as both units — the same amps, the same cabs, nearly all the same effects. What you give up is flexibility: a partly fixed signal chain, four freely assignable effect blocks instead of the Stomp's freeform eight, and four snapshots instead of eight.
+Before you land on the HX Stomp, it's worth knowing there's a cheaper Line 6 option under it, because for a lot of volunteers it's the right one. The POD Go runs around $500 (US street price in December 2026) and uses the same HX models as both units: the same amps, the same cabs, nearly all the same effects. What you give up is flexibility: a partly fixed signal chain, four freely assignable effect blocks instead of the Stomp's freeform eight, and four snapshots, which is one more than the Stomp and half the LT's eight.
 
-Here's why that matters less for worship than it looks. A worship set needs four sounds — clean, pad, drive, lead — and POD Go's four snapshots hold exactly that. The core chain is a compressor, one drive, a delay, and a reverb, which is exactly four free blocks, with the volume pedal built in as a fixed block for your swells. The one place it bites is two-stage drive for big leads; you pick one drive or drop the compressor to fit a second.
+Here's why that matters less for worship than it looks. If you like four separate sounds (clean, pad, drive, and lead), POD Go's four snapshots hold exactly that. On the Stomp, you'd combine clean and pad. The core chain is a compressor, one drive, a delay, and a reverb, which is exactly four free blocks, with the volume pedal built in as a fixed block for your swells. The one place it bites is two-stage drive for big leads; you pick one drive or drop the compressor to fit a second.
 
 So the real ladder is three rungs, not two. POD Go for the volunteer who wants one simple, gig-ready box and a fixed worship chain. HX Stomp for the player who wants freeform blocks and a compact board. LT for the multi-guitarist, multi-mood setlist that needs eight snapshots and dual paths. The full POD Go build — block by block, with the snapshot layout — is in the [POD Go worship setup guide](/blog/pod-go-worship-setup-snapshots-presets).
 

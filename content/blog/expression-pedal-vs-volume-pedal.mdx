@@ -42,8 +42,8 @@ takeaways:
     modeler's volume block before the amp block and drive it with an
     expression pedal.
   - >-
-    Helix Floor and LT take external expression pedals on rear EXP 2 and EXP 3
-    jacks, the HX Stomp takes up to two on one TRS jack with a Y-cable, and the
+    Helix Floor takes external expression pedals on rear EXP 2 and EXP 3
+    jacks, Helix LT has one rear jack for EXP 2, the HX Stomp takes up to two on one TRS jack with a Y-cable, and the
     Quad Cortex has EXP 1 and EXP 2. None of them pass audio through those
     jacks.
 faq:
@@ -85,8 +85,8 @@ faq:
 | What you want | Best tool | Where it goes |
 |---|---|---|
 | Pull back to clean up the amp, like the guitar volume knob | Expression pedal → Volume block | Before the amp block |
-| Same, with no setup and no modeler at all | Passive volume pedal | Between guitar and amp input, ideally after a buffer |
-| Swells that keep delay and reverb tails ringing | Expression pedal → Volume block | After amp/drives, before delay and reverb |
+| Same, with no setup and no modeler at all | Passive volume pedal | Between guitar and amp input: 250k straight after passive pickups, 25k after a buffer |
+| Swells that keep delay and reverb tails ringing | Expression pedal → Volume block | After amp/drives, before delay and reverb (before the amp also keeps tails, but it cleans up the drive too) |
 | One pedal that does volume in one preset and wah or reverb mix in another | Expression pedal | Assign per preset |
 | Level control on a pedalboard with no modeler | Passive volume pedal (250k after passive pickups, 25k after a buffer) | Anywhere, but see the tone cost below |
 
@@ -118,7 +118,7 @@ This is the difference most comparisons skip. A passive volume pedal in front of
 
 **2. At full up, it's an extra load on your pickups.** A guitar with 250k volume and tone pots into a 1 MΩ input sees about 111k. Add a 250k volume pedal and the guitar sees about 77k. On a typical passive single coil with 15 ft of cable, that moves the resonant peak from about 3,520 Hz down to about 3,020 Hz. If you also use the pedal's tuner out, the tuner's cable adds more; we worked through that in [what a volume pedal's tuner out costs](/blog/volume-pedal-tuner-out-tone-loss-does-it-load).
 
-Both costs disappear if a buffer comes before the pedal, or if the "volume pedal" is an expression pedal driving a block.
+A buffer before the pedal fixes the second cost, because your pickups see the buffer and not the pot. It doesn't fix the first: a 250k pedal still adds the same resistance partway down. After a buffer, use a 25k pedal, which adds a tenth as much. An expression pedal driving a block avoids both costs.
 
 ---
 
@@ -152,9 +152,9 @@ A passive pedal changes level as the pot moves. An expression pedal is read by t
 
 None of these units pass audio through their EXP jacks. A passive TS volume pedal plugged into an EXP jack will not act as a volume control.
 
-**Helix Floor:** the built-in treadle covers EXP 1, and its toe switch toggles it to EXP 2 when no external pedal is connected. The rear panel has **EXP 2 and EXP 3** jacks for external expression pedals (Line 6 and Mission's L6 models use a TS cable, 10k linear); plug a pedal into EXP 2 and the built-in treadle stays on EXP 1. A new Volume Pedal block defaults to EXP 2, and a Wah defaults to EXP 1, per Line 6's manual as quoted by users.
+**Helix Floor:** the built-in treadle covers EXP 1, and its toe switch toggles it to EXP 2 when no external pedal is connected. The rear panel has **EXP 2 and EXP 3** jacks for external expression pedals (Line 6 and Mission's L6 models use a TS cable, 10k linear); plug a pedal into EXP 2 and the built-in treadle stays on EXP 1. A new Volume Pedal block defaults to EXP 2, and a Wah defaults to EXP 1, per [Line 6's manual](https://www.fullcompass.com/common/files/87936-HELIXPLATINUMManual.pdf).
 
-**Helix LT:** same idea, with a built-in treadle and rear EXP 2 and EXP 3 jacks.
+**Helix LT:** same idea, with a built-in treadle and [one rear jack for EXP 2](https://images.static-thomann.de/pics/atg/atgdata/document/specs/410901_helixlt_cheatsheet.pdf). There's no EXP 3 jack.
 
 **HX Stomp:** one **EXP 1/2 FS 4/5** jack (TRS). Line 6's manual says a Y-cable (TRS split to two TS) lets you connect two expression pedals; set the tip and ring functions in Global Settings. A passive volume pedal goes in front of the Stomp's input, in the audio path, not in this jack.
 
@@ -169,7 +169,7 @@ None of these units pass audio through their EXP jacks. A passive TS volume peda
 **Use a hardware volume pedal if:**
 - You have no modeler, or the pedal has to work across several rigs and signal paths
 - You want amp clean-up and your rig has nothing to drive a volume block
-- A buffer already comes before it, so the loading costs above don't apply
+- A buffer already comes before it and you're using a 25k pedal, so the treble costs above mostly go away
 
 **Use an expression pedal for volume if:**
 - You're on a modeler; you can put the volume block exactly where you want it in the chain
@@ -183,7 +183,7 @@ For technique, see [The Volume Pedal as a Dynamics Control](/blog/volume-pedal-d
 
 ## The Bottom Line
 
-On a modeler, an expression pedal driving a volume block does everything a passive volume pedal does, plus it can sit after the amp to keep your tails, and it doesn't load your pickups. The passive pedal is still the right tool without a modeler, and it's fine in front of one if a buffer comes first. If you've been running a passive pedal straight from the guitar into the modeler and your top end feels a little shut, try the same move with an expression pedal and a volume block before the amp. You'll get the same clean-up and keep the treble.
+On a modeler, an expression pedal driving a volume block does everything a passive volume pedal does, plus it can sit after the amp to keep your tails, and it doesn't load your pickups. The passive pedal is still the right tool without a modeler, and it's fine in front of one if a buffer comes first and the pedal is a 25k. If you've been running a passive pedal straight from the guitar into the modeler and your top end feels a little shut, try the same move with an expression pedal and a volume block before the amp. You'll get the same clean-up and keep the treble.
 
 <SaveThisTone
   title="Every recipe ships a Helix preset"
