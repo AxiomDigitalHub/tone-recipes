@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getRecipeBySlug } from "@/lib/data";
+import { getRecipeBySlug, toneRecipes } from "@/lib/data";
 import { generateHelixPreset } from "@/lib/helix/generate-hlx";
 import { parseNoteValue } from "@/lib/helix/model-map";
 import type { PlatformTranslation } from "@/types/recipe";
@@ -32,5 +32,16 @@ describe("delays on tap tempo", () => {
     const tone = toneOf(getRecipeBySlug("edge-where-the-streets-have-no-name")!.platform_translations.helix!);
     const reverb = Object.values<any>(tone.dsp0).find((b) => b?.["@model"] === "HD2_ReverbSearchlights");
     expect(reverb.Predelay).toBe(0.04);
+  });
+
+  it("every recipe with a note-value delay names the song's tempo, and every one of its delays syncs", () => {
+    for (const r of toneRecipes) {
+      const helix = r.platform_translations.helix;
+      if (!helix?.chain_blocks?.some((b) => parseNoteValue(b.settings.Time))) continue;
+      expect(helix.tempo_bpm, r.slug).toBeGreaterThan(40);
+      const tone = toneOf(helix);
+      expect(tone.global["@tempo"]).toBe(helix.tempo_bpm);
+      for (const d of delays(tone)) expect(d.TempoSync1, r.slug).toBe(true);
+    }
   });
 });
