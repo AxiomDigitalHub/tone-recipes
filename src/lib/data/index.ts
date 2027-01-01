@@ -9306,7 +9306,44 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Use tap tempo to lock the dotted eighth delay to the song's BPM. The hall reverb after the delays completes the atmospheric wash. Practice picking steady eighth notes and letting the delay create the rhythm.",
+          "Both delays follow your tap tempo, and the preset loads at the song's 126 BPM. The hall reverb after the delays completes the atmospheric wash. Practice picking steady eighth notes and letting the delay create the rhythm. The download has five snapshots, and their amp settings are our picks.",
+        // The third verse follows a fan's tab of a 2001 Boston show:
+        // u2interference.com/threads/where-the-streets-have-no-name-live-version.158296
+        // It notes no other change between parts. Every Drive number is our pick.
+        snapshots: [
+          {
+            name: "INTRO",
+            notes: "The cleanest of the five, so each picked note and its repeats stay clear. Use it for the outro too.",
+            changes: [{ block: "Essex A30 TB", settings: { Drive: 6.0 } }],
+          },
+          {
+            name: "VERSE",
+            notes: "A little more breakup for the fast muted strumming, with both delays still on.",
+            changes: [{ block: "Essex A30 TB", settings: { Drive: 6.5 } }],
+          },
+          {
+            name: "CHORUS",
+            notes: "The same strumming, opened up. The amp is pushed a bit harder so the chords ring.",
+            changes: [{ block: "Essex A30 TB", settings: { Drive: 7.0 } }],
+          },
+          {
+            name: "BRIDGE",
+            notes: "The muted strumming before the last chorus. The quarter-note delay is off, so the strums stay tight.",
+            changes: [
+              { block: "Essex A30 TB", settings: { Drive: 6.5 } },
+              { block: "Simple Delay", enabled: false },
+            ],
+          },
+          {
+            name: "VERSE 3",
+            notes: "The most breakup, with both delays off. Use it for the first six bars of the third verse, then go back to VERSE.",
+            changes: [
+              { block: "Essex A30 TB", settings: { Drive: 7.5 } },
+              { block: "Elephant Man", enabled: false },
+              { block: "Simple Delay", enabled: false },
+            ],
+          },
+        ],
       },
       quad_cortex: {
         chain_blocks: [

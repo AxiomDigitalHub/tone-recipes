@@ -10,6 +10,7 @@ import type { PlatformTranslation, ToneRecipe } from "@/types/recipe";
 vi.spyOn(console, "warn").mockImplementation(() => {});
 
 const FIRST_SET: Record<string, string[]> = {
+  "edge-where-the-streets-have-no-name": ["INTRO", "VERSE", "CHORUS", "BRIDGE", "VERSE 3"],
   "cobain-teen-spirit-grunge": ["INTRO", "VERSE", "CHORUS", "SOLO"],
   "greenwood-creep-clean-to-crunch": ["VERSE", "CHORUS"],
   "moore-way-maker": ["VERSE", "CHORUS"],
@@ -123,6 +124,24 @@ describe("song-part snapshots", () => {
     };
     expect(at(0)).toEqual([false, 0.35, 0.38]);
     expect(at(1)).toEqual([true, 0.8, 0.32]);
+  });
+
+  it("Streets: the amp opens up by part, and the delays drop out where the tab says", () => {
+    const tone = toneOf("edge-where-the-streets-have-no-name");
+    const [da, amp] = find(tone, "HD2_AmpA30FawnBrt");
+    const [d1, dotted] = find(tone, "HD2_DelayElephantMan");
+    const [d2, quarter] = find(tone, "HD2_DelaySimpleDelay");
+    const at = [0, 1, 2, 3, 4].map((i) => {
+      const s = tone[`snapshot${i}`];
+      return [s.controllers[da][amp].Drive["@value"], s.blocks[d1][dotted], s.blocks[d2][quarter], s["@tempo"]];
+    });
+    expect(at).toEqual([
+      [0.6, true, true, 126],
+      [0.65, true, true, 126],
+      [0.7, true, true, 126],
+      [0.65, true, false, 126],
+      [0.75, false, false, 126],
+    ]);
   });
 
   it("uses the same layout as a real HX Edit export", () => {
