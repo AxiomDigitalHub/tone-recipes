@@ -74575,6 +74575,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         // 110 BPM: songbpm.com/@u2/with-or-without-you
+        // Dotted eighth, 410 ms: amnesta.net/edge_delay/wowy.html, measured off the record
         tempo_bpm: 110,
         chain_blocks: [
           {
@@ -74601,9 +74602,9 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Korg SDD-3000",
-            settings: { Time: "1/4", Feedback: 22, Mix: 25, LowCut: 160, HighCut: 6000, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 22, Mix: 25, LowCut: 160, HighCut: 6000, Level: 0 },
             notes:
-              "Placed before the amp, which is how the Edge ran it -- the SDD-3000s fed straight into the AC30s. That ordering matters: the repeats get the same amp colour as the dry note, so they blend into one bed instead of sitting behind it. Long and soft, no dotted-eighth pattern; this is the song where the Edge is not doing that.",
+              "Placed before the amp, which is how the Edge ran it -- the SDD-3000s fed straight into the AC30s. That ordering matters: the repeats get the same amp colour as the dry note, so they blend into one bed instead of sitting behind it. Soft repeats on a dotted eighth, about 410 ms at the song's 110 BPM.",
           },
           {
             position: 4,
