@@ -17,6 +17,22 @@ Social has its own loop (scripts/social/experiments.ts). This folder is the blog
 - Each post then needs 3 days to get indexed, 14 days of data, and Search Console's 3-day lag.
 - So a test on new posts reads in about 4 to 5 weeks. A test on live posts (the title test) reads in about 3. The next test starts handing out versions while the last one waits for data, so a new test starts about every week.
 
+## Traffic floor (added 2026-12-29)
+
+A test only runs where posts get enough Google traffic to read. Below that, the "winner" is noise. Same idea as the social-v3 plan, which pauses social tests until median reach passes 200 per post.
+
+- The floor is a median of 25 Google impressions a day per post (700 in 28 days). It's a model or target, set in `lab.json`.
+- Tests on new or refreshed posts wait until the channel's 10 most recent new posts reach the floor in their first 14 days after indexing.
+- Tests on live posts (the title test) only take pages above the floor.
+- Daily numbers are recorded either way, so a paused test starts on its own once traffic grows.
+
+Where it stood on 2026-12-29 (Search Console, Nov 29 to Dec 26):
+- New blog posts (15 published Nov 20 to Dec 11): a median 0.6 impressions a day, and almost no clicks.
+- News posts: about 1 to 2 impressions a day each, and more than half had no clicks at all.
+- Live blog posts: 115 had 700+ impressions in 28 days. That's enough for the title test.
+
+So today only the blog title test can run. The new-post blog tests and both news tests wait.
+
 ## What counts as a win
 
 - Each post gives one number for the test's metric. New posts: their first 14 days after indexing. Refreshed or live posts: the 14 days after the change divided by the 14 days before, so each page is compared with itself.

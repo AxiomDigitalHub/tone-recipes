@@ -6,9 +6,11 @@
  *   npx tsx scripts/content-lab/run.ts daily [--date YYYY-MM-DD]
  *       Review every test, adopt winners, start the next test, write the log
  *       and PLAYBOOK.md, and print a short report.
- *   npx tsx scripts/content-lab/run.ts assign --channel blog|news --slug <slug> --kind new|refresh|existing [--start YYYY-MM-DD]
+ *   npx tsx scripts/content-lab/run.ts assign --channel blog|news --slug <slug> --kind new|refresh|existing [--start YYYY-MM-DD] [--impressions28 N]
  *       Before writing a post: which version of the running test it gets and
- *       the full list of rules to follow.
+ *       the full list of rules to follow. Live posts (--kind existing) need
+ *       --impressions28 (Google impressions in the last 28 days) to pass the
+ *       traffic floor.
  *   npx tsx scripts/content-lab/run.ts check --channel blog|news --slug <slug>
  *       After writing: measure the post (grade, opening length, title) and
  *       store it on the assignment, so we know the version went in.
@@ -66,6 +68,22 @@ function postFile(channel: Channel, slug: string): string | null {
   return null;
 }
 
+/** "/blog/slug" → publish date, from each post's front matter. */
+function publishedDates(): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const channel of ["blog", "news"] as Channel[]) {
+    const dir = path.join(process.cwd(), CONTENT_DIR[channel]);
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir).filter((x: string) => /\.mdx?$/.test(x))) {
+      const head = fs.readFileSync(path.join(dir, f), "utf-8").slice(0, 4000);
+      const date = head.match(/^date:\s*['"]?(\d{4}-\d{2}-\d{2})/m)?.[1];
+      const slug = head.match(/^slug:\s*['"]?([a-z0-9-]+)/m)?.[1] ?? f.replace(/\.mdx?$/, "");
+      if (date) out[`/${channel}/${slug}`] = date;
+    }
+  }
+  return out;
+}
+
 function main() {
   const cfg = loadConfig();
   const today = opt("date") ?? todayPacific();
@@ -86,7 +104,7 @@ function main() {
         return;
       }
       const state = loadState();
-      const lines = review(cfg, state, readMetrics(), today);
+      const lines = review(cfg, state, readMetrics(), today, publishedDates());
       saveState(state);
       fs.writeFileSync(playbookFile(), renderPlaybook(cfg, state, today));
       const note = opt("note");
@@ -98,7 +116,8 @@ function main() {
       const channel = need("channel") as Channel;
       const kind = need("kind") as Kind;
       const state = loadState();
-      const r = assign(cfg, state, channel, need("slug"), kind, opt("start") ?? today, today);
+      const i28 = opt("impressions28");
+      const r = assign(cfg, state, channel, need("slug"), kind, opt("start") ?? today, today, i28 === undefined ? undefined : Number(i28));
       saveState(state);
       console.log(r.note);
       console.log("Rules for this post:");
