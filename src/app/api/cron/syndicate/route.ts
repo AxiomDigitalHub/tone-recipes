@@ -172,8 +172,10 @@ export async function GET(req: NextRequest) {
       cache: "no-store",
     });
     if (!res.ok) throw new Error(`render of /blog/${slug} returned ${res.status}`);
-    const body = extractByClass(await res.text(), "post-body");
-    if (!body) throw new Error(`no .post-body in /blog/${slug}`);
+    // The redesign renders the article in .fk-prose; older pages used .post-body.
+    const html = await res.text();
+    const body = extractByClass(html, "fk-prose") ?? extractByClass(html, "post-body");
+    if (!body) throw new Error(`no .fk-prose or .post-body in /blog/${slug}`);
     bodyCache.set(slug, body);
     return body;
   }
