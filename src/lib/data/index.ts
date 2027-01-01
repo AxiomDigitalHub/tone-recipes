@@ -9198,6 +9198,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 126 BPM: en.wikipedia.org/wiki/Where_the_Streets_Have_No_Name
+        tempo_bpm: 126,
         chain_blocks: [
           { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { "Pedal Position": 1.0 }, notes: "Expression pedal for real-time volume control." },
           {
@@ -9214,7 +9216,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Amp",
             original_gear: "Vox AC30",
             settings: {
-              Drive: 5.5,
+              Drive: 6.5,
               Bass: 4.0,
               Mid: 6.0,
               Treble: 7.0,
@@ -9235,7 +9237,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Elephant Man",
             block_category: "Delay",
             original_gear: "Korg SDD-3000 / Memory Man",
-            settings: { Time: "dotted 1/8", Feedback: 40, Mix: 40, TempoSync1: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 40, Mix: 40, TempoSync1: 1 },
             notes:
               "Set to dotted eighth note and sync to the song's tempo via tap tempo. This is the critical block. The Elephant Man adds modulation to the repeats for a warmer, more organic wash.",
           },
@@ -9244,7 +9246,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Secondary delay",
-            settings: { Time: "1/4", Feedback: 25, Mix: 20, TempoSync1: 0 },
+            settings: { Time: "1/4", Feedback: 25, Mix: 20, TempoSync1: 1 },
             notes:
               "A second delay adds depth. Place after the first delay in the chain for cascading repeats.",
           },
@@ -9253,7 +9255,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Searchlights",
             block_category: "Reverb",
             original_gear: "Hall reverb",
-            settings: { Mix: 25, Decay: 2.5, LowCut: 125, HighCut: 6500, "Pre Delay": 40 },
+            settings: { Mix: 25, Decay: 2.5, LowCut: 125, HighCut: 6500, Predelay: 40 },
             notes:
               "Hall reverb after the delays adds the shimmering wash that completes The Edge's atmospheric sound. Pre-delay keeps it from muddying the rhythmic delay patterns.",
           },

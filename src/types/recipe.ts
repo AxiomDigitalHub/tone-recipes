@@ -70,6 +70,12 @@ export interface PlatformBlock {
 export interface PlatformTranslation {
   chain_blocks: PlatformBlock[];
   notes: string;
+  /**
+   * The song's tempo. Helix only for now: the preset loads at this tempo, so
+   * a delay whose `Time` is a note value ("1/4", "1/8 Dotted") is right
+   * before the player taps.
+   */
+  tempo_bpm?: number;
 }
 
 export type Platform = "pedalboard" | "helix" | "quad_cortex" | "tonex" | "fractal" | "kemper" | "katana";

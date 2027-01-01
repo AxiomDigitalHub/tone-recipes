@@ -482,6 +482,43 @@ export function scaleParamValue(paramName: string, value: string | number): numb
 }
 
 /**
+ * Helix's own numbers for the note values a synced delay can follow
+ * (`SyncSelect1` in the .hlx). The list runs from long to short.
+ *
+ * 1/1 = 1, 1/4 = 6, 1/8 = 9, and 1/16 Dotted = 11 were read off Line 6
+ * factory presets next to the note names
+ * (github.com/john-baxter-dev/fretwire/issues/24). 1/8 Dotted = 8 is from
+ * github.com/Lboyd09/StompLab/pull/9. The others fill the gaps between
+ * those five in the same order.
+ */
+const SYNC_NOTES: Record<string, { code: number; beats: number }> = {
+  "1/1": { code: 1, beats: 4 },
+  "1/2 dotted": { code: 2, beats: 3 },
+  "1/2": { code: 3, beats: 2 },
+  "1/2 triplet": { code: 4, beats: 4 / 3 },
+  "1/4 dotted": { code: 5, beats: 1.5 },
+  "1/4": { code: 6, beats: 1 },
+  "1/4 triplet": { code: 7, beats: 2 / 3 },
+  "1/8 dotted": { code: 8, beats: 0.75 },
+  "1/8": { code: 9, beats: 0.5 },
+  "1/8 triplet": { code: 10, beats: 1 / 3 },
+  "1/16 dotted": { code: 11, beats: 0.375 },
+  "1/16": { code: 12, beats: 0.25 },
+};
+
+/**
+ * Read a delay time written as a note value ("1/4", "dotted 1/8",
+ * "1/8 Dotted"). Returns null for anything else, such as 350 or "350ms".
+ */
+export function parseNoteValue(value: unknown): { code: number; beats: number } | null {
+  if (typeof value !== "string" || !value.includes("/")) return null;
+  const v = value.trim().toLowerCase().replace(/^(dotted|triplet)\s+(\S+)$/, "$2 $1");
+  const note = SYNC_NOTES[v];
+  if (!note) throw new Error(`Unknown note value for a delay: "${value}"`);
+  return note;
+}
+
+/**
  * Normalize a parameter name from our human-readable format to a
  * Helix-style snake_case key (e.g. "Drive" -> "Drive", "Bass" -> "Bass").
  *

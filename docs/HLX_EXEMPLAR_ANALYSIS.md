@@ -448,7 +448,7 @@ All amp models share these core parameters:
 | Level | float | -120 to 20 | 0 |
 | Scale | float | 0.0-1.0 | 0.75 |
 | TempoSync1 | bool | - | true |
-| SyncSelect1 | int | 0-15 | 6 (dotted 8th) |
+| SyncSelect1 | int | 0-15 | 6 (1/4; 8 is 1/8 Dotted, see SYNC_NOTES in model-map.ts) |
 
 **Adriatic Delay (HD2_DelayAdriaticDelay):**
 | Parameter | Type | Range | Typical |

@@ -1,5 +1,5 @@
 import type { PlatformTranslation } from "@/types/recipe";
-import { resolveModelId, scaleParamValue, normalizeParamName, withPanVariant } from "./model-map";
+import { resolveModelId, scaleParamValue, normalizeParamName, parseNoteValue, withPanVariant } from "./model-map";
 
 /**
  * Param keys (post-normalization) that must be emitted as JSON booleans
@@ -131,6 +131,9 @@ function makeDspInfrastructure(isPath1: boolean) {
   };
 }
 
+/** What a preset loads at when the recipe gives no tempo. Helix's own default. */
+const DEFAULT_TEMPO = 120;
+
 /**
  * Generate a valid Helix .hlx preset file.
  * Reverse-engineered from real HX Edit v3.80 exports.
@@ -144,6 +147,7 @@ function buildBlockEntry(
   block: PlatformTranslation["chain_blocks"][0],
   modelId: string,
   position: number,
+  tempo: number,
   typeOverride?: number,
 ): { entry: Record<string, unknown>; isEnabled: boolean } {
   // Caller can override the @type when promoting a legacy cab to its
@@ -171,9 +175,20 @@ function buildBlockEntry(
   // are silently dropped during import anyway and just clutter the file.
   const isLegacyCab = blockType === 2;
 
+  // A delay time written as a note value follows the tap tempo. `Time` is
+  // what the block falls back to if the player turns the sync off.
+  const note = parseNoteValue(block.settings.Time);
+
   for (const [key, value] of Object.entries(block.settings)) {
     const paramKey = normalizeParamName(key, modelId);
     if (isLegacyCab && !LEGACY_CAB_PARAMS.has(paramKey)) continue;
+    if (note && paramKey === "Time") {
+      entry.Time = parseFloat(((note.beats * 60) / tempo).toFixed(6));
+      entry.TempoSync1 = true;
+      entry.SyncSelect1 = note.code;
+      continue;
+    }
+    if (note && (paramKey === "TempoSync1" || paramKey === "SyncSelect1")) continue;
     if (typeof value === "boolean") {
       entry[paramKey] = value;
       continue;
@@ -357,6 +372,7 @@ export function generateHelixPreset(
   presetName: string,
 ): string {
   const blocks = translation.chain_blocks;
+  const tempo = translation.tempo_bpm ?? DEFAULT_TEMPO;
   const { skipped, dsp0Slots, dsp1Slots, cabSibling, needsSplit } =
     planHelixChain(translation);
 
@@ -394,7 +410,7 @@ export function generateHelixPreset(
         }
       }
 
-      const { entry, isEnabled } = buildBlockEntry(block, useModelId, position, useType ?? undefined);
+      const { entry, isEnabled } = buildBlockEntry(block, useModelId, position, tempo, useType ?? undefined);
       dsp[`block${blockIndex}`] = entry;
       snapshot[`block${blockIndex}`] = isEnabled;
       blockIndex++;
@@ -481,6 +497,7 @@ export function generateHelixPreset(
       cabSibling.block,
       cabSibling.modelId,
       ampPosition,
+      tempo,
     );
     // Cab siblings use @type: 4 (with-pan format) per factory convention
     cabEntry["@type"] = 4;
@@ -505,7 +522,7 @@ export function generateHelixPreset(
     const isFirst = index === 0;
     const snap: Record<string, unknown> = {
       "@name": name,
-      "@tempo": 120,
+      "@tempo": tempo,
       "@valid": isFirst,
       "@pedalstate": 2,
       "@ledcolor": 0,
@@ -572,7 +589,7 @@ export function generateHelixPreset(
           "@cursor_position": 0,
           "@cursor_group": cursorGroup,
           "@current_snapshot": 0,
-          "@tempo": 120,
+          "@tempo": tempo,
           "@pedalstate": 2,
           "@guitarpad": 0,
           "@guitarinputZ": 0,
