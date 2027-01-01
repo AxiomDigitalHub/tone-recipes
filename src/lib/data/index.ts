@@ -8599,7 +8599,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Cry Baby Wah",
             enabled: false,
             settings: { Pedal: 0.5, Mix: 100, Level: 0 },
-            hlx: { params: { Pedal: 0.5, Mix: 1, FcLow: 400, FcHigh: 2200 } },
+            hlx: { params: { Pedal: 0.5, Mix: 1, FcLow: 400, FcHigh: 2200 }, expression: { Pedal: "EXP1" } },
             notes:
               "For the second half of the solo. It comes on with the SOLO 2 snapshot. Rock it slowly through the long bends, and push it toward the toe as the runs climb.",
           },
@@ -8703,7 +8703,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "The JC-120's built-in chorus",
             enabled: false,
             settings: { "Chorus Intensity": 3.5, Mix: 50, Level: 0 },
-            hlx: { stereo: true },
+            hlx: { type: 0, stereo: true },
             notes: "The gentle shimmer on the verse chords. Off everywhere else.",
           },
           {

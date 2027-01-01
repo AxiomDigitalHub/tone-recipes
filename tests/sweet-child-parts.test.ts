@@ -87,4 +87,23 @@ describe("Sweet Child O' Mine download", () => {
       }
     }
   });
+
+  it("keeps both amps on path 1, and starts path 2A at the cabs", () => {
+    expect(chain.filter((b) => b.dsp === "dsp0").map((b) => b.model).at(-1)).toBe("HD2_AmpBritPlexiBrt");
+    expect(chain.find((b) => b.dsp === "dsp1")!.model).toBe("HD2_CabMicIr_4x12Greenback25");
+    expect(tone.dsp0.outputA["@output"]).toBe(2);
+  });
+
+  it("puts the wah on EXP 1, and nothing else on a pedal", () => {
+    const wah = chain.find((b) => b.model === WAH)!;
+    expect(tone.controller).toEqual({
+      [wah.dsp]: { [wah.key]: { Pedal: { "@controller": 1, "@min": 0, "@max": 1, "@snapshot_disable": false } } },
+    });
+  });
+
+  it("writes the chorus the way real presets do", () => {
+    const chorus = chain.find((b) => b.model === "HD2_Chorus70sChorus")!.block;
+    expect(chorus["@type"]).toBe(0);
+    expect(chorus).not.toHaveProperty("@trails");
+  });
 });
