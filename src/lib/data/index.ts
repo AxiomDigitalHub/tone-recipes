@@ -14287,6 +14287,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Wah",
             original_gear: "Cry Baby Wah",
             settings: { Position: 70 },
+            hlx: { params: { Pedal: 0.7 } },
             notes: "Park the wah at ~70% for the nasal, vocal quality. No expression pedal needed for the parked setting.",
           },
           {
@@ -31339,6 +31340,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Wah",
             original_gear: "Dunlop Cry Baby",
             settings: { Position: 0.55, Mix: 100, Level: 0 },
+            hlx: { params: { Pedal: 0.55 } },
             notes: "Wah parked just past the midpoint for the cocked, vocal midrange McCready sweeps through the solo. Sitting before the drive means the filter peak feeds the boost, accentuating the Hendrix-descended honk.",
           },
           {
@@ -52360,6 +52362,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby Wah",
             enabled: true,
             settings: { Position: 0.45, Mix: 100, Level: 0 },
+            hlx: { params: { Pedal: 0.45 } },
             notes: "DEFAULT-ON, parked. The Cry Baby is the album's one documented pedal -- here parked around 0.45 to push the guitar forward through the woolly bass cab. Sweep it for the riff's vocal moments.",
           },
           {
@@ -69203,6 +69206,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Morley Power Wah Boost",
             enabled: false,
             settings: { Position: 0.35, Mix: 100, Level: 0 },
+            hlx: { params: { Pedal: 0.35 } },
             notes:
               "OFF, which is the historically correct default for this song and the difference between this patch and the 'Am I Evil?' one. Park it around 0.35 and switch it on when you get to the solo -- that is precisely how Tatler used it. Chrome Custom is the right model to reach for rather than a Cry Baby type -- it is Helix's Morley-derived wah, and the Morley is optical rather than inductor-based, so its resonant peak is broader and smoother. Park a Fassel or Teardrop in the same place and it reads narrower and honkier than the record.",
           },
@@ -72169,6 +72173,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby",
             enabled: false,
             settings: { Position: 0.45, Mix: 100, Level: 0 },
+            hlx: { params: { Pedal: 0.45 } },
             notes:
               "OFF by default and parked rather than swept when engaged. Documented in Howe's rig for the period, and a parked wah is a useful mid-boost for getting an archtop through a Hammond-heavy mix -- but it is not audibly sweeping on the record, so it ships bypassed rather than being imposed on the tone.",
           },
@@ -79075,6 +79080,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Wah",
             original_gear: "Dunlop Cry Baby (parked)",
             settings: { Position: 60, Mix: 100, Level: 0 },
+            hlx: { params: { Pedal: 0.6 } },
             notes:
               "Parked, not rocked. Assign it to a footswitch rather than the expression pedal and set Position by ear until the upper mids lift and the lows thin out. That fixed filter is the Scholz lead voice.",
           },

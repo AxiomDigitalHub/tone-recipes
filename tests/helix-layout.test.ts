@@ -187,19 +187,24 @@ describe("one pedal for volume and wah, as in Daniel's Sweet Child preset", () =
   });
 
   it("puts every recipe's wah on EXP 1, except the ones parked in one spot", () => {
-    const parked = [
-      "rhoads-crazy-train-lead", "mccready-alive-solo", "homme-green-machine-riff",
-      "scholz-peace-of-mind-lead", "tatler-lightning-to-the-nations-riff", "howe-roundabout-lead",
-    ];
-    const loose = toneRecipes.filter((r) => {
+    // Each loads where its page parks it.
+    const parked: Record<string, number> = {
+      "rhoads-crazy-train-lead": 0.7, "mccready-alive-solo": 0.55, "homme-green-machine-riff": 0.45,
+      "scholz-peace-of-mind-lead": 0.6, "tatler-lightning-to-the-nations-riff": 0.35, "howe-roundabout-lead": 0.45,
+    };
+    const loose: Record<string, unknown> = {};
+    for (const r of toneRecipes) {
       const helix = r.platform_translations.helix;
-      if (!helix?.chain_blocks?.length) return false;
+      if (!helix?.chain_blocks?.length) continue;
       const tone = toneOf(helix);
-      return ["dsp0", "dsp1"].some((dsp) => Object.entries<any>(tone[dsp]).some(
-        ([key, b]) => b?.["@model"]?.startsWith("HD2_Wah") && tone.controller[dsp]?.[key]?.Pedal?.["@controller"] !== 1,
-      ));
-    });
-    expect(loose.map((r) => r.slug).sort()).toEqual(parked.sort());
+      for (const dsp of ["dsp0", "dsp1"]) {
+        for (const [key, b] of Object.entries<any>(tone[dsp])) {
+          if (!b?.["@model"]?.startsWith("HD2_Wah")) continue;
+          if (tone.controller[dsp]?.[key]?.Pedal?.["@controller"] !== 1) loose[r.slug] = b.Pedal;
+        }
+      }
+    }
+    expect(loose).toEqual(parked);
   });
 });
 

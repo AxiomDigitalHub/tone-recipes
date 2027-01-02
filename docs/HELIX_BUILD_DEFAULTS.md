@@ -53,7 +53,8 @@ With a wah and no volume pedal, the preset loads on EXP 1, so the wah answers
 right away. The player turns the wah on and off with its own block.
 
 Leave `expression` off a wah that's parked in one spot for the whole song, like
-Crazy Train. It isn't a pedal there, and the volume pedal stays on.
+Crazy Train. It isn't a pedal there, and the volume pedal stays on. Give the spot
+in `hlx: { params: { Pedal: 0.7 } }`, because Helix ignores `Position`.
 
 In the file: `@pedalstate` is 1 for EXP 1 and 2 for EXP 2, in each snapshot and
 in `global`. The toe switch is `@fs_index` 13.
