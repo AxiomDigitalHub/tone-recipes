@@ -63,6 +63,12 @@ describe("Welcome to the Jungle download", () => {
     expect([pedal(WAH), pedal("HD2_VolPanVol")]).toEqual([1, 2]);
   });
 
+  it("turns the volume block off for the wah part only, so the pedal is free for the wah", () => {
+    const vol = find("HD2_VolPanVol");
+    const on = [...Array(8).keys()].map((i) => tone[`snapshot${i}`].blocks[vol.dsp][vol.key]);
+    expect(on).toEqual([true, true, true, true, true, false, true, true]);
+  });
+
   it("keeps both EQs flat and off in every part", () => {
     const eqs = chain.filter((b) => b.model === "HD2_CaliQ");
     expect(eqs).toHaveLength(2);

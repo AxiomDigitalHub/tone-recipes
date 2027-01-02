@@ -17714,7 +17714,7 @@ export const toneRecipes: ToneRecipe[] = [
             settings: { Pedal: 1.0 },
             hlx: { params: { VolumeTaper: false }, expression: { Pedal: "EXP2" } },
             notes:
-              "On EXP 2, and all the way up when the preset loads. It sits ahead of the amp, so easing it back cleans up your sound as well as turning it down.",
+              "On EXP 2, and all the way up when the preset loads. It's off while the wah is on, so your volume stays full there. It sits ahead of the amp, so easing it back cleans up your sound as well as turning it down.",
           },
           {
             position: 2,
@@ -17737,7 +17737,7 @@ export const toneRecipes: ToneRecipe[] = [
             settings: { Pedal: 0.5, Mix: 100, Level: 0 },
             hlx: { params: { Pedal: 0.5, Mix: 1, FcLow: 400, FcHigh: 2200 }, expression: { Pedal: "EXP1" } },
             notes:
-              "First in line, ahead of the boost and the amp, the way Slash ran it live. It comes on with the V3 WAH snapshot. Turn it on anywhere else you hear it.",
+              "First in line, ahead of the boost and the amp, the way Slash ran it live. It comes on with the V3 WAH snapshot, which also switches your expression pedal from volume to wah. Press the toe switch to use it anywhere else you hear it.",
           },
           {
             position: 4,
@@ -17922,8 +17922,9 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             name: "V3 WAH",
-            notes: "For the two short fills that start the third verse. Go back to VERSE when the riff comes in.",
+            notes: "For the two short fills that start the third verse. Your expression pedal is the wah here, so start rocking it right away. Go back to VERSE when the riff comes in, and the pedal is your volume again.",
             changes: [
+              { block: "Volume Pedal", enabled: false },
               { block: "Gain", enabled: false },
               { block: "Fassel", enabled: true },
               { block: "Top Secret OD", enabled: true },
