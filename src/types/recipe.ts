@@ -86,6 +86,11 @@ export interface PlatformBlock {
   };
 }
 
+/** The colors Helix offers for a snapshot's switch. */
+export type SnapshotColor =
+  | "auto" | "white" | "red" | "dark orange" | "light orange" | "yellow"
+  | "green" | "turquoise" | "blue" | "violet" | "pink" | "off";
+
 /**
  * One part of the song, saved as a snapshot in the Helix download.
  *
@@ -96,6 +101,11 @@ export interface PlatformBlock {
 export interface SongSnapshot {
   /** Shown on the Helix screen. Ten characters at most. */
   name: string;
+  /**
+   * The switch's color, by how hot the part sounds. See "Snapshot colors" in
+   * docs/HELIX_BUILD_DEFAULTS.md. Left out, Helix picks.
+   */
+  color?: SnapshotColor;
   /** What this part sounds like and why, for the page and the tone notes. */
   notes: string;
   changes: {

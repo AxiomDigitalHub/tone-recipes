@@ -24,15 +24,57 @@ The volume pedal is always on EXP 2. Daniel, January 1, 2027: "add making sure
 volume is always on the exp 2." A wah goes on EXP 1. A Helix does the same when
 you add either block by hand (Helix LT owner's manual, page 6).
 
-The generator puts every volume pedal on EXP 2 by itself. A wah still needs
+The generator puts every volume pedal on EXP 2 by itself. A wah needs
 `hlx: { expression: { Pedal: "EXP1" } }`.
 
 A part can still set its own volume. The snapshot loads that value, and the
 pedal takes over once the player moves it (same manual, page 35).
 
-In the file, EXP 2 is controller 2. `scripts/reference-preset.hlx`, a real HX
-Edit export, has a volume pedal on it. EXP 1 as controller 1 comes only from
-`HLX_EXEMPLAR_ANALYSIS.md`.
+In the file, EXP 1 is controller 1 and EXP 2 is controller 2. Both are in
+Daniel's Sweet Child export, `tests/fixtures/sweet-child-daniel.hlx`.
+
+### Volume and a wah in the same preset
+
+Most players have one built-in pedal. Its light is red on EXP 1 and green on
+EXP 2, and a hard push of the toe swaps them. Daniel, January 1, 2027: "when
+it's on a way [wah] i use the red channel and the snapshot switches the exp
+setting." So, as in his file:
+
+- A part with the wah on loads with the pedal on EXP 1, the wah on, and the
+  volume pedal off. Every other part loads on EXP 2, with volume on and wah off.
+- The toe switch swaps the two blocks, so one push also works by hand.
+
+The generator does all of this when a recipe has a volume pedal and a wah with
+`expression: { Pedal: "EXP1" }`. Turn the wah on in a part's `changes` and the
+rest follows. With no wah part, the preset loads on volume, and the toe switch
+brings in the wah. If the wah is on in the chain itself, it loads on the wah.
+
+Leave `expression` off a wah that's parked in one spot for the whole song, like
+Crazy Train. It isn't a pedal there, and the volume pedal stays on.
+
+In the file: `@pedalstate` is 1 for EXP 1 and 2 for EXP 2, in each snapshot and
+in `global`. The toe switch is `@fs_index` 13.
+
+## Snapshot colors
+
+Color each part by how hot it sounds. Daniel, January 1, 2027: "solo 2 should
+be red, 1 can be orange because they're differnet levels of hot. verse can be
+green because it's a clean sound... etc." He named red, orange, and green. The
+rest are our picks on the same scale.
+
+| Sound | `color` |
+|---|---|
+| Quiet, held back | `"blue"` |
+| Clean | `"green"` |
+| Breakup, no boost | `"yellow"` |
+| Boosted rhythm | `"light orange"` |
+| Lead | `"dark orange"` |
+| The hottest lead | `"red"` |
+
+Set it on the snapshot: `{ name: "SOLO 2", color: "red", ... }`. Left out, Helix
+picks. The numbers behind the names are in `src/lib/helix/snapshots.ts`. They
+come from two open-source Helix projects that agree. No export of ours shows
+them yet, so check the first one on a real Helix.
 
 ## The two EQs
 
