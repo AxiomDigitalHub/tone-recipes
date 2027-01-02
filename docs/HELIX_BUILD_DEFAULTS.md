@@ -18,6 +18,22 @@ Path 1 ends at the amp. If the song swaps amps by snapshot, both amps stay on
 path 1. Set `helix_layout: "amp-ends-path-1"` on the recipe's
 `helix` translation. Each path holds eight blocks.
 
+## The pedals
+
+The volume pedal is always on EXP 2. Daniel, January 1, 2027: "add making sure
+volume is always on the exp 2." A wah goes on EXP 1. A Helix does the same when
+you add either block by hand (Helix LT owner's manual, page 6).
+
+The generator puts every volume pedal on EXP 2 by itself. A wah still needs
+`hlx: { expression: { Pedal: "EXP1" } }`.
+
+A part can still set its own volume. The snapshot loads that value, and the
+pedal takes over once the player moves it (same manual, page 35).
+
+In the file, EXP 2 is controller 2. `scripts/reference-preset.hlx`, a real HX
+Edit export, has a volume pedal on it. EXP 1 as controller 1 comes only from
+`HLX_EXEMPLAR_ANALYSIS.md`.
+
 ## The two EQs
 
 Both are Cali Q Graphics, flat and off (`enabled: false`), in every snapshot.
