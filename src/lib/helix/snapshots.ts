@@ -1,4 +1,4 @@
-import type { PlatformBlock, PlatformTranslation } from "@/types/recipe";
+import type { PlatformBlock, PlatformTranslation, SnapshotColor } from "@/types/recipe";
 
 /**
  * Song-part snapshots (intro, verse, chorus, solo).
@@ -13,8 +13,19 @@ export const MAX_SNAPSHOT_NAME = 10;
 /** Helix Floor and LT hold eight. HX Stomp holds three. */
 export const MAX_SNAPSHOTS = 8;
 
+/**
+ * Snapshot switch colors, in the order Helix lists them. The file stores the
+ * place in the list, so red is 2.
+ */
+export const SNAPSHOT_COLORS: SnapshotColor[] = [
+  "auto", "white", "red", "dark orange", "light orange", "yellow",
+  "green", "turquoise", "blue", "violet", "pink", "off",
+];
+
 export interface ResolvedSnapshot {
   name: string;
+  /** What goes in the file. 0 lets Helix pick. */
+  ledColor: number;
   notes: string;
   /** The whole chain with this part's changes applied, in chain order. */
   blocks: PlatformBlock[];
@@ -47,6 +58,7 @@ export function resolveSnapshots(translation: PlatformTranslation): ResolvedSnap
 
   return parts.map((part) => ({
     name: part.name,
+    ledColor: SNAPSHOT_COLORS.indexOf(part.color ?? "auto"),
     notes: part.notes,
     moving,
     blocks: translation.chain_blocks.map((block) => {

@@ -406,6 +406,13 @@ const SNAPSHOT_CONTROLLER = 19;
 /** Expression pedals 1 and 2. 2 is in scripts/reference-preset.hlx; 1 is in docs/HLX_EXEMPLAR_ANALYSIS.md. */
 const EXPRESSION_CONTROLLER = { EXP1: 1, EXP2: 2 } as const;
 
+// The switch under the toe of the built-in pedal, as numbered in Daniel's own
+// preset (tests/fixtures/sweet-child-daniel.hlx), and the colors a Helix gives
+// these blocks by itself: volume's own, and violet for a wah, dim when it's off.
+const TOE_SWITCH = 13;
+const VOLUME_LED = 65408;
+const WAH_LED = { on: 3277055, off: 196619 };
+
 /**
  * Which knobs an expression pedal moves. The volume pedal is always on EXP 2
  * (Daniel's rule), which is also where a Helix puts one you add by hand.
@@ -634,6 +641,47 @@ export function generateHelixPreset(
     return { states, values };
   });
 
+  // One built-in pedal, two jobs: volume on EXP 2 and a wah on EXP 1. Daniel's
+  // own preset has the toe switch swap the two blocks, and has each snapshot
+  // say which one the pedal is on, so nobody has to tap it mid-song.
+  const findPedalBlock = (isModel: (id: string) => boolean, pedal: "EXP1" | "EXP2") => {
+    for (const [dspKey, slots] of [["dsp0", dsp0Slots], ["dsp1", dsp1Slots]] as const) {
+      const i = slots.findIndex(({ block, modelId }) => isModel(modelId) && pedalsFor(block, modelId).Pedal === pedal);
+      if (i >= 0) return { dspKey, key: `block${i}`, label: slots[i].block.block_name };
+    }
+    return null;
+  };
+  const volumeBlock = findPedalBlock((id) => id === VOLUME_PEDAL, "EXP2");
+  const wahBlock = findPedalBlock((id) => id.startsWith("HD2_Wah"), "EXP1");
+  const footswitch: ParamTree<unknown> = {};
+
+  /** Keeps volume and wah opposite, and says which pedal the snapshot loads on. */
+  function pedalState(states: Partial<Record<DspKey, Record<string, boolean>>>): 1 | 2 {
+    if (!volumeBlock || !wahBlock) return 2;
+    const wahOn = states[wahBlock.dspKey]![wahBlock.key];
+    states[volumeBlock.dspKey]![volumeBlock.key] = !wahOn;
+    return wahOn ? 1 : 2;
+  }
+
+  // What the preset opens on: the first part, or the only snapshot.
+  const openingStates = partStates[0]?.states ?? { dsp0: snapshotDsp0, dsp1: snapshotDsp1 };
+  const openingPedal = pedalState(openingStates);
+  if (volumeBlock && wahBlock) {
+    for (const block of [volumeBlock, wahBlock]) {
+      const on = openingStates[block.dspKey]![block.key];
+      const dsp = block.dspKey === "dsp0" ? dsp0 : dsp1;
+      (dsp[block.key] as Record<string, unknown>)["@enabled"] = on;
+      (footswitch[block.dspKey] ??= {})[block.key] = {
+        "@fs_label": block.label,
+        "@fs_enabled": on,
+        "@fs_index": TOE_SWITCH,
+        "@fs_ledcolor": block === volumeBlock ? VOLUME_LED : on ? WAH_LED.on : WAH_LED.off,
+        ...(block === volumeBlock ? { "@fs_primary": true } : {}),
+        "@fs_momentary": false,
+      };
+    }
+  }
+
   // Snapshot builder
   function makeSnapshot(name: string, index: number) {
     const part = partStates[index];
@@ -642,8 +690,8 @@ export function generateHelixPreset(
         "@name": parts[index].name,
         "@tempo": tempo,
         "@valid": true,
-        "@pedalstate": 2,
-        "@ledcolor": 0,
+        "@pedalstate": pedalState(part.states),
+        "@ledcolor": parts[index].ledColor,
         "@custom_name": true,
         blocks: part.states,
         controllers: part.values,
@@ -654,7 +702,7 @@ export function generateHelixPreset(
       "@name": name,
       "@tempo": tempo,
       "@valid": isFirst,
-      "@pedalstate": 2,
+      "@pedalstate": isFirst ? openingPedal : 2,
       "@ledcolor": 0,
       "@custom_name": false,
     };
@@ -720,7 +768,7 @@ export function generateHelixPreset(
           "@cursor_group": cursorGroup,
           "@current_snapshot": 0,
           "@tempo": tempo,
-          "@pedalstate": 2,
+          "@pedalstate": openingPedal,
           "@guitarpad": 0,
           "@guitarinputZ": 0,
           "@DtSelect": 2,
@@ -741,7 +789,7 @@ export function generateHelixPreset(
         // pedal or footswitch label assignments" — HX Edit accepts
         // this and lets the user assign them after import.
         controller,
-        footswitch: {},
+        footswitch,
         dsp0,
         dsp1,
       },

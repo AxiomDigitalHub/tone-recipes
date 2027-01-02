@@ -7446,8 +7446,9 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Wah",
             original_gear: "Dunlop Cry Baby Wah",
             settings: { Position: "Expression Pedal" },
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
             notes:
-              "Assign to an expression pedal for real-time control. The Teardrop 310 is Helix's Cry Baby model. Set the auto-engage to on so it activates when you move the pedal.",
+              "On EXP 1 for real-time control, and on when the preset loads. Push your toe down hard to switch the pedal to volume. The Teardrop 310 is Helix's Cry Baby model.",
           },
           {
             position: 4,
@@ -11400,7 +11401,8 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Wah",
             original_gear: "Dunlop Cry Baby Wah",
             settings: { Position: "Expression Pedal" },
-            notes: "Assign to an expression pedal. Use for solo sections.",
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
+            notes: "On EXP 1, and on when the preset loads. Use for solo sections. Push your toe down hard to switch the pedal to volume.",
           },
           {
             position: 4,
@@ -14940,7 +14942,8 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Wah",
             original_gear: "Wah pedal",
             settings: { Position: "Expression Pedal" },
-            notes: "Assign to expression pedal for expressive filter sweeps.",
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
+            notes: "On EXP 1 for expressive filter sweeps, and on when the preset loads. Push your toe down hard to switch the pedal to volume.",
           },
           {
             position: 4,
@@ -16563,7 +16566,7 @@ export const toneRecipes: ToneRecipe[] = [
             enabled: false,
             settings: { Pedal: 0.5, FcLow: 0.20, FcHigh: 0.85, Mix: 100, Level: 0 },
             hlx: { expression: { Pedal: "EXP1" } },
-            notes: "Cry Baby for lead accents. It's on EXP 1 and OFF by default. Turn it on for solo work. Used during Walk's solo, OFF for the main groove riff.",
+            notes: "Cry Baby for lead accents. It's on EXP 1 and OFF by default. Push your toe down hard to switch the pedal from volume to wah for solo work. Used during Walk's solo, OFF for the main groove riff.",
           },
           {
             position: 4,
@@ -20382,7 +20385,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp. Even out the clean arpeggio dynamics; doesn't squash the lead solo's aggression." },
-          { position: 3, block_name: "Teardrop 310", block_category: "Wah", enabled: false, original_gear: "Dunlop Cry Baby", settings: { Position: 0.5, Heel: 0.27, Toe: 1.0, Mix: 100, Level: 0 }, notes: "OFF by default. Engage for solo sections — Hammett's signature vocal phrasing." },
+          { position: 3, block_name: "Teardrop 310", block_category: "Wah", enabled: false, original_gear: "Dunlop Cry Baby", settings: { Position: 0.5, Heel: 0.27, Toe: 1.0, Mix: 100, Level: 0 }, hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } }, notes: "OFF by default, and on EXP 1. Push your toe down hard to switch the pedal from volume to wah for solo sections, Hammett's signature vocal phrasing." },
           { position: 4, block_name: "Cali 2C+ Lead", block_category: "Amp", original_gear: "Mesa/Boogie Mark IIC+ (lead channel)", settings: { Drive: 7, Bass: 4, Mid: 5, Treble: 6, Presence: 6, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 4.5, Hum: 5, Ripple: 5 }, notes: "Mark IIC+ lead channel. Use Helix snapshots to swap to a clean amp model for the intro arpeggios." },
           { position: 5, block_name: "4x12 XXL V30", block_category: "Cab", original_gear: "Mesa 4x12 V30", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Dual-mic V30 — SM57 + ribbon at Position 0.30. Slightly off-cone keeps the wah's sweep musical without ice-pick." },
           { position: 6, block_name: "Dynamic Plate", block_category: "Reverb", original_gear: "Studio plate", settings: { Mix: 18, Decay: 1.4, LowCut: 130, HighCut: 8000, Level: 0, PreDelay: 30, BassFreq: 100, BassBoost: 0, VarDelayAmpl: 0.5, Damping: 4500, MatrFreq: 0.33 }, notes: "Tight plate adds dimension to the clean intro arpeggios. Stays present-but-low for the solo." },
