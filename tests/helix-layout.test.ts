@@ -134,3 +134,53 @@ describe("the volume pedal", () => {
     }
   });
 });
+
+describe("one pedal for volume and wah, as in Daniel's Sweet Child preset", () => {
+  const his = JSON.parse(readFileSync(path.resolve(__dirname, "fixtures/sweet-child-daniel.hlx"), "utf8")).data.tone;
+  const volume = block("Volume Pedal", "Volume/Pan", { settings: { Pedal: 1 } });
+  const weeper = { ...wah, block_name: "Weeper", enabled: false };
+  const both = { ...chain, chain_blocks: [volume, weeper, ...chain.chain_blocks.filter((b) => b !== wah)] };
+  const withParts = {
+    ...both,
+    snapshots: [0, 1, 2, 3, 4, 5].map((i) => ({
+      name: `P${i}`, notes: "", changes: i === 4 ? [{ block: "Weeper", enabled: true }] : [],
+    })),
+  };
+
+  it("matches his toe switch, pedal, and on/off in every part", () => {
+    const tone = toneOf(withParts);
+    expect(tone.footswitch).toEqual(his.footswitch);
+    for (let i = 0; i < 6; i++) {
+      expect(tone[`snapshot${i}`]["@pedalstate"], `part ${i}`).toBe(his[`snapshot${i}`]["@pedalstate"]);
+      for (const key of ["block0", "block1"]) {
+        expect(tone[`snapshot${i}`].blocks.dsp0[key], `part ${i} ${key}`).toBe(his[`snapshot${i}`].blocks.dsp0[key]);
+      }
+    }
+  });
+
+  it("loads on the wah when the wah is what the preset opens on", () => {
+    const tone = toneOf({ ...both, chain_blocks: both.chain_blocks.map((b) => (b === weeper ? { ...b, enabled: true } : b)) });
+    expect([tone.global["@pedalstate"], tone.snapshot0["@pedalstate"]]).toEqual([1, 1]);
+    expect([tone.dsp0.block0["@enabled"], tone.dsp0.block1["@enabled"]]).toEqual([false, true]);
+    expect(tone.snapshot0.blocks.dsp0).toMatchObject({ block0: false, block1: true });
+    expect(tone.footswitch.dsp0.block1["@fs_enabled"]).toBe(true);
+  });
+
+  it("leaves a parked wah, or a preset with only one of the two, alone", () => {
+    const parked = { ...weeper, enabled: true, hlx: undefined };
+    for (const blocks of [[volume, parked], [volume], [weeper]]) {
+      const tone = toneOf({ ...both, chain_blocks: [...blocks, ...both.chain_blocks.slice(2)] });
+      expect(tone.footswitch).toEqual({});
+      expect(tone.snapshot0["@pedalstate"]).toBe(2);
+      if (blocks[0] === volume) expect(tone.snapshot0.blocks.dsp0.block0).toBe(true);
+    }
+  });
+});
+
+describe("snapshot colors", () => {
+  const colored = (color?: "red" | "green") => toneOf({ ...chain, snapshots: [{ name: "A", color, notes: "", changes: [] }] });
+
+  it("writes the color's place in Helix's list, and lets Helix pick without one", () => {
+    expect([colored("red"), colored("green"), colored()].map((t) => t.snapshot0["@ledcolor"])).toEqual([2, 6, 0]);
+  });
+});

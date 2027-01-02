@@ -685,8 +685,8 @@ Each preset has exactly 8 snapshots (snapshot0 through snapshot7).
 | `@name` | string | YES | Display name. Default: "SNAPSHOT 1" through "SNAPSHOT 8" |
 | `@tempo` | float | YES | Tempo for this snapshot. Usually matches global tempo |
 | `@valid` | bool | YES | ALWAYS true |
-| `@pedalstate` | int | YES | ALWAYS 2 |
-| `@ledcolor` | int | YES | LED color code. 0 = default. Custom colors seen: 8, etc. |
+| `@pedalstate` | int | YES | 2 = pedal on EXP 2, 1 = on EXP 1 (from `tests/fixtures/sweet-child-daniel.hlx`) |
+| `@ledcolor` | int | YES | LED color code. 0 = Helix picks. The list is `SNAPSHOT_COLORS` in `src/lib/helix/snapshots.ts` |
 | `@custom_name` | bool | YES | true if user renamed from default |
 | `blocks` | object | YES | Block enable states per DSP |
 | `controllers` | object | YES | Parameter snapshots for controlled params |
@@ -879,7 +879,7 @@ Based on analysis of block positions across all presets, sorted by frequency:
 | `@cursor_position` | int | 0-7 | Selected position |
 | `@guitarpad` | int | 0 | 0 = off, 1 = -6dB pad |
 | `@guitarinputZ` | int | 0 | 0 = auto impedance |
-| `@pedalstate` | int | 2 | Always 2 |
+| `@pedalstate` | int | 2 | 2 = pedal on EXP 2, 1 = on EXP 1 |
 | `@PowercabMode` | int | 0 | PowerCab mode |
 | `@PowercabVoicing` | int | 0 | PowerCab voicing |
 | `@PowercabSelect` | int | 2 | PowerCab selection |
