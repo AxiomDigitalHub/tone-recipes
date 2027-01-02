@@ -166,14 +166,40 @@ describe("one pedal for volume and wah, as in Daniel's Sweet Child preset", () =
     expect(tone.footswitch.dsp0.block1["@fs_enabled"]).toBe(true);
   });
 
-  it("leaves a parked wah, or a preset with only one of the two, alone", () => {
+  it("leaves the volume pedal alone when the wah is parked, or there isn't one", () => {
     const parked = { ...weeper, enabled: true, hlx: undefined };
-    for (const blocks of [[volume, parked], [volume], [weeper]]) {
+    for (const blocks of [[volume, parked], [volume]]) {
       const tone = toneOf({ ...both, chain_blocks: [...blocks, ...both.chain_blocks.slice(2)] });
       expect(tone.footswitch).toEqual({});
       expect(tone.snapshot0["@pedalstate"]).toBe(2);
-      if (blocks[0] === volume) expect(tone.snapshot0.blocks.dsp0.block0).toBe(true);
+      expect(tone.snapshot0.blocks.dsp0.block0).toBe(true);
     }
+  });
+
+  it("loads on EXP 1 when the wah is the only thing on a pedal, and keeps it on or off", () => {
+    for (const enabled of [true, false]) {
+      const tone = toneOf({ ...both, chain_blocks: [{ ...weeper, enabled }, ...both.chain_blocks.slice(2)] });
+      const snapshots = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => tone[`snapshot${i}`]["@pedalstate"]);
+      expect([tone.global["@pedalstate"], ...snapshots]).toEqual(Array(9).fill(1));
+      expect(tone.footswitch).toEqual({});
+      expect(tone.snapshot0.blocks.dsp0.block0).toBe(enabled);
+    }
+  });
+
+  it("puts every recipe's wah on EXP 1, except the ones parked in one spot", () => {
+    const parked = [
+      "rhoads-crazy-train-lead", "mccready-alive-solo", "homme-green-machine-riff",
+      "scholz-peace-of-mind-lead", "tatler-lightning-to-the-nations-riff", "howe-roundabout-lead",
+    ];
+    const loose = toneRecipes.filter((r) => {
+      const helix = r.platform_translations.helix;
+      if (!helix?.chain_blocks?.length) return false;
+      const tone = toneOf(helix);
+      return ["dsp0", "dsp1"].some((dsp) => Object.entries<any>(tone[dsp]).some(
+        ([key, b]) => b?.["@model"]?.startsWith("HD2_Wah") && tone.controller[dsp]?.[key]?.Pedal?.["@controller"] !== 1,
+      ));
+    });
+    expect(loose.map((r) => r.slug).sort()).toEqual(parked.sort());
   });
 });
 

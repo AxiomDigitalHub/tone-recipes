@@ -49,6 +49,9 @@ The generator does all of this when a recipe has a volume pedal and a wah with
 rest follows. With no wah part, the preset loads on volume, and the toe switch
 brings in the wah. If the wah is on in the chain itself, it loads on the wah.
 
+With a wah and no volume pedal, the preset loads on EXP 1, so the wah answers
+right away. The player turns the wah on and off with its own block.
+
 Leave `expression` off a wah that's parked in one spot for the whole song, like
 Crazy Train. It isn't a pedal there, and the volume pedal stays on.
 

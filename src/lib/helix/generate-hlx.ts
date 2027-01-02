@@ -657,7 +657,9 @@ export function generateHelixPreset(
 
   /** Keeps volume and wah opposite, and says which pedal the snapshot loads on. */
   function pedalState(states: Partial<Record<DspKey, Record<string, boolean>>>): 1 | 2 {
-    if (!volumeBlock || !wahBlock) return 2;
+    if (!wahBlock) return 2;
+    // Nothing is on EXP 2, so the wah answers without a push of the toe.
+    if (!volumeBlock) return 1;
     const wahOn = states[wahBlock.dspKey]![wahBlock.key];
     states[volumeBlock.dspKey]![volumeBlock.key] = !wahOn;
     return wahOn ? 1 : 2;
@@ -702,7 +704,7 @@ export function generateHelixPreset(
       "@name": name,
       "@tempo": tempo,
       "@valid": isFirst,
-      "@pedalstate": isFirst ? openingPedal : 2,
+      "@pedalstate": isFirst || !volumeBlock ? openingPedal : 2,
       "@ledcolor": 0,
       "@custom_name": false,
     };

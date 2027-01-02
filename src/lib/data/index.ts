@@ -25212,7 +25212,8 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Wah",
             original_gear: "Dunlop Cry Baby",
             settings: { Position: 0.45, Mix: 100, Level: 0 },
-            notes: "The wah sits first so it shapes the raw single-coil signal. Assign Position to an expression pedal for the swept cry, or leave it parked near 0.45 for the half-cocked midrange peak McCready sometimes used.",
+            hlx: { params: { Pedal: 0.45 }, expression: { Pedal: "EXP1" } },
+            notes: "The wah sits first so it shapes the raw single-coil signal. It's on EXP 1 for the swept cry. It loads at 0.45, the half-cocked midrange peak McCready sometimes used.",
           },
           {
             position: 2,
@@ -25256,7 +25257,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Wah → comp → TS-boosted JCM800 (Brit 2204) → Greenback 4x12 → light room. Hotter mids and a touch more drive than the Black patch. The wah is the signature — assign it to an expression pedal.",
+          "Wah → comp → TS-boosted JCM800 (Brit 2204) → Greenback 4x12 → light room. Hotter mids and a touch more drive than the Black patch. The wah is the signature, and it's on EXP 1.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -28187,7 +28188,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby",
             enabled: false,
             settings: { Position: 0.5, Mix: 100, Level: 0 },
-            notes: "Tipton's solo wah. OFF by default — assign to EXP 2 and sweep through the lead for the vocal midrange peaks; leave it off for the rhythm so the riff stays tight.",
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
+            notes: "Tipton's solo wah. It's on EXP 1 and OFF by default. Turn it on and sweep through the lead for the vocal midrange peaks; leave it off for the rhythm so the riff stays tight.",
           },
           {
             position: 4,
@@ -28817,7 +28819,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby",
             enabled: false,
             settings: { Position: 0.5, Mix: 100, Level: 0 },
-            notes: "Cry Baby for the solo's vocal accents. OFF by default — assign to EXP 2 and sweep through the lead; off for the groove.",
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
+            notes: "Cry Baby for the solo's vocal accents. It's on EXP 1 and OFF by default. Turn it on and sweep through the lead; off for the groove.",
           },
           {
             position: 4,
@@ -35075,7 +35078,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Vox Cry Baby (solo)",
             enabled: false,
             settings: { Position: 0.5, Mix: 100, Level: 0 },
-            notes: "Reid's solo wah. OFF by default — assign to EXP and sweep it for the lead's vocal peaks; the rhythm riff stays clean of it.",
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
+            notes: "Reid's solo wah. It's on EXP 1 and OFF by default. Turn it on and sweep it for the lead's vocal peaks; the rhythm riff stays clean of it.",
           },
           {
             position: 2,
@@ -39069,7 +39073,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby (GCB95)",
             enabled: false,
             settings: { Position: 0.05, Mix: 100, Level: 0 },
-            notes: "DEFAULT-OFF (assign to EXP 2). For the solo, park it heel-down (Position ~0.05) so the killed-pickup signal becomes the narrow-band 'scratch.' Off for the riff.",
+            hlx: { params: { Pedal: 0.05 }, expression: { Pedal: "EXP1" } },
+            notes: "DEFAULT-OFF, on EXP 1. For the solo, turn it on and keep the pedal heel-down (Position ~0.05) so the killed-pickup signal becomes the narrow-band 'scratch.' Off for the riff.",
           },
           {
             position: 4,
@@ -43558,7 +43563,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Noise Gate", block_category: "Dynamics", enabled: true, original_gear: "Studio noise gate (FRFR essential)", settings: { Threshold: -52, Decay: 0.2, Level: 0 }, notes: "DEFAULT-ON. The maxed-mid JCM800 is hot — a gate keeps the palm-muted Drop-D rests dead silent and stops the toggle-stutter from chattering between flicks." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Tracking compression", settings: { Threshold: -32, Ratio: 2, Knee: 6, Attack: 25, Release: 150, Mix: 40, Level: 0 }, notes: "Light parallel comp evens the percussive palm-mutes so the riff sits consistently. Mix 40 keeps the staccato attack — the punch is the point." },
-          { position: 3, block_name: "Teardrop 310", block_category: "Wah", enabled: false, original_gear: "Dunlop Cry Baby (GCB95)", settings: { Position: 0.5, Mix: 100, Level: 0 }, notes: "DEFAULT-OFF (assign to EXP 2). Rock it in time for the verse 'wacka'; the mid-sweep is what makes the muted riff talk. Off when you want the dry riff." },
+          { position: 3, block_name: "Teardrop 310", block_category: "Wah", enabled: false, original_gear: "Dunlop Cry Baby (GCB95)", settings: { Position: 0.5, Mix: 100, Level: 0 }, hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } }, notes: "DEFAULT-OFF, on EXP 1. Rock it in time for the verse 'wacka'; the mid-sweep is what makes the muted riff talk. Off when you want the dry riff." },
           { position: 4, block_name: "Pitch Wham", block_category: "Pitch/Synth", enabled: false, original_gear: "DigiTech Whammy WH-1", settings: { Position: 0, Mix: 100, Level: 0 }, notes: "DEFAULT-OFF (assign to EXP 1), range set to +24 semitones. Sweep heel-to-toe for the solo siren — two octaves up is what gives it the air-raid scream. Off for the riff." },
           { position: 5, block_name: "Brit 2204", block_category: "Amp", original_gear: "Marshall JCM800 2205 (50W)", settings: { Drive: 8.5, Bass: 10, Mid: 9, Treble: 7, Presence: 7, ChVol: 5, Master: 8, Bias: 5, BiasX: 5, Sag: 4.5, Hum: 5, Ripple: 5 }, notes: "Brit 2204 is Helix's 50W JCM800. Bass and Mid near max — mid-forward and tight, the opposite of scooped metal — so the Drop-D riff cuts and stays percussive. Sag 4.5 keeps the low end firm." },
           { position: 6, block_name: "4x12 Mars G12-65", block_category: "Cab", original_gear: "Peavey 4x12 (Celestion G12K-85)", settings: { Mic: 1, Distance: 1, Position: 0.4, Angle: 0, LowCut: 90, HighCut: 10000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "A high-power Celestion 4x12 stands in for the G12K-85-loaded Peavey. Dynamic mic slightly off-center for the thump; LowCut 90 keeps Drop D tight, HighCut 10k tames the fizz while leaving the bite." },
@@ -43749,7 +43754,7 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 1, block_name: "Noise Gate", block_category: "Dynamics", enabled: true, original_gear: "Studio noise gate (FRFR essential)", settings: { Threshold: -52, Decay: 0.2, Level: 0 }, notes: "DEFAULT-ON. The hot JCM800 needs a gate so the bouncy riff's rests stay silent and the toggle-stutter doesn't chatter." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Tracking compression", settings: { Threshold: -32, Ratio: 2, Knee: 6, Attack: 25, Release: 150, Mix: 40, Level: 0 }, notes: "Light parallel comp evens the riff; Mix 40 keeps the percussive attack so the bounce stays lively." },
           { position: 3, block_name: "Pitch Wham", block_category: "Pitch/Synth", enabled: false, original_gear: "DigiTech Whammy WH-1 (harmony mode)", settings: { Position: 1.0, Mix: 50, Level: 0 }, notes: "DEFAULT-OFF. For the verse hum, use the harmony/fixed-interval voicing with Mix near 50 so the lower voice rings against the fretted note — not a clean octave but a dissonant drone. Real WH-1 territory." },
-          { position: 4, block_name: "Teardrop 310", block_category: "Wah", enabled: false, original_gear: "Dunlop Cry Baby (GCB95)", settings: { Position: 0.5, Mix: 100, Level: 0 }, notes: "DEFAULT-OFF (assign to EXP 2). Rock it freely through the solo while the Whammy and toggle work; off for the riff." },
+          { position: 4, block_name: "Teardrop 310", block_category: "Wah", enabled: false, original_gear: "Dunlop Cry Baby (GCB95)", settings: { Position: 0.5, Mix: 100, Level: 0 }, hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } }, notes: "DEFAULT-OFF, on EXP 1. Rock it freely through the solo while the Whammy and toggle work; off for the riff." },
           { position: 5, block_name: "Brit 2204", block_category: "Amp", original_gear: "Marshall JCM800 2205 (50W)", settings: { Drive: 8.5, Bass: 10, Mid: 9, Treble: 7, Presence: 7, ChVol: 5, Master: 8, Bias: 5, BiasX: 5, Sag: 4.5, Hum: 5, Ripple: 5 }, notes: "Helix's 50W JCM800. Bass and Mid near max so the open-A-pedal riff stays thick and the bluesy bends speak — mid-forward, not scooped." },
           { position: 6, block_name: "4x12 Mars G12-65", block_category: "Cab", original_gear: "Peavey 4x12 (Celestion G12K-85)", settings: { Mic: 1, Distance: 1, Position: 0.4, Angle: 0, LowCut: 85, HighCut: 10000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "High-power Celestion 4x12 for the Peavey thump. LowCut 85 leaves the open-A weight while keeping it tight; HighCut 10k tames fizz." },
           { position: 7, block_name: "Simple Delay", block_category: "Delay", original_gear: "Boss DD-3 (FX loop)", settings: { Time: "1/4", Feedback: 3, Mix: 16, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "Short, low-feedback loop delay — dimension on the solo without washing out the riff." },
@@ -52656,7 +52661,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby Wah",
             enabled: false,
             settings: { Position: 0.4, Mix: 100, Level: 0 },
-            notes: "DEFAULT-OFF here -- on 'Thumb' the wah is textural, swept for accents rather than parked. Kick it in for the vocal moments; the base tone is the dark neck-pickup voice without it.",
+            hlx: { params: { Pedal: 0.4 }, expression: { Pedal: "EXP1" } },
+            notes: "DEFAULT-OFF here -- on 'Thumb' the wah is textural, swept for accents rather than parked. It's on EXP 1. Kick it in for the vocal moments; the base tone is the dark neck-pickup voice without it.",
           },
           {
             position: 6,
@@ -53257,7 +53263,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby Wah",
             enabled: false,
             settings: { Position: 0.5, Mix: 100, Level: 0 },
-            notes: "DEFAULT-OFF -- a solo texture, not a riff effect. Engage and rock it for the solo; pairing it into the tremolo block below approximates the wah-into-ring-modulator warble.",
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
+            notes: "DEFAULT-OFF -- a solo texture, not a riff effect. It's on EXP 1. Engage and rock it for the solo; pairing it into the tremolo block below approximates the wah-into-ring-modulator warble.",
           },
           {
             position: 3,
@@ -54429,7 +54436,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Real McCoy Custom Wah",
             enabled: false,
             settings: { Position: 0.4, Mix: 100, Level: 0 },
-            notes: "DEFAULT-OFF -- Sult uses the wah as a textural accent, not across the main riff. Park or sweep it for color; the open-string figure is straight-in.",
+            hlx: { params: { Pedal: 0.4 }, expression: { Pedal: "EXP1" } },
+            notes: "DEFAULT-OFF -- Sult uses the wah as a textural accent, not across the main riff. It's on EXP 1. Park or sweep it for color; the open-string figure is straight-in.",
           },
           {
             position: 3,
@@ -89340,7 +89348,7 @@ export const toneRecipes: ToneRecipe[] = [
   platform_translations: {
     helix: {
       chain_blocks: [
-        { position: 1, block_name: "Chrome", block_category: "Wah", original_gear: "Our pick: Vox wah", settings: { Position: "Expression Pedal", Mix: 100, Level: 0 }, notes: "Helix's Vox wah. Assign it to your expression pedal, because the movement is the point of this part. Keep it ahead of the fuzz so the sweep stays smooth." },
+        { position: 1, block_name: "Chrome", block_category: "Wah", original_gear: "Our pick: Vox wah", settings: { Position: "Expression Pedal", Mix: 100, Level: 0 }, hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } }, notes: "Helix's Vox wah. It's on EXP 1, because the movement is the point of this part. Keep it ahead of the fuzz so the sweep stays smooth." },
         { position: 2, block_name: "Arbitrator Fuzz", block_category: "Distortion", original_gear: "Our pick: Fuzz Face", settings: { Fuzz: 4, Level: 6 }, notes: "Set below halfway so you can still hear the wah move. If your guitar has single coils, raise Fuzz to about 6, because they push the amp less than a Flying V's humbuckers." },
         { position: 3, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compression", settings: { Threshold: -24, Ratio: 2.5, Knee: 6, Attack: 25, Release: 200, Mix: 45, Level: 0 }, notes: "Kramer says he added compression while recording. Mixed in at under half, it evens out the loud and quiet ends of the wah's travel. It follows the fuzz so your volume knob still cleans the fuzz up." },
         { position: 4, block_name: "Brit Plexi Brt", block_category: "Amp", original_gear: "Our pick: Marshall Super Lead", settings: { Drive: 6.5, Bass: 4, Mid: 7, Treble: 6, Presence: 5, ChVol: 6.5, Master: 9, Bias: 6, BiasX: 5, Sag: 6, Hum: 4, Ripple: 4 }, notes: "Master is high because this kind of amp gets much of its distortion from being loud. Drive is lower than on our Voodoo Child recipe so single notes stay clear. If the wah gets sharp, turn Treble down first." },
