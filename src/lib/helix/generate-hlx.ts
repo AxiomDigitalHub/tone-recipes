@@ -1,5 +1,6 @@
 import type { PlatformTranslation } from "@/types/recipe";
-import { resolveModelId, scaleParamValue, normalizeParamName, withPanVariant } from "./model-map";
+import { resolveModelId, scaleParamValue, normalizeParamName, parseNoteValue, withPanVariant } from "./model-map";
+import { resolveSnapshots } from "./snapshots";
 
 /**
  * Param keys (post-normalization) that must be emitted as JSON booleans
@@ -9,6 +10,8 @@ const BOOLEAN_PARAMS = new Set([
   "TempoSync1", "TempoSync2",
   "Voltage", "VolumeTaper",
 ]);
+
+const VOLUME_PEDAL = "HD2_VolPanVol";
 
 /**
  * Legacy single-mic cabs (@type: 2) only accept these 5 params.
@@ -131,6 +134,9 @@ function makeDspInfrastructure(isPath1: boolean) {
   };
 }
 
+/** What a preset loads at when the recipe gives no tempo. Helix's own default. */
+const DEFAULT_TEMPO = 120;
+
 /**
  * Generate a valid Helix .hlx preset file.
  * Reverse-engineered from real HX Edit v3.80 exports.
@@ -144,12 +150,13 @@ function buildBlockEntry(
   block: PlatformTranslation["chain_blocks"][0],
   modelId: string,
   position: number,
+  tempo: number,
   typeOverride?: number,
 ): { entry: Record<string, unknown>; isEnabled: boolean } {
   // Caller can override the @type when promoting a legacy cab to its
   // WithPan variant (cab2 → cab4). The override determines both the
   // emitted @type AND which param-filter applies.
-  const blockType = typeOverride ?? getBlockType(block.block_category);
+  const blockType = typeOverride ?? block.hlx?.type ?? getBlockType(block.block_category);
   const isEnabled = block.enabled !== false;
 
   const entry: Record<string, unknown> = {
@@ -161,19 +168,33 @@ function buildBlockEntry(
     "@no_snapshot_bypass": false,
   };
 
-  if (blockType === 0 || blockType === 7) entry["@stereo"] = false;
+  if (blockType === 0 || blockType === 7) entry["@stereo"] = block.hlx?.stereo ?? false;
   if (blockType === 1) entry["@bypassvolume"] = 1;
-  if (blockType === 7) entry["@trails"] = true;
+  if (blockType === 7) entry["@trails"] = block.hlx?.trails ?? true;
 
   // Legacy single-mic cabs (@type: 2) reject params that belong to
   // the WithPan dual-cab format. Filter the recipe's settings down to
   // the 5 valid keys before emitting; the others (Mic, Position, etc.)
   // are silently dropped during import anyway and just clutter the file.
+  // The newer cabs (HD2_CabMicIr_*) are @type 2 too, and they do take Mic,
+  // Position, and Angle. This filter drops those, so a recipe has to give
+  // them in `hlx.params` for now.
   const isLegacyCab = blockType === 2;
+
+  // A delay time written as a note value follows the tap tempo. `Time` is
+  // what the block falls back to if the player turns the sync off.
+  const note = parseNoteValue(block.settings.Time);
 
   for (const [key, value] of Object.entries(block.settings)) {
     const paramKey = normalizeParamName(key, modelId);
     if (isLegacyCab && !LEGACY_CAB_PARAMS.has(paramKey)) continue;
+    if (note && paramKey === "Time") {
+      entry.Time = parseFloat(((note.beats * 60) / tempo).toFixed(6));
+      entry.TempoSync1 = true;
+      entry.SyncSelect1 = note.code;
+      continue;
+    }
+    if (note && (paramKey === "TempoSync1" || paramKey === "SyncSelect1")) continue;
     if (typeof value === "boolean") {
       entry[paramKey] = value;
       continue;
@@ -191,7 +212,16 @@ function buildBlockEntry(
     }
   }
 
+  Object.assign(entry, block.hlx?.params);
+  // Some recipes name this knob in a way Helix ignores. Full volume is the default.
+  if (modelId === VOLUME_PEDAL) entry.Pedal ??= 1;
+
   return { entry, isEnabled };
+}
+
+/** The Helix model a block loads as, or null if its name isn't a verified one. */
+function modelFor(block: PlatformTranslation["chain_blocks"][number]): string | null {
+  return block.hlx?.model ?? resolveModelId(block.block_name);
 }
 
 /** A chain block whose `block_name` resolved to a verified Helix model ID. */
@@ -235,9 +265,9 @@ export function planHelixChain(translation: PlatformTranslation): HelixChainPlan
 
   // Filter to verified model IDs only (no silent Minotaur fallbacks).
   const renderable = blocks
-    .map((block) => ({ block, modelId: resolveModelId(block.block_name) }))
+    .map((block) => ({ block, modelId: modelFor(block) }))
     .filter((x): x is { block: typeof blocks[0]; modelId: string } => x.modelId !== null);
-  const skipped = blocks.filter((b) => resolveModelId(b.block_name) === null);
+  const skipped = blocks.filter((b) => modelFor(b) === null);
 
   // Amp+cab combo (scaffolding — currently disabled by default).
   // Factory corpus shows 34/256 presets use a single-DSP topology where
@@ -264,6 +294,20 @@ export function planHelixChain(translation: PlatformTranslation): HelixChainPlan
       ...renderable.slice(0, ampIndex + 1),
       ...renderable.slice(ampIndex + 2),
     ];
+  }
+
+  // Our layout for new recipes: path 1 ends at the amp, and path 2A holds the
+  // cab and everything after it. Both paths fill from the left.
+  if (translation.helix_layout === "amp-ends-path-1") {
+    // The last amp, so a chain that swaps amps by snapshot keeps both on path 1.
+    const lastAmp = renderable.findLastIndex(({ block }) => getBlockType(block.block_category) === 1);
+    const pathOneLength = lastAmp + 1;
+    if (pathOneLength === 0) throw new Error("helix_layout: the chain has no amp that loads");
+    const place = (slot: ResolvedBlock, position: number): PlannedSlot => ({ ...slot, position });
+    const dsp0Slots = renderable.slice(0, pathOneLength).map(place);
+    const dsp1Slots = renderable.slice(pathOneLength).map(place);
+    if (dsp0Slots.length > 8 || dsp1Slots.length > 8) throw new Error("helix_layout: a Helix path holds 8 blocks");
+    return { renderable, skipped, dsp0Slots, dsp1Slots, cabSibling: null, needsSplit: dsp1Slots.length > 0 };
   }
 
   // Helix LT caps each DSP path at 8 positions (0-7); position 8 is the
@@ -352,11 +396,51 @@ export function planHelixChain(translation: PlatformTranslation): HelixChainPlan
   return { renderable, skipped, dsp0Slots, dsp1Slots, cabSibling, needsSplit };
 }
 
+/**
+ * Helix's own number for "this knob follows the snapshots", on a Floor or
+ * an LT (our files are LT files). HX Stomp uses 9 and Stomp XL uses 12, so
+ * this has to change if `device` below ever does.
+ */
+const SNAPSHOT_CONTROLLER = 19;
+
+/** Expression pedals 1 and 2. 2 is in scripts/reference-preset.hlx; 1 is in docs/HLX_EXEMPLAR_ANALYSIS.md. */
+const EXPRESSION_CONTROLLER = { EXP1: 1, EXP2: 2 } as const;
+
+// The switch under the toe of the built-in pedal, as numbered in Daniel's own
+// preset (tests/fixtures/sweet-child-daniel.hlx), and the colors a Helix gives
+// these blocks by itself: volume's own, and violet for a wah, dim when it's off.
+const TOE_SWITCH = 13;
+const VOLUME_LED = 65408;
+const WAH_LED = { on: 3277055, off: 196619 };
+
+/**
+ * Which knobs an expression pedal moves. The volume pedal is always on EXP 2
+ * (Daniel's rule), which is also where a Helix puts one you add by hand.
+ */
+function pedalsFor(
+  block: PlatformTranslation["chain_blocks"][number],
+  modelId: string,
+): Record<string, "EXP1" | "EXP2"> {
+  return { ...(modelId === VOLUME_PEDAL ? { Pedal: "EXP2" } : {}), ...block.hlx?.expression };
+}
+
+type DspKey = "dsp0" | "dsp1";
+/** dsp -> block key -> param -> value. The shape both controller maps use. */
+type ParamTree<T> = Partial<Record<DspKey, Record<string, Record<string, T>>>>;
+
 export function generateHelixPreset(
-  translation: PlatformTranslation,
+  source: PlatformTranslation,
   presetName: string,
 ): string {
+  // Song parts, when the recipe has them. The preset loads on the first
+  // one, so the blocks themselves are written in that part's state: Helix
+  // stores the active snapshot in both places, and they have to agree.
+  const parts = resolveSnapshots(source);
+  const translation: PlatformTranslation = parts.length > 0
+    ? { ...source, chain_blocks: parts[0].blocks }
+    : source;
   const blocks = translation.chain_blocks;
+  const tempo = translation.tempo_bpm ?? DEFAULT_TEMPO;
   const { skipped, dsp0Slots, dsp1Slots, cabSibling, needsSplit } =
     planHelixChain(translation);
 
@@ -394,7 +478,7 @@ export function generateHelixPreset(
         }
       }
 
-      const { entry, isEnabled } = buildBlockEntry(block, useModelId, position, useType ?? undefined);
+      const { entry, isEnabled } = buildBlockEntry(block, useModelId, position, tempo, useType ?? undefined);
       dsp[`block${blockIndex}`] = entry;
       snapshot[`block${blockIndex}`] = isEnabled;
       blockIndex++;
@@ -481,6 +565,7 @@ export function generateHelixPreset(
       cabSibling.block,
       cabSibling.modelId,
       ampPosition,
+      tempo,
     );
     // Cab siblings use @type: 4 (with-pan format) per factory convention
     cabEntry["@type"] = 4;
@@ -500,14 +585,126 @@ export function generateHelixPreset(
     );
   }
 
+  // Song parts. Block on/off goes in each snapshot as plain true/false. A
+  // knob that moves has to be declared once in `controller`, then given a
+  // value in every snapshot. Layout matches scripts/reference-preset.hlx,
+  // a real HX Edit export that uses all eight snapshots.
+  const controller: ParamTree<Record<string, unknown>> = {};
+  // A knob on an expression pedal is declared the same way, with a value in
+  // every snapshot. Helix recalls that value when the snapshot changes, and the
+  // pedal takes over once it moves, so a part can still set its own volume.
+  const pedalValues: ParamTree<Record<string, unknown>> = {};
+  for (const [dspKey, slots, dsp] of [["dsp0", dsp0Slots, dsp0], ["dsp1", dsp1Slots, dsp1]] as const) {
+    slots.forEach(({ block, modelId }, i) => {
+      for (const [param, pedal] of Object.entries(pedalsFor(block, modelId))) {
+        const value = (dsp[`block${i}`] as Record<string, unknown>)[param];
+        if (typeof value !== "number") throw new Error(`${block.block_name} has no knob called ${param} for ${pedal}`);
+        ((controller[dspKey] ??= {})[`block${i}`] ??= {})[param] = {
+          "@controller": EXPRESSION_CONTROLLER[pedal],
+          "@min": 0,
+          "@max": 1,
+          "@snapshot_disable": false,
+        };
+        ((pedalValues[dspKey] ??= {})[`block${i}`] ??= {})[param] = { "@fs_enabled": false, "@value": value };
+      }
+    });
+  }
+  const partStates = parts.map((part) => {
+    const states: Partial<Record<DspKey, Record<string, boolean>>> = {};
+    const values: ParamTree<Record<string, unknown>> = structuredClone(pedalValues);
+    for (const [dspKey, slots] of [["dsp0", dsp0Slots], ["dsp1", dsp1Slots]] as const) {
+      slots.forEach((slot, i) => {
+        const block = part.blocks[blocks.indexOf(slot.block)];
+        const { entry, isEnabled } = buildBlockEntry(block, slot.modelId, slot.position, tempo);
+        (states[dspKey] ??= {})[`block${i}`] = isEnabled;
+        for (const setting of part.moving[block.block_name] ?? []) {
+          const param = normalizeParamName(setting, slot.modelId);
+          const value = entry[param];
+          if (typeof value !== "number") {
+            throw new Error(`Snapshot "${part.name}": ${block.block_name} has no knob called ${setting}`);
+          }
+          ((values[dspKey] ??= {})[`block${i}`] ??= {})[param] = {
+            "@fs_enabled": false,
+            "@value": value,
+          };
+          const declared = (((controller[dspKey] ??= {})[`block${i}`] ??= {})[param] ??= {
+            "@controller": SNAPSHOT_CONTROLLER,
+            "@min": 0,
+            "@max": 1,
+            "@snapshot_disable": false,
+          });
+          declared["@min"] = Math.min(declared["@min"] as number, value);
+          declared["@max"] = Math.max(declared["@max"] as number, value);
+        }
+      });
+    }
+    return { states, values };
+  });
+
+  // One built-in pedal, two jobs: volume on EXP 2 and a wah on EXP 1. Daniel's
+  // own preset has the toe switch swap the two blocks, and has each snapshot
+  // say which one the pedal is on, so nobody has to tap it mid-song.
+  const findPedalBlock = (isModel: (id: string) => boolean, pedal: "EXP1" | "EXP2") => {
+    for (const [dspKey, slots] of [["dsp0", dsp0Slots], ["dsp1", dsp1Slots]] as const) {
+      const i = slots.findIndex(({ block, modelId }) => isModel(modelId) && pedalsFor(block, modelId).Pedal === pedal);
+      if (i >= 0) return { dspKey, key: `block${i}`, label: slots[i].block.block_name };
+    }
+    return null;
+  };
+  const volumeBlock = findPedalBlock((id) => id === VOLUME_PEDAL, "EXP2");
+  const wahBlock = findPedalBlock((id) => id.startsWith("HD2_Wah"), "EXP1");
+  const footswitch: ParamTree<unknown> = {};
+
+  /** Keeps volume and wah opposite, and says which pedal the snapshot loads on. */
+  function pedalState(states: Partial<Record<DspKey, Record<string, boolean>>>): 1 | 2 {
+    if (!wahBlock) return 2;
+    // Nothing is on EXP 2, so the wah answers without a push of the toe.
+    if (!volumeBlock) return 1;
+    const wahOn = states[wahBlock.dspKey]![wahBlock.key];
+    states[volumeBlock.dspKey]![volumeBlock.key] = !wahOn;
+    return wahOn ? 1 : 2;
+  }
+
+  // What the preset opens on: the first part, or the only snapshot.
+  const openingStates = partStates[0]?.states ?? { dsp0: snapshotDsp0, dsp1: snapshotDsp1 };
+  const openingPedal = pedalState(openingStates);
+  if (volumeBlock && wahBlock) {
+    for (const block of [volumeBlock, wahBlock]) {
+      const on = openingStates[block.dspKey]![block.key];
+      const dsp = block.dspKey === "dsp0" ? dsp0 : dsp1;
+      (dsp[block.key] as Record<string, unknown>)["@enabled"] = on;
+      (footswitch[block.dspKey] ??= {})[block.key] = {
+        "@fs_label": block.label,
+        "@fs_enabled": on,
+        "@fs_index": TOE_SWITCH,
+        "@fs_ledcolor": block === volumeBlock ? VOLUME_LED : on ? WAH_LED.on : WAH_LED.off,
+        ...(block === volumeBlock ? { "@fs_primary": true } : {}),
+        "@fs_momentary": false,
+      };
+    }
+  }
+
   // Snapshot builder
   function makeSnapshot(name: string, index: number) {
+    const part = partStates[index];
+    if (part) {
+      return {
+        "@name": parts[index].name,
+        "@tempo": tempo,
+        "@valid": true,
+        "@pedalstate": pedalState(part.states),
+        "@ledcolor": parts[index].ledColor,
+        "@custom_name": true,
+        blocks: part.states,
+        controllers: part.values,
+      };
+    }
     const isFirst = index === 0;
     const snap: Record<string, unknown> = {
       "@name": name,
-      "@tempo": 120,
+      "@tempo": tempo,
       "@valid": isFirst,
-      "@pedalstate": 2,
+      "@pedalstate": isFirst || !volumeBlock ? openingPedal : 2,
       "@ledcolor": 0,
       "@custom_name": false,
     };
@@ -519,7 +716,7 @@ export function generateHelixPreset(
       if (Object.keys(snapshotDsp0).length > 0) blocksMap.dsp0 = snapshotDsp0;
       if (Object.keys(snapshotDsp1).length > 0) blocksMap.dsp1 = snapshotDsp1;
       snap.blocks = blocksMap;
-      snap.controllers = {};
+      snap.controllers = pedalValues;
     }
     return snap;
   }
@@ -572,8 +769,8 @@ export function generateHelixPreset(
           "@cursor_position": 0,
           "@cursor_group": cursorGroup,
           "@current_snapshot": 0,
-          "@tempo": 120,
-          "@pedalstate": 2,
+          "@tempo": tempo,
+          "@pedalstate": openingPedal,
           "@guitarpad": 0,
           "@guitarinputZ": 0,
           "@DtSelect": 2,
@@ -593,8 +790,8 @@ export function generateHelixPreset(
         // verified HX Edit export. Empty objects mean "no expression
         // pedal or footswitch label assignments" — HX Edit accepts
         // this and lets the user assign them after import.
-        controller: {},
-        footswitch: {},
+        controller,
+        footswitch,
         dsp0,
         dsp1,
       },

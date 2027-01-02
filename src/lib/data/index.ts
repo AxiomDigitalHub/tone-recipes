@@ -6551,7 +6551,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1. SRV used the volume knob for dynamics, not a pedal — but having one available for live work is useful.",
+            notes: "Assigned to EXP 2. SRV used the volume knob for dynamics, not a pedal — but having one available for live work is useful.",
           },
           {
             position: 2,
@@ -6979,6 +6979,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 63.5 BPM: songbpm.com/@pink-floyd/comfortably-numb
+        tempo_bpm: 63.5,
         chain_blocks: [
           {
             position: 1,
@@ -6987,7 +6989,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
             notes:
-              "Assigned to EXP 1. Gilmour rides the volume pedal constantly — heel-down for swells into the solo, full-up while sustaining. Linear taper (VolumeTaper=false).",
+              "Assigned to EXP 2. Gilmour rides the volume pedal constantly — heel-down for swells into the solo, full-up while sustaining. Linear taper (VolumeTaper=false).",
           },
           {
             position: 2,
@@ -7086,19 +7088,17 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Delay",
             original_gear: "Binson Echorec / MXR Digital Delay",
             settings: {
-              Time: 507,
+              Time: "1/8",
               Feedback: 20,
               Mix: 26,
               WowFlutter: 0.36,
               Headroom: 0,
               Spread: 0.29,
               Scale: 1,
-              SyncSelect1: 6,
-              TempoSync1: true,
               Level: 0,
             },
             notes:
-              "Placed AFTER the cab so repeats stay clean. Tempo-synced (TempoSync1=true, SyncSelect1=6 = dotted-eighth-ish at song tempo) for tight musical placement. Feedback=0.20 gives ~3 audible decaying repeats — sparser than a 4-repeat Echorec but cleaner against the long Plate tail. WowFlutter=0.36 adds the tape-degraded warmth in a single combined param (verified shape — the Helix Transistor Tape doesn't expose Wow and Flutter separately).",
+              "Placed AFTER the cab so repeats stay clean. It follows your tap tempo as an eighth note. Feedback=0.20 gives ~3 audible decaying repeats — sparser than a 4-repeat Echorec but cleaner against the long Plate tail. WowFlutter=0.36 adds the tape-degraded warmth in a single combined param (verified shape — the Helix Transistor Tape doesn't expose Wow and Flutter separately).",
           },
           {
             position: 9,
@@ -7446,8 +7446,9 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Wah",
             original_gear: "Dunlop Cry Baby Wah",
             settings: { Position: "Expression Pedal" },
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
             notes:
-              "Assign to an expression pedal for real-time control. The Teardrop 310 is Helix's Cry Baby model. Set the auto-engage to on so it activates when you move the pedal.",
+              "On EXP 1 for real-time control, and on when the preset loads. Push your toe down hard to switch the pedal to volume. The Teardrop 310 is Helix's Cry Baby model.",
           },
           {
             position: 4,
@@ -7708,7 +7709,7 @@ export const toneRecipes: ToneRecipe[] = [
         is_in_effects_loop: false,
         settings: { Rate: 4, Depth: "deep" },
         notes:
-          "The Small Clone adds an underwater, wobbly quality. It's most noticeable on the clean verse parts, but Cobain left it on during the distorted chorus sections as well, adding a subtle thickening and detune to the wall of distortion. Depth switch set to deep for maximum effect.",
+          "The Small Clone adds an underwater, wobbly quality. Guitar World places it on the clean verses, then together with the DS-1 on the pre-choruses and the solo. Depth switch set to deep for maximum effect.",
       },
       {
         position: 3,
@@ -7755,7 +7756,7 @@ export const toneRecipes: ToneRecipe[] = [
         "Fender Mustang with humbuckers, bridge pickup, standard tuning",
       effects: [
         "Boss DS-1 Distortion (chorus sections)",
-        "Electro-Harmonix Small Clone (always on)",
+        "Electro-Harmonix Small Clone (verses, pre-choruses, and solo)",
       ],
       amp: "Mesa/Boogie Studio .22 Preamp",
       cabinet: "Mesa 1x12",
@@ -7766,6 +7767,8 @@ export const toneRecipes: ToneRecipe[] = [
     tags: ["grunge", "alternative", "distortion", "chorus", "cobain", "punk"],
     sources: [
       "https://equipboard.com/pros/kurt-cobain",
+      "https://www.guitarworld.com/features/the-secrets-behind-kurt-cobains-guitar-tone-on-nirvanas-smells-like-teen-spirit",
+      "https://www.bonedo.de/artikel/einzelansicht/die-besten-gitarrenriffs-in-noten-und-tabs-nirvana-smells-like-teen-spirit.html",
     ],
     platform_translations: {
       helix: {
@@ -7776,7 +7779,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -7792,8 +7795,8 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Distortion",
             original_gear: "Boss DS-1",
             enabled: true,
-            settings: { Distortion: 8, Tone: 5, Level: 7 },
-            notes: "DEFAULT-ON. The DS-1 is THE Cobain pedal — bright, aggressive, almost ratty distortion that defined In Utero / Bleach. Footswitch this off for clean verses, on for screaming choruses (the iconic quiet/loud dynamic).",
+            settings: { Drive: 8, Tone: 5, Level: 7 },
+            notes: "Bright, aggressive, and almost ratty. Cobain kept his amp clean and used this pedal as his dirty channel, so it's off for the intro and the verses and on for everything loud.",
           },
           {
             position: 4,
@@ -7811,7 +7814,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "EHX Small Clone",
             enabled: true,
             settings: { Rate: 0.40, Depth: 0.70, Mix: 60, Level: 0 },
-            notes: "DEFAULT-ON. The Small Clone wobble is on through the entire song — verses and choruses alike. The deep, slow chorus is half of why Teen Spirit sounds like Teen Spirit.",
+            notes: "On for the verses, the pre-choruses, and the solo, and off for the loud choruses. The deep, slow wobble is what makes the two-note verse part sound underwater.",
           },
           {
             position: 6,
@@ -7887,7 +7890,41 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Quiet/loud Cobain template — DS-1 on for chorus, footswitch off for verse; PlastiChorus stays on the whole song. Russian Muff (Dark Dove Fuzz) as alt drive. Mid=0.30 grunge scoop on the amp is the hidden trick. Snapshots: bypass DS-1 + bypass amp drive for verse cleans.",
+          "The download has four snapshots. Intro: both pedals off. Verse: PlastiChorus on. Chorus: DS-1 on. Solo: both on. A Russian Muff is there as an alternate drive.",
+        snapshots: [
+          {
+            name: "INTRO", color: "green",
+            notes: "The strummed opening, thin and clean with no pedals on. Switch to the chorus sound when the band comes in.",
+            changes: [
+              { block: "Deez One Vintage", enabled: false },
+              { block: "PlastiChorus", enabled: false },
+            ],
+          },
+          {
+            name: "VERSE", color: "green",
+            notes: "The same clean amp with the Small Clone on, for the two-note part under the vocal.",
+            changes: [
+              { block: "Deez One Vintage", enabled: false },
+              { block: "PlastiChorus", enabled: true },
+            ],
+          },
+          {
+            name: "CHORUS", color: "light orange",
+            notes: "The DS-1 alone, with the Small Clone off, so the power chords stay solid.",
+            changes: [
+              { block: "Deez One Vintage", enabled: true },
+              { block: "PlastiChorus", enabled: false },
+            ],
+          },
+          {
+            name: "SOLO", color: "dark orange",
+            notes: "The DS-1 and the Small Clone together. This is the pre-chorus sound too.",
+            changes: [
+              { block: "Deez One Vintage", enabled: true },
+              { block: "PlastiChorus", enabled: true },
+            ],
+          },
+        ],
       },
       quad_cortex: {
         chain_blocks: [
@@ -7908,7 +7945,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "EHX Small Clone",
             settings: { Rate: 4.0, Depth: 7.0 },
             notes:
-              "Leave on for the entire song. The QC's Small Clone model captures the lush analog character well.",
+              "On for the verses, the pre-choruses, and the solo. The QC's Small Clone model captures the lush analog character well.",
           },
           {
             position: 4,
@@ -7994,7 +8031,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "EHX Small Clone",
             settings: { Rate: 4, Depth: 60 },
             notes:
-              "CE-1 type chorus adds the underwater Cobain shimmer. Leave on for the entire song.",
+              "CE-1 type chorus adds the underwater Cobain shimmer. On for the verses, the pre-choruses, and the solo.",
           },
           {
             position: 4,
@@ -8035,7 +8072,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "EHX Small Clone",
             settings: { Rate: 4.0, Depth: 7.0, Mix: 60 },
             notes:
-              "Slot B. Leave on for the entire song. Kemper's Vintage Chorus covers the lush, analog bucket-brigade character of the Small Clone. Adds the underwater Cobain shimmer.",
+              "Slot B. On for the verses, the pre-choruses, and the solo. Kemper's Vintage Chorus covers the lush, analog bucket-brigade character of the Small Clone. Adds the underwater Cobain shimmer.",
           },
           {
             position: 4,
@@ -8064,7 +8101,7 @@ export const toneRecipes: ToneRecipe[] = [
         chain_blocks: [
           { position: 1, block_name: "Studio Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Attack: 38, Release: 200, Mix: 0.5, Level: 0 }, notes: "Light parallel comp evens out picking dynamics. Mix at 0.5 keeps the natural attack present." },
           { position: 2, block_name: "DS1 Distortion", block_category: "Drive", original_gear: "Boss DS-1", settings: { Dist: 8.0, Tone: 5.0, Level: 7.0 }, notes: "Fractal's DS-1 model. Set up a footswitch to toggle this on for chorus sections and off for clean verses." },
-          { position: 3, block_name: "Analog Mono", block_category: "Modulation", original_gear: "EHX Small Clone", settings: { Speed: 4.0, Depth: 7.0, Mix: 60 }, notes: "Analog Mono chorus for the deep, wobbly Small Clone character. Leave this on for the entire song." },
+          { position: 3, block_name: "Analog Mono", block_category: "Modulation", original_gear: "EHX Small Clone", settings: { Speed: 4.0, Depth: 7.0, Mix: 60 }, notes: "Analog Mono chorus for the deep, wobbly Small Clone character. On for the verses, the pre-choruses, and the solo." },
           { position: 4, block_name: "USA MK IV", block_category: "Amp", original_gear: "Mesa/Boogie Studio .22", settings: { Drive: 6.0, Bass: 6.0, Mid: 3.0, Treble: 5.0, Presence: 5.0, MV: 7.0 }, notes: "USA MK IV approximates the Mesa .22 preamp. Keep the mids low for the grunge scoop." },
           { position: 5, block_name: "1x12 Deluxe", block_category: "Cab", original_gear: "Mesa 1x12", settings: { Mic: "57 Dynamic", Distance: 1.5, LowCut: 80, HighCut: 8500, Level: 0 }, notes: "A 1x12 cab keeps the sound focused and punchy." },
           { position: 6, block_name: "Plate", block_category: "Reverb", enabled: false, original_gear: "Studio plate (Sound City sound)", settings: { Mix: 0.18, Decay: 1.5, Predelay: 20 }, notes: "OFF by default — Nevermind was tracked dry. Flip on for live monitoring." },
@@ -8838,7 +8875,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -9198,10 +9235,35 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 126 BPM: en.wikipedia.org/wiki/Where_the_Streets_Have_No_Name
+        tempo_bpm: 126,
+        helix_layout: "amp-ends-path-1",
+        tuned_by_ear: true,
+        // Tuned by ear on a real Helix, 2026-12-31. That preset is
+        // tests/fixtures/streets-daniel.hlx, and a test holds the two together.
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { "Pedal Position": 1.0 }, notes: "Expression pedal for real-time volume control." },
+          {
+            position: 1,
+            block_name: "Volume Pedal",
+            block_category: "Volume/Pan",
+            original_gear: "Volume pedal",
+            settings: { Pedal: 1.0 },
+            hlx: { params: { VolumeTaper: false } },
+            notes: "Expression pedal for real-time volume control.",
+          },
           {
             position: 2,
+            block_name: "Cali Q Graphic",
+            block_category: "EQ",
+            original_gear: "Our addition: pickup EQ",
+            enabled: false,
+            hlx: { model: "HD2_CaliQ" },
+            settings: { "80Hz": 0, "240Hz": 0, "750Hz": 0, "2200Hz": 0, "6600Hz": 0, Level: 0 },
+            notes:
+              "This one is for your pickups. It's flat and off when the preset loads, so turn it on only if your guitar needs it. Too dark: raise 2200Hz. Too bright: lower 6600Hz, then 2200Hz. Too thick: lower 240Hz. Move one slider at a time, 1 or 2 dB at first. It sits before the boost and the amp, so a big lift here also adds breakup.",
+          },
+          {
+            position: 3,
             block_name: "Deluxe Comp",
             block_category: "Compressor",
             original_gear: "Studio compressor",
@@ -9209,66 +9271,137 @@ export const toneRecipes: ToneRecipe[] = [
             notes: "Transparent compression for even dynamics.",
           },
           {
-            position: 3,
-            block_name: "Essex A30 TB",
-            block_category: "Amp",
-            original_gear: "Vox AC30",
-            settings: {
-              Drive: 5.5,
-              Bass: 4.0,
-              Mid: 6.0,
-              Treble: 7.0,
-              Presence: 6.0,
-              Master: 1,
-              Bias: 0.5,
-              BiasX: 0.5,
-              Sag: 0.5,
-              Hum: 0.5,
-              Ripple: 0.5,
-              "Ch Vol": 6.0,
-            },
-            notes:
-              "Helix's AC30 model. Keep it just on the edge of breakup for chimey sparkle with a touch of grit.",
-          },
-          {
             position: 4,
-            block_name: "Elephant Man",
-            block_category: "Delay",
-            original_gear: "Korg SDD-3000 / Memory Man",
-            settings: { Time: "dotted 1/8", Feedback: 40, Mix: 40, TempoSync1: 0 },
+            block_name: "Top Secret OD",
+            block_category: "Distortion",
+            original_gear: "Our pick: DOD OD-250",
+            enabled: true,
+            settings: { Gain: 0.7, Level: 8.3 },
+            hlx: { params: { Gain: 0.07, Level: 0.83 } },
             notes:
-              "Set to dotted eighth note and sync to the song's tempo via tap tempo. This is the critical block. The Elephant Man adds modulation to the repeats for a warmer, more organic wash.",
+              "Used as a boost. Gain is almost off and Level is up, so the breakup comes from the amp. It's off for the intro and on for everything else. This is our choice for the sound, and not a pedal we can place on the record.",
           },
           {
             position: 5,
-            block_name: "Simple Delay",
-            block_category: "Delay",
-            original_gear: "Secondary delay",
-            settings: { Time: "1/4", Feedback: 25, Mix: 20, TempoSync1: 0 },
+            block_name: "A30 Fawn Brt",
+            block_category: "Amp",
+            original_gear: "Vox AC30",
+            settings: {
+              Drive: 6.8,
+              Bass: 4.0,
+              Treble: 5.9,
+              Cut: 6.6,
+              Presence: 4.4,
+              Master: 10,
+              "Ch Vol": 8.0,
+              Bias: 6.7,
+              BiasX: 5.0,
+              Sag: 5.5,
+              Hum: 4.4,
+              Ripple: 5.0,
+            },
             notes:
-              "A second delay adds depth. Place after the first delay in the chain for cascading repeats.",
+              "Helix's fawn AC30, bright channel. Treble and Presence sit a little low so the picked notes chime without getting sharp. Drive stays put for the whole song, and the boost adds the extra breakup.",
           },
           {
             position: 6,
-            block_name: "Searchlights",
-            block_category: "Reverb",
-            original_gear: "Hall reverb",
-            settings: { Mix: 25, Decay: 2.5, LowCut: 125, HighCut: 6500, "Pre Delay": 40 },
-            notes:
-              "Hall reverb after the delays adds the shimmering wash that completes The Edge's atmospheric sound. Pre-delay keeps it from muddying the rhythmic delay patterns.",
-          },
-          {
-            position: 7,
             block_name: "2x12 Blue Bell",
             block_category: "Cab",
             original_gear: "Vox 2x12 Celestion Blue",
-            settings: { Mic: 5, Distance: 1, Position: 0.49, Angle: 0, LowCut: 19.9, HighCut: 16000, Level: 0, Pan: 0.5, Delay: 0 },
+            settings: { Mic: "57 Dynamic", Distance: 2.75, Position: 0.39, Angle: 0, LowCut: 90, HighCut: 15000, Level: 0 },
+            hlx: { model: "HD2_CabMicIr_2x12BlueBell", params: { Mic: 0, Position: 0.39, Angle: 0 } },
             notes:
-              "The Blue Bell cab matches the Celestion Blue Alnico speakers in the AC30.",
+              "The newer Blue Bell cab, with one dynamic mic off the center of the speaker. The mic placement is our pick.",
+          },
+          {
+            position: 7,
+            block_name: "Elephant Man",
+            block_category: "Delay",
+            original_gear: "Korg SDD-3000 / Memory Man",
+            settings: { Time: "1/8 Dotted", Feedback: 39, Mix: 41, Depth: 4.5, Spread: 10 },
+            hlx: { stereo: true, params: { Level: 0, Noise: 0.1, Scale: 1, Headroom: 0, Mode: false } },
+            notes:
+              "The dotted eighth that makes the pattern, in stereo and spread wide. It follows your tap tempo. The Elephant Man adds modulation to the repeats for a warmer, more organic wash.",
+          },
+          {
+            position: 8,
+            block_name: "Vintage Digital",
+            block_category: "Delay",
+            original_gear: "Secondary delay",
+            settings: { Time: "1/4", Feedback: 34, Mix: 44 },
+            hlx: { params: { Depth: 0.2, Rate: 0.2, BitDepth: 4, SampleRate: 3, Headroom: 0, Scale: 0.75, Level: 0 } },
+            notes:
+              "A quarter-note delay fed by the first one, so the repeats cascade. It follows your tap tempo too, and it's off for the bridge.",
+          },
+          {
+            position: 9,
+            block_name: "Dynamic Hall",
+            block_category: "Reverb",
+            original_gear: "Hall reverb",
+            settings: { Mix: 39, Decay: 2.5, Predelay: 50, LowCut: 125, HighCut: 6500, Level: 0 },
+            hlx: {
+              trails: false,
+              params: { RoomSize: 2, Diffusion: 0.7, Damping: 3720, BassFreq: 100, BassBoost: 0, Motion: 0.29 },
+            },
+            notes:
+              "A big hall after the delays, set wet. Pre-delay keeps it from muddying the delay pattern.",
+          },
+          {
+            position: 10,
+            block_name: "Cali Q Graphic",
+            block_category: "EQ",
+            original_gear: "Our addition: final EQ",
+            enabled: false,
+            hlx: { model: "HD2_CaliQ" },
+            settings: { "80Hz": 0, "240Hz": 0, "750Hz": 0, "2200Hz": 0, "6600Hz": 0, Level: 0 },
+            notes:
+              "This one is for the finished sound, after the delays and the reverb. It's flat and off when the preset loads. Use it when the breakup feels right but the whole tone doesn't suit your speakers or your room. Too dark: raise 2200Hz a little. Too bright: lower 6600Hz. Too thick: lower 240Hz. Start with 1 or 2 dB. It won't change how much the amp breaks up.",
           },
         ],
         notes:
-          "Use tap tempo to lock the dotted eighth delay to the song's BPM. The hall reverb after the delays completes the atmospheric wash. Practice picking steady eighth notes and letting the delay create the rhythm.",
+          "We tuned these settings by ear. They aren't the Edge's documented settings. The two EQs are off when you load it, and they're there to fit the preset to your pickups and your speakers. Both delays follow your tap tempo, and the preset loads at the song's 126 BPM. Practice picking steady eighth notes and letting the delay create the rhythm. The download has five snapshots: the boost is off for the intro, and the quarter-note delay is off for the bridge.",
+        snapshots: [
+          {
+            name: "INTRO", color: "yellow",
+            notes: "Boost off, so each picked note and its repeats stay clear. Use it for the outro too.",
+            changes: [
+              { block: "Top Secret OD", enabled: false },
+              { block: "Vintage Digital", enabled: true },
+            ],
+          },
+          {
+            name: "VERSE", color: "light orange",
+            notes: "Boost on for the fast muted strumming, with both delays still on.",
+            changes: [
+              { block: "Top Secret OD", enabled: true },
+              { block: "Vintage Digital", enabled: true },
+            ],
+          },
+          {
+            name: "CHORUS", color: "light orange",
+            notes: "The same sound as the verse. Open up your strumming and let the chords ring.",
+            changes: [
+              { block: "Top Secret OD", enabled: true },
+              { block: "Vintage Digital", enabled: true },
+            ],
+          },
+          {
+            name: "BRIDGE", color: "light orange",
+            notes: "The muted strumming before the last chorus. The quarter-note delay is off, so the strums stay tight.",
+            changes: [
+              { block: "Top Secret OD", enabled: true },
+              { block: "Vintage Digital", enabled: false },
+            ],
+          },
+          {
+            name: "VERSE 3", color: "light orange",
+            notes: "The same sound as the verse, on its own switch for the third verse.",
+            changes: [
+              { block: "Top Secret OD", enabled: true },
+              { block: "Vintage Digital", enabled: true },
+            ],
+          },
+        ],
       },
       quad_cortex: {
         chain_blocks: [
@@ -9533,6 +9666,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 67 BPM: songbpm.com/@john-mayer/slow-dancing-in-a-burning-room
+        tempo_bpm: 67,
         chain_blocks: [
           {
             position: 1,
@@ -9540,7 +9675,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -9626,11 +9761,11 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Delay",
             original_gear: "Studio analog delay",
             settings: {
-              Time: 380, Feedback: 30, Mix: 20,
+              Time: "1/16 Dotted", Feedback: 30, Mix: 20,
               WowFlutter: 0.25, Headroom: 0.15, Spread: 0.30,
-              Scale: 1, SyncSelect1: 0, TempoSync1: false, Level: 0,
+              Scale: 1, Level: 0,
             },
-            notes: "Subtle 380ms delay, low feedback. Mayer's records have a hint of warm analog delay smearing the lead lines together — almost subliminal. Mix=0.20 keeps it well below the dry signal.",
+            notes: "Subtle delay, low feedback. Mayer's records have a hint of warm analog delay smearing the lead lines together — almost subliminal. Mix=0.20 keeps it well below the dry signal.",
           },
           {
             position: 9,
@@ -9950,7 +10085,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1. Roll back the volume knob for Clapton's 'woman tone' on slower passages.",
+            notes: "Assigned to EXP 2. Roll back the volume knob for Clapton's 'woman tone' on slower passages.",
           },
           {
             position: 2,
@@ -10300,7 +10435,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -11266,7 +11401,8 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Wah",
             original_gear: "Dunlop Cry Baby Wah",
             settings: { Position: "Expression Pedal" },
-            notes: "Assign to an expression pedal. Use for solo sections.",
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
+            notes: "On EXP 1, and on when the preset loads. Use for solo sections. Push your toe down hard to switch the pedal to volume.",
           },
           {
             position: 4,
@@ -11575,7 +11711,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -13079,6 +13215,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 87.5 BPM: songbpm.com/@rush/tom-sawyer
+        tempo_bpm: 87.5,
         chain_blocks: [
           { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { "Pedal Position": 1.0 }, notes: "Expression pedal for real-time volume control." },
           {
@@ -13123,7 +13261,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "TC 2290",
-            settings: { Time: "350ms", Feedback: 25, Mix: 25, TempoSync1: 0 },
+            settings: { Time: "1/8", Feedback: 25, Mix: 25 },
             notes: "Place after amp+cab for clean, defined repeats.",
           },
           {
@@ -13423,6 +13561,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 72 BPM: getsongbpm.com/song/bohemian-rhapsody/Y69Dp
+        tempo_bpm: 72,
         chain_blocks: [
           {
             position: 1,
@@ -13430,7 +13570,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -13516,11 +13656,11 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Delay",
             original_gear: "Maestro Echoplex (Trident-era studio delay)",
             settings: {
-              Time: 350, Feedback: 25, Mix: 20,
+              Time: "1/16 Dotted", Feedback: 25, Mix: 20,
               WowFlutter: 0.30, Headroom: 0.20, Spread: 0.30,
-              Scale: 1, SyncSelect1: 0, TempoSync1: false, Level: 0,
+              Scale: 1, Level: 0,
             },
-            notes: "Subtle tape delay for thickness and sustain on the harmonized solo lines. Time=350ms, Feedback=0.25 (~3 repeats). The tape character (WowFlutter=0.30) adds the analog warmth that pairs with the AC30 chime.",
+            notes: "Subtle tape delay for thickness and sustain on the harmonized solo lines. Feedback=0.25 (~3 repeats). The tape character (WowFlutter=0.30) adds the analog warmth that pairs with the AC30 chime.",
           },
           {
             position: 9,
@@ -13820,7 +13960,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -14784,6 +14924,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 167 BPM: songbpm.com/@joe-satriani/surfing-with-the-alien
+        tempo_bpm: 167,
         chain_blocks: [
           { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { "Pedal Position": 1.0 }, notes: "Expression pedal for real-time volume control." },
           {
@@ -14800,7 +14942,8 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Wah",
             original_gear: "Wah pedal",
             settings: { Position: "Expression Pedal" },
-            notes: "Assign to expression pedal for expressive filter sweeps.",
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
+            notes: "On EXP 1 for expressive filter sweeps, and on when the preset loads. Push your toe down hard to switch the pedal to volume.",
           },
           {
             position: 4,
@@ -14836,7 +14979,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Boss DD-2",
-            settings: { Time: "400ms", Feedback: 30, Mix: 30, TempoSync1: 0 },
+            settings: { Time: "1/4", Feedback: 30, Mix: 30 },
             notes: "Place after amp+cab for clean, spacious repeats.",
           },
           {
@@ -15728,7 +15871,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           {
             position: 2,
             block_name: "Deluxe Comp",
@@ -16033,7 +16176,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -16404,7 +16547,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -16422,7 +16565,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby GCB-95",
             enabled: false,
             settings: { Pedal: 0.5, FcLow: 0.20, FcHigh: 0.85, Mix: 100, Level: 0 },
-            notes: "Cry Baby for lead accents. OFF by default — assign to EXP 2 for solo work. Used during Walk's solo, OFF for the main groove riff.",
+            hlx: { expression: { Pedal: "EXP1" } },
+            notes: "Cry Baby for lead accents. It's on EXP 1 and OFF by default. Push your toe down hard to switch the pedal from volume to wah for solo work. Used during Walk's solo, OFF for the main groove riff.",
           },
           {
             position: 4,
@@ -16445,7 +16589,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "DigiTech Whammy WH-1",
             enabled: false,
             settings: { Pedal: 1.0, Heel: 0, Toe: 1.0, Mix: 100, Level: 0 },
-            notes: "DigiTech Whammy set to +1 octave (fully toe-down = 1 octave up). OFF by default — assign to EXP 2 (or footswitch the Pedal param) and stomp on for the ICONIC Walk solo dive-bomb at ~3:35. THE Pantera signature lick.",
+            hlx: { expression: { Pedal: "EXP1" } },
+            notes: "DigiTech Whammy set to +1 octave (fully toe-down = 1 octave up). It's on EXP 1 and OFF by default. Stomp it on for the ICONIC Walk solo dive-bomb at ~3:35. THE Pantera signature lick.",
           },
           {
             position: 6,
@@ -16523,7 +16668,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Dime's Vulgar-era pedalboard recreated in 10 blocks. Noise Gate + V-scoop EQ default-on; Wah + Whammy + Scream 808 boost default-off (assign Wah and Whammy to EXP 2). PV Panama with tight attack (Sag=0.40) approximates the solid-state Randall RG100ES. 4x12 1960 T75 dual-mic matches the Celestion G12T-75 speakers in Dime's Randall cab. Drop-D-flat tuning, Bill Lawrence L-500XL bridge pickup, and right-hand technique do the rest.",
+          "Dime's Vulgar-era pedalboard recreated in 10 blocks. Noise Gate + V-scoop EQ default-on; Wah + Whammy + Scream 808 boost default-off (Wah and Whammy are on EXP 1). PV Panama with tight attack (Sag=0.40) approximates the solid-state Randall RG100ES. 4x12 1960 T75 dual-mic matches the Celestion G12T-75 speakers in Dime's Randall cab. Drop-D-flat tuning, Bill Lawrence L-500XL bridge pickup, and right-hand technique do the rest.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -16772,7 +16917,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -17055,7 +17200,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -32, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 60, Level: 0 }, notes: "Light parallel comp evens out the fingerpicked arpeggios. Mix 0.6 keeps the dynamics that make the build work." },
           { position: 3, block_name: "Soup Pro", block_category: "Amp", original_gear: "Supro Thunderbolt", settings: { Drive: 3.5, Bass: 5, Mid: 6, Treble: 6, Presence: 5, ChVol: 5, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Low gain for warm cleans. The Soup Pro model captures the Supro's compressed clean character." },
           { position: 4, block_name: "1x12 Field Coil", block_category: "Cab", original_gear: "Supro 1x15", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Dual-mic field-coil cab — closest match to the Supro's warm, round 1x15 speaker." },
@@ -17231,7 +17376,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
             notes:
-              "Assigned to EXP 1. Linear taper. Time has long sustained notes — riding the volume pedal up after each bend lets the note bloom.",
+              "Assigned to EXP 2. Linear taper. Time has long sustained notes — riding the volume pedal up after each bend lets the note bloom.",
           },
           {
             position: 2,
@@ -17530,7 +17675,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -17539,7 +17684,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby",
             enabled: false,
             settings: { Position: 0.5, Heel: 0.27, Toe: 1.0, Mix: 100, Level: 0 },
-            notes: "Cry Baby wah for the intro filter and solo accents. OFF by default — assign to EXP 2 and stomp on for the iconic 'AYY-OH!' wah riff.",
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
+            notes: "Cry Baby wah for the intro filter and solo accents. It's on EXP 1 and OFF by default. Stomp it on for the iconic 'AYY-OH!' wah riff.",
           },
           {
             position: 3,
@@ -17641,7 +17787,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Slash at his most aggressive. Les Paul bridge pickup → wah (off, assign to EXP 2) → cranked JCM800 with mids pushed → dual-mic Greenback 25. TS808 boost available for solos. Higher gain than the Sweet Child O' Mine preset; the Drive=0.80 amp setting and Mid=0.70 are what separate Welcome to the Jungle from the cleaner Sweet Child tone.",
+          "Slash at his most aggressive. Les Paul bridge pickup → wah (off, on EXP 1) → cranked JCM800 with mids pushed → dual-mic Greenback 25. TS808 boost available for solos. Higher gain than the Sweet Child O' Mine preset; the Drive=0.80 amp setting and Mid=0.70 are what separate Welcome to the Jungle from the cleaner Sweet Child tone.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -17822,7 +17968,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -18104,7 +18250,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1. Mayer rolls volume back for verses, full for choruses + solo.",
+            notes: "Assigned to EXP 2. Mayer rolls volume back for verses, full for choruses + solo.",
           },
           {
             position: 2,
@@ -18379,11 +18525,12 @@ export const toneRecipes: ToneRecipe[] = [
     sources: [
       "https://equipboard.com/pros/jonny-greenwood",
       "https://www.premierguitar.com/artists/jonny-greenwood-rig-rundown",
+      "https://mixdownmag.com.au/features/columns/gear-rundown-jonny-greenwood/",
     ],
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 0 }, notes: "Light parallel comp for the delicate clean arpeggios." },
           { position: 3, block_name: "Vermin Dist", block_category: "Distortion", enabled: false, original_gear: "Marshall Shredmaster", settings: { Gain: 9, Tone: 6, Level: 8 }, notes: "OFF for verses, STOMP ON for choruses. Helix has no Shredmaster model — Vermin Dist (ProCo RAT) is the closest match for the aggressive, scooped distortion." },
           { position: 4, block_name: "US DLX 64", block_category: "Amp", original_gear: "Fender Eighty Five", settings: { Drive: 3, Bass: 5, Mid: 5, Treble: 6, Presence: 5, ChVol: 6, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Clean Fender platform. All dirt comes from the Shredmaster." },
@@ -18391,7 +18538,19 @@ export const toneRecipes: ToneRecipe[] = [
           { position: 6, block_name: "Spring", block_category: "Reverb", original_gear: "Studio room/spring", settings: { Mix: 18, Decay: 1.0, Predelay: 20, LowCut: 200, HighCut: 6500 }, notes: "Subtle spring reverb adds dimension to the clean arpeggios; survives the chorus distortion without smearing." },
           { position: 7, block_name: "Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Global brightness adjustment at chain end." },
         ],
-        notes: "Volume → comp → Shredmaster (off) → clean Fender → 1x12 → spring → tilt EQ. Toggle the Shredmaster for the clean/heavy dynamic — the contrast is the entire song.",
+        notes: "Volume, comp, Shredmaster stand-in, clean Fender, 1x12, spring, and tilt EQ. The download has two snapshots: the Shredmaster off for the verses, and on for the choruses.",
+        snapshots: [
+          {
+            name: "VERSE", color: "green",
+            notes: "Clean amp with a little spring reverb, for the intro and the verses.",
+            changes: [{ block: "Vermin Dist", enabled: false }],
+          },
+          {
+            name: "CHORUS", color: "light orange",
+            notes: "The Shredmaster stand-in comes on. Step on it early, so the dead-string crunches before the chorus are loud too.",
+            changes: [{ block: "Vermin Dist", enabled: true }],
+          },
+        ],
       },
       quad_cortex: {
         chain_blocks: [
@@ -18550,7 +18709,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp evens out the percussive, slightly-muted picking." },
           { position: 3, block_name: "Triangle Fuzz", block_category: "Distortion", original_gear: "Fuzz pedal (Big Muff-style)", settings: { Tone: 4, Level: 6, Sustain: 6 }, notes: "Dark fuzz with tone rolled back. Moderate sustain — controlled and moody, not full-blast." },
           { position: 4, block_name: "Essex A30", block_category: "Amp", original_gear: "Vox AC30", settings: { Drive: 5, Bass: 6, Mid: 5, Treble: 4, Presence: 4, ChVol: 6, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5, Cut: 3 }, notes: "AC30 with treble rolled back for a darker character. Cut at 0.30 helps tame harshness above the fuzz." },
@@ -18911,7 +19070,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 0 }, notes: "Light parallel comp for galloping triplet consistency." },
           { position: 3, block_name: "Scream 808", block_category: "Distortion", enabled: false, original_gear: "Tube Screamer (lead boost)", settings: { Drive: 2, Tone: 5.5, Level: 7.5 }, notes: "ALTERNATE drive (off by default). Stomp on for the harmonized lead solos — adds mid-hump for note articulation." },
           { position: 4, block_name: "Brit 2204", block_category: "Amp", original_gear: "Marshall JCM800 2203", settings: { Drive: 7, Bass: 5, Mid: 7, Treble: 7, Presence: 7, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Moderate gain JCM800 for clear note definition in the fast galloping passages. Maiden's tone is about definition, not saturation." },
@@ -19068,7 +19227,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Noise Gate", block_category: "Dynamics", enabled: true, original_gear: "Studio noise gate (FRFR essential)", settings: { Threshold: -52, Decay: 0.3, Level: 0 }, notes: "DEFAULT-ON. High-gain Diezel needs a gate to silence the rests in Tool's odd-time passages." },
           { position: 3, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -32, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 40, Level: 0 }, notes: "Light parallel comp. Heavy comp would kill Adam Jones' deliberate, percussive picking dynamic." },
           { position: 4, block_name: "Das Benzin Lead", block_category: "Amp", original_gear: "Diezel VH4 (Channel 3)", settings: { Drive: 7, Bass: 6, Mid: 7, Treble: 5, Presence: 5, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Diezel model for thick, dark high-gain tone with mid focus." },
@@ -19243,7 +19402,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -19260,7 +19419,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "DigiTech Whammy",
             enabled: false,
             settings: { Position: 1.0, Heel: 0, Toe: 1.0, Mix: 100, Level: 0 },
-            notes: "Whammy set to +1 octave, fully engaged when on. OFF by default — assign to EXP 2 (or footswitch the pedal-position param) and stomp on for the iconic Plug In Baby riff. Position=1.0 = full toe-down (1 octave up).",
+            hlx: { params: { Pedal: 1 }, expression: { Pedal: "EXP1" } },
+            notes: "Whammy set to +1 octave, fully engaged when on. It's on EXP 1 and OFF by default. Stomp it on for the iconic Plug In Baby riff. Position=1.0 = full toe-down (1 octave up).",
           },
           {
             position: 4,
@@ -19354,7 +19514,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "The signature Muse riff formula: Whammy (octave up) → fuzz → cranked Marshall. Whammy off by default — assign to EXP 2 for real-time toe-down/heel-up. Triangle Fuzz default-on for the thick Plug In Baby riff distortion. Any bridge humbucker works; a sustainer pickup helps the long notes.",
+          "The signature Muse riff formula: Whammy (octave up) → fuzz → cranked Marshall. Whammy off by default, and on EXP 1 for real-time toe-down/heel-up. Triangle Fuzz default-on for the thick Plug In Baby riff distortion. Any bridge humbucker works; a sustainer pickup helps the long notes.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -19695,7 +19855,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 0 }, notes: "Light parallel comp for dynamic consistency." },
           { position: 3, block_name: "Scream 808", block_category: "Distortion", enabled: false, original_gear: "Ibanez Tube Screamer (solo boost)", settings: { Drive: 4, Tone: 5.5, Level: 7 }, notes: "ALTERNATE drive (off by default). Stomp on for solo boost — adds mid-hump and sustain." },
           { position: 4, block_name: "US Deluxe Vib", block_category: "Amp", original_gear: "Fender Vibro-King", settings: { Drive: 5.5, Bass: 5, Mid: 6, Treble: 5.5, Presence: 5, ChVol: 6.5, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Warm Fender at edge of breakup. Mid 0.60 for the Casino's P-90s." },
@@ -19863,13 +20023,15 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 69 BPM: www.karaoke-version.com/custombackingtrack/joe-bonamassa/sloe-gin.html
+        tempo_bpm: 69,
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp for sustain articulation." },
           { position: 3, block_name: "Scream 808", block_category: "Distortion", enabled: false, original_gear: "Our addition: optional boost", settings: { Drive: 3, Tone: 5.5, Level: 7 }, notes: "DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Switch it on only if the amp model needs help sustaining at low volume." },
           { position: 4, block_name: "Brit 2203", block_category: "Amp", original_gear: "Marshall Silver Jubilee", settings: { Drive: 6, Bass: 5, Mid: 6, Treble: 6, Presence: 5.5, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Brit 2203 is the closest Marshall we have mapped to the Silver Jubilee. Mids forward, gain moderate; the sustain comes from the Les Paul neck pickup and volume." },
           { position: 5, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Cabinet with EV speakers", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Bonamassa's cabs had EV speakers. This Greenback 4x12 is a stand-in. If you have an EV-loaded IR, use it for a tighter, cleaner low end." },
-          { position: 6, block_name: "Transistor Tape", block_category: "Delay", original_gear: "Boss DD-3", settings: { Time: 250, Feedback: 20, Mix: 15, WowFlutter: 0.30, Headroom: 0.20, Spread: 0.30, Scale: 1, SyncSelect1: 0, TempoSync1: false, Level: 0 }, notes: "Stands in for the DD-3. Very low Mix, so it lengthens the sustain without reading as an echo." },
+          { position: 6, block_name: "Transistor Tape", block_category: "Delay", original_gear: "Boss DD-3", settings: { Time: "1/16", Feedback: 20, Mix: 15, WowFlutter: 0.30, Headroom: 0.20, Spread: 0.30, Scale: 1, Level: 0 }, notes: "Stands in for the DD-3. Very low Mix, so it lengthens the sustain without reading as an echo." },
           { position: 7, block_name: "Dynamic Plate", block_category: "Reverb", original_gear: "Studio plate", settings: { Mix: 20, Decay: 1.8, LowCut: 130, HighCut: 8500, Level: 0, PreDelay: 40, BassFreq: 100, BassBoost: 0, VarDelayAmpl: 0.55, Damping: 4500, MatrFreq: 0.33 }, notes: "Medium-decay plate for studio dimension on the singing leads." },
           { position: 8, block_name: "Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Global brightness adjustment at chain end." },
         ],
@@ -20045,9 +20207,9 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp. Even out the clean arpeggio dynamics; doesn't squash the lead solo's aggression." },
-          { position: 3, block_name: "Teardrop 310", block_category: "Wah", enabled: false, original_gear: "Dunlop Cry Baby", settings: { Position: 0.5, Heel: 0.27, Toe: 1.0, Mix: 100, Level: 0 }, notes: "OFF by default. Engage for solo sections — Hammett's signature vocal phrasing." },
+          { position: 3, block_name: "Teardrop 310", block_category: "Wah", enabled: false, original_gear: "Dunlop Cry Baby", settings: { Position: 0.5, Heel: 0.27, Toe: 1.0, Mix: 100, Level: 0 }, hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } }, notes: "OFF by default, and on EXP 1. Push your toe down hard to switch the pedal from volume to wah for solo sections, Hammett's signature vocal phrasing." },
           { position: 4, block_name: "Cali 2C+ Lead", block_category: "Amp", original_gear: "Mesa/Boogie Mark IIC+ (lead channel)", settings: { Drive: 7, Bass: 4, Mid: 5, Treble: 6, Presence: 6, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 4.5, Hum: 5, Ripple: 5 }, notes: "Mark IIC+ lead channel. Use Helix snapshots to swap to a clean amp model for the intro arpeggios." },
           { position: 5, block_name: "4x12 XXL V30", block_category: "Cab", original_gear: "Mesa 4x12 V30", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Dual-mic V30 — SM57 + ribbon at Position 0.30. Slightly off-cone keeps the wah's sweep musical without ice-pick." },
           { position: 6, block_name: "Dynamic Plate", block_category: "Reverb", original_gear: "Studio plate", settings: { Mix: 18, Decay: 1.4, LowCut: 130, HighCut: 8000, Level: 0, PreDelay: 30, BassFreq: 100, BassBoost: 0, VarDelayAmpl: 0.5, Damping: 4500, MatrFreq: 0.33 }, notes: "Tight plate adds dimension to the clean intro arpeggios. Stays present-but-low for the solo." },
@@ -20210,7 +20372,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp tames the percussive C-standard chord attack without crushing the bass-amp wallop." },
           { position: 3, block_name: "Ampeg SVT Nrm", block_category: "Amp", original_gear: "Ampeg VT-40 (guitar through bass amp)", settings: { Drive: 6, Bass: 7, Mid: 5, Treble: 4, Presence: 4, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Bass-amp model for the massive low-end. Dark EQ with Bass pushed high — Treble cut to tame the highs from the C-standard fundamental." },
           { position: 4, block_name: "4x10 Tweed P10R", block_category: "Cab", original_gear: "Ampeg 4x10", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Dual-mic 4x10 — SM57 + ribbon at slightly off-cone Position 0.30. Gives the bass cab some upper-mid bite without losing the woolly low end." },
@@ -20362,7 +20524,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 }, notes: "Transparent parallel comp for the chord melody work — keeps every note in the voicing audible." },
           { position: 3, block_name: "Scream 808", block_category: "Distortion", enabled: true, original_gear: "Tube Screamer TS808", settings: { Drive: 2, Tone: 6, Level: 8 }, notes: "DEFAULT-ON. SRV's TS808 always-on. Slightly more drive than Pride and Joy for extra chord-melody sustain." },
           { position: 4, block_name: "US Deluxe Vib", block_category: "Amp", original_gear: "Fender Vibroverb (1964 Blackface)", settings: { Drive: 6.5, Bass: 5, Mid: 5, Treble: 5.5, Presence: 5, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Vibroverb at warm breakup. Drive 0.65 is below Texas Flood's 0.80 — Little Wing wants chord articulation, not solo saturation." },
@@ -20545,7 +20707,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1. Linear taper. Volume swells into the four-note motif make the notes 'breathe' — a Gilmour signature.",
+            notes: "Assigned to EXP 2. Linear taper. Volume swells into the four-note motif make the notes 'breathe' — a Gilmour signature.",
           },
           {
             position: 2,
@@ -20834,7 +20996,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp. Even out the rapid hammer-on/pull-off dynamics so every tapped note rings at the same level." },
           { position: 3, block_name: "Brit Plexi Brt", block_category: "Amp", original_gear: "Marshall Super Lead 1959", settings: { Drive: 8, Bass: 4, Mid: 6, Treble: 8, Presence: 8, ChVol: 7.5, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Cranked Plexi with bright, cutting EQ for tapping clarity. Treble + Presence pushed for note articulation; Bass low to keep the rapid tapping pattern from getting muddy." },
           { position: 4, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Marshall 4x12 Greenback", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Dual-mic Greenback — SM57 (Mic 0) for bite + ribbon (Mic 5) for body. Position 0.30 (slightly off-cone) keeps the tapping note attack present without ice-pick." },
@@ -21007,6 +21169,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 74 BPM: songbpm.com/@eagles/hotel-california---eagles-2013-remaster
+        tempo_bpm: 74,
         chain_blocks: [
           {
             position: 1,
@@ -21014,7 +21178,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 — Felder rides volume into the solo's first bend for that signature swell.",
+            notes: "Assigned to EXP 2 — Felder rides volume into the solo's first bend for that signature swell.",
           },
           {
             position: 2,
@@ -21081,9 +21245,9 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Tape Echo",
             block_category: "Delay",
             original_gear: "Maestro Echoplex EP-3",
-            settings: { Time: 310, Feedback: 20, Mix: 18, LowCut: 200, HighCut: 5000, Level: 0 },
+            settings: { Time: "1/16 Dotted", Feedback: 20, Mix: 18, LowCut: 200, HighCut: 5000, Level: 0 },
             notes:
-              "Maestro Echoplex emulation. Time=310 ms (subtle 1/4-note-ish at the song's tempo), Mix=0.18 keeps it under the dry signal. LowCut 200 / HighCut 5k mimic the EP-3 tape head's bandlimited repeats.",
+              "Maestro Echoplex emulation. Mix=0.18 keeps it under the dry signal. LowCut 200 / HighCut 5k mimic the EP-3 tape head's bandlimited repeats.",
           },
           {
             position: 7,
@@ -21373,7 +21537,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 — Collins rode volume to bring the outro in from nothing.",
+            notes: "Assigned to EXP 2 — Collins rode volume to bring the outro in from nothing.",
           },
           {
             position: 2,
@@ -21703,7 +21867,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 — for the verse-to-chorus dynamics.",
+            notes: "Assigned to EXP 2 — for the verse-to-chorus dynamics.",
           },
           {
             position: 2,
@@ -22047,7 +22211,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -22369,7 +22533,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -22731,7 +22895,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Volume control",
             settings: { Pedal: 1.0 },
             notes:
-              "Assign to EXP 1 so you can ride the lick's dynamics by hand — King's clean tone lives or dies on pick attack, so a swell pedal lets you taper the front of phrases like he did with his fingers.",
+              "Assign to EXP 2 so you can ride the lick's dynamics by hand — King's clean tone lives or dies on pick attack, so a swell pedal lets you taper the front of phrases like he did with his fingers.",
           },
           {
             position: 2,
@@ -24317,7 +24481,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Volume control",
             settings: { Pedal: 1.0 },
             notes:
-              "Assign to EXP 1 so you can clean up the cranked-amp grind by rolling back — Livgren had no pedals, so guitar-and-pedal volume is the only way to vary the dirt mid-part.",
+              "Assign to EXP 2 so you can clean up the cranked-amp grind by rolling back — Livgren had no pedals, so guitar-and-pedal volume is the only way to vary the dirt mid-part.",
           },
           {
             position: 2,
@@ -24674,6 +24838,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 77 BPM: songbpm.com/@pearl-jam/black
+        tempo_bpm: 77,
         chain_blocks: [
           {
             position: 1,
@@ -24712,7 +24878,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Subtle slap (studio)",
-            settings: { Time: 340, Feedback: 18, Mix: 15, LowCut: 200, HighCut: 5500, Level: 0 },
+            settings: { Time: "1/16 Dotted", Feedback: 18, Mix: 15, LowCut: 200, HighCut: 5500, Level: 0 },
             notes: "A short, low-mix slap fills the space in the outro where the guitar trades with Vedder's vocal. Feedback low so it never turns into a wash — just enough to thicken the sustained bends.",
           },
           {
@@ -25046,7 +25212,8 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Wah",
             original_gear: "Dunlop Cry Baby",
             settings: { Position: 0.45, Mix: 100, Level: 0 },
-            notes: "The wah sits first so it shapes the raw single-coil signal. Assign Position to an expression pedal for the swept cry, or leave it parked near 0.45 for the half-cocked midrange peak McCready sometimes used.",
+            hlx: { params: { Pedal: 0.45 }, expression: { Pedal: "EXP1" } },
+            notes: "The wah sits first so it shapes the raw single-coil signal. It's on EXP 1 for the swept cry. It loads at 0.45, the half-cocked midrange peak McCready sometimes used.",
           },
           {
             position: 2,
@@ -25090,7 +25257,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Wah → comp → TS-boosted JCM800 (Brit 2204) → Greenback 4x12 → light room. Hotter mids and a touch more drive than the Black patch. The wah is the signature — assign it to an expression pedal.",
+          "Wah → comp → TS-boosted JCM800 (Brit 2204) → Greenback 4x12 → light room. Hotter mids and a touch more drive than the Black patch. The wah is the signature, and it's on EXP 1.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -25719,6 +25886,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 105 BPM: songbpm.com/@red-hot-chili-peppers/snow-hey-oh
+        tempo_bpm: 105,
         chain_blocks: [
           {
             position: 1,
@@ -25757,8 +25926,8 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Subtle ambient delay",
-            settings: { Time: 400, Feedback: 20, Mix: 14, LowCut: 200, HighCut: 6000, Level: 0 },
-            notes: "A quiet quarter-note-ish delay adds depth behind the arpeggio without cluttering the already-busy sixteenths. Low feedback so repeats die quickly and never collide with the next note.",
+            settings: { Time: "1/8 Dotted", Feedback: 20, Mix: 14, LowCut: 200, HighCut: 6000, Level: 0 },
+            notes: "A quiet dotted-eighth delay adds depth behind the arpeggio without cluttering the already-busy sixteenths. Low feedback so repeats die quickly and never collide with the next note.",
           },
           {
             position: 6,
@@ -26433,6 +26602,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 68 BPM: songbpm.com/@the-smiths/there-is-a-light-that-never-goes-out-oPPkCupCi8
+        tempo_bpm: 68,
         chain_blocks: [
           {
             position: 1,
@@ -26471,7 +26642,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Stephen Street's eighth-note delays",
-            settings: { Time: 400, Feedback: 20, Mix: 15, LowCut: 250, HighCut: 7000, Level: 0 },
+            settings: { Time: "1/8", Feedback: 20, Mix: 15, LowCut: 250, HighCut: 7000, Level: 0 },
             notes: "Street rode an eighth-note delay on the part — set quiet and short so it adds motion and width rather than a distinct echo. LowCut/HighCut keep the repeats out of the way of the dry chime.",
           },
           {
@@ -26815,7 +26986,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 — useful for the clean-intro swells before the riff drops.",
+            notes: "Assigned to EXP 2 — useful for the clean-intro swells before the riff drops.",
           },
           {
             position: 2,
@@ -27092,7 +27263,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -27656,7 +27827,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -28017,7 +28188,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby",
             enabled: false,
             settings: { Position: 0.5, Mix: 100, Level: 0 },
-            notes: "Tipton's solo wah. OFF by default — assign to EXP 2 and sweep through the lead for the vocal midrange peaks; leave it off for the rhythm so the riff stays tight.",
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
+            notes: "Tipton's solo wah. It's on EXP 1 and OFF by default. Turn it on and sweep through the lead for the vocal midrange peaks; leave it off for the rhythm so the riff stays tight.",
           },
           {
             position: 4,
@@ -28647,7 +28819,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby",
             enabled: false,
             settings: { Position: 0.5, Mix: 100, Level: 0 },
-            notes: "Cry Baby for the solo's vocal accents. OFF by default — assign to EXP 2 and sweep through the lead; off for the groove.",
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
+            notes: "Cry Baby for the solo's vocal accents. It's on EXP 1 and OFF by default. Turn it on and sweep through the lead; off for the groove.",
           },
           {
             position: 4,
@@ -28928,7 +29101,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Guitar volume control",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 — stands in for Clapton riding the SG's volume to clean up between phrases, the way a pedal-less rig is controlled from the guitar.",
+            notes: "Assigned to EXP 2 — stands in for Clapton riding the SG's volume to clean up between phrases, the way a pedal-less rig is controlled from the guitar.",
           },
           {
             position: 2,
@@ -29499,7 +29672,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0 },
-            notes: "Assigned to EXP 1 for real-time swells; leave at 100% for the riff.",
+            notes: "Assigned to EXP 2 for real-time swells; leave at 100% for the riff.",
           },
           {
             position: 2,
@@ -30174,7 +30347,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal (feedback control)",
             settings: { Pedal: 1.0 },
-            notes: "Assign to EXP 1. Slash rode a volume pedal into a second amp for feedback — use it for swells and to push the sustained outro notes.",
+            notes: "Assign to EXP 2. Slash rode a volume pedal into a second amp for feedback — use it for swells and to push the sustained outro notes.",
           },
           {
             position: 2,
@@ -30487,7 +30660,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0 },
-            notes: "Assign to EXP 1; leave at 100% for the riff. Handy for fading the ringing arpeggio in and out live.",
+            notes: "Assign to EXP 2; leave at 100% for the riff. Handy for fading the ringing arpeggio in and out live.",
           },
           {
             position: 2,
@@ -30800,7 +30973,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0 },
-            notes: "Assign to EXP 1; leave full for the verse. Useful for swelling into the heavier chorus.",
+            notes: "Assign to EXP 2; leave full for the verse. Useful for swelling into the heavier chorus.",
           },
           {
             position: 2,
@@ -31525,7 +31698,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 for swells into the chord stabs, a Hendrix-clean staple.",
+            notes: "Assigned to EXP 2 for swells into the chord stabs, a Hendrix-clean staple.",
           },
           {
             position: 2,
@@ -32880,6 +33053,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 137 BPM: songbpm.com/@kings-of-leon/use-somebody
+        tempo_bpm: 137,
         chain_blocks: [
           {
             position: 1,
@@ -32919,8 +33094,8 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Digital Delay",
             block_category: "Delay",
             original_gear: "Line 6 DL4 (dotted-eighth)",
-            settings: { Time: 330, Feedback: 28, Mix: 30, LowCut: 200, HighCut: 6000, Level: 0 },
-            notes: "The hook lives here. A dotted-eighth (~330 ms at 135 BPM) drops the repeats between the played notes for that rolling, widescreen octave figure. LowCut/HighCut keep the repeats from building mud or fizz as they stack.",
+            settings: { Time: "1/8 Dotted", Feedback: 28, Mix: 30, LowCut: 200, HighCut: 6000, Level: 0 },
+            notes: "The hook lives here. A dotted-eighth (~330 ms at 137 BPM) drops the repeats between the played notes for that rolling, widescreen octave figure. LowCut/HighCut keep the repeats from building mud or fizz as they stack.",
           },
           {
             position: 6,
@@ -34903,7 +35078,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Vox Cry Baby (solo)",
             enabled: false,
             settings: { Position: 0.5, Mix: 100, Level: 0 },
-            notes: "Reid's solo wah. OFF by default — assign to EXP and sweep it for the lead's vocal peaks; the rhythm riff stays clean of it.",
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
+            notes: "Reid's solo wah. It's on EXP 1 and OFF by default. Turn it on and sweep it for the lead's vocal peaks; the rhythm riff stays clean of it.",
           },
           {
             position: 2,
@@ -36063,7 +36239,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 for swells into the verse.",
+            notes: "Assigned to EXP 2 for swells into the verse.",
           },
           {
             position: 2,
@@ -36380,7 +36556,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -36679,7 +36855,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -36982,7 +37158,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -37286,7 +37462,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -38870,6 +39046,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 83 BPM: getsongbpm.com/album/evil-empire/X7kl
+        tempo_bpm: 83,
         chain_blocks: [
           {
             position: 1,
@@ -38895,7 +39073,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby (GCB95)",
             enabled: false,
             settings: { Position: 0.05, Mix: 100, Level: 0 },
-            notes: "DEFAULT-OFF (assign to EXP 2). For the solo, park it heel-down (Position ~0.05) so the killed-pickup signal becomes the narrow-band 'scratch.' Off for the riff.",
+            hlx: { params: { Pedal: 0.05 }, expression: { Pedal: "EXP1" } },
+            notes: "DEFAULT-OFF, on EXP 1. For the solo, turn it on and keep the pedal heel-down (Position ~0.05) so the killed-pickup signal becomes the narrow-band 'scratch.' Off for the riff.",
           },
           {
             position: 4,
@@ -38927,7 +39106,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Boss DD-3 (FX loop)",
-            settings: { Time: 380, Feedback: 2, Mix: 18, LowCut: 200, HighCut: 6000, Level: 0 },
+            settings: { Time: "1/8", Feedback: 2, Mix: 18, LowCut: 200, HighCut: 6000, Level: 0 },
             notes: "A short, low-feedback digital delay for rhythmic dimension — like Morello's loop DD-3. Kept subtle so it thickens without smearing the staccato riff.",
           },
           {
@@ -39238,13 +39417,15 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 136 BPM: www.multitracks.com/songs/Hillsong-Worship/Let-There-Be-Light/What-a-Beautiful-Name/
+        tempo_bpm: 136,
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 1 for real-time volume swells into the verses — heel-down to pad in, toe-down for the bridge." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 2 for real-time volume swells into the verses — heel-down to pad in, toe-down for the bridge." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "CMATMODS Deluxe Signa Comp", settings: { Threshold: -30, Ratio: 3, Knee: 6, Attack: 12, Release: 200, Mix: 70, Level: 0 }, notes: "DEFAULT-ON, before the amp. Light parallel comp evens the picked eighths so verse and bridge sit level. Mix 70% keeps the natural pick attack — heavy comp would flatten the verse-to-bridge dynamic." },
           { position: 3, block_name: "Minotaur", block_category: "Distortion", original_gear: "Jackson Audio Prism (always-on boost)", settings: { Gain: 2.5, Tone: 6, Level: 6.5 }, notes: "DEFAULT-ON transparent boost standing in for the Prism. Low gain, level up — it pushes the A30 into edge-of-breakup rather than adding its own dirt. This is the always-on pedal, not a distortion." },
           { position: 4, block_name: "A30 Fawn Brt", block_category: "Amp", original_gear: "Vox AC30 Top Boost", settings: { Drive: 5.5, Bass: 4.0, Mid: 5.5, Treble: 7.0, Presence: 6.0, ChVol: 6.0, Master: 4.0, Bias: 5.0, BiasX: 5.0, Sag: 5.5, Hum: 4.0, Ripple: 4.0 }, notes: "Helix's AC30 Top Boost. Drive just into bloom, Treble high for chime, Bass low to stay clear under the reverb. Sag up slightly for the springy EL84 feel that makes sustained bridge notes breathe." },
           { position: 5, block_name: "2x12 Blue Bell", block_category: "Cab", original_gear: "Vox 2x12 Celestion Alnico Blue", settings: { Mic: 5, Distance: 2.0, Position: 0.45, Angle: 0, LowCut: 90, HighCut: 8500, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "Blue Bell matches the AC30's Alnico Blue speakers. 57 just off the cap; LowCut clears mud under the wash, HighCut tames the boost's top fizz." },
-          { position: 6, block_name: "Adriatic Delay", block_category: "Delay", original_gear: "Strymon Timeline (dotted-eighth)", settings: { Time: 331, Feedback: 38, Mix: 30, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "Dotted-eighth at 136 BPM (≈331 ms). Use tap tempo to lock to the song. LowCut/HighCut keep the repeats out of the way of the dry note so the pulse stays defined, not muddy." },
+          { position: 6, block_name: "Adriatic Delay", block_category: "Delay", original_gear: "Strymon Timeline (dotted-eighth)", settings: { Time: "1/8 Dotted", Feedback: 38, Mix: 30, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "Dotted-eighth at 136 BPM (≈331 ms). Use tap tempo to lock to the song. LowCut/HighCut keep the repeats out of the way of the dry note so the pulse stays defined, not muddy." },
           { position: 7, block_name: "Plateaux", block_category: "Reverb", original_gear: "Strymon BigSky (NH ambient hall)", settings: { Mix: 35, Decay: 7.0, Predelay: 20, LowCut: 140, HighCut: 7500, Level: 0 }, notes: "Long hall/cloud wash after the delay. Predelay keeps note attacks articulate before the tail blooms; LowCut 140 / HighCut 7500 trim mud and fizz so the big tail stays musical under the lead." },
         ],
         notes:
@@ -39445,14 +39626,16 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 63 BPM: www.multitracks.com/songs/Bethel-Music/Victory/Goodness-of-God/
+        tempo_bpm: 63,
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 1 for the volume-swell pads — heel-down, pluck, swell up into the reverb. This is the core Bethel verse move." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 2 for the volume-swell pads — heel-down, pluck, swell up into the reverb. This is the core Bethel verse move." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Walrus Audio Deep Six", settings: { Threshold: -32, Ratio: 4, Knee: 4, Attack: 15, Release: 180, Mix: 65, Level: 0 }, notes: "DEFAULT-ON, before the amp. 1176-style comp smooths the swells so they bloom evenly. Mix 65% keeps the Filter'Tron attack for the driven choruses." },
           { position: 3, block_name: "Kinky Boost", block_category: "Distortion", original_gear: "JHS Superbolt (chorus lift)", settings: { Gain: 4, Tone: 5.5, Level: 6 }, notes: "DEFAULT-OFF alternate. Supro-style breakup for the final choruses — kick it on to push the AC30 into thick mid-drive. Off in the verses." },
           { position: 4, block_name: "Teemah", block_category: "Distortion", original_gear: "JHS The Kilt (mid push)", enabled: false, settings: { Gain: 4.5, Tone: 6, Level: 6 }, notes: "ALTERNATE drive (off by default). Mid-pushing overdrive to stack with the Superbolt for the biggest chorus lead. Pick one or stack — not both on in the verses." },
           { position: 5, block_name: "A30 Fawn Brt", block_category: "Amp", original_gear: "Vox AC30/6 Top Boost (Greenbacks)", settings: { Drive: 5.0, Bass: 5.0, Mid: 6.0, Treble: 6.0, Presence: 5.0, ChVol: 6.0, Master: 4.0, Bias: 5.0, BiasX: 5.0, Sag: 6.0, Hum: 4.0, Ripple: 4.0 }, notes: "AC30 Top Boost voiced warmer for the Greenback rig — Mid up, Treble moderate, Sag up for the compressed bloom. Cleans up for verse pads, thickens with the drives." },
           { position: 6, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Vox 2x12 Celestion Greenback", settings: { Mic: 5, Distance: 2.0, Position: 0.5, Angle: 0, LowCut: 100, HighCut: 7000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "Greenback IR for the warmer, midrange-forward Hislop voice (closest Helix Greenback model). HighCut 7000 rolls off the top the way Greenbacks do; LowCut clears mud under the swells." },
-          { position: 7, block_name: "Adriatic Delay", block_category: "Delay", original_gear: "Strymon Timeline + El Capistan", settings: { Time: 714, Feedback: 35, Mix: 28, LowCut: 200, HighCut: 5500, Level: 0 }, notes: "Dotted-eighth at 63 BPM (≈714 ms) with tape-style filtering. HighCut 5500 keeps the repeats dark so they blur into the reverb rather than slapping — the El Cap warmth in one block." },
+          { position: 7, block_name: "Adriatic Delay", block_category: "Delay", original_gear: "Strymon Timeline + El Capistan", settings: { Time: "1/8 Dotted", Feedback: 35, Mix: 28, LowCut: 200, HighCut: 5500, Level: 0 }, notes: "Dotted-eighth at 63 BPM (≈714 ms) with tape-style filtering. HighCut 5500 keeps the repeats dark so they blur into the reverb rather than slapping — the El Cap warmth in one block." },
           { position: 8, block_name: "Plateaux", block_category: "Reverb", original_gear: "Strymon BigSky (shimmer/plate)", settings: { Mix: 42, Decay: 8.0, Predelay: 15, LowCut: 150, HighCut: 7000, Level: 0 }, notes: "Big shimmer/plate wash — the featured atmosphere. High mix; LowCut 150 / HighCut 7000 keep the huge tail from going muddy or fizzy under the band." },
         ],
         notes:
@@ -39649,14 +39832,16 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 72 BPM: songbpm.com/@phil-wickham/living-hope
+        tempo_bpm: 72,
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 1 for swelling the pads in and out under the vocal." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 2 for swelling the pads in and out under the vocal." },
           { position: 2, block_name: "LA Studio Comp", block_category: "Compressor", original_gear: "Studio compressor (pad-like)", settings: { Threshold: -34, Ratio: 4, Knee: 3, Attack: 20, Release: 220, Mix: 100, Level: 0 }, notes: "DEFAULT-ON, before the amp. Heavy, full-wet compression turns picked notes into a smooth pad — this is worship-pop, so the squash is the point, not a problem." },
           { position: 3, block_name: "Pitch Wham / POG", block_category: "Pitch", original_gear: "EHX Micro POG", settings: { Dry: 8, "Octave Up": 4, Mix: 30 }, notes: "Subtle octave-up blended under the dry for synth-like shimmer on the swells. Use the Helix Poly Capo or pitch block set an octave up at low mix." },
           { position: 4, block_name: "Minotaur", block_category: "Distortion", original_gear: "Light chorus-lift boost", enabled: false, settings: { Gain: 1.5, Tone: 6, Level: 6 }, notes: "ALTERNATE (off by default). A clean boost to lift the choruses into the amp — barely any gain, just level and sparkle. Off for the clean verse pads." },
           { position: 5, block_name: "Essex A30", block_category: "Amp", original_gear: "Vox AC30 / Bad Cat (clean)", settings: { Drive: 3.5, Bass: 5.0, Mid: 5.5, Treble: 6.0, Presence: 5.0, ChVol: 6.0, Master: 4.0, Bias: 5.0, BiasX: 5.0, Sag: 5.0, Hum: 4.0, Ripple: 4.0 }, notes: "AC30 kept clean — Drive low for headroom. The whole tone leans on the effects, so the amp is a glassy, neutral bed, not a breakup voice." },
           { position: 6, block_name: "2x12 Blue Bell", block_category: "Cab", original_gear: "2x12 Celestion", settings: { Mic: 5, Distance: 2.0, Position: 0.45, Angle: 0, LowCut: 90, HighCut: 9000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "Open, chiming 2x12 to carry the POG shimmer and delay repeats. HighCut 9000 leaves the top airy for the pad." },
-          { position: 7, block_name: "Adriatic Delay", block_category: "Delay", original_gear: "Dotted-eighth delay", settings: { Time: 625, Feedback: 36, Mix: 28, LowCut: 200, HighCut: 6500, Level: 0 }, notes: "Dotted-eighth at 72 BPM (≈625 ms). Tap tempo to lock. Filtered repeats keep the pad smooth rather than rhythmically busy against the half-time feel." },
+          { position: 7, block_name: "Adriatic Delay", block_category: "Delay", original_gear: "Dotted-eighth delay", settings: { Time: "1/8 Dotted", Feedback: 36, Mix: 28, LowCut: 200, HighCut: 6500, Level: 0 }, notes: "Dotted-eighth at 72 BPM (≈625 ms). Tap tempo to lock. Filtered repeats keep the pad smooth rather than rhythmically busy against the half-time feel." },
           { position: 8, block_name: "Plateaux", block_category: "Reverb", original_gear: "Big plate reverb", settings: { Mix: 38, Decay: 6.5, Predelay: 20, LowCut: 130, HighCut: 8000, Level: 0 }, notes: "Big plate the part floats on. High mix in the verses; LowCut/HighCut keep the long tail clean under the vocal." },
         ],
         notes:
@@ -39855,17 +40040,31 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 68 BPM: songbpm.com/@leeland/way-maker---live
+        tempo_bpm: 68,
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Ernie Ball VP JR", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 1 — THE block for this tone. Heel back, pluck, swell the toe forward so notes fade in with no attack. Place it early so the swell shapes the delay and reverb bloom." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Ernie Ball VP JR", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 2 — THE block for this tone. Heel back, pluck, swell the toe forward so notes fade in with no attack. Place it early so the swell shapes the delay and reverb bloom." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Light evening comp", settings: { Threshold: -32, Ratio: 3, Knee: 5, Attack: 15, Release: 200, Mix: 70, Level: 0 }, notes: "DEFAULT-ON, before the amp. Light comp evens the swell volumes so each pad blooms to the same level. Mix 70% keeps the natural dynamic between verse swells and chorus lead." },
           { position: 3, block_name: "Minotaur", block_category: "Distortion", original_gear: "Klon-style overdrive (chorus lift)", enabled: false, settings: { Gain: 3, Tone: 6, Level: 6.5 }, notes: "ALTERNATE / chorus boost (off by default). Transparent Klon-style lift — low gain, level up — to push the AC30 to a singing edge for the chorus lead. Off for the clean verse swells." },
           { position: 4, block_name: "Essex A30", block_category: "Amp", original_gear: "Vox AC30", settings: { Drive: 4.0, Bass: 5.0, Mid: 5.5, Treble: 6.0, Presence: 5.0, ChVol: 6.0, Master: 4.0, Bias: 5.0, BiasX: 5.0, Sag: 5.5, Hum: 4.0, Ripple: 4.0 }, notes: "AC30 just shy of breakup — clean for swells, blooms when the boost pushes it. Sag up a touch for a springy bloom on the swelled notes." },
           { position: 5, block_name: "2x12 Blue Bell", block_category: "Cab", original_gear: "Vox 2x12 Celestion Alnico Blue", settings: { Mic: 5, Distance: 2.0, Position: 0.45, Angle: 0, LowCut: 90, HighCut: 8500, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "Blue Bell for the chiming AC30 voice. LowCut clears the swell's low rumble; HighCut tames the top so the pad is smooth, not brittle." },
-          { position: 6, block_name: "Adriatic Delay", block_category: "Delay", original_gear: "Strymon Timeline (dotted-eighth)", settings: { Time: 661, Feedback: 38, Mix: 30, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "Dotted-eighth at 68 BPM (≈661 ms) — the song's signature delay. Tap tempo to lock. Filtered repeats add motion without turning the pad rhythmic." },
+          { position: 6, block_name: "Adriatic Delay", block_category: "Delay", original_gear: "Strymon Timeline (dotted-eighth)", settings: { Time: "1/8 Dotted", Feedback: 38, Mix: 30, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "Dotted-eighth at 68 BPM (≈661 ms) — the song's signature delay. Tap tempo to lock. Filtered repeats add motion without turning the pad rhythmic." },
           { position: 7, block_name: "Plateaux", block_category: "Reverb", original_gear: "Boss RV-6 (plate/hall)", settings: { Mix: 38, Decay: 6.5, Predelay: 20, LowCut: 130, HighCut: 7800, Level: 0 }, notes: "Plate/hall bed the swells float on. High mix in the verses; LowCut/HighCut keep the long tail clean under the band." },
         ],
         notes:
-          "Volume pedal → comp → (Klon boost off) → AC30 → Blue Bell → dotted-eighth delay → plate/hall. The volume-pedal swell IS the tone — practice fading notes in with no attack, lock the delay to 68 BPM, and let the reverb bloom. Kick the boost on for the chorus lead.",
+          "Volume pedal, comp, Klon-style boost, AC30, Blue Bell cab, dotted-eighth delay, and plate or hall reverb. Practice fading notes in with no attack, lock the delay to 68 BPM, and let the reverb bloom. The download has two snapshots: the boost off for the verses, and on for the choruses.",
+        snapshots: [
+          {
+            name: "VERSE", color: "green",
+            notes: "Boost off, for clean swells. Fade each chord in with a volume pedal so the pick attack disappears.",
+            changes: [{ block: "Minotaur", enabled: false }],
+          },
+          {
+            name: "CHORUS", color: "light orange",
+            notes: "The Klon-style boost comes on and pushes the AC30 to the edge of breakup, so the lead lines sing.",
+            changes: [{ block: "Minotaur", enabled: true }],
+          },
+        ],
       },
       quad_cortex: {
         chain_blocks: [
@@ -40058,13 +40257,15 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 72 BPM: www.multitracks.com/songs/All-Sons-And-Daughters/All-Sons-And-Daughters-Live/Great-Are-You-Lord/overview/
+        tempo_bpm: 72,
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 1 for gentle swells into the sparse passages — lighter use than a Bethel tone, mostly for dynamic shaping." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 2 for gentle swells into the sparse passages — lighter use than a Bethel tone, mostly for dynamic shaping." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Light compressor", settings: { Threshold: -30, Ratio: 3, Knee: 6, Attack: 14, Release: 200, Mix: 60, Level: 0 }, notes: "DEFAULT-ON, before the amp. Light comp evens the Tele dynamics; Mix 60% keeps the 6/8 strum's natural rise and fall — the folk feel needs that breathing." },
           { position: 3, block_name: "Minotaur", block_category: "Distortion", original_gear: "Jackson Audio Prism (always-on boost)", settings: { Gain: 2.5, Tone: 6, Level: 6.5 }, notes: "DEFAULT-ON transparent boost standing in for the Prism. Low gain, level up — pushes the AC30 to edge of breakup so single Tele notes bloom. Always on, not a dirt pedal." },
           { position: 4, block_name: "Essex A30", block_category: "Amp", original_gear: "Vox AC30 (+ Park combo)", settings: { Drive: 4.5, Bass: 5.0, Mid: 5.5, Treble: 6.0, Presence: 5.0, ChVol: 6.0, Master: 4.0, Bias: 5.0, BiasX: 5.0, Sag: 5.5, Hum: 4.0, Ripple: 4.0 }, notes: "AC30 on the edge of breakup for the Tele spank-and-bloom. Drive just into grit; this is a chimey folk tone, not high gain." },
           { position: 5, block_name: "2x12 Blue Bell", block_category: "Cab", original_gear: "Vox 2x12 Celestion Alnico Blue", settings: { Mic: 5, Distance: 2.0, Position: 0.4, Angle: 0, LowCut: 90, HighCut: 8500, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "Blue Bell for the chiming AC30. Position 0.4 toward the cap for Tele spank; LowCut clears mud, HighCut tames the Tele bridge's top end." },
-          { position: 6, block_name: "Simple Delay", block_category: "Delay", original_gear: "Subtle quarter-note delay", settings: { Time: 833, Feedback: 25, Mix: 18, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "Quarter-note at 72 BPM (≈833 ms), low mix and feedback — depth for single-note lines without washing out the sparse part. Filtered so the few repeats sit behind the dry note." },
+          { position: 6, block_name: "Simple Delay", block_category: "Delay", original_gear: "Subtle quarter-note delay", settings: { Time: "1/4", Feedback: 25, Mix: 18, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "Quarter-note at 72 BPM (≈833 ms), low mix and feedback — depth for single-note lines without washing out the sparse part. Filtered so the few repeats sit behind the dry note." },
           { position: 7, block_name: "Ganymede", block_category: "Reverb", original_gear: "Spring / plate reverb", settings: { Mix: 25, Decay: 4.0, Predelay: 15, LowCut: 150, HighCut: 7000, Level: 0 }, notes: "Medium plate/spring for a warm, live room — not the giant cloud of a stadium-worship tone. Moderate mix keeps the Tele picking clear; LowCut/HighCut keep the tail tidy." },
         ],
         notes:
@@ -41489,6 +41690,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 71 BPM: songbpm.com/@deftones/change-in-the-house-of-flies
+        tempo_bpm: 71,
         chain_blocks: [
           {
             position: 1,
@@ -41546,7 +41749,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Delay",
             original_gear: "Intellifex delay",
             enabled: true,
-            settings: { Time: 380, Feedback: 18, Mix: 18, LowCut: 200, HighCut: 5500, Level: 0 },
+            settings: { Time: "1/8", Feedback: 18, Mix: 18, LowCut: 200, HighCut: 5500, Level: 0 },
             notes: "A subtle delay adds depth to the hypnotic clean figure without turning rhythmic — it widens the space the verse lives in. LowCut/HighCut keep the repeats out of the way of the low Drop C.",
           },
         ],
@@ -41838,6 +42041,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 98 BPM: tunebat.com/Info/Hexagram-Deftones/2xgvuJvwjnaJHFHb66E3nq
+        tempo_bpm: 98,
         chain_blocks: [
           {
             position: 1,
@@ -41886,7 +42091,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Delay",
             original_gear: "Intellifex delay",
             enabled: true,
-            settings: { Time: 300, Feedback: 8, Mix: 8, LowCut: 250, HighCut: 5500, Level: 0 },
+            settings: { Time: "1/8", Feedback: 8, Mix: 8, LowCut: 250, HighCut: 5500, Level: 0 },
             notes: "A barely-there slap of delay adds dimension to the riff without turning rhythmic. LowCut/HighCut keep the repeats clear of the low G#.",
           },
         ],
@@ -42128,6 +42333,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 131 BPM: songbpm.com/@system-of-a-down/sugar
+        tempo_bpm: 131,
         chain_blocks: [
           {
             position: 1,
@@ -42176,7 +42383,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Delay",
             original_gear: "Subtle ambience",
             enabled: false,
-            settings: { Time: 320, Feedback: 6, Mix: 6, LowCut: 220, HighCut: 5500, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 6, Mix: 6, LowCut: 220, HighCut: 5500, Level: 0 },
             notes: "DEFAULT-OFF — a touch of slap for solos or sustained sections, but kept off for the spastic verse where any delay would blur the precision.",
           },
         ],
@@ -42431,6 +42638,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 69 BPM: songbpm.com/@system-of-a-down/spiders
+        tempo_bpm: 69,
         chain_blocks: [
           {
             position: 1,
@@ -42471,8 +42680,8 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Delay",
             original_gear: "Delay",
             enabled: true,
-            settings: { Time: 420, Feedback: 22, Mix: 18, LowCut: 200, HighCut: 5500, Level: 0 },
-            notes: "A soft, dotted-feel delay widens the arpeggio into the hypnotic space the verse needs — LowCut/HighCut keep the repeats out of the way of the low C.",
+            settings: { Time: "1/8", Feedback: 22, Mix: 18, LowCut: 200, HighCut: 5500, Level: 0 },
+            notes: "A soft eighth-note delay widens the arpeggio into the hypnotic space the verse needs — LowCut/HighCut keep the repeats out of the way of the low C.",
           },
           {
             position: 6,
@@ -42718,6 +42927,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 81 BPM: tunebat.com/Info/Aerials-System-Of-A-Down/1twBt7aZiy7HWPG025QGuP
+        tempo_bpm: 81,
         chain_blocks: [
           {
             position: 1,
@@ -42767,7 +42978,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Delay",
             original_gear: "Subtle ambience",
             enabled: true,
-            settings: { Time: 400, Feedback: 18, Mix: 14, LowCut: 200, HighCut: 5500, Level: 0 },
+            settings: { Time: "1/8", Feedback: 18, Mix: 14, LowCut: 200, HighCut: 5500, Level: 0 },
             notes: "A soft delay widens the octave figure so it floats with the phaser — LowCut/HighCut keep the repeats clear of the low C.",
           },
         ],
@@ -43347,14 +43558,16 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 104 BPM: songbpm.com/@rage-against-the-machine/guerrilla-radio
+        tempo_bpm: 104,
         chain_blocks: [
           { position: 1, block_name: "Noise Gate", block_category: "Dynamics", enabled: true, original_gear: "Studio noise gate (FRFR essential)", settings: { Threshold: -52, Decay: 0.2, Level: 0 }, notes: "DEFAULT-ON. The maxed-mid JCM800 is hot — a gate keeps the palm-muted Drop-D rests dead silent and stops the toggle-stutter from chattering between flicks." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Tracking compression", settings: { Threshold: -32, Ratio: 2, Knee: 6, Attack: 25, Release: 150, Mix: 40, Level: 0 }, notes: "Light parallel comp evens the percussive palm-mutes so the riff sits consistently. Mix 40 keeps the staccato attack — the punch is the point." },
-          { position: 3, block_name: "Teardrop 310", block_category: "Wah", enabled: false, original_gear: "Dunlop Cry Baby (GCB95)", settings: { Position: 0.5, Mix: 100, Level: 0 }, notes: "DEFAULT-OFF (assign to EXP 2). Rock it in time for the verse 'wacka'; the mid-sweep is what makes the muted riff talk. Off when you want the dry riff." },
+          { position: 3, block_name: "Teardrop 310", block_category: "Wah", enabled: false, original_gear: "Dunlop Cry Baby (GCB95)", settings: { Position: 0.5, Mix: 100, Level: 0 }, hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } }, notes: "DEFAULT-OFF, on EXP 1. Rock it in time for the verse 'wacka'; the mid-sweep is what makes the muted riff talk. Off when you want the dry riff." },
           { position: 4, block_name: "Pitch Wham", block_category: "Pitch/Synth", enabled: false, original_gear: "DigiTech Whammy WH-1", settings: { Position: 0, Mix: 100, Level: 0 }, notes: "DEFAULT-OFF (assign to EXP 1), range set to +24 semitones. Sweep heel-to-toe for the solo siren — two octaves up is what gives it the air-raid scream. Off for the riff." },
           { position: 5, block_name: "Brit 2204", block_category: "Amp", original_gear: "Marshall JCM800 2205 (50W)", settings: { Drive: 8.5, Bass: 10, Mid: 9, Treble: 7, Presence: 7, ChVol: 5, Master: 8, Bias: 5, BiasX: 5, Sag: 4.5, Hum: 5, Ripple: 5 }, notes: "Brit 2204 is Helix's 50W JCM800. Bass and Mid near max — mid-forward and tight, the opposite of scooped metal — so the Drop-D riff cuts and stays percussive. Sag 4.5 keeps the low end firm." },
           { position: 6, block_name: "4x12 Mars G12-65", block_category: "Cab", original_gear: "Peavey 4x12 (Celestion G12K-85)", settings: { Mic: 1, Distance: 1, Position: 0.4, Angle: 0, LowCut: 90, HighCut: 10000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "A high-power Celestion 4x12 stands in for the G12K-85-loaded Peavey. Dynamic mic slightly off-center for the thump; LowCut 90 keeps Drop D tight, HighCut 10k tames the fizz while leaving the bite." },
-          { position: 7, block_name: "Simple Delay", block_category: "Delay", original_gear: "Boss DD-3 (FX loop)", settings: { Time: 400, Feedback: 2, Mix: 16, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "Short, low-feedback digital delay like Morello's loop DD-3 — kept subtle so it thickens the riff without smearing the staccato attack." },
+          { position: 7, block_name: "Simple Delay", block_category: "Delay", original_gear: "Boss DD-3 (FX loop)", settings: { Time: "1/8 Dotted", Feedback: 2, Mix: 16, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "Short, low-feedback digital delay like Morello's loop DD-3 — kept subtle so it thickens the riff without smearing the staccato attack." },
           { position: 8, block_name: "Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Neutral tilt — the maxed-mid JCM800 already cuts. Nudge brighter only if the riff gets lost on a dark FRFR rig." },
         ],
         notes:
@@ -43535,14 +43748,16 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 127 BPM: songbpm.com/@rage-against-the-machine/sleep-now-in-the-fire
+        tempo_bpm: 127,
         chain_blocks: [
           { position: 1, block_name: "Noise Gate", block_category: "Dynamics", enabled: true, original_gear: "Studio noise gate (FRFR essential)", settings: { Threshold: -52, Decay: 0.2, Level: 0 }, notes: "DEFAULT-ON. The hot JCM800 needs a gate so the bouncy riff's rests stay silent and the toggle-stutter doesn't chatter." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Tracking compression", settings: { Threshold: -32, Ratio: 2, Knee: 6, Attack: 25, Release: 150, Mix: 40, Level: 0 }, notes: "Light parallel comp evens the riff; Mix 40 keeps the percussive attack so the bounce stays lively." },
           { position: 3, block_name: "Pitch Wham", block_category: "Pitch/Synth", enabled: false, original_gear: "DigiTech Whammy WH-1 (harmony mode)", settings: { Position: 1.0, Mix: 50, Level: 0 }, notes: "DEFAULT-OFF. For the verse hum, use the harmony/fixed-interval voicing with Mix near 50 so the lower voice rings against the fretted note — not a clean octave but a dissonant drone. Real WH-1 territory." },
-          { position: 4, block_name: "Teardrop 310", block_category: "Wah", enabled: false, original_gear: "Dunlop Cry Baby (GCB95)", settings: { Position: 0.5, Mix: 100, Level: 0 }, notes: "DEFAULT-OFF (assign to EXP 2). Rock it freely through the solo while the Whammy and toggle work; off for the riff." },
+          { position: 4, block_name: "Teardrop 310", block_category: "Wah", enabled: false, original_gear: "Dunlop Cry Baby (GCB95)", settings: { Position: 0.5, Mix: 100, Level: 0 }, hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } }, notes: "DEFAULT-OFF, on EXP 1. Rock it freely through the solo while the Whammy and toggle work; off for the riff." },
           { position: 5, block_name: "Brit 2204", block_category: "Amp", original_gear: "Marshall JCM800 2205 (50W)", settings: { Drive: 8.5, Bass: 10, Mid: 9, Treble: 7, Presence: 7, ChVol: 5, Master: 8, Bias: 5, BiasX: 5, Sag: 4.5, Hum: 5, Ripple: 5 }, notes: "Helix's 50W JCM800. Bass and Mid near max so the open-A-pedal riff stays thick and the bluesy bends speak — mid-forward, not scooped." },
           { position: 6, block_name: "4x12 Mars G12-65", block_category: "Cab", original_gear: "Peavey 4x12 (Celestion G12K-85)", settings: { Mic: 1, Distance: 1, Position: 0.4, Angle: 0, LowCut: 85, HighCut: 10000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "High-power Celestion 4x12 for the Peavey thump. LowCut 85 leaves the open-A weight while keeping it tight; HighCut 10k tames fizz." },
-          { position: 7, block_name: "Simple Delay", block_category: "Delay", original_gear: "Boss DD-3 (FX loop)", settings: { Time: 420, Feedback: 3, Mix: 16, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "Short, low-feedback loop delay — dimension on the solo without washing out the riff." },
+          { position: 7, block_name: "Simple Delay", block_category: "Delay", original_gear: "Boss DD-3 (FX loop)", settings: { Time: "1/4", Feedback: 3, Mix: 16, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "Short, low-feedback loop delay — dimension on the solo without washing out the riff." },
           { position: 8, block_name: "Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.5, CenterFreq: 1000, Level: 0 }, notes: "Neutral tilt — the maxed-mid JCM800 already cuts. Brighten only on a dark FRFR rig." },
         ],
         notes:
@@ -43710,13 +43925,15 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 93 BPM: songbpm.com/@rage-against-the-machine/people-of-the-sun
+        tempo_bpm: 93,
         chain_blocks: [
           { position: 1, block_name: "Noise Gate", block_category: "Dynamics", enabled: true, original_gear: "Studio noise gate (FRFR essential)", settings: { Threshold: -50, Decay: 0.2, Level: 0 }, notes: "DEFAULT-ON. The high-gain JCM800 plus the wrench scrape generates a lot of hash — a gate keeps the rests dead so the scrape reads as deliberate, not as noise." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Tracking compression", settings: { Threshold: -32, Ratio: 2, Knee: 6, Attack: 25, Release: 150, Mix: 40, Level: 0 }, notes: "Light parallel comp keeps the scrape's wild dynamics from spiking; Mix 40 leaves enough transient that the metallic attack stays sharp." },
           { position: 3, block_name: "Pitch Wham", block_category: "Pitch/Synth", enabled: false, original_gear: "DigiTech Whammy WH-1", settings: { Position: 0, Mix: 100, Level: 0 }, notes: "DEFAULT-OFF (assign to EXP 1), range -12/+12. Sweep for the chorus dive-bomb squeals; off for the Allen-key main riff." },
           { position: 4, block_name: "Brit 2204", block_category: "Amp", original_gear: "Marshall JCM800 2205 (50W)", settings: { Drive: 8.5, Bass: 10, Mid: 9, Treble: 7, Presence: 7, ChVol: 5, Master: 8, Bias: 5, BiasX: 5, Sag: 4.5, Hum: 5, Ripple: 5 }, notes: "Helix's 50W JCM800. The high gain and maxed mids are what turn the wrench scrape into a pitched, sustaining screech rather than a dry scratch. Mid-forward, not scooped." },
           { position: 5, block_name: "4x12 Mars G12-65", block_category: "Cab", original_gear: "Peavey 4x12 (Celestion G12K-85)", settings: { Mic: 1, Distance: 1, Position: 0.4, Angle: 0, LowCut: 90, HighCut: 9500, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "High-power Celestion 4x12. LowCut 90 keeps Drop D tight; HighCut 9.5k tames the scrape's harsh top so the screech is musical, not piercing." },
-          { position: 6, block_name: "Simple Delay", block_category: "Delay", original_gear: "Boss DD-3 (FX loop)", settings: { Time: 360, Feedback: 4, Mix: 16, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "Short, low-feedback delay smears the scrape/squeals into a wider texture without loosening the Drop-D riff." },
+          { position: 6, block_name: "Simple Delay", block_category: "Delay", original_gear: "Boss DD-3 (FX loop)", settings: { Time: "1/8", Feedback: 4, Mix: 16, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "Short, low-feedback delay smears the scrape/squeals into a wider texture without loosening the Drop-D riff." },
           { position: 7, block_name: "Tilt", block_category: "EQ", original_gear: "Tilt EQ (global brightness)", settings: { Tilt: 0.48, CenterFreq: 1000, Level: 0 }, notes: "Slightly darkened to tame the metallic screech on a bright FRFR rig while keeping the riff's cut." },
         ],
         notes:
@@ -50503,6 +50720,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 108 BPM: songbpm.com/@audioslave/like-a-stone
+        tempo_bpm: 108,
         chain_blocks: [
           {
             position: 1,
@@ -50566,7 +50785,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Boss DD-3 (solo)",
-            settings: { Time: 380, Feedback: 12, Mix: 18, LowCut: 200, HighCut: 6000, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 12, Mix: 18, LowCut: 200, HighCut: 6000, Level: 0 },
             notes: "Short single-repeat delay (DD-3) to thicken the Whammy'd solo notes without washing the octave jumps. Cuts keep the repeats tucked under the dry signal.",
           },
           {
@@ -52442,7 +52661,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby Wah",
             enabled: false,
             settings: { Position: 0.4, Mix: 100, Level: 0 },
-            notes: "DEFAULT-OFF here -- on 'Thumb' the wah is textural, swept for accents rather than parked. Kick it in for the vocal moments; the base tone is the dark neck-pickup voice without it.",
+            hlx: { params: { Pedal: 0.4 }, expression: { Pedal: "EXP1" } },
+            notes: "DEFAULT-OFF here -- on 'Thumb' the wah is textural, swept for accents rather than parked. It's on EXP 1. Kick it in for the vocal moments; the base tone is the dark neck-pickup voice without it.",
           },
           {
             position: 6,
@@ -53043,7 +53263,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby Wah",
             enabled: false,
             settings: { Position: 0.5, Mix: 100, Level: 0 },
-            notes: "DEFAULT-OFF -- a solo texture, not a riff effect. Engage and rock it for the solo; pairing it into the tremolo block below approximates the wah-into-ring-modulator warble.",
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
+            notes: "DEFAULT-OFF -- a solo texture, not a riff effect. It's on EXP 1. Engage and rock it for the solo; pairing it into the tremolo block below approximates the wah-into-ring-modulator warble.",
           },
           {
             position: 3,
@@ -53308,6 +53529,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 133 BPM: songbpm.com/@velvet-revolver/fall-to-pieces
+        tempo_bpm: 133,
         chain_blocks: [
           {
             position: 1,
@@ -53338,7 +53561,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Boss DD-3 Digital Delay",
-            settings: { Time: 380, Feedback: 8, Mix: 10, LowCut: 200, HighCut: 5500, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 8, Mix: 10, LowCut: 200, HighCut: 5500, Level: 0 },
             notes: "A faint single repeat for depth on the lead -- so the solo blooms in the ballad space without obvious echo. Cuts keep the repeat from muddying the low mids.",
           },
           {
@@ -54213,7 +54436,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Real McCoy Custom Wah",
             enabled: false,
             settings: { Position: 0.4, Mix: 100, Level: 0 },
-            notes: "DEFAULT-OFF -- Sult uses the wah as a textural accent, not across the main riff. Park or sweep it for color; the open-string figure is straight-in.",
+            hlx: { params: { Pedal: 0.4 }, expression: { Pedal: "EXP1" } },
+            notes: "DEFAULT-OFF -- Sult uses the wah as a textural accent, not across the main riff. It's on EXP 1. Park or sweep it for color; the open-string figure is straight-in.",
           },
           {
             position: 3,
@@ -56109,12 +56333,14 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 100 BPM: songbpm.com/@shinedown/second-chance
+        tempo_bpm: 100,
         chain_blocks: [
           { position: 1, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -28, Ratio: 3, Knee: 6, Attack: 12, Release: 200, Mix: 60, Level: 0 }, notes: "Before the amp -- light comp keeps the clean arpeggios even and lets each picked note bloom. Mix at 60 keeps the semi-hollow's natural attack alive instead of squashing it flat." },
           { position: 2, block_name: "Minotaur", block_category: "Distortion", original_gear: "Transparent boost (lead)", enabled: true, settings: { Gain: 2.5, Tone: 6, Level: 7 }, notes: "DEFAULT-ON for the lead/chorus -- a transparent Klon-style boost nudges the Diezel into smooth singing sustain without adding obvious dirt. Switch OFF for the clean verse arpeggios; that on/off is the whole arrangement." },
           { position: 3, block_name: "Das Benzin Lo", block_category: "Amp", original_gear: "Diezel Herbert", settings: { Drive: 4, Bass: 5, Mid: 6, Treble: 6, Presence: 6, ChVol: 6, Master: 6, Bias: 5, BiasX: 5, Sag: 5, Hum: 5, Ripple: 5 }, notes: "Das Benzin is Helix's Diezel-voiced model; the Lo channel gives the Herbert's full-bodied clean-to-mid-gain range. Drive 4 sits on the clean edge for the verses and blooms into the lead when the boost hits -- moderate so the melody stays vocal." },
           { position: 4, block_name: "4x12 XXL V30", block_category: "Cab", original_gear: "Diezel 4x12 (V30)", settings: { Mic: 0, Distance: 2, Position: 0.4, Angle: 30, LowCut: 90, HighCut: 8000, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "V30 4x12 for the Diezel cab. HighCut at 8k keeps the lead smooth rather than brittle; LowCut at 90 tightens the cleans so the arpeggios stay articulate in a dense mix." },
-          { position: 5, block_name: "Simple Delay", block_category: "Delay", original_gear: "Lead ambience delay", settings: { Time: 400, Feedback: 18, Mix: 14, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "A subtle quarter-note delay widens the lead and chorus without smearing the melody. Low mix and feedback so it adds dimension, not repeats; cuts keep the echoes dark and out of the way." },
+          { position: 5, block_name: "Simple Delay", block_category: "Delay", original_gear: "Lead ambience delay", settings: { Time: "1/8 Dotted", Feedback: 18, Mix: 14, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "A subtle dotted-eighth delay widens the lead and chorus without smearing the melody. Low mix and feedback so it adds dimension, not repeats; cuts keep the echoes dark and out of the way." },
           { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Studio plate (big-radio ambience)", settings: { Mix: 22, Decay: 2.2, Predelay: 20, LowCut: 200, HighCut: 7000, Level: 0 }, notes: "A medium plate is the glue on this polished radio production -- bigger than a tracking-room recipe because the record's ambience is overt. LowCut 200 and HighCut 7k keep the tail from muddying the cleans or fizzing the lead." },
         ],
         notes:
@@ -56603,17 +56829,19 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 125 BPM: songbpm.com/@halestorm/love-bites-so-do-i
+        tempo_bpm: 125,
         chain_blocks: [
           { position: 1, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Tracking compression", settings: { Threshold: -28, Ratio: 3, Knee: 6, Attack: 14, Release: 200, Mix: 40, Level: 0 }, notes: "Before the amp -- a touch more comp than the rhythm patch to even out the fast solo runs and add sustain, so every note in a quick line speaks. Parallel-blended to keep the pick attack." },
           { position: 2, block_name: "Minotaur", block_category: "Distortion", original_gear: "Bogner La Grange (plexi-style boost)", enabled: true, settings: { Gain: 4, Tone: 6, Level: 7 }, notes: "DEFAULT-ON -- the La Grange lead push in pedal form. Out front of the cranked plexi it adds gain and compression for the solo's singing sustain and feedback-on-demand. This is what separates the solo from the rhythm tone." },
           { position: 3, block_name: "Brit Plexi Brt", block_category: "Amp", original_gear: "Marshall Super Lead (plexi)", settings: { Drive: 7, Bass: 5, Mid: 7, Treble: 6, Presence: 7, ChVol: 8, Master: 9, Bias: 5, BiasX: 5, Sag: 6, Hum: 5, Ripple: 5 }, notes: "Brit Plexi Brt cranked -- Master 9 for the power-section bloom. Presence at 7 (a touch over the rhythm) so the fast lines cut; Sag 6 for the loose plexi feel. The boost in front turns crunch into lead sing." },
           { position: 4, block_name: "4x12 Uber", block_category: "Cab", original_gear: "Bogner 4x12 (Beyma)", settings: { Mic: 0, Distance: 2, Position: 0.38, Angle: 20, LowCut: 90, HighCut: 8000, Resonance: 0.45, Level: 0, Pan: 0.5, Delay: 0 }, notes: "4x12 Uber for the Bogner cab. HighCut at 8k (a touch brighter than the rhythm patch) keeps the lead singing and present; LowCut at 90 keeps it tight under the boosted plexi." },
-          { position: 5, block_name: "Simple Delay", block_category: "Delay", original_gear: "Strymon TimeLine (solo)", settings: { Time: 380, Feedback: 20, Mix: 16, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "A quarter-note delay adds size to the solo without smearing the fast phrasing. Modest mix and feedback so it thickens rather than repeats; cuts keep the echoes dark behind the lead." },
+          { position: 5, block_name: "Simple Delay", block_category: "Delay", original_gear: "Strymon TimeLine (solo)", settings: { Time: "1/8 Dotted", Feedback: 20, Mix: 16, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "A dotted-eighth delay adds size to the solo without smearing the fast phrasing. Modest mix and feedback so it thickens rather than repeats; cuts keep the echoes dark behind the lead." },
           { position: 6, block_name: "Spring", block_category: "Reverb", original_gear: "Studio ambience", settings: { Mix: 12, Decay: 1.2, Predelay: 14, LowCut: 200, HighCut: 6500, Level: 0 }, notes: "A short spring for the raw vintage vibe -- present enough to put the lead in a room without washing the fast lines. Cuts keep the tail tidy." },
           { position: 7, block_name: "Tilt", block_category: "EQ", original_gear: "Global lead shaping", settings: { Tilt: 5.5, CenterFreq: 1000, Level: 0 }, notes: "A slight tilt toward the highs gives the solo extra cut and presence over the band -- final global polish on the lead voice." },
         ],
         notes:
-          "Comp -> La Grange-style boost (ON) -> cranked Brit Plexi (master 9, presence 7) -> Bogner Uber 4x12 -> quarter-note delay -> short spring -> bright Tilt. The boost + delay is what makes it a solo tone. Standard E.",
+          "Comp -> La Grange-style boost (ON) -> cranked Brit Plexi (master 9, presence 7) -> Bogner Uber 4x12 -> dotted-eighth delay -> short spring -> bright Tilt. The boost + delay is what makes it a solo tone. Standard E.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -57381,12 +57609,14 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 150 BPM: tunebat.com/Info/Take-My-Bones-Away-Baroness/1yibGVA3FlGySYObOkMdzc
+        tempo_bpm: 150,
         chain_blocks: [
           { position: 1, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Light tracking compression", settings: { Threshold: -26, Ratio: 3, Knee: 6, Attack: 15, Release: 200, Mix: 50, Level: 0 }, notes: "Before the dirt and amp -- a light comp evens the single-coil pick attack so the jangle stays consistent under the big chorus. Mix at 50 keeps the Fender's natural snap alive rather than squashing it flat." },
           { position: 2, block_name: "Vermin Dist", block_category: "Distortion", original_gear: "Pro Co RAT", enabled: true, settings: { Drive: 5, Gain: 5, Tone: 5, Level: 6 }, notes: "DEFAULT-ON -- Vermin Dist is Helix's Pro Co RAT model, the documented dirt. Its tight, mid-rich grind drives the riff while the single-coils keep their jangle on top. Filter/Tone mid so it bites without going harsh -- the dirt is the pedal, not the amp." },
           { position: 3, block_name: "Matchless DC30", block_category: "Amp", original_gear: "Bad Cat / Matamp 'Green' (clean)", settings: { Drive: 3, Bass: 5, Mid: 6, Treble: 6, Presence: 5, ChVol: 6, Master: 6, Bias: 5, BiasX: 5, Sag: 6, Hum: 5, Ripple: 5 }, notes: "Bad Cat grew directly out of the Matchless lineage, so the Matchless DC30 model is the closest match for Baroness's clean boutique platform. Kept near-clean (Drive 3) so the RAT shapes the dirt -- the clean-amp/pedal-gain structure is the whole point of the song's open jangle." },
           { position: 4, block_name: "4x12 XXL V30", block_category: "Cab", original_gear: "Emperor / Matamp 4x12", settings: { Mic: 0, Distance: 2, Position: 0.5, Angle: 35, LowCut: 95, HighCut: 9000, Resonance: 0.4, Level: 0, Pan: 0.5, Delay: 0 }, notes: "A V30 4x12 for the heft, but HighCut up at 9k to preserve the single-coil jangle and the RAT's bite -- this is a brighter, more open tone than a doom recipe, so less top is rolled off. LowCut 95 keeps the down-tuned low end tight." },
-          { position: 5, block_name: "Simple Delay", block_category: "Delay", original_gear: "Lead/chorus ambience", settings: { Time: 380, Feedback: 16, Mix: 12, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "A subtle quarter-note delay widens the anthemic chorus without smearing the riff. Low mix and feedback so it adds dimension, not repeats; cuts keep the echoes dark and out of the way." },
+          { position: 5, block_name: "Simple Delay", block_category: "Delay", original_gear: "Lead/chorus ambience", settings: { Time: "1/4", Feedback: 16, Mix: 12, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "A subtle quarter-note delay widens the anthemic chorus without smearing the riff. Low mix and feedback so it adds dimension, not repeats; cuts keep the echoes dark and out of the way." },
           { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Studio plate (Congleton production)", settings: { Mix: 20, Decay: 2.0, Predelay: 18, LowCut: 200, HighCut: 7000, Level: 0 }, notes: "A medium plate is the glue on Congleton's polished production -- bigger than a raw-room recipe because the record's ambience is overt and anthemic. LowCut 200 and HighCut 7k keep the tail from muddying the low end or fizzing the single-coil top." },
         ],
         notes:
@@ -60030,6 +60260,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 149 BPM: songbpm.com/@alter-bridge/blackbird
+        tempo_bpm: 149,
         chain_blocks: [
           {
             position: 1,
@@ -60076,7 +60308,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Analog delay (short slap)",
-            settings: { Time: 350, Feedback: 15, Mix: 18, LowCut: 200, HighCut: 6000, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 15, Mix: 18, LowCut: 200, HighCut: 6000, Level: 0 },
             notes: "Short delay, low feedback — thickens the lead lines and adds depth. Cuts keep the repeats from muddying the fast phrases.",
           },
           {
@@ -60974,7 +61206,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 — roll back for the clean verse voicing, full up for the riff.",
+            notes: "Assigned to EXP 2 — roll back for the clean verse voicing, full up for the riff.",
           },
           {
             position: 2,
@@ -61269,6 +61501,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 109 BPM: songbpm.com/@dokken/mr-scary-ee22e256-21b6-45b9-8c58-4a55b6b242e0
+        tempo_bpm: 109,
         chain_blocks: [
           {
             position: 1,
@@ -61315,8 +61549,8 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Lead ambience delay",
-            settings: { Time: 380, Feedback: 18, Mix: 18, LowCut: 200, HighCut: 6000, Level: 0 },
-            notes: "A short quarter-note delay thickens the lead without smearing the fast legato. Feedback low so repeats fall away quickly; HighCut 6000 keeps the trails from adding fizz on top of the wet 80s ambience.",
+            settings: { Time: "1/8 Dotted", Feedback: 18, Mix: 18, LowCut: 200, HighCut: 6000, Level: 0 },
+            notes: "A short dotted-eighth delay thickens the lead without smearing the fast legato. Feedback low so repeats fall away quickly; HighCut 6000 keeps the trails from adding fizz on top of the wet 80s ambience.",
           },
           {
             position: 7,
@@ -61641,6 +61875,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 87 BPM: songbpm.com/@judas-priest/beyond-the-realms-of-death
+        tempo_bpm: 87,
         chain_blocks: [
           {
             position: 1,
@@ -61648,7 +61884,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Guitar volume / dynamics",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 — roll back to clean up the amp for the intro, full up (plus the boosts) for the lead. This is the clean-to-lead move.",
+            notes: "Assigned to EXP 2 — roll back to clean up the amp for the intro, full up (plus the boosts) for the lead. This is the clean-to-lead move.",
           },
           {
             position: 2,
@@ -61697,7 +61933,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Transistor Tape",
             block_category: "Delay",
             original_gear: "Maestro Echoplex EP-3 (tape echo)",
-            settings: { Time: 320, Feedback: 15, Mix: 20, LowCut: 200, HighCut: 5500, Level: 0 },
+            settings: { Time: "1/8", Feedback: 15, Mix: 20, LowCut: 200, HighCut: 5500, Level: 0 },
             notes: "Helix's Echoplex-style tape delay. Short time, low feedback for warm repeats that thicken the lead phrasing. HighCut 5500 mimics the tape's darkening of each repeat so the trails stay behind the notes.",
           },
           {
@@ -61987,7 +62223,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 for swells into the twin-lead sections.",
+            notes: "Assigned to EXP 2 for swells into the twin-lead sections.",
           },
           {
             position: 2,
@@ -62321,6 +62557,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 192 BPM: songbpm.com/@judas-priest/hell-bent-for-leather
+        tempo_bpm: 192,
         chain_blocks: [
           {
             position: 1,
@@ -62360,7 +62598,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Transistor Tape",
             block_category: "Delay",
             original_gear: "Maestro Echoplex EP-3 (tape echo)",
-            settings: { Time: 300, Feedback: 12, Mix: 15, LowCut: 200, HighCut: 5500, Level: 0 },
+            settings: { Time: "1/4", Feedback: 12, Mix: 15, LowCut: 200, HighCut: 5500, Level: 0 },
             notes: "Helix's Echoplex-style tape delay for the leads. Short and low so it thickens the solo phrasing without smearing the fast title riff; HighCut 5500 darkens the repeats like real tape.",
           },
           {
@@ -63666,6 +63904,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 162 BPM: songbpm.com/@iron-maiden/the-evil-that-men-do---2015-remaster
+        tempo_bpm: 162,
         chain_blocks: [
           {
             position: 1,
@@ -63729,7 +63969,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Adriatic Delay",
             block_category: "Delay",
             original_gear: "Gallien-Krueger onboard echo",
-            settings: { Time: 350, Feedback: 18, Mix: 16, LowCut: 220, HighCut: 4500, Level: 0 },
+            settings: { Time: "1/4", Feedback: 18, Mix: 16, LowCut: 220, HighCut: 4500, Level: 0 },
             notes:
               "An analog-voiced single repeat stands in for the GK's onboard echo. HighCut 4500 makes each repeat darker than the dry note, so the delay adds depth behind the melody instead of doubling and blurring it.",
           },
@@ -63915,6 +64155,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 144 BPM: songbpm.com/@iron-maiden/sea-of-madness---2015-remaster
+        tempo_bpm: 144,
         chain_blocks: [
           {
             position: 1,
@@ -63968,7 +64210,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Adriatic Delay",
             block_category: "Delay",
             original_gear: "Gallien-Krueger onboard echo",
-            settings: { Time: 300, Feedback: 12, Mix: 10, LowCut: 240, HighCut: 4000, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 12, Mix: 10, LowCut: 240, HighCut: 4000, Level: 0 },
             notes:
               "Barely there -- a single dark repeat for depth. On a riff this rhythmic, anything more starts fighting the sixteenths, which is why the echo sits well below the chorus in the blend.",
           },
@@ -64155,6 +64397,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 89 BPM: songbpm.com/@rainbow/stargazer
+        tempo_bpm: 89,
         chain_blocks: [
           {
             position: 1,
@@ -64208,7 +64452,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Transistor Tape",
             block_category: "Delay",
             original_gear: "AIWA TP-1011 echo section",
-            settings: { Time: 320, Feedback: 22, Mix: 18, LowCut: 200, HighCut: 3800, Level: 0 },
+            settings: { Time: "1/8", Feedback: 22, Mix: 18, LowCut: 200, HighCut: 3800, Level: 0 },
             notes:
               "The AIWA's echo came off a third tape head, so it is dark, wobbly and short. HighCut 3800 is deliberately aggressive: real tape repeats lose top end fast, and that darkness is what lets the echo sit behind an eight-minute solo without clouding it.",
           },
@@ -64404,6 +64648,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 119 BPM: tunebat.com/Info/Kill-The-King-Rainbow/7hVivPlFPhtiLU2uli9j66
+        tempo_bpm: 119,
         chain_blocks: [
           {
             position: 1,
@@ -64467,7 +64713,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Transistor Tape",
             block_category: "Delay",
             original_gear: "AIWA TP-1011 echo section",
-            settings: { Time: 260, Feedback: 12, Mix: 10, LowCut: 240, HighCut: 3500, Level: 0 },
+            settings: { Time: "1/8", Feedback: 12, Mix: 10, LowCut: 240, HighCut: 3500, Level: 0 },
             notes:
               "Much drier than the Stargazer setting. One dark repeat is all a riff this fast can carry -- push Mix past about 15 and the sixteenths start smearing into each other.",
           },
@@ -64874,6 +65120,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 130 BPM: songbpm.com/@rainbow/gates-of-babylon
+        tempo_bpm: 130,
         chain_blocks: [
           {
             position: 1,
@@ -64927,7 +65175,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Transistor Tape",
             block_category: "Delay",
             original_gear: "AIWA TP-1011 echo section",
-            settings: { Time: 380, Feedback: 28, Mix: 22, LowCut: 180, HighCut: 3600, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 28, Mix: 22, LowCut: 180, HighCut: 3600, Level: 0 },
             notes:
               "Longer and wetter than the album's riff patches because the phrasing leaves gaps to fill. HighCut at 3600 keeps it real: tape repeats lose top end fast, and dark repeats stay out of the violins' way in a manner a bright digital delay never would.",
           },
@@ -65336,6 +65584,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 192 BPM: songbpm.com/@black-sabbath/neon-knights---2021-remaster-QJP5yGr_OS
+        tempo_bpm: 192,
         chain_blocks: [
           {
             position: 1,
@@ -65388,9 +65638,9 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Studio delay",
-            settings: { Time: 240, Feedback: 8, Mix: 8, LowCut: 260, HighCut: 4000, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 8, Mix: 8, LowCut: 260, HighCut: 4000, Level: 0 },
             notes:
-              "Barely there, and deliberately so. One dark repeat at 240 ms sits just behind the beat and thickens the riff; anything louder and the sixteenth-note transitions in the pre-chorus start running together.",
+              "Barely there, and deliberately so. One dark repeat sits just behind the beat and thickens the riff; anything louder and the sixteenth-note transitions in the pre-chorus start running together.",
           },
           {
             position: 7,
@@ -65595,6 +65845,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 108 BPM: songbpm.com/@ozzy-osbourne/mr-crowley
+        tempo_bpm: 108,
         chain_blocks: [
           {
             position: 1,
@@ -65657,7 +65909,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "External delay units",
-            settings: { Time: 420, Feedback: 24, Mix: 16, LowCut: 200, HighCut: 4200, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 24, Mix: 16, LowCut: 200, HighCut: 4200, Level: 0 },
             notes:
               "Long enough to be a repeat rather than a slap, and rolled dark at 4200 Hz so it reads as an echo behind the line instead of a second guitar competing with it. The solo's phrasing leaves space at the end of each melodic statement, which is exactly where these repeats land.",
           },
@@ -65834,6 +66086,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 147 BPM: songbpm.com/@ozzy-osbourne/bark-at-the-moon
+        tempo_bpm: 147,
         chain_blocks: [
           {
             position: 1,
@@ -65886,7 +66140,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Studio delay",
-            settings: { Time: 280, Feedback: 10, Mix: 9, LowCut: 240, HighCut: 4000, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 10, Mix: 9, LowCut: 240, HighCut: 4000, Level: 0 },
             notes:
               "Set almost to inaudible. Bark at the Moon is a dry, punchy eighties mix and the guitar's size comes from double-tracking rather than time-based effects -- this block exists to add a hair of depth, not an audible repeat.",
           },
@@ -66088,6 +66342,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 154 BPM: songbpm.com/@dio/we-rock
+        tempo_bpm: 154,
         chain_blocks: [
           {
             position: 1,
@@ -66139,7 +66395,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Studio slap",
-            settings: { Time: 190, Feedback: 6, Mix: 7, LowCut: 300, HighCut: 3800, Level: 0 },
+            settings: { Time: "1/8", Feedback: 6, Mix: 7, LowCut: 300, HighCut: 3800, Level: 0 },
             notes:
               "Almost inaudible, and dark. One short repeat thickens the rhythm track the way double-tracking does without smearing it; the aggressive HighCut keeps the repeat from adding any top end of its own, which would fight the pick attack rather than support it.",
           },
@@ -66329,6 +66585,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 142 BPM: songbpm.com/@black-sabbath/children-of-the-sea---remastered-version
+        tempo_bpm: 142,
         chain_blocks: [
           {
             position: 1,
@@ -66372,9 +66630,9 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Studio delay",
-            settings: { Time: 320, Feedback: 18, Mix: 18, LowCut: 240, HighCut: 4200, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 18, Mix: 18, LowCut: 240, HighCut: 4200, Level: 0 },
             notes:
-              "The block that separates this patch from the rhythm one. Two audible dark repeats at 320 ms sit behind the melody and give it scale -- the LowCut at 240 stops the repeats stacking low-mid mud under the sustained notes, which is what makes a loud delay usable on a lead at all.",
+              "The block that separates this patch from the rhythm one. Two audible dark repeats sit behind the melody and give it scale -- the LowCut at 240 stops the repeats stacking low-mid mud under the sustained notes, which is what makes a loud delay usable on a lead at all.",
           },
           {
             position: 6,
@@ -66601,6 +66859,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 87 BPM: songbpm.com/@ozzy-osbourne/diary-of-a-madman-ZYbZ0BlZr6
+        tempo_bpm: 87,
         chain_blocks: [
           {
             position: 1,
@@ -66662,7 +66922,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Korg echo / AMS DMX digital delay",
-            settings: { Time: 380, Feedback: 20, Mix: 15, LowCut: 250, HighCut: 4500, Level: 0 },
+            settings: { Time: "1/8", Feedback: 20, Mix: 15, LowCut: 250, HighCut: 4500, Level: 0 },
             notes:
               "Longer and more audible than a pure rhythm patch would want, because this preset has to cover the leads. Dark repeats keep it from competing with the string arrangement in the closing section -- a bright delay here turns the outro into a wash.",
           },
@@ -66855,6 +67115,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 76 BPM: songbpm.com/@ozzy-osbourne/killer-of-giants
+        tempo_bpm: 76,
         chain_blocks: [
           {
             position: 1,
@@ -66907,7 +67169,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Studio delay",
-            settings: { Time: 420, Feedback: 24, Mix: 20, LowCut: 250, HighCut: 4800, Level: 0 },
+            settings: { Time: "1/8", Feedback: 24, Mix: 20, LowCut: 250, HighCut: 4800, Level: 0 },
             notes:
               "Three repeats and clearly audible -- a mid-eighties lead delay rather than the near-silent thickeners on our early-eighties patches. The production values on this record are bigger and pretending otherwise gets you a solo that sounds unfinished.",
           },
@@ -67107,6 +67369,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 132 BPM: songbpm.com/@ozzy-osbourne/miracle-man
+        tempo_bpm: 132,
         chain_blocks: [
           {
             position: 1,
@@ -67168,7 +67432,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Studio slap",
-            settings: { Time: 210, Feedback: 5, Mix: 6, LowCut: 300, HighCut: 3600, Level: 0 },
+            settings: { Time: "1/8", Feedback: 5, Mix: 6, LowCut: 300, HighCut: 3600, Level: 0 },
             notes:
               "Barely audible and very dark. A riff built on silence between hits cannot carry a real delay -- the repeats would fill exactly the gaps the groove depends on. This is a thickener only.",
           },
@@ -67633,6 +67897,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 137 BPM: songbpm.com/@black-sabbath/the-mob-rules---remastered-version
+        tempo_bpm: 137,
         chain_blocks: [
           {
             position: 1,
@@ -67675,7 +67941,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Studio delay",
-            settings: { Time: 200, Feedback: 6, Mix: 8, LowCut: 320, HighCut: 3600, Level: 0 },
+            settings: { Time: "1/8", Feedback: 6, Mix: 8, LowCut: 320, HighCut: 3600, Level: 0 },
             notes:
               "Short, dark, nearly inaudible. It is doing the job double-tracking does -- adding density without adding a second attack you can pick out. If you can hear it as an echo, turn the Mix down until you cannot.",
           },
@@ -68640,6 +68906,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 145 BPM: tunebat.com/Info/Restless-and-Wild-Accept/5O0FdpixX4OhV75VVUEt2p
+        tempo_bpm: 145,
         chain_blocks: [
           {
             position: 1,
@@ -68691,7 +68959,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Studio lead delay",
-            settings: { Time: 340, Feedback: 22, Mix: 16, LowCut: 300, HighCut: 3800, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 22, Mix: 16, LowCut: 300, HighCut: 3800, Level: 0 },
             notes:
               "Audible, unlike the 6-percent thickener on the rhythm patch. Filtered hard at both ends so the repeats sit behind the dry note instead of competing with it -- an undarkened repeat on a treble-boosted rig arrives brighter than the note that spawned it, which sounds backwards to the ear.",
           },
@@ -69121,6 +69389,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 136 BPM: songbpm.com/@dokken/tooth-and-nail
+        tempo_bpm: 136,
         chain_blocks: [
           {
             position: 1,
@@ -69173,7 +69443,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Cherokee outboard delay",
-            settings: { Time: 290, Feedback: 12, Mix: 9, LowCut: 320, HighCut: 4200, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 12, Mix: 9, LowCut: 320, HighCut: 4200, Level: 0 },
             notes:
               "Quiet and dark, sitting under the riff rather than on top of it. A 1984 Hollywood record was never dry, but the palm-muted sections need to stay articulate, so this is set to add depth in the ringing bars and stay out of the way in the muted ones.",
           },
@@ -69869,6 +70139,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 138 BPM: songbpm.com/@mercyful-fate/a-dangerous-meeting
+        tempo_bpm: 138,
         chain_blocks: [
           {
             position: 1,
@@ -69968,7 +70240,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Easy Sound outboard delay (mix-stage effect)",
-            settings: { Time: 330, Feedback: 4, Mix: 11, LowCut: 400, HighCut: 3600, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 4, Mix: 11, LowCut: 400, HighCut: 3600, Level: 0 },
             notes:
               "One dark, almost-single repeat around a third of a second. This is the production trick listeners consistently pick out of the record -- a slap on the distorted rhythm guitar that fattens it without doubling it. Feedback at 4 so it really is one repeat, and HighCut at 3600 so the repeat sits behind the dry track instead of beside it.",
           },
@@ -70742,6 +71014,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 105 BPM: songbpm.com/@queensryche/eyes-of-a-stranger---remastered-2003
+        tempo_bpm: 105,
         chain_blocks: [
           {
             position: 1,
@@ -70831,7 +71105,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Roland/Yamaha rack delay (in the loop)",
-            settings: { Time: 380, Feedback: 18, Mix: 14, LowCut: 300, HighCut: 5500, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 18, Mix: 14, LowCut: 300, HighCut: 5500, Level: 0 },
             notes:
               "Clean and reasonably present -- more than the metal riff patches in this batch, because this is a lead line in a progressive arrangement where the ambience is part of the composition. Feedback at 18 gives two or three audible repeats, which fills the gaps between phrases without cluttering the notes themselves.",
           },
@@ -71044,6 +71318,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 102 BPM: songbpm.com/@dream-theater/pull-me-under
+        tempo_bpm: 102,
         chain_blocks: [
           {
             position: 1,
@@ -71133,7 +71409,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "BearTracks outboard delay",
-            settings: { Time: 340, Feedback: 12, Mix: 10, LowCut: 350, HighCut: 4500, Level: 0 },
+            settings: { Time: "1/8", Feedback: 12, Mix: 10, LowCut: 350, HighCut: 4500, Level: 0 },
             notes:
               "Quiet and dark under the riff. A 1992 progressive-metal record is not dry, but this particular riff is rhythmically dense in 7/8 and a delay that competes with it makes the meter harder to hear rather than easier -- so this is depth, not repeats.",
           },
@@ -71344,6 +71620,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 118 BPM: songbpm.com/@helloween/a-tale-that-wasn-t-right
+        tempo_bpm: 118,
         chain_blocks: [
           {
             position: 1,
@@ -71352,7 +71630,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Volume control for the clean verse sections",
             settings: { Pedal: 100 },
             notes:
-              "Assigned to EXP 1 and placed first so rolling back cleans up rather than simply quietens. This track moves between arpeggiated clean verses and a saturated lead, and doing that with the pedal ahead of the boost is far more musical than switching snapshots mid-phrase.",
+              "Assigned to EXP 2 and placed first so rolling back cleans up rather than simply quietens. This track moves between arpeggiated clean verses and a saturated lead, and doing that with the pedal ahead of the boost is far more musical than switching snapshots mid-phrase.",
           },
           {
             position: 2,
@@ -71405,7 +71683,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Studio delay on the lead",
-            settings: { Time: 380, Feedback: 18, Mix: 16, LowCut: 300, HighCut: 3800, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 18, Mix: 16, LowCut: 300, HighCut: 3800, Level: 0 },
             notes:
               "Quiet and dark. The lead on a ballad this slow needs the repeats to fill space between phrases rather than to be heard as echo, so the high cut comes well down -- a bright repeat at this level reads as a second guitar and clutters the arrangement.",
           },
@@ -71863,6 +72141,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 136 BPM: getsongbpm.com/song/roundabout/68LEL
+        tempo_bpm: 136,
         chain_blocks: [
           {
             position: 1,
@@ -71871,7 +72151,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Fender / DeArmond volume pedal",
             settings: { Pedal: 100 },
             notes:
-              "Assigned to EXP 1. On a patch with no distortion anywhere in it the volume pedal behaves as a pure level control regardless of where you put it, which is a genuine simplification compared with most recipes here -- so place it first and use it for swells and section dynamics rather than worrying about gain interaction.",
+              "Assigned to EXP 2. On a patch with no distortion anywhere in it the volume pedal behaves as a pure level control regardless of where you put it, which is a genuine simplification compared with most recipes here -- so place it first and use it for swells and section dynamics rather than worrying about gain interaction.",
           },
           {
             position: 2,
@@ -71925,7 +72205,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Transistor Tape",
             block_category: "Delay",
             original_gear: "Studio tape delay",
-            settings: { Time: 300, Feedback: 15, Mix: 12, LowCut: 250, HighCut: 4200, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 15, Mix: 12, LowCut: 250, HighCut: 4200, Level: 0 },
             notes:
               "Short, quiet and tape-voiced. On a completely clean signal a bright digital repeat is conspicuous in a way it never is under distortion, so the darkening of each successive tape repeat is doing real work -- it lets the delay add depth without ever announcing itself as an effect.",
           },
@@ -72122,6 +72402,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 118 BPM: getsongbpm.com/song/siberian-khatru-2003-remaster/BPxJpY
+        tempo_bpm: 118,
         chain_blocks: [
           {
             position: 1,
@@ -72130,7 +72412,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Fender / DeArmond volume pedal",
             settings: { Pedal: 100 },
             notes:
-              "Assigned to EXP 1, feeding both amp paths so the two sides stay balanced as you move it. Splitting the volume control per-path is possible but wrong here -- the pickup balance was set at the guitar, not at the pedal.",
+              "Assigned to EXP 2, feeding both amp paths so the two sides stay balanced as you move it. Splitting the volume control per-path is possible but wrong here -- the pickup balance was set at the guitar, not at the pedal.",
           },
           {
             position: 2,
@@ -72182,7 +72464,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Transistor Tape",
             block_category: "Delay",
             original_gear: "Studio tape delay",
-            settings: { Time: 260, Feedback: 12, Mix: 10, LowCut: 280, HighCut: 4000, Level: 0 },
+            settings: { Time: "1/8", Feedback: 12, Mix: 10, LowCut: 280, HighCut: 4000, Level: 0 },
             notes:
               "After the merge, short and quiet. The patch is already extremely wide from the amp split, so a long or heavily-mixed delay here starts to smear a riff that depends on rhythmic precision. This is depth, not echo.",
           },
@@ -72641,6 +72923,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 89 BPM: tunebat.com/Info/Red-King-Crimson/2ROj14ZhKchHWBMtzwzo0i
+        tempo_bpm: 89,
         chain_blocks: [
           {
             position: 1,
@@ -72649,7 +72933,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Volume pedal",
             settings: { Pedal: 100 },
             notes:
-              "Assigned to EXP 1 and parked open. It is here for swells into the quieter sections rather than for shaping the riff, because on this tone the cleanup happens at the guitar's volume knob -- a pedal before the amp drops level without changing how hard the preamp is driven.",
+              "Assigned to EXP 2 and parked open. It is here for swells into the quieter sections rather than for shaping the riff, because on this tone the cleanup happens at the guitar's volume knob -- a pedal before the amp drops level without changing how hard the preamp is driven.",
           },
           {
             position: 2,
@@ -72693,7 +72977,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Studio tape delay",
-            settings: { Time: 180, Feedback: 8, Mix: 6, LowCut: 300, HighCut: 4500, Level: 0 },
+            settings: { Time: "1/16", Feedback: 8, Mix: 6, LowCut: 300, HighCut: 4500, Level: 0 },
             notes:
               "Barely there, and short enough to read as thickness rather than echo. The riff moves through a metre change into 7/8, so anything long enough to be heard as a repeat starts landing on the wrong side of the beat and blurs the figure. HighCut at 4500 keeps the repeats behind the dry signal.",
           },
@@ -73150,6 +73434,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 136 BPM: songbpm.com/@rush/the-spirit-of-radio
+        tempo_bpm: 136,
         chain_blocks: [
           {
             position: 1,
@@ -73201,7 +73487,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Cosmos Echo",
             block_category: "Delay",
             original_gear: "Roland Space Echo",
-            settings: { Time: 290, Feedback: 15, Mix: 12, LowCut: 320, HighCut: 3600, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 15, Mix: 12, LowCut: 320, HighCut: 3600, Level: 0 },
             notes:
               "Short and dark. The intro is a fast rhythmic figure and long repeats collide with the notes still being played -- the tape model's darkening repeats are what keep this readable as depth rather than as a second guitar part.",
           },
@@ -73930,6 +74216,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 105 BPM: songbpm.com/@dream-theater/metropolis---part-i-the-miracle-and-the-sleeper-0ad545b1-7ea4-49d6-ba7e-fd951c6a095a
+        tempo_bpm: 105,
         chain_blocks: [
           {
             position: 1,
@@ -73997,9 +74285,9 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Vintage Digital",
             block_category: "Delay",
             original_gear: "Rack digital delay in the loop",
-            settings: { Time: 400, Feedback: 18, Mix: 16, LowCut: 220, HighCut: 5500, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 18, Mix: 16, LowCut: 220, HighCut: 5500, Level: 0 },
             notes:
-              "A sustain device, not a rhythm device. One clear repeat at 400 ms carries a held note to the end of the phrase. The LowCut and HighCut on the repeats matter more than usual here: an unfiltered repeat sitting underneath a doubled unison line makes it sound like a third voice slightly out of tune with the other two.",
+              "A sustain device, not a rhythm device. One clear repeat carries a held note to the end of the phrase. The LowCut and HighCut on the repeats matter more than usual here: an unfiltered repeat sitting underneath a doubled unison line makes it sound like a third voice slightly out of tune with the other two.",
           },
           {
             position: 6,
@@ -74358,6 +74646,9 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 110 BPM: songbpm.com/@u2/with-or-without-you
+        // Dotted eighth, 410 ms: amnesta.net/edge_delay/wowy.html, measured off the record
+        tempo_bpm: 110,
         chain_blocks: [
           {
             position: 1,
@@ -74383,13 +74674,13 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Korg SDD-3000",
-            settings: { Time: 480, Feedback: 22, Mix: 25, LowCut: 160, HighCut: 6000, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 22, Mix: 25, LowCut: 160, HighCut: 6000, Level: 0 },
             notes:
-              "Placed before the amp, which is how the Edge ran it -- the SDD-3000s fed straight into the AC30s. That ordering matters: the repeats get the same amp colour as the dry note, so they blend into one bed instead of sitting behind it. Long and soft, no dotted-eighth pattern; this is the song where the Edge is not doing that.",
+              "Placed before the amp, which is how the Edge ran it -- the SDD-3000s fed straight into the AC30s. That ordering matters: the repeats get the same amp colour as the dry note, so they blend into one bed instead of sitting behind it. Soft repeats on a dotted eighth, about 410 ms at the song's 110 BPM.",
           },
           {
             position: 4,
-            block_name: "A-30 Fawn Brt",
+            block_name: "A30 Fawn Brt",
             block_category: "Amp",
             original_gear: "Vox AC30 Top Boost",
             settings: {
@@ -74791,6 +75082,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 87 BPM: songbpm.com/@coldplay/yellow
+        tempo_bpm: 87,
         chain_blocks: [
           {
             position: 1,
@@ -74816,7 +75109,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Lexicon PCM 42 / WEM Copicat",
-            settings: { Time: 380, Feedback: 20, Mix: 30, LowCut: 180, HighCut: 5200, Level: 0 },
+            settings: { Time: "1/8", Feedback: 20, Mix: 30, LowCut: 180, HighCut: 5200, Level: 0 },
             notes:
               "Ahead of the amp, matching how the rack fed the wet Twin. HighCut at 5200 is what makes a digital delay behave like a rack from 2000 sitting next to a tape echo -- the repeats need to be duller than the dry note or they crowd the vocal.",
           },
@@ -75686,6 +75979,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 137 BPM: songbpm.com/@muse/knights-of-cydonia
+        tempo_bpm: 137,
         chain_blocks: [
           {
             position: 1,
@@ -75762,7 +76057,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Stereo delay on the lead",
-            settings: { Time: 330, Feedback: 15, Mix: 14, LowCut: 250, HighCut: 5000, Level: 0 },
+            settings: { Time: "1/8 Dotted", Feedback: 15, Mix: 14, LowCut: 250, HighCut: 5000, Level: 0 },
             notes:
               "Short and quiet, adding space rather than rhythm. On a gallop the repeats must be filtered hard or they collide with the next picked note and turn the rhythm indistinct -- hence the aggressive HighCut at 5000.",
           },
@@ -76120,6 +76415,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 118 BPM: songbpm.com/@accept/balls-to-the-wall
+        tempo_bpm: 118,
         chain_blocks: [
           {
             position: 1,
@@ -76171,9 +76468,9 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Studio doubling",
-            settings: { Time: 290, Feedback: 8, Mix: 8, LowCut: 280, HighCut: 4200, Level: 0 },
+            settings: { Time: "1/8", Feedback: 8, Mix: 8, LowCut: 280, HighCut: 4200, Level: 0 },
             notes:
-              "Nearly twice as long as the slap on the fast patch and still filtered dark. It stands in for the doubled rhythm tracks rather than reading as an effect, and at this tempo a 290 ms repeat lands in the gap between chords instead of on top of the next one. If it starts to sound like a delay rather than a thickener, pull Mix rather than Feedback.",
+              "Longer than the slap on the fast patch and still filtered dark. It stands in for the doubled rhythm tracks rather than reading as an effect, and at this tempo the repeat lands in the gap between chords instead of on top of the next one. If it starts to sound like a delay rather than a thickener, pull Mix rather than Feedback.",
           },
           {
             position: 7,
@@ -76378,6 +76675,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 100 BPM: songbpm.com/@dream-theater/6-00
+        tempo_bpm: 100,
         chain_blocks: [
           {
             position: 1,
@@ -76439,7 +76738,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "TC Electronic 2290",
-            settings: { Time: 320, Feedback: 6, Mix: 5, LowCut: 300, HighCut: 4000, Level: 0 },
+            settings: { Time: "1/8", Feedback: 6, Mix: 5, LowCut: 300, HighCut: 4000, Level: 0 },
             notes:
               "Very quiet and heavily filtered, standing in for the stereo spread of four separate takes rather than for an audible repeat. If you can hear it as a delay you have set it too loud -- the 2290 was not an obvious effect on the rhythm tracks.",
           },
@@ -76637,6 +76936,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 144 BPM: songbpm.com/@porcupine-tree/sleep-together
+        tempo_bpm: 144,
         chain_blocks: [
           {
             position: 1,
@@ -76693,7 +76994,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Line 6 Echo Farm (tape mode)",
-            settings: { Time: 380, Feedback: 12, Mix: 9, LowCut: 250, HighCut: 3600, Level: 0 },
+            settings: { Time: "1/4", Feedback: 12, Mix: 9, LowCut: 250, HighCut: 3600, Level: 0 },
             notes:
               "Filtered dark and set long, standing in for Echo Farm's tape mode. The point is the smear rather than the repeat -- if your device has a tape or vintage delay model with wow and flutter, use that instead and add a small amount of modulation, because the warble is what Wilson said he actually wanted from it.",
           },
@@ -76898,6 +77199,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 112 BPM: songbpm.com/@devin-townsend/the-death-of-music
+        tempo_bpm: 112,
         chain_blocks: [
           {
             position: 1,
@@ -76950,7 +77253,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Vintage Digital",
             block_category: "Delay",
             original_gear: "Roland GP100 delay",
-            settings: { Time: 520, Feedback: 28, Mix: 22, LowCut: 300, HighCut: 3200, Level: 0 },
+            settings: { Time: "1/4", Feedback: 28, Mix: 22, LowCut: 300, HighCut: 3200, Level: 0 },
             notes:
               "Far longer, darker and wetter than anything else in this batch, and that is the recipe. The GP100 is supplying the dimension the amp cannot, so this block is a voice rather than a garnish -- filtered hard at both ends so the repeats sit behind the dry signal instead of competing with it.",
           },
@@ -80235,7 +80538,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Guitar volume knob",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1. The verse guitar sits back behind the vocal, so a slightly lower pedal position gives you the verse level without changing the amp.",
+            notes: "Assigned to EXP 2. The verse guitar sits back behind the vocal, so a slightly lower pedal position gives you the verse level without changing the amp.",
           },
           {
             position: 2,
@@ -80439,7 +80742,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Reversed-guitar intro",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1. The intro is backwards guitar, where each note swells in and cuts off. Live, a fast volume-pedal swell on each harmony note is the usual way to imitate it.",
+            notes: "Assigned to EXP 2. The intro is backwards guitar, where each note swells in and cuts off. Live, a fast volume-pedal swell on each harmony note is the usual way to imitate it.",
           },
           {
             position: 2,
@@ -81225,7 +81528,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Guitar volume knob",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assign it to EXP 1. Page plays the break with lots of dynamics: the fast flurries are full-on, and the slower phrases come down in volume. With a non-master Marshall you roll the guitar's volume back for that, and the pedal stands in for it.",
+            notes: "Assign it to EXP 2. Page plays the break with lots of dynamics: the fast flurries are full-on, and the slower phrases come down in volume. With a non-master Marshall you roll the guitar's volume back for that, and the pedal stands in for it.",
           },
           {
             position: 2,
@@ -81672,7 +81975,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Output level",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assign it to EXP 1, at the end of the chain. The intro's clean-ish swells and the main riff can then share one patch, and you set the level with your foot.",
+            notes: "Assign it to EXP 2, at the end of the chain. The intro's clean-ish swells and the main riff can then share one patch, and you set the level with your foot.",
           },
         ],
         notes:
@@ -82284,6 +82587,8 @@ export const toneRecipes: ToneRecipe[] = [
     ],
     platform_translations: {
       helix: {
+        // 131 BPM: songbpm.com/@rush/limelight
+        tempo_bpm: 131,
         chain_blocks: [
           {
             position: 1,
@@ -82336,7 +82641,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Transistor Tape",
             block_category: "Delay",
             original_gear: "Two-track tape loop",
-            settings: { Time: 480, Feedback: 35, Mix: 28, LowCut: 200, HighCut: 3500, Level: 0 },
+            settings: { Time: "1/4", Feedback: 35, Mix: 28, LowCut: 200, HighCut: 3500, Level: 0 },
             notes:
               "Standing in for the studio two-track loop, not an Echoplex -- the model is chosen because tape darkening and wow are what make the repeats soft. Time is long because he says digital delays of the era topped out around 250 ms and that the tape loop was used to get past that. Set it by ear against the track; the HighCut at 3500 pushes every repeat behind the dry note.",
           },
@@ -82345,7 +82650,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Outdoor speakers catching echoes off the hills",
-            settings: { Time: 720, Feedback: 15, Mix: 14, LowCut: 300, HighCut: 2500, Level: 0 },
+            settings: { Time: "1/4 Dotted", Feedback: 15, Mix: 14, LowCut: 300, HighCut: 2500, Level: 0 },
             notes:
               "The natural echo coming back from outside, approximated as a second, longer, much darker delay line at low level. Its time is deliberately unrelated to the tape delay so the repeats overlap rather than lining up. That overlap is the 'delays cascade and overlap' he describes. HighCut at 2500 because a reflection off a distant hillside has lost most of its top end by the time a mic hears it.",
           },
@@ -83805,6 +84110,8 @@ export const toneRecipes: ToneRecipe[] = [
   ],
   platform_translations: {
     helix: {
+      // 93 BPM: songbpm.com/@muse/hysteria
+      tempo_bpm: 93,
       chain_blocks: [
         {
           position: 1,
@@ -83847,7 +84154,7 @@ export const toneRecipes: ToneRecipe[] = [
           block_name: "Simple Delay",
           block_category: "Delay",
           original_gear: "Line 6 Echo Pro (parallel, in the loop)",
-          settings: { Time: 380, Feedback: 22, Mix: 12, LowCut: 150, HighCut: 5000, Level: 0 },
+          settings: { Time: "1/8", Feedback: 22, Mix: 12, LowCut: 150, HighCut: 5000, Level: 0 },
           notes:
             "Placed after the amp and cab, where the effects loop puts it. Mix is low for the chords so they stay solid. Raise Mix to about 25 for the solo. Adjust the time by ear against the track.",
         },
@@ -85225,6 +85532,8 @@ export const toneRecipes: ToneRecipe[] = [
   ],
   platform_translations: {
     helix: {
+      // 127 BPM: songbpm.com/@ratt/round-and-round
+      tempo_bpm: 127,
       chain_blocks: [
         {
           position: 1,
@@ -85272,7 +85581,7 @@ export const toneRecipes: ToneRecipe[] = [
           block_category: "Delay",
           original_gear: "Our pick: mix delay",
           enabled: false,
-          settings: { Time: 380, Feedback: 15, Mix: 12, LowCut: 200, HighCut: 5000, Level: 0 },
+          settings: { Time: "1/8 Dotted", Feedback: 15, Mix: 12, LowCut: 200, HighCut: 5000, Level: 0 },
           notes: "DEFAULT-OFF. '80s LA rock mixes often put a quiet repeat on the solo. Turn it on if the lead sounds too dry live.",
         },
         {
@@ -86076,6 +86385,8 @@ export const toneRecipes: ToneRecipe[] = [
   ],
   platform_translations: {
     helix: {
+      // 124 BPM: songbpm.com/@van-halen/humans-being
+      tempo_bpm: 124,
       chain_blocks: [
         {
           position: 1,
@@ -86127,7 +86438,7 @@ export const toneRecipes: ToneRecipe[] = [
           block_name: "Vintage Digital",
           block_category: "Delay",
           original_gear: "Our pick: Roland SDE-3000",
-          settings: { Time: 360, Feedback: 18, Mix: 12, Level: 0 },
+          settings: { Time: "1/8 Dotted", Feedback: 18, Mix: 12, Level: 0 },
           notes:
             "Our addition. A short, quiet digital echo gives the held notes a trail, in the spirit of the SDE-3000s in his rig. Keep Mix low so the fast runs do not smear.",
         },
@@ -88585,6 +88896,8 @@ export const toneRecipes: ToneRecipe[] = [
   ],
   platform_translations: {
     helix: {
+      // 125 BPM: songbpm.com/@journey/send-her-my-love
+      tempo_bpm: 125,
       chain_blocks: [
         {
           position: 1,
@@ -88627,7 +88940,7 @@ export const toneRecipes: ToneRecipe[] = [
           block_name: "Vintage Digital",
           block_category: "Delay",
           original_gear: "Two Roland/Boss digital delays",
-          settings: { Time: 420, Feedback: 25, Mix: 20, Level: 0 },
+          settings: { Time: "1/4", Feedback: 25, Mix: 20, Level: 0 },
           notes:
             "An early digital delay, close in kind to the ones Schon described as warm even though they were digital. Nudge the time until the repeats fall between your phrases. For his two-sided setup, use Dual Delay with one side about 30 ms longer than the other.",
         },
@@ -88642,7 +88955,27 @@ export const toneRecipes: ToneRecipe[] = [
         },
       ],
       notes:
-        "Light comp, a boost standing in for the amp mod, WhoWatt 100, Greenback 4x12, digital delay, long hall. Use two snapshots. Solo: boost on, Drive 8, bridge pickup. Intro: boost off, Drive 3.5, neck pickup, and raise the reverb Mix to about 38.",
+        "Light comp, a boost standing in for the amp mod, WhoWatt 100, Greenback 4x12, digital delay, long hall. The download has two snapshots. Intro: boost off, Drive 3.5, reverb Mix 38, neck pickup. Solo: boost on, Drive 8, reverb Mix 32, bridge pickup.",
+      snapshots: [
+        {
+          name: "INTRO", color: "green",
+          notes: "Neck pickup, boost off, and the amp turned well down. The reverb comes up so the clean notes hang.",
+          changes: [
+            { block: "Minotaur", enabled: false },
+            { block: "WhoWatt 100", settings: { Drive: 3.5 } },
+            { block: "Hall", settings: { Mix: 38 } },
+          ],
+        },
+        {
+          name: "SOLO", color: "dark orange",
+          notes: "Bridge pickup, boost on, and the amp turned up, so each note sustains into the next one.",
+          changes: [
+            { block: "Minotaur", enabled: true },
+            { block: "WhoWatt 100", settings: { Drive: 8 } },
+            { block: "Hall", settings: { Mix: 32 } },
+          ],
+        },
+      ],
     },
     quad_cortex: {
       chain_blocks: [
@@ -88826,6 +89159,8 @@ export const toneRecipes: ToneRecipe[] = [
   ],
   platform_translations: {
     helix: {
+      // 162 BPM: songbpm.com/@the-war-on-drugs/red-eyes
+      tempo_bpm: 162,
       chain_blocks: [
         { position: 1, block_name: "Arbitrator Fuzz", block_category: "Distortion", original_gear: "Custom silicon fuzz", settings: { Fuzz: 8, Level: 6 }, notes: "This Fuzz Face model has two knobs, like Granduciel's custom fuzz. He ran his at full. Fuzz starts at 8 here to keep hiss down between phrases. Turn it up to 10 if you want more sustain. Keep it first in the chain so it reacts to your guitar's volume knob." },
         { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Our addition", settings: { Threshold: -24, Ratio: 2.5, Knee: 6, Attack: 20, Release: 200, Mix: 40, Level: 0 }, notes: "Our addition. It evens out the long notes so they fade slowly into the chorus. It comes after the fuzz because a compressor in front would stop the fuzz from cleaning up when you roll your guitar down." },
@@ -88833,7 +89168,7 @@ export const toneRecipes: ToneRecipe[] = [
         { position: 4, block_name: "70s Chorus", block_category: "Modulation", original_gear: "Electro-Harmonix Stereo Memory Man, used as a chorus", settings: { Rate: 0.6, Depth: 4, Mix: 40, Level: 0 }, notes: "This stands in for the Memory Man's chorus. Slow and moderate, because he wanted width more than wobble. It goes after the fuzz so the whole sustained note moves. If you hear the pitch drifting, lower Depth first." },
         { position: 5, block_name: "Essex A30", block_category: "Amp", original_gear: "Our pick: Vox AC30", settings: { Drive: 4.5, Bass: 4.5, Mid: 5.5, Treble: 6, Presence: 5, ChVol: 7, Master: 7, Bias: 6, BiasX: 5, Sag: 6, Hum: 4, Ripple: 4 }, notes: "Set just short of breakup so the fuzz does the distorting and the chorus stays clear. Sag above halfway lets held notes swell a little. If the top end bites, lower Treble before you touch the fuzz." },
         { position: 6, block_name: "2x12 Blue Bell", block_category: "Cab", original_gear: "AC30 2x12 combo speakers", settings: { Mic: 0, Distance: 2, Position: 0.4, Angle: 0, LowCut: 100, HighCut: 6800, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "The AC30-style cab in Helix. HighCut is lower than usual because it takes the fizz off the fuzz and gets you closer to the soft top end of tape. LowCut keeps the lead out of the bass guitar's way." },
-        { position: 7, block_name: "Vintage Digital", block_category: "Delay", original_gear: "Digital delay", settings: { Time: 420, Feedback: 60, Mix: 16, LowCut: 200, HighCut: 5000, Level: 0 }, notes: "Granduciel described low mix and high feedback, for trails. It sits after the cab here, not in front of the amp, so the repeats stay clean under the fuzz. Tap the time in with the song." },
+        { position: 7, block_name: "Vintage Digital", block_category: "Delay", original_gear: "Digital delay", settings: { Time: "1/4", Feedback: 60, Mix: 16, LowCut: 200, HighCut: 5000, Level: 0 }, notes: "Granduciel described low mix and high feedback, for trails. It sits after the cab here, not in front of the amp, so the repeats stay clean under the fuzz. Tap the time in with the song." },
         { position: 8, block_name: "Plate", block_category: "Reverb", original_gear: "HardWire RV-7 stereo reverb (2014 stage rig)", settings: { Mix: 22, Decay: 2.4, Predelay: 25, LowCut: 200, HighCut: 6000, Level: 0 }, notes: "This puts the lead inside the synths instead of in front of them. The cuts keep the tail from clouding the low end or adding hiss. Lower Mix if your room already has a lot of echo." },
       ],
       notes:
@@ -89013,7 +89348,7 @@ export const toneRecipes: ToneRecipe[] = [
   platform_translations: {
     helix: {
       chain_blocks: [
-        { position: 1, block_name: "Chrome", block_category: "Wah", original_gear: "Our pick: Vox wah", settings: { Position: "Expression Pedal", Mix: 100, Level: 0 }, notes: "Helix's Vox wah. Assign it to your expression pedal, because the movement is the point of this part. Keep it ahead of the fuzz so the sweep stays smooth." },
+        { position: 1, block_name: "Chrome", block_category: "Wah", original_gear: "Our pick: Vox wah", settings: { Position: "Expression Pedal", Mix: 100, Level: 0 }, hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } }, notes: "Helix's Vox wah. It's on EXP 1, because the movement is the point of this part. Keep it ahead of the fuzz so the sweep stays smooth." },
         { position: 2, block_name: "Arbitrator Fuzz", block_category: "Distortion", original_gear: "Our pick: Fuzz Face", settings: { Fuzz: 4, Level: 6 }, notes: "Set below halfway so you can still hear the wah move. If your guitar has single coils, raise Fuzz to about 6, because they push the amp less than a Flying V's humbuckers." },
         { position: 3, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compression", settings: { Threshold: -24, Ratio: 2.5, Knee: 6, Attack: 25, Release: 200, Mix: 45, Level: 0 }, notes: "Kramer says he added compression while recording. Mixed in at under half, it evens out the loud and quiet ends of the wah's travel. It follows the fuzz so your volume knob still cleans the fuzz up." },
         { position: 4, block_name: "Brit Plexi Brt", block_category: "Amp", original_gear: "Our pick: Marshall Super Lead", settings: { Drive: 6.5, Bass: 4, Mid: 7, Treble: 6, Presence: 5, ChVol: 6.5, Master: 9, Bias: 6, BiasX: 5, Sag: 6, Hum: 4, Ripple: 4 }, notes: "Master is high because this kind of amp gets much of its distortion from being loud. Drive is lower than on our Voodoo Child recipe so single notes stay clear. If the wah gets sharp, turn Treble down first." },
@@ -89190,16 +89525,36 @@ export const toneRecipes: ToneRecipe[] = [
   ],
   platform_translations: {
     helix: {
+      // 129 BPM: songbpm.com/@poison/nothin-but-a-good-time
+      tempo_bpm: 129,
       chain_blocks: [
         { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Our addition: noise gate", settings: { Threshold: -52, Decay: 0.3, Level: 0 }, notes: "Our addition, to keep the stops in the riff quiet. If it cuts off your held notes, lower Threshold." },
         { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Our addition: studio-style compressor", settings: { Threshold: -22, Ratio: 2, Knee: 6, Attack: 30, Release: 150, Mix: 35, Level: 0 }, notes: "Our addition. It's mixed in low because the amp already compresses, and it evens out the jump between picked and hammered notes." },
         { position: 3, block_name: "Solo Lead OD", block_category: "Amp", original_gear: "Our pick: Soldano head", settings: { Drive: 6, Bass: 4.5, Mid: 6, Treble: 6.5, Presence: 6, ChVol: 6.5, Master: 6, Bias: 5, BiasX: 5, Sag: 4, Hum: 4, Ripple: 4 }, notes: "Helix's Soldano SLO-100 lead channel. This amp has more gain than you need, so Drive stops at 6 to keep the open strings clear. Raise it to 7 for the solo. If your guitar is dark, turn Presence up before Treble." },
         { position: 4, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Our pick: 4x12 cabinet", settings: { Mic: 0, Distance: 1.5, Position: 0.3, Angle: 0, LowCut: 100, HighCut: 8500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "A Marshall-style cab, since DeVille mentions Marshall cabinets. HighCut stays fairly high because this is a bright sound. Lower it to about 7000 if it hisses through a full-range speaker." },
-        { position: 5, block_name: "Simple Delay", block_category: "Delay", original_gear: "Our pick: Lexicon PCM 70", settings: { Time: 360, Feedback: 20, Mix: 12, LowCut: 180, HighCut: 5500, Level: 0 }, notes: "Quiet, so it makes held notes bigger without a clear echo on the riff. Tap the time in with the song." },
+        { position: 5, block_name: "Simple Delay", block_category: "Delay", original_gear: "Our pick: Lexicon PCM 70", settings: { Time: "1/8 Dotted", Feedback: 20, Mix: 12, LowCut: 180, HighCut: 5500, Level: 0 }, notes: "Quiet, so it makes held notes bigger without a clear echo on the riff. Tap the time in with the song." },
         { position: 6, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: Yamaha REV7", settings: { Mix: 15, Decay: 1.5, Predelay: 20, LowCut: 200, HighCut: 7000, Level: 0 }, notes: "Short, to add shine without pushing the guitar back. Turn it down for the riff if you're the only guitarist." },
       ],
       notes:
-        "Gate, light comp, Soldano, 4x12, quiet delay, and a short plate. Six blocks, so it fits an HX Stomp. Use the bridge pickup. For the solo, save a snapshot with Drive at 7 and the delay Mix at 20.",
+        "Gate, light comp, Soldano, 4x12, quiet delay, and a short plate. Six blocks, so it fits an HX Stomp. Use the bridge pickup. The download has two snapshots. Rhythm: Drive 6 and delay Mix 12. Solo: Drive 7 and delay Mix 20.",
+      snapshots: [
+        {
+          name: "RHYTHM", color: "yellow",
+          notes: "For the riff, the verses, and the choruses. The gain stays moderate so the open strings ring clearly.",
+          changes: [
+            { block: "Solo Lead OD", settings: { Drive: 6 } },
+            { block: "Simple Delay", settings: { Mix: 12 } },
+          ],
+        },
+        {
+          name: "SOLO", color: "dark orange",
+          notes: "A little more gain and a louder delay, so held notes last longer and sound bigger.",
+          changes: [
+            { block: "Solo Lead OD", settings: { Drive: 7 } },
+            { block: "Simple Delay", settings: { Mix: 20 } },
+          ],
+        },
+      ],
     },
     quad_cortex: {
       chain_blocks: [
@@ -89353,12 +89708,14 @@ export const toneRecipes: ToneRecipe[] = [
   ],
   platform_translations: {
     helix: {
+      // 80 BPM: www.shazam.com/song/1569318903/keep-it-close
+      tempo_bpm: 80,
       chain_blocks: [
         { position: 1, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Our addition: studio-style compressor", settings: { Threshold: -22, Ratio: 2, Knee: 6, Attack: 30, Release: 200, Mix: 35, Level: 0 }, notes: "Our addition. It's mixed in low so held notes last a little longer and your picking still changes how dirty the amp gets." },
         { position: 2, block_name: "Minotaur", block_category: "Distortion", original_gear: "Our pick: Klon Centaur", settings: { Gain: 4, Tone: 5, Level: 6.5 }, notes: "Helix's Klon. Switch it off for the slow opening and on when the song gets loud. Level sits above Gain because the push into the amp matters more than the pedal's own dirt." },
         { position: 3, block_name: "Brit J45 Nrm", block_category: "Amp", original_gear: "Our pick: Echopark Vibramatic, JTM45-style voice", settings: { Drive: 6, Bass: 4.5, Mid: 6, Treble: 6, Presence: 5, ChVol: 7, Master: 8, Bias: 6, BiasX: 5, Sag: 6, Hum: 4, Ripple: 4 }, notes: "Helix's JTM45. Drive at 6 breaks up when you dig in and cleans up when you play softly. Sag above halfway gives held notes a slight swell. Lower Bass first if a semi-hollow guitar booms." },
         { position: 4, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Our pick: Echopark 2x10 and 1x12 cab", settings: { Mic: 0, Distance: 2, Position: 0.4, Angle: 0, LowCut: 90, HighCut: 7500, Resonance: 5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "A warm cab for a JTM45. The mic sits off-center so the lead is full instead of sharp. LowCut keeps it out of the bass guitar's way." },
-        { position: 5, block_name: "Transistor Tape", block_category: "Delay", enabled: false, original_gear: "Our pick: Skreddy Echo (from his 2021 board)", settings: { Time: 340, Feedback: 20, Mix: 14, LowCut: 180, HighCut: 4500, Level: 0 }, notes: "An extra from his 2021 board, off by default. Switch it on if your lead sounds thin on its own." },
+        { position: 5, block_name: "Transistor Tape", block_category: "Delay", enabled: false, original_gear: "Our pick: Skreddy Echo (from his 2021 board)", settings: { Time: "1/8", Feedback: 20, Mix: 14, LowCut: 180, HighCut: 4500, Level: 0 }, notes: "An extra from his 2021 board, off by default. Switch it on if your lead sounds thin on its own." },
         { position: 6, block_name: "Room", block_category: "Reverb", original_gear: "Our addition: short room reverb", settings: { Mix: 14, Decay: 0.9, Predelay: 10, LowCut: 180, HighCut: 6000, Level: 0 }, notes: "Our addition. A short room makes the guitar sound like a loud amp in a real space. A longer reverb would push it to the back." },
       ],
       notes:
@@ -90004,13 +90361,15 @@ export const toneRecipes: ToneRecipe[] = [
   ],
   platform_translations: {
     helix: {
+      // 100 BPM: songbpm.com/@whitesnake/still-of-the-night-303e270b-0946-499e-84cf-265b03621e8c
+      tempo_bpm: 100,
       chain_blocks: [
         { position: 1, block_name: "Noise Gate", block_category: "Dynamics", original_gear: "Our pick: hiss control", settings: { Threshold: -52, Decay: 0.3, Level: 0 }, notes: "Quiets the amp between phrases. Set it only high enough to close when you stop, because a held bend has to ring out." },
         { position: 2, block_name: "LA Studio Comp", block_category: "Compressor", original_gear: "Our pick: light studio compression", settings: { PeakReduction: 30, Gain: 45, Type: 0, Emphasis: 50, Mix: 35, Level: 0 }, notes: "Very light. The amp already compresses the lead sound, so this only keeps fast picked runs level with the long notes." },
         { position: 3, block_name: "Cali IV Lead", block_category: "Amp", original_gear: "Mesa/Boogie Coliseum (Mark III preamp)", settings: { Drive: 7, Bass: 2.5, Mid: 5, Treble: 7, Presence: 5.5, ChVol: 6, Master: 5, Bias: 6, BiasX: 5, Sag: 2.5, Hum: 3, Ripple: 2 }, notes: "The Mark IV is the closest Helix amp to a Mark III lead channel. Sag is low because six big power tubes don't give much under a hard pick, and that's what keeps this tone tight." },
         { position: 4, block_name: "4x12 Cali V30", block_category: "Cab", original_gear: "Our pick: Mesa 4x12", settings: { Mic: 0, Distance: 2, Position: 0.35, Angle: 0, LowCut: 85, HighCut: 7500, Resonance: 0.5, Level: 0, Pan: 0.5, Delay: 0 }, notes: "Choose the 57 (Mic 0). If the top end sounds fizzy, move Position toward 0.5 before you lower HighCut." },
         { position: 5, block_name: "Cali Q Graphic", block_category: "EQ", original_gear: "The Boogie's graphic EQ", settings: { "80Hz": 2, "240Hz": 0, "750Hz": -1, "2200Hz": 2, "6600Hz": 1, Level: 0 }, notes: "Modeled on the Boogie's own five sliders. This is where the low end goes back in, after the gain." },
-        { position: 6, block_name: "Simple Delay", block_category: "Delay", original_gear: "Our pick: one quiet echo", settings: { Time: 340, Feedback: 15, Mix: 14, LowCut: 250, HighCut: 4500, Level: 0 }, notes: "Sits behind the lead and fills the space after each phrase. If you notice it while you're playing, turn Mix down." },
+        { position: 6, block_name: "Simple Delay", block_category: "Delay", original_gear: "Our pick: one quiet echo", settings: { Time: "1/8", Feedback: 15, Mix: 14, LowCut: 250, HighCut: 4500, Level: 0 }, notes: "Sits behind the lead and fills the space after each phrase. If you notice it while you're playing, turn Mix down." },
         { position: 7, block_name: "Plate", block_category: "Reverb", original_gear: "Our pick: studio plate", settings: { Mix: 18, Decay: 2, Predelay: 35, LowCut: 200, HighCut: 6500, Level: 0 }, notes: "A longish plate suits the size of this record. The predelay keeps the first note of each run clear of the wash." },
       ],
       notes:

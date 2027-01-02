@@ -382,7 +382,7 @@ All amp models share these core parameters:
 | Position | float | 0.0-1.0 | 0.17-0.29 | Mic position |
 | Distance | float | 1-5 | 1-3 | Mic distance |
 | Angle | int | 0-45 | 0 or 45 | Mic angle |
-| Mic | int | 0-16 | 0 (57 Dyn), 3 (421 Dyn), 5 (67 Cond), 9 (160 Ribbon), 10 (4038 Ribbon) | Mic model index |
+| Mic | int | 0-11 | See the mic table in HELIX_BUILD_DEFAULTS.md | Mic model index |
 | LowCut | float | 19.9-2000 | 19.9-90 | Low cut frequency |
 | HighCut | float | 2000-20100 | 5000-12000 | High cut frequency |
 | Level | float | -20 to 20 | 0 | Output level |
@@ -421,7 +421,7 @@ All amp models share these core parameters:
 | MatrFreq | float | 0.0-1.0 | 0.333 |
 | PreDelay | float | 0.0-1.0 | 0.01 |
 
-**Rotating Speaker Reverb (VIC_ReverbRotating):**
+**Dynamic Hall (VIC_ReverbRotating):**
 | Parameter | Type | Range | Typical |
 |-----------|------|-------|---------|
 | Mix | float | 0.0-1.0 | 0.22 |
@@ -448,7 +448,7 @@ All amp models share these core parameters:
 | Level | float | -120 to 20 | 0 |
 | Scale | float | 0.0-1.0 | 0.75 |
 | TempoSync1 | bool | - | true |
-| SyncSelect1 | int | 0-15 | 6 (dotted 8th) |
+| SyncSelect1 | int | 0-15 | 6 (1/4; 8 is 1/8 Dotted, see SYNC_NOTES in model-map.ts) |
 
 **Adriatic Delay (HD2_DelayAdriaticDelay):**
 | Parameter | Type | Range | Typical |
@@ -685,8 +685,8 @@ Each preset has exactly 8 snapshots (snapshot0 through snapshot7).
 | `@name` | string | YES | Display name. Default: "SNAPSHOT 1" through "SNAPSHOT 8" |
 | `@tempo` | float | YES | Tempo for this snapshot. Usually matches global tempo |
 | `@valid` | bool | YES | ALWAYS true |
-| `@pedalstate` | int | YES | ALWAYS 2 |
-| `@ledcolor` | int | YES | LED color code. 0 = default. Custom colors seen: 8, etc. |
+| `@pedalstate` | int | YES | 2 = pedal on EXP 2, 1 = on EXP 1 (from `tests/fixtures/sweet-child-daniel.hlx`) |
+| `@ledcolor` | int | YES | LED color code. 0 = Helix picks. The list is `SNAPSHOT_COLORS` in `src/lib/helix/snapshots.ts` |
 | `@custom_name` | bool | YES | true if user renamed from default |
 | `blocks` | object | YES | Block enable states per DSP |
 | `controllers` | object | YES | Parameter snapshots for controlled params |
@@ -879,7 +879,7 @@ Based on analysis of block positions across all presets, sorted by frequency:
 | `@cursor_position` | int | 0-7 | Selected position |
 | `@guitarpad` | int | 0 | 0 = off, 1 = -6dB pad |
 | `@guitarinputZ` | int | 0 | 0 = auto impedance |
-| `@pedalstate` | int | 2 | Always 2 |
+| `@pedalstate` | int | 2 | 2 = pedal on EXP 2, 1 = on EXP 1 |
 | `@PowercabMode` | int | 0 | PowerCab mode |
 | `@PowercabVoicing` | int | 0 | PowerCab voicing |
 | `@PowercabSelect` | int | 2 | PowerCab selection |
@@ -991,7 +991,7 @@ Based on analysis of block positions across all presets, sorted by frequency:
 #### HD2_CabMicIr_4x12Greenback25WithPan (Marshall 4x12 Greenback)
 | Parameter | Sweet Spot |
 |-----------|-----------|
-| Mic | 0 (57 Dyn) primary, 5 (67 Cond) secondary |
+| Mic | 0 (57 Dynamic) primary, 5 (121 Ribbon) secondary |
 | Position | 0.20-0.26 |
 | Distance | 2-3 |
 | Angle | 0 or 45 |
@@ -1108,8 +1108,7 @@ Based on analysis of block positions across all presets, sorted by frequency:
 |----------|----------|
 | VIC_ReverbDynAmbience | Dynamic Ambience |
 | VIC_ReverbDynRoom | Dynamic Room |
-| VIC_ReverbRotating | Rotating Speaker Hall |
-| VIC_ReverbDynHall | Dynamic Hall |
+| VIC_ReverbRotating | Dynamic Hall |
 | HD2_ReverbPlateaux | Plateaux |
 | HD2_ReverbSearchlights | Searchlights |
 | HD2_ReverbGlitz | Glitz |

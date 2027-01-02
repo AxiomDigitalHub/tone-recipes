@@ -16,6 +16,7 @@ import type { PreviewBlockData } from "./PreviewBlocks";
 import { lookupParam } from "@/lib/parameters/registry";
 import { formatPickups, formatTuning, guitarModelName } from "@/lib/guitar-specs";
 import { formatNote } from "@/lib/format-note";
+import { parseNoteValue } from "@/lib/helix/model-map";
 
 /** Helix-convention color map — effect TYPE drives the color, not the
  *  individual gear. Every drive is yellow, every comp is teal, every
@@ -121,7 +122,7 @@ export function recipeToBlocks(
       | undefined;
     if (translation?.chain_blocks) {
       for (const block of translation.chain_blocks) {
-        blocks.push(platformBlockToBlock(block));
+        blocks.push(platformBlockToBlock(block, translation.tempo_bpm));
       }
     } else {
       // Fallback to physical chain if no translation exists
@@ -181,6 +182,7 @@ function nodeToBlock(
 /** Convert a platform-specific chain block (Helix / QC / etc.) to preview block. */
 function platformBlockToBlock(
   block: PlatformTranslation["chain_blocks"][number],
+  tempo = 120,
 ): PreviewBlockData {
   const variant = variantFor(block.block_category || "");
   const settings = block.settings ?? {};
@@ -192,8 +194,14 @@ function platformBlockToBlock(
     { min?: number; max?: number; neutral?: number; unit?: string }
   > = {};
 
+  const texts: Record<string, string> = {};
+
   for (const [key, raw] of Object.entries(settings)) {
-    const n = parseNumber(raw);
+    // A note value ("1/8 Dotted") prints as written. Read as a number, it
+    // came out as "1 ms". The knob still points at the real time.
+    const note = key === "Time" ? parseNoteValue(raw) : null;
+    if (note) texts[key] = String(raw);
+    const n = note ? Math.round((note.beats * 60000) / tempo) : parseNumber(raw);
     if (n === undefined) continue;
     const meta = lookupParam(key, block.block_category);
     if (meta?.kind === "text") continue;
@@ -220,6 +228,7 @@ function platformBlockToBlock(
     color: pickColor(block.block_name ?? "", block.block_category ?? ""),
     controls,
     values,
+    ...(Object.keys(texts).length > 0 ? { texts } : {}),
     ranges,
     kind: variant === "source" ? "input src" : variant === "cab" ? "cabinet / mic" : undefined,
     notes: block.notes ? formatNote(block.notes) : undefined,

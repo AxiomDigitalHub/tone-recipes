@@ -38,6 +38,8 @@ export interface PreviewBlockData {
   controls: string[];
   /** Keyed by knob label — current value for the active platform. */
   values: Record<string, number>;
+  /** Settings that read as words, like a delay time of "1/8 Dotted". */
+  texts?: Record<string, string>;
   /** Optional per-control metadata. */
   ranges?: Record<
     string,

@@ -65,11 +65,79 @@ export interface PlatformBlock {
    *     LowCut: Hz, HighCut: Hz, Level: dB, Delay: int }
    */
   cabSibling?: Record<string, string | number | boolean>;
+  /**
+   * What goes in the Helix file when `settings` can't say it. `settings`
+   * stays what a player reads off the unit, and these win in the download.
+   */
+  hlx?: {
+    /** Exact model ID, when two Helix models share one name. Copy it from a real export. */
+    model?: string;
+    stereo?: boolean;
+    trails?: boolean;
+    /** Raw file values: a 0 to 10 knob set below 1, list choices, and knobs the page leaves out. */
+    params?: Record<string, number | boolean>;
+    /** Knobs an expression pedal moves, such as a wah's `{ Pedal: "EXP1" }`. Without it, a wah loads stuck in one spot. */
+    expression?: Record<string, "EXP1" | "EXP2">;
+    /**
+     * 0 for a chorus, phaser, flanger, tremolo, or rotary. Every real preset we
+     * have uses 0 there, and the generator still writes 7 unless this says so.
+     */
+    type?: 0;
+  };
+}
+
+/** The colors Helix offers for a snapshot's switch. */
+export type SnapshotColor =
+  | "auto" | "white" | "red" | "dark orange" | "light orange" | "yellow"
+  | "green" | "turquoise" | "blue" | "violet" | "pink" | "off";
+
+/**
+ * One part of the song, saved as a snapshot in the Helix download.
+ *
+ * `changes` lists only what differs from the chain as written. Each change
+ * names its block by `block_name`, so a renamed block fails the tests
+ * instead of silently changing nothing.
+ */
+export interface SongSnapshot {
+  /** Shown on the Helix screen. Ten characters at most. */
+  name: string;
+  /**
+   * The switch's color, by how hot the part sounds. See "Snapshot colors" in
+   * docs/HELIX_BUILD_DEFAULTS.md. Left out, Helix picks.
+   */
+  color?: SnapshotColor;
+  /** What this part sounds like and why, for the page and the tone notes. */
+  notes: string;
+  changes: {
+    block: string;
+    enabled?: boolean;
+    /** Same names and scales as the block's own `settings`. */
+    settings?: Record<string, number>;
+  }[];
 }
 
 export interface PlatformTranslation {
   chain_blocks: PlatformBlock[];
   notes: string;
+  /**
+   * The song's tempo. Helix only for now: the preset loads at this tempo, so
+   * a delay whose `Time` is a note value ("1/4", "1/8 Dotted") is right
+   * before the player taps.
+   */
+  tempo_bpm?: number;
+  /**
+   * "amp-ends-path-1": path 1 ends at the last amp, and path 2A holds the cab
+   * and everything after it. Our layout for every new Helix recipe (see
+   * docs/HELIX_BUILD_DEFAULTS.md). Left out, the older split applies.
+   */
+  helix_layout?: "amp-ends-path-1";
+  /** A person dialed these settings in by ear on the real unit. */
+  tuned_by_ear?: boolean;
+  /**
+   * Song parts, in the order they come up. Helix only for now. The first
+   * one is what the preset loads on.
+   */
+  snapshots?: SongSnapshot[];
 }
 
 export type Platform = "pedalboard" | "helix" | "quad_cortex" | "tonex" | "fractal" | "kemper" | "katana";

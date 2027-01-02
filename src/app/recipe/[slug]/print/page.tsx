@@ -171,6 +171,8 @@ function PlatformSpecTable({ blocks }: { blocks: PreviewBlockData[] }) {
                           {String(Math.round(gateDecayMs(b.values[ln.control])))}
                           <span className="u"> ms</span>
                         </>
+                      ) : b.texts?.[ln.control] ? (
+                        b.texts[ln.control]
                       ) : (
                         <>
                           {String(b.values[ln.control])}
