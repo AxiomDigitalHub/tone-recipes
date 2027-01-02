@@ -18,13 +18,13 @@ Times are from the published score (Cherry Lane, transcribed by Andy Aledort and
 
 | Part | When | What the sources say | In our preset |
 |---|---|---|---|
-| Intro | 0:00 | Slash: Les Paul, rhythm pickup at full, "through a 100 watt Marshall, and that's it." He says the distortion is always there. [2] So the intro is not a clean sound. | Marshall, boost off. Echo on is our pick. |
+| Intro | 0:00 | Slash: Les Paul, rhythm pickup at full, "through a 100 watt Marshall, and that's it." He says the distortion is always there. [2] So the intro is not a clean sound. | Marshall, boost off. Echo off: Daniel's pick. |
 | Verse | 0:46, 1:47 | Slash: the clean bits are the only time he didn't use a Marshall on the song. They went through a Roland JC-120. [3] The score marks that guitar with a chorus effect. [1] | Jazz Rivet 120, its own cab, 70s Chorus. Marshall off. |
-| Chorus | 1:16, 2:17, 3:04 | Distorted rhythm guitars, layered. [1] One player's tab moves to the bridge pickup for the last chorus. [4] | Marshall, boost on. Echo off is our pick. |
+| Chorus | 1:16, 2:17, 3:04 | Distorted rhythm guitars, layered. [1] One player's tab moves to the bridge pickup for the last chorus. [4] | Marshall, boost on. Echo off: Daniel's pick. |
 | Leads after choruses 1 and 2 | before 1:47 and before 3:04 | The same tab stays on the neck pickup. [4] No source describes a different sound. | Use SOLO 1. |
-| Solo, first half | 3:35 | Slash: neck pickup. [5] He also says he turns the tone down for certain intros and solos, and names this song. [2] | Marshall, boost on. The tone knob is the player's job. |
-| Solo, second half | 4:07, with a lead-in fill at 4:02 | Slash: clicked to the bridge pickup; this half was an overdub, and you can hear the transition; live, he plays it without the wah. [5] The score marks a new guitar with distortion and wah here. [1] Guitar World: "a stock Cry Baby wah." [6] | Wah on, bridge pickup. |
-| Breakdown ("Where do we go now") | 4:38 | Played softly, with palm muting. [7] | Boost, wah, and echo off: our pick. |
+| Solo, first half | 3:35 | Slash: neck pickup. [5] He also says he turns the tone down for certain intros and solos, and names this song. [2] | Marshall with more Drive, boost off, echo on. The tone knob is the player's job. |
+| Solo, second half | 4:07, with a lead-in fill at 4:02 | Slash: clicked to the bridge pickup; this half was an overdub, and you can hear the transition; live, he plays it without the wah. [5] The score marks a new guitar with distortion and wah here. [1] Guitar World: "a stock Cry Baby wah." [6] | Wah and boost on, bridge pickup. The snapshot switches the pedal to the wah. |
+| Breakdown ("Where do we go now") | 4:38 | Played softly, with palm muting. [7] | Compressor on. Boost, wah, and echo off: Daniel's pick. |
 | Ending | 5:08, free time at 5:38 | The wah guitar keeps playing the leads. [1] One tab marks wah here too. [4] | Use SOLO 2. |
 
 **Who plays what:** Izzy Stradlin is on the left. Slash is on the right, and in
@@ -56,8 +56,9 @@ Izzy played a Mesa/Boogie head into a Carvin cab on the album. [9]
   Child at 320 ms, by ear. [13] At 125 BPM, a quarter-note triplet is 320 ms.
 - Against it: Slash's "and that's it" about the intro. [2]
 
-Our preset uses a quarter-note triplet on tap tempo, set low, on the intro and
-the leads. Daniel decides by ear.
+Daniel played it on January 1, 2027, and kept the echo on the two solo parts
+only, as a quarter note on tap tempo. His preset is
+`tests/fixtures/sweet-child-daniel.hlx`, and the recipe follows it.
 
 ## "Welcome to the Jungle" only
 

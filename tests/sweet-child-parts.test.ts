@@ -20,12 +20,13 @@ const chain = ["dsp0", "dsp1"].flatMap((dsp) =>
 /** Models that are on in one snapshot, leaving out the ones that never change. */
 const on = (i: number) =>
   chain.filter((b) => tone[`snapshot${i}`].blocks[b.dsp][b.key]).map((b) => b.model)
-    .filter((m) => m !== "HD2_VolPanVol" && m !== "VIC_DynPlate");
+    .filter((m) => m !== "HD2_VolPanVol" && m !== "VIC_ReverbRotating");
 
 const MARSHALL = ["HD2_AmpBritPlexiBrt", "HD2_CabMicIr_4x12Greenback25"];
 const ECHO = "HD2_DelayVintageDigitalV2";
+const COMP = "HD2_CompressorDeluxeComp";
 const BOOST = "HD2_DistTopSecretOD";
-const WAH = "HD2_WahFassel";
+const WAH = "HD2_WahWeeper";
 
 describe("Sweet Child O' Mine download", () => {
   it("puts every block in the file, in order", () => {
@@ -33,18 +34,18 @@ describe("Sweet Child O' Mine download", () => {
       "HD2_VolPanVol", WAH, "HD2_CaliQ", "HD2_CompressorDeluxeComp", BOOST,
       "HD2_AmpJazzRivet120", "HD2_AmpBritPlexiBrt",
       "HD2_CabMicIr_4x12Greenback25", "HD2_CabMicIr_2x12JazzRivet", "HD2_Chorus70sChorus",
-      ECHO, "VIC_DynPlate", "HD2_CaliQ",
+      ECHO, "VIC_ReverbRotating", "HD2_CaliQ",
     ]);
   });
 
   it("turns on what each part needs, and nothing else", () => {
     expect(Object.fromEntries([...Array(6).keys()].map((i) => [tone[`snapshot${i}`]["@name"], on(i).sort()]))).toEqual({
-      INTRO: [...MARSHALL, ECHO].sort(),
-      VERSE: ["HD2_CompressorDeluxeComp", "HD2_AmpJazzRivet120", "HD2_CabMicIr_2x12JazzRivet", "HD2_Chorus70sChorus"].sort(),
+      INTRO: [...MARSHALL].sort(),
+      VERSE: [COMP, "HD2_AmpJazzRivet120", "HD2_CabMicIr_2x12JazzRivet", "HD2_Chorus70sChorus"].sort(),
       CHORUS: [...MARSHALL, BOOST].sort(),
-      "SOLO 1": [...MARSHALL, BOOST, ECHO].sort(),
+      "SOLO 1": [...MARSHALL, ECHO].sort(),
       "SOLO 2": [...MARSHALL, BOOST, ECHO, WAH].sort(),
-      BREAKDOWN: [...MARSHALL].sort(),
+      BREAKDOWN: [...MARSHALL, COMP].sort(),
     });
   });
 
@@ -60,19 +61,23 @@ describe("Sweet Child O' Mine download", () => {
   it("keeps the echo on tap tempo, at the song's 125 BPM", () => {
     const echo = chain.find((b) => b.model === ECHO)!.block;
     expect(echo.TempoSync1).toBe(true);
-    expect(echo.SyncSelect1).toBe(7); // quarter-note triplet
+    expect(echo.SyncSelect1).toBe(6); // quarter note
     // In stereo, Scale sets the right side's time as a share of the left. 1 keeps both on the note.
     expect([echo["@stereo"], echo.Scale]).toEqual([true, 1]);
     expect(tone.global["@tempo"]).toBe(125);
     for (let i = 0; i < 6; i++) expect(tone[`snapshot${i}`]["@tempo"]).toBe(125);
   });
 
-  // Values taken from our own hands-on choices, or from Daniel's Streets
-  // preset, that sit outside the 256 factory presets.
+  // Values Daniel chose by ear, here or in his Streets preset, that sit
+  // outside the 256 factory presets.
   const OUTSIDE_ON_PURPOSE = new Set([
     "HD2_CabMicIr_4x12Greenback25 LowCut",
+    "HD2_CabMicIr_4x12Greenback25 Position",
+    "HD2_CabMicIr_4x12Greenback25 Distance",
     "HD2_CabMicIr_2x12JazzRivet LowCut",
+    "HD2_CabMicIr_2x12JazzRivet Position",
     "HD2_CabMicIr_2x12JazzRivet HighCut",
+    "HD2_DelayVintageDigitalV2 Mix",
   ]);
 
   it("uses only knobs the real models have, inside the range real presets use", () => {
@@ -97,14 +102,19 @@ describe("Sweet Child O' Mine download", () => {
   });
 
   it("puts the volume on EXP 2, the wah on EXP 1, and nothing else on a pedal", () => {
-    const pedal = (controller: number) => ({
-      Pedal: { "@controller": controller, "@min": 0, "@max": 1, "@snapshot_disable": false },
+    const follows = (controller: number) => ({
+      "@controller": controller, "@min": 0, "@max": 1, "@snapshot_disable": false,
     });
+    const marshall = chain.find((b) => b.model === "HD2_AmpBritPlexiBrt")!;
     const wah = chain.find((b) => b.model === WAH)!;
     const volume = chain.find((b) => b.model === "HD2_VolPanVol")!;
     expect(volume.dsp).toBe(wah.dsp);
     expect(tone.controller).toEqual({
-      [wah.dsp]: { [volume.key]: pedal(2), [wah.key]: pedal(1) },
+      [wah.dsp]: {
+        [volume.key]: { Pedal: follows(2) },
+        [wah.key]: { Pedal: follows(1) },
+        [marshall.key]: { Drive: follows(19) }, // 19 is the snapshots
+      },
     });
   });
 
