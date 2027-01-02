@@ -76,7 +76,7 @@ const POWERCAB_SECTION = {
 };
 
 /** DSP path infrastructure (split/join/inputs/outputs) */
-function makeDspInfrastructure(isPath1: boolean) {
+export function makeDspInfrastructure(isPath1: boolean) {
   return {
     inputA: {
       "@input": isPath1 ? 1 : 0,
