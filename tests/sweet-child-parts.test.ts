@@ -96,10 +96,15 @@ describe("Sweet Child O' Mine download", () => {
     expect(tone.dsp0.outputA["@output"]).toBe(2);
   });
 
-  it("puts the wah on EXP 1, and nothing else on a pedal", () => {
+  it("puts the volume on EXP 2, the wah on EXP 1, and nothing else on a pedal", () => {
+    const pedal = (controller: number) => ({
+      Pedal: { "@controller": controller, "@min": 0, "@max": 1, "@snapshot_disable": false },
+    });
     const wah = chain.find((b) => b.model === WAH)!;
+    const volume = chain.find((b) => b.model === "HD2_VolPanVol")!;
+    expect(volume.dsp).toBe(wah.dsp);
     expect(tone.controller).toEqual({
-      [wah.dsp]: { [wah.key]: { Pedal: { "@controller": 1, "@min": 0, "@max": 1, "@snapshot_disable": false } } },
+      [wah.dsp]: { [volume.key]: pedal(2), [wah.key]: pedal(1) },
     });
   });
 

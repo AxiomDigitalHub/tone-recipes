@@ -8589,7 +8589,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0 },
-            hlx: { params: { VolumeTaper: false } },
+            hlx: { params: { VolumeTaper: false }, expression: { Pedal: "EXP2" } },
             notes: "Expression pedal for real-time volume control.",
           },
           {
