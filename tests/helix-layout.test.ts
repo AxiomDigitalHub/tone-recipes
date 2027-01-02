@@ -183,4 +183,10 @@ describe("snapshot colors", () => {
   it("writes the color's place in Helix's list, and lets Helix pick without one", () => {
     expect([colored("red"), colored("green"), colored()].map((t) => t.snapshot0["@ledcolor"])).toEqual([2, 6, 0]);
   });
+
+  it("gives every part of every song a color", () => {
+    const parts = toneRecipes.flatMap((r) => r.platform_translations.helix?.snapshots ?? []);
+    expect(parts.length).toBeGreaterThan(0);
+    for (const part of parts) expect(part.color, part.name).toBeDefined();
+  });
 });

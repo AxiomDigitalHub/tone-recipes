@@ -71,6 +71,8 @@ rest are our picks on the same scale.
 | Lead | `"dark orange"` |
 | The hottest lead | `"red"` |
 
+Parts with the same sound get the same color.
+
 Set it on the snapshot: `{ name: "SOLO 2", color: "red", ... }`. Left out, Helix
 picks. The numbers behind the names are in `src/lib/helix/snapshots.ts`. They
 come from two open-source Helix projects that agree. No export of ours shows

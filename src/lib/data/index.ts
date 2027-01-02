@@ -7893,7 +7893,7 @@ export const toneRecipes: ToneRecipe[] = [
           "The download has four snapshots. Intro: both pedals off. Verse: PlastiChorus on. Chorus: DS-1 on. Solo: both on. A Russian Muff is there as an alternate drive.",
         snapshots: [
           {
-            name: "INTRO",
+            name: "INTRO", color: "green",
             notes: "The strummed opening, thin and clean with no pedals on. Switch to the chorus sound when the band comes in.",
             changes: [
               { block: "Deez One Vintage", enabled: false },
@@ -7901,7 +7901,7 @@ export const toneRecipes: ToneRecipe[] = [
             ],
           },
           {
-            name: "VERSE",
+            name: "VERSE", color: "green",
             notes: "The same clean amp with the Small Clone on, for the two-note part under the vocal.",
             changes: [
               { block: "Deez One Vintage", enabled: false },
@@ -7909,7 +7909,7 @@ export const toneRecipes: ToneRecipe[] = [
             ],
           },
           {
-            name: "CHORUS",
+            name: "CHORUS", color: "light orange",
             notes: "The DS-1 alone, with the Small Clone off, so the power chords stay solid.",
             changes: [
               { block: "Deez One Vintage", enabled: true },
@@ -7917,7 +7917,7 @@ export const toneRecipes: ToneRecipe[] = [
             ],
           },
           {
-            name: "SOLO",
+            name: "SOLO", color: "dark orange",
             notes: "The DS-1 and the Small Clone together. This is the pre-chorus sound too.",
             changes: [
               { block: "Deez One Vintage", enabled: true },
@@ -9362,7 +9362,7 @@ export const toneRecipes: ToneRecipe[] = [
           "We tuned these settings by ear. They aren't the Edge's documented settings. The two EQs are off when you load it, and they're there to fit the preset to your pickups and your speakers. Both delays follow your tap tempo, and the preset loads at the song's 126 BPM. Practice picking steady eighth notes and letting the delay create the rhythm. The download has five snapshots: the boost is off for the intro, and the quarter-note delay is off for the bridge.",
         snapshots: [
           {
-            name: "INTRO",
+            name: "INTRO", color: "yellow",
             notes: "Boost off, so each picked note and its repeats stay clear. Use it for the outro too.",
             changes: [
               { block: "Top Secret OD", enabled: false },
@@ -9370,7 +9370,7 @@ export const toneRecipes: ToneRecipe[] = [
             ],
           },
           {
-            name: "VERSE",
+            name: "VERSE", color: "light orange",
             notes: "Boost on for the fast muted strumming, with both delays still on.",
             changes: [
               { block: "Top Secret OD", enabled: true },
@@ -9378,7 +9378,7 @@ export const toneRecipes: ToneRecipe[] = [
             ],
           },
           {
-            name: "CHORUS",
+            name: "CHORUS", color: "light orange",
             notes: "The same sound as the verse. Open up your strumming and let the chords ring.",
             changes: [
               { block: "Top Secret OD", enabled: true },
@@ -9386,7 +9386,7 @@ export const toneRecipes: ToneRecipe[] = [
             ],
           },
           {
-            name: "BRIDGE",
+            name: "BRIDGE", color: "light orange",
             notes: "The muted strumming before the last chorus. The quarter-note delay is off, so the strums stay tight.",
             changes: [
               { block: "Top Secret OD", enabled: true },
@@ -9394,7 +9394,7 @@ export const toneRecipes: ToneRecipe[] = [
             ],
           },
           {
-            name: "VERSE 3",
+            name: "VERSE 3", color: "light orange",
             notes: "The same sound as the verse, on its own switch for the third verse.",
             changes: [
               { block: "Top Secret OD", enabled: true },
@@ -18541,12 +18541,12 @@ export const toneRecipes: ToneRecipe[] = [
         notes: "Volume, comp, Shredmaster stand-in, clean Fender, 1x12, spring, and tilt EQ. The download has two snapshots: the Shredmaster off for the verses, and on for the choruses.",
         snapshots: [
           {
-            name: "VERSE",
+            name: "VERSE", color: "green",
             notes: "Clean amp with a little spring reverb, for the intro and the verses.",
             changes: [{ block: "Vermin Dist", enabled: false }],
           },
           {
-            name: "CHORUS",
+            name: "CHORUS", color: "light orange",
             notes: "The Shredmaster stand-in comes on. Step on it early, so the dead-string crunches before the chorus are loud too.",
             changes: [{ block: "Vermin Dist", enabled: true }],
           },
@@ -40050,12 +40050,12 @@ export const toneRecipes: ToneRecipe[] = [
           "Volume pedal, comp, Klon-style boost, AC30, Blue Bell cab, dotted-eighth delay, and plate or hall reverb. Practice fading notes in with no attack, lock the delay to 68 BPM, and let the reverb bloom. The download has two snapshots: the boost off for the verses, and on for the choruses.",
         snapshots: [
           {
-            name: "VERSE",
+            name: "VERSE", color: "green",
             notes: "Boost off, for clean swells. Fade each chord in with a volume pedal so the pick attack disappears.",
             changes: [{ block: "Minotaur", enabled: false }],
           },
           {
-            name: "CHORUS",
+            name: "CHORUS", color: "light orange",
             notes: "The Klon-style boost comes on and pushes the AC30 to the edge of breakup, so the lead lines sing.",
             changes: [{ block: "Minotaur", enabled: true }],
           },
@@ -88950,7 +88950,7 @@ export const toneRecipes: ToneRecipe[] = [
         "Light comp, a boost standing in for the amp mod, WhoWatt 100, Greenback 4x12, digital delay, long hall. The download has two snapshots. Intro: boost off, Drive 3.5, reverb Mix 38, neck pickup. Solo: boost on, Drive 8, reverb Mix 32, bridge pickup.",
       snapshots: [
         {
-          name: "INTRO",
+          name: "INTRO", color: "green",
           notes: "Neck pickup, boost off, and the amp turned well down. The reverb comes up so the clean notes hang.",
           changes: [
             { block: "Minotaur", enabled: false },
@@ -88959,7 +88959,7 @@ export const toneRecipes: ToneRecipe[] = [
           ],
         },
         {
-          name: "SOLO",
+          name: "SOLO", color: "dark orange",
           notes: "Bridge pickup, boost on, and the amp turned up, so each note sustains into the next one.",
           changes: [
             { block: "Minotaur", enabled: true },
@@ -89531,7 +89531,7 @@ export const toneRecipes: ToneRecipe[] = [
         "Gate, light comp, Soldano, 4x12, quiet delay, and a short plate. Six blocks, so it fits an HX Stomp. Use the bridge pickup. The download has two snapshots. Rhythm: Drive 6 and delay Mix 12. Solo: Drive 7 and delay Mix 20.",
       snapshots: [
         {
-          name: "RHYTHM",
+          name: "RHYTHM", color: "yellow",
           notes: "For the riff, the verses, and the choruses. The gain stays moderate so the open strings ring clearly.",
           changes: [
             { block: "Solo Lead OD", settings: { Drive: 6 } },
@@ -89539,7 +89539,7 @@ export const toneRecipes: ToneRecipe[] = [
           ],
         },
         {
-          name: "SOLO",
+          name: "SOLO", color: "dark orange",
           notes: "A little more gain and a louder delay, so held notes last longer and sound bigger.",
           changes: [
             { block: "Solo Lead OD", settings: { Drive: 7 } },
