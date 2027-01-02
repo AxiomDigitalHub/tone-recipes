@@ -1,6 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { toneRecipes } from "@/lib/data";
 import { generateHelixPreset } from "@/lib/helix/generate-hlx";
 import type { PlatformBlock, PlatformTranslation } from "@/types/recipe";
+
+vi.spyOn(console, "warn").mockImplementation(() => {});
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const block = (block_name: string, block_category: string, rest: Partial<PlatformBlock> = {}): PlatformBlock => ({
@@ -58,10 +63,74 @@ describe("a knob on an expression pedal", () => {
     expect(tone.snapshot0.controllers.dsp0.block0.Pedal).toEqual(value);
   });
 
-  it("refuses a knob the block doesn't have, or one the snapshots also move", () => {
-    const only = (b: PlatformBlock, extra = {}) => () => toneOf({ ...chain, chain_blocks: [b, ...chain.chain_blocks.slice(1)], ...extra });
-    expect(only({ ...wah, hlx: { ...wah.hlx, expression: { Nope: "EXP1" } } })).toThrow(/no knob called Nope/);
-    expect(only(wah, { snapshots: [{ name: "X", notes: "", changes: [{ block: "Fassel", settings: { Pedal: 1 } }] }] }))
-      .toThrow(/both a pedal and the snapshots/);
+  it("refuses a knob the block doesn't have", () => {
+    const bad = { ...wah, hlx: { ...wah.hlx, expression: { Nope: "EXP1" as const } } };
+    expect(() => toneOf({ ...chain, chain_blocks: [bad, ...chain.chain_blocks.slice(1)] })).toThrow(/no knob called Nope/);
+  });
+});
+
+describe("the volume pedal", () => {
+  const volume = block("Volume Pedal", "Volume/Pan", { settings: { Pedal: 1 } });
+  const withVolume = { ...chain, chain_blocks: [volume, ...chain.chain_blocks] };
+
+  it("is on EXP 2, and the wah stays on EXP 1", () => {
+    const { controller } = toneOf(withVolume);
+    expect(controller.dsp0.block0.Pedal["@controller"]).toBe(2);
+    expect(controller.dsp0.block1.Pedal["@controller"]).toBe(1);
+  });
+
+  it("keeps a volume that a part sets for itself", () => {
+    const tone = toneOf({
+      ...withVolume,
+      snapshots: [1, 0.3].map((Pedal, i) => ({ name: `P${i}`, notes: "", changes: [{ block: "Volume Pedal", settings: { Pedal } }] })),
+    });
+    expect(tone.controller.dsp0.block0.Pedal["@controller"]).toBe(2);
+    expect([0, 1].map((i) => tone[`snapshot${i}`].controllers.dsp0.block0.Pedal["@value"])).toEqual([1, 0.3]);
+  });
+
+  it("uses the number a real export gives a volume pedal on EXP 2", () => {
+    const real = JSON.parse(readFileSync(path.resolve(__dirname, "../scripts/reference-preset.hlx"), "utf8")).data.tone;
+    expect(real.dsp0.block5["@model"]).toBe("HD2_VolPanVol");
+    expect(real.controller.dsp0.block5.Pedal["@controller"]).toBe(2);
+  });
+
+  it("is on EXP 2 in every recipe that has one", () => {
+    let count = 0;
+    for (const r of toneRecipes) {
+      const helix = r.platform_translations.helix;
+      if (!helix?.chain_blocks?.length) continue;
+      const tone = toneOf(helix);
+      for (const dsp of ["dsp0", "dsp1"]) {
+        for (const [key, b] of Object.entries<any>(tone[dsp])) {
+          if (b?.["@model"] !== "HD2_VolPanVol") continue;
+          count++;
+          expect(tone.controller[dsp]?.[key]?.Pedal?.["@controller"], r.slug).toBe(2);
+          expect(typeof tone.snapshot0.controllers[dsp][key].Pedal["@value"], r.slug).toBe("number");
+        }
+      }
+    }
+    expect(count).toBeGreaterThan(50);
+  });
+
+  it("leaves EXP 2 to itself: no recipe with a volume pedal tells players to put anything else there", () => {
+    for (const r of toneRecipes) {
+      const blocks = r.platform_translations.helix?.chain_blocks ?? [];
+      if (!blocks.some((b) => b.block_name === "Volume Pedal")) continue;
+      for (const b of blocks) {
+        expect(b.notes ?? "", `${r.slug}: ${b.block_name}`).not.toMatch(b.block_name === "Volume Pedal" ? /EXP 1/ : /EXP 2/);
+      }
+    }
+  });
+
+  it.each([
+    ["dimebag-walk-groove-metal", ["HD2_WahChrome", "HD2_PitchPitchWham"]],
+    ["slash-welcome-to-jungle-aggressive-riff", ["HD2_Wah"]],
+    ["bellamy-plug-in-baby-fuzz-whammy", ["HD2_PitchPitchWham"]],
+  ])("%s has its wah or Whammy on EXP 1", (slug, models) => {
+    const tone = toneOf(toneRecipes.find((r) => r.slug === slug)!.platform_translations.helix!);
+    for (const model of models) {
+      const [key] = Object.entries<any>(tone.dsp0).find(([, b]) => b?.["@model"]?.startsWith(model))!;
+      expect(tone.controller.dsp0[key].Pedal["@controller"]).toBe(1);
+    }
   });
 });

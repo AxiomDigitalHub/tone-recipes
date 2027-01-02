@@ -11,6 +11,8 @@ const BOOLEAN_PARAMS = new Set([
   "Voltage", "VolumeTaper",
 ]);
 
+const VOLUME_PEDAL = "HD2_VolPanVol";
+
 /**
  * Legacy single-mic cabs (@type: 2) only accept these 5 params.
  * Mic / Position / Pan / Angle / Delay belong only to the WithPan
@@ -211,6 +213,8 @@ function buildBlockEntry(
   }
 
   Object.assign(entry, block.hlx?.params);
+  // Some recipes name this knob in a way Helix ignores. Full volume is the default.
+  if (modelId === VOLUME_PEDAL) entry.Pedal ??= 1;
 
   return { entry, isEnabled };
 }
@@ -402,6 +406,17 @@ const SNAPSHOT_CONTROLLER = 19;
 /** Expression pedals 1 and 2. 2 is in scripts/reference-preset.hlx; 1 is in docs/HLX_EXEMPLAR_ANALYSIS.md. */
 const EXPRESSION_CONTROLLER = { EXP1: 1, EXP2: 2 } as const;
 
+/**
+ * Which knobs an expression pedal moves. The volume pedal is always on EXP 2
+ * (Daniel's rule), which is also where a Helix puts one you add by hand.
+ */
+function pedalsFor(
+  block: PlatformTranslation["chain_blocks"][number],
+  modelId: string,
+): Record<string, "EXP1" | "EXP2"> {
+  return { ...(modelId === VOLUME_PEDAL ? { Pedal: "EXP2" } : {}), ...block.hlx?.expression };
+}
+
 type DspKey = "dsp0" | "dsp1";
 /** dsp -> block key -> param -> value. The shape both controller maps use. */
 type ParamTree<T> = Partial<Record<DspKey, Record<string, Record<string, T>>>>;
@@ -568,12 +583,13 @@ export function generateHelixPreset(
   // value in every snapshot. Layout matches scripts/reference-preset.hlx,
   // a real HX Edit export that uses all eight snapshots.
   const controller: ParamTree<Record<string, unknown>> = {};
-  // A knob on an expression pedal is declared the same way, and real presets
-  // give it a value in every snapshot too.
+  // A knob on an expression pedal is declared the same way, with a value in
+  // every snapshot. Helix recalls that value when the snapshot changes, and the
+  // pedal takes over once it moves, so a part can still set its own volume.
   const pedalValues: ParamTree<Record<string, unknown>> = {};
   for (const [dspKey, slots, dsp] of [["dsp0", dsp0Slots, dsp0], ["dsp1", dsp1Slots, dsp1]] as const) {
-    slots.forEach(({ block }, i) => {
-      for (const [param, pedal] of Object.entries(block.hlx?.expression ?? {})) {
+    slots.forEach(({ block, modelId }, i) => {
+      for (const [param, pedal] of Object.entries(pedalsFor(block, modelId))) {
         const value = (dsp[`block${i}`] as Record<string, unknown>)[param];
         if (typeof value !== "number") throw new Error(`${block.block_name} has no knob called ${param} for ${pedal}`);
         ((controller[dspKey] ??= {})[`block${i}`] ??= {})[param] = {
@@ -596,9 +612,6 @@ export function generateHelixPreset(
         (states[dspKey] ??= {})[`block${i}`] = isEnabled;
         for (const setting of part.moving[block.block_name] ?? []) {
           const param = normalizeParamName(setting, slot.modelId);
-          if (block.hlx?.expression?.[param]) {
-            throw new Error(`${block.block_name} ${param} can't follow both a pedal and the snapshots`);
-          }
           const value = entry[param];
           if (typeof value !== "number") {
             throw new Error(`Snapshot "${part.name}": ${block.block_name} has no knob called ${setting}`);

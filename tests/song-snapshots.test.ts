@@ -159,7 +159,8 @@ describe("song-part snapshots", () => {
 
   it("leaves a recipe with no song parts as it was: one snapshot, no moving knobs", () => {
     const tone = toneOf("page-stairway-to-heaven-clean-build");
-    expect(tone.controller).toEqual({});
+    // The volume pedal on EXP 2 is the only thing that moves.
+    expect(tone.controller).toEqual({ dsp0: { block0: { Pedal: { "@controller": 2, "@min": 0, "@max": 1, "@snapshot_disable": false } } } });
     expect([0, 1, 2, 3, 4, 5, 6, 7].map((i) => tone[`snapshot${i}`]["@valid"])).toEqual([true, ...Array(7).fill(false)]);
   });
 
