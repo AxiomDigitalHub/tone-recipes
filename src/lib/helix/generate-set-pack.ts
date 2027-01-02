@@ -170,10 +170,18 @@ interface SnapshotDef {
   }>;
 }
 
+/**
+ * Helix's color codes for the ring around a snapshot switch. We color by how
+ * hot the sound is: blue and green for clean, up to red for the lead.
+ */
+const LED = {
+  red: 2, darkOrange: 3, lightOrange: 4, yellow: 5, green: 6, turquoise: 7, blue: 8,
+} as const;
+
 const SNAPSHOTS: SnapshotDef[] = [
   {
     name: "CLEAN",
-    ledColor: 2, // green
+    ledColor: LED.green,
     blockOverrides: {
       block0: { enabled: true },
       block1: { enabled: false },   // Klon off
@@ -189,7 +197,7 @@ const SNAPSHOTS: SnapshotDef[] = [
   },
   {
     name: "DRIVE",
-    ledColor: 4, // yellow
+    ledColor: LED.yellow,
     blockOverrides: {
       block0: { enabled: true },
       block1: { enabled: true, params: { Gain: 0.3 } },   // Klon ON low gain
@@ -205,7 +213,7 @@ const SNAPSHOTS: SnapshotDef[] = [
   },
   {
     name: "DRIVE+",
-    ledColor: 6, // orange
+    ledColor: LED.lightOrange,
     blockOverrides: {
       block0: { enabled: true },
       block1: { enabled: true, params: { Gain: 0.35 } },  // Klon ON
@@ -221,7 +229,7 @@ const SNAPSHOTS: SnapshotDef[] = [
   },
   {
     name: "LEAD",
-    ledColor: 8, // red
+    ledColor: LED.red,
     blockOverrides: {
       block0: { enabled: true },
       block1: { enabled: true, params: { Gain: 0.4, Level: 0.6 } }, // Klon hotter + level boost
@@ -237,7 +245,7 @@ const SNAPSHOTS: SnapshotDef[] = [
   },
   {
     name: "CLN AMBI",
-    ledColor: 1, // blue
+    ledColor: LED.turquoise,
     blockOverrides: {
       block0: { enabled: true },
       block1: { enabled: false },
@@ -253,7 +261,7 @@ const SNAPSHOTS: SnapshotDef[] = [
   },
   {
     name: "AMB DRV",
-    ledColor: 3, // cyan
+    ledColor: LED.yellow,
     blockOverrides: {
       block0: { enabled: true },
       block1: { enabled: true, params: { Gain: 0.3 } },
@@ -269,7 +277,7 @@ const SNAPSHOTS: SnapshotDef[] = [
   },
   {
     name: "ROCK",
-    ledColor: 7, // purple
+    ledColor: LED.darkOrange,
     blockOverrides: {
       block0: { enabled: true },
       block1: { enabled: true, params: { Gain: 0.45, Level: 0.55 } },
@@ -285,7 +293,7 @@ const SNAPSHOTS: SnapshotDef[] = [
   },
   {
     name: "SWELLS",
-    ledColor: 5, // white/light blue
+    ledColor: LED.blue,
     blockOverrides: {
       block0: { enabled: true },
       block1: { enabled: false },

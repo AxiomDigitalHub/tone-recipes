@@ -138,6 +138,13 @@ describe("each snapshot does what the sales page says", () => {
     expect(new Set(seen).size).toBe(8);
   });
 
+  it("colors each snapshot by how hot it is, green for clean and red for the lead", () => {
+    // Helix codes: 2 red, 3 dark orange, 4 light orange, 5 yellow, 6 green, 7 turquoise, 8 blue.
+    expect(Object.fromEntries(WORSHIP_SNAPSHOTS.map((s) => [s, snap(s)["@ledcolor"]]))).toEqual({
+      SWELLS: 8, "CLN AMBI": 7, CLEAN: 6, DRIVE: 5, "AMB DRV": 5, "DRIVE+": 4, ROCK: 3, LEAD: 2,
+    });
+  });
+
   it("boosts the level for LEAD, pushes the amp hardest for ROCK, and drenches SWELLS", () => {
     const max = (model: string, param: string) => Math.max(...WORSHIP_SNAPSHOTS.map((s) => knob(s, model, param)));
     expect(knob("LEAD", AMP, "ChVol")).toBe(max(AMP, "ChVol"));
