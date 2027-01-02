@@ -48,7 +48,19 @@ describe("the Sweet Child download matches the preset Daniel edited by hand", ()
     }
   });
 
-  it("uses the same pedals", () => {
+  it("uses the same pedals, and the same toe switch", () => {
     for (const key of ["block0", "block1"]) expect(ours.controller.dsp0[key]).toEqual(his.controller.dsp0[key]);
+    expect(ours.footswitch).toEqual(his.footswitch);
+  });
+
+  it("puts the pedal on the wah in SOLO 2, and on volume everywhere else", () => {
+    const pedals = (tone: any) => PARTS.map((i) => tone[`snapshot${i}`]["@pedalstate"]);
+    expect(pedals(his)).toEqual([2, 2, 2, 2, 1, 2]);
+    expect(pedals(ours)).toEqual(pedals(his));
+  });
+
+  it("colors each part by how hot it is, with the three he named", () => {
+    const colors = Object.fromEntries(PARTS.map((i) => [ours[`snapshot${i}`]["@name"], ours[`snapshot${i}`]["@ledcolor"]]));
+    expect(colors).toEqual({ INTRO: 5, VERSE: 6, CHORUS: 4, "SOLO 1": 3, "SOLO 2": 2, BREAKDOWN: 8 });
   });
 });

@@ -8759,9 +8759,9 @@ export const toneRecipes: ToneRecipe[] = [
         snapshots: [
           {
             name: "INTRO",
+            color: "yellow",
             notes: "Neck pickup, volume all the way up, straight into the Marshall. The boost and the echo are off, so the wide string skips stay clear. Come back to it whenever the riff returns.",
             changes: [
-              { block: "Volume Pedal", enabled: true },
               { block: "Weeper", enabled: false },
               { block: "Deluxe Comp", enabled: false },
               { block: "Top Secret OD", enabled: false },
@@ -8775,9 +8775,9 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             name: "VERSE",
+            color: "green",
             notes: "The clean Jazz Chorus, with its chorus on, for the ringing chords under the vocal. The Marshall is off.",
             changes: [
-              { block: "Volume Pedal", enabled: true },
               { block: "Weeper", enabled: false },
               { block: "Deluxe Comp", enabled: true },
               { block: "Top Secret OD", enabled: false },
@@ -8791,9 +8791,9 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             name: "CHORUS",
+            color: "light orange",
             notes: "The Marshall with the boost on and the Drive turned down, for big open chords. Switch to the bridge pickup for more bite. The echo is off to keep the chords tight.",
             changes: [
-              { block: "Volume Pedal", enabled: true },
               { block: "Weeper", enabled: false },
               { block: "Deluxe Comp", enabled: false },
               { block: "Top Secret OD", enabled: true },
@@ -8807,9 +8807,9 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             name: "SOLO 1",
+            color: "dark orange",
             notes: "The slow, singing first half of the long solo, with more Drive than the intro and the echo on. Use it for the short leads after the first and second choruses too. Stay on the neck pickup and roll your tone knob down for the round, vocal sound.",
             changes: [
-              { block: "Volume Pedal", enabled: true },
               { block: "Weeper", enabled: false },
               { block: "Deluxe Comp", enabled: false },
               { block: "Top Secret OD", enabled: false },
@@ -8823,9 +8823,9 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             name: "SOLO 2",
+            color: "red",
             notes: "The second half, from the fast run up. This snapshot turns on the wah and switches your expression pedal from volume to wah, so you don't tap the toe switch. Switch to the bridge pickup and turn your tone knob back up. Come back to it for the last leads, when the band kicks back in after the breakdown.",
             changes: [
-              { block: "Volume Pedal", enabled: false },
               { block: "Weeper", enabled: true },
               { block: "Deluxe Comp", enabled: false },
               { block: "Top Secret OD", enabled: true },
@@ -8839,9 +8839,9 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             name: "BREAKDOWN",
+            color: "blue",
             notes: "Where do we go now. The compressor is on, and the boost, wah, and echo are off for the quiet palm-muted part. Pick lightly, and dig in as it builds.",
             changes: [
-              { block: "Volume Pedal", enabled: true },
               { block: "Weeper", enabled: false },
               { block: "Deluxe Comp", enabled: true },
               { block: "Top Secret OD", enabled: false },
