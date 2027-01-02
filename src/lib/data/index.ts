@@ -6551,7 +6551,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1. SRV used the volume knob for dynamics, not a pedal — but having one available for live work is useful.",
+            notes: "Assigned to EXP 2. SRV used the volume knob for dynamics, not a pedal — but having one available for live work is useful.",
           },
           {
             position: 2,
@@ -6989,7 +6989,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
             notes:
-              "Assigned to EXP 1. Gilmour rides the volume pedal constantly — heel-down for swells into the solo, full-up while sustaining. Linear taper (VolumeTaper=false).",
+              "Assigned to EXP 2. Gilmour rides the volume pedal constantly — heel-down for swells into the solo, full-up while sustaining. Linear taper (VolumeTaper=false).",
           },
           {
             position: 2,
@@ -7778,7 +7778,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -9106,7 +9106,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -9906,7 +9906,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -10316,7 +10316,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1. Roll back the volume knob for Clapton's 'woman tone' on slower passages.",
+            notes: "Assigned to EXP 2. Roll back the volume knob for Clapton's 'woman tone' on slower passages.",
           },
           {
             position: 2,
@@ -10666,7 +10666,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -11941,7 +11941,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -13800,7 +13800,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -14190,7 +14190,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -16100,7 +16100,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           {
             position: 2,
             block_name: "Deluxe Comp",
@@ -16405,7 +16405,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -16776,7 +16776,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -16794,7 +16794,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby GCB-95",
             enabled: false,
             settings: { Pedal: 0.5, FcLow: 0.20, FcHigh: 0.85, Mix: 100, Level: 0 },
-            notes: "Cry Baby for lead accents. OFF by default — assign to EXP 2 for solo work. Used during Walk's solo, OFF for the main groove riff.",
+            hlx: { expression: { Pedal: "EXP1" } },
+            notes: "Cry Baby for lead accents. It's on EXP 1 and OFF by default. Turn it on for solo work. Used during Walk's solo, OFF for the main groove riff.",
           },
           {
             position: 4,
@@ -16817,7 +16818,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "DigiTech Whammy WH-1",
             enabled: false,
             settings: { Pedal: 1.0, Heel: 0, Toe: 1.0, Mix: 100, Level: 0 },
-            notes: "DigiTech Whammy set to +1 octave (fully toe-down = 1 octave up). OFF by default — assign to EXP 2 (or footswitch the Pedal param) and stomp on for the ICONIC Walk solo dive-bomb at ~3:35. THE Pantera signature lick.",
+            hlx: { expression: { Pedal: "EXP1" } },
+            notes: "DigiTech Whammy set to +1 octave (fully toe-down = 1 octave up). It's on EXP 1 and OFF by default. Stomp it on for the ICONIC Walk solo dive-bomb at ~3:35. THE Pantera signature lick.",
           },
           {
             position: 6,
@@ -16895,7 +16897,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Dime's Vulgar-era pedalboard recreated in 10 blocks. Noise Gate + V-scoop EQ default-on; Wah + Whammy + Scream 808 boost default-off (assign Wah and Whammy to EXP 2). PV Panama with tight attack (Sag=0.40) approximates the solid-state Randall RG100ES. 4x12 1960 T75 dual-mic matches the Celestion G12T-75 speakers in Dime's Randall cab. Drop-D-flat tuning, Bill Lawrence L-500XL bridge pickup, and right-hand technique do the rest.",
+          "Dime's Vulgar-era pedalboard recreated in 10 blocks. Noise Gate + V-scoop EQ default-on; Wah + Whammy + Scream 808 boost default-off (Wah and Whammy are on EXP 1). PV Panama with tight attack (Sag=0.40) approximates the solid-state Randall RG100ES. 4x12 1960 T75 dual-mic matches the Celestion G12T-75 speakers in Dime's Randall cab. Drop-D-flat tuning, Bill Lawrence L-500XL bridge pickup, and right-hand technique do the rest.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -17144,7 +17146,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -17427,7 +17429,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -32, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 60, Level: 0 }, notes: "Light parallel comp evens out the fingerpicked arpeggios. Mix 0.6 keeps the dynamics that make the build work." },
           { position: 3, block_name: "Soup Pro", block_category: "Amp", original_gear: "Supro Thunderbolt", settings: { Drive: 3.5, Bass: 5, Mid: 6, Treble: 6, Presence: 5, ChVol: 5, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Low gain for warm cleans. The Soup Pro model captures the Supro's compressed clean character." },
           { position: 4, block_name: "1x12 Field Coil", block_category: "Cab", original_gear: "Supro 1x15", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Dual-mic field-coil cab — closest match to the Supro's warm, round 1x15 speaker." },
@@ -17603,7 +17605,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
             notes:
-              "Assigned to EXP 1. Linear taper. Time has long sustained notes — riding the volume pedal up after each bend lets the note bloom.",
+              "Assigned to EXP 2. Linear taper. Time has long sustained notes — riding the volume pedal up after each bend lets the note bloom.",
           },
           {
             position: 2,
@@ -17902,7 +17904,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -17911,7 +17913,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Dunlop Cry Baby",
             enabled: false,
             settings: { Position: 0.5, Heel: 0.27, Toe: 1.0, Mix: 100, Level: 0 },
-            notes: "Cry Baby wah for the intro filter and solo accents. OFF by default — assign to EXP 2 and stomp on for the iconic 'AYY-OH!' wah riff.",
+            hlx: { params: { Pedal: 0.5 }, expression: { Pedal: "EXP1" } },
+            notes: "Cry Baby wah for the intro filter and solo accents. It's on EXP 1 and OFF by default. Stomp it on for the iconic 'AYY-OH!' wah riff.",
           },
           {
             position: 3,
@@ -18013,7 +18016,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "Slash at his most aggressive. Les Paul bridge pickup → wah (off, assign to EXP 2) → cranked JCM800 with mids pushed → dual-mic Greenback 25. TS808 boost available for solos. Higher gain than the Sweet Child O' Mine preset; the Drive=0.80 amp setting and Mid=0.70 are what separate Welcome to the Jungle from the cleaner Sweet Child tone.",
+          "Slash at his most aggressive. Les Paul bridge pickup → wah (off, on EXP 1) → cranked JCM800 with mids pushed → dual-mic Greenback 25. TS808 boost available for solos. Higher gain than the Sweet Child O' Mine preset; the Drive=0.80 amp setting and Mid=0.70 are what separate Welcome to the Jungle from the cleaner Sweet Child tone.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -18194,7 +18197,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -18476,7 +18479,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1. Mayer rolls volume back for verses, full for choruses + solo.",
+            notes: "Assigned to EXP 2. Mayer rolls volume back for verses, full for choruses + solo.",
           },
           {
             position: 2,
@@ -18756,7 +18759,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 0 }, notes: "Light parallel comp for the delicate clean arpeggios." },
           { position: 3, block_name: "Vermin Dist", block_category: "Distortion", enabled: false, original_gear: "Marshall Shredmaster", settings: { Gain: 9, Tone: 6, Level: 8 }, notes: "OFF for verses, STOMP ON for choruses. Helix has no Shredmaster model — Vermin Dist (ProCo RAT) is the closest match for the aggressive, scooped distortion." },
           { position: 4, block_name: "US DLX 64", block_category: "Amp", original_gear: "Fender Eighty Five", settings: { Drive: 3, Bass: 5, Mid: 5, Treble: 6, Presence: 5, ChVol: 6, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Clean Fender platform. All dirt comes from the Shredmaster." },
@@ -18935,7 +18938,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp evens out the percussive, slightly-muted picking." },
           { position: 3, block_name: "Triangle Fuzz", block_category: "Distortion", original_gear: "Fuzz pedal (Big Muff-style)", settings: { Tone: 4, Level: 6, Sustain: 6 }, notes: "Dark fuzz with tone rolled back. Moderate sustain — controlled and moody, not full-blast." },
           { position: 4, block_name: "Essex A30", block_category: "Amp", original_gear: "Vox AC30", settings: { Drive: 5, Bass: 6, Mid: 5, Treble: 4, Presence: 4, ChVol: 6, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5, Cut: 3 }, notes: "AC30 with treble rolled back for a darker character. Cut at 0.30 helps tame harshness above the fuzz." },
@@ -19296,7 +19299,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 0 }, notes: "Light parallel comp for galloping triplet consistency." },
           { position: 3, block_name: "Scream 808", block_category: "Distortion", enabled: false, original_gear: "Tube Screamer (lead boost)", settings: { Drive: 2, Tone: 5.5, Level: 7.5 }, notes: "ALTERNATE drive (off by default). Stomp on for the harmonized lead solos — adds mid-hump for note articulation." },
           { position: 4, block_name: "Brit 2204", block_category: "Amp", original_gear: "Marshall JCM800 2203", settings: { Drive: 7, Bass: 5, Mid: 7, Treble: 7, Presence: 7, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Moderate gain JCM800 for clear note definition in the fast galloping passages. Maiden's tone is about definition, not saturation." },
@@ -19453,7 +19456,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Noise Gate", block_category: "Dynamics", enabled: true, original_gear: "Studio noise gate (FRFR essential)", settings: { Threshold: -52, Decay: 0.3, Level: 0 }, notes: "DEFAULT-ON. High-gain Diezel needs a gate to silence the rests in Tool's odd-time passages." },
           { position: 3, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -32, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 40, Level: 0 }, notes: "Light parallel comp. Heavy comp would kill Adam Jones' deliberate, percussive picking dynamic." },
           { position: 4, block_name: "Das Benzin Lead", block_category: "Amp", original_gear: "Diezel VH4 (Channel 3)", settings: { Drive: 7, Bass: 6, Mid: 7, Treble: 5, Presence: 5, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Diezel model for thick, dark high-gain tone with mid focus." },
@@ -19628,7 +19631,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -19645,7 +19648,8 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "DigiTech Whammy",
             enabled: false,
             settings: { Position: 1.0, Heel: 0, Toe: 1.0, Mix: 100, Level: 0 },
-            notes: "Whammy set to +1 octave, fully engaged when on. OFF by default — assign to EXP 2 (or footswitch the pedal-position param) and stomp on for the iconic Plug In Baby riff. Position=1.0 = full toe-down (1 octave up).",
+            hlx: { params: { Pedal: 1 }, expression: { Pedal: "EXP1" } },
+            notes: "Whammy set to +1 octave, fully engaged when on. It's on EXP 1 and OFF by default. Stomp it on for the iconic Plug In Baby riff. Position=1.0 = full toe-down (1 octave up).",
           },
           {
             position: 4,
@@ -19739,7 +19743,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
         ],
         notes:
-          "The signature Muse riff formula: Whammy (octave up) → fuzz → cranked Marshall. Whammy off by default — assign to EXP 2 for real-time toe-down/heel-up. Triangle Fuzz default-on for the thick Plug In Baby riff distortion. Any bridge humbucker works; a sustainer pickup helps the long notes.",
+          "The signature Muse riff formula: Whammy (octave up) → fuzz → cranked Marshall. Whammy off by default, and on EXP 1 for real-time toe-down/heel-up. Triangle Fuzz default-on for the thick Plug In Baby riff distortion. Any bridge humbucker works; a sustainer pickup helps the long notes.",
       },
       quad_cortex: {
         chain_blocks: [
@@ -20080,7 +20084,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 0 }, notes: "Light parallel comp for dynamic consistency." },
           { position: 3, block_name: "Scream 808", block_category: "Distortion", enabled: false, original_gear: "Ibanez Tube Screamer (solo boost)", settings: { Drive: 4, Tone: 5.5, Level: 7 }, notes: "ALTERNATE drive (off by default). Stomp on for solo boost — adds mid-hump and sustain." },
           { position: 4, block_name: "US Deluxe Vib", block_category: "Amp", original_gear: "Fender Vibro-King", settings: { Drive: 5.5, Bass: 5, Mid: 6, Treble: 5.5, Presence: 5, ChVol: 6.5, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Warm Fender at edge of breakup. Mid 0.60 for the Casino's P-90s." },
@@ -20251,7 +20255,7 @@ export const toneRecipes: ToneRecipe[] = [
         // 69 BPM: www.karaoke-version.com/custombackingtrack/joe-bonamassa/sloe-gin.html
         tempo_bpm: 69,
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp for sustain articulation." },
           { position: 3, block_name: "Scream 808", block_category: "Distortion", enabled: false, original_gear: "Our addition: optional boost", settings: { Drive: 3, Tone: 5.5, Level: 7 }, notes: "DEFAULT-OFF. No overdrive pedal is on the board Bonamassa describes for this album. Switch it on only if the amp model needs help sustaining at low volume." },
           { position: 4, block_name: "Brit 2203", block_category: "Amp", original_gear: "Marshall Silver Jubilee", settings: { Drive: 6, Bass: 5, Mid: 6, Treble: 6, Presence: 5.5, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Brit 2203 is the closest Marshall we have mapped to the Silver Jubilee. Mids forward, gain moderate; the sustain comes from the Les Paul neck pickup and volume." },
@@ -20432,7 +20436,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp. Even out the clean arpeggio dynamics; doesn't squash the lead solo's aggression." },
           { position: 3, block_name: "Teardrop 310", block_category: "Wah", enabled: false, original_gear: "Dunlop Cry Baby", settings: { Position: 0.5, Heel: 0.27, Toe: 1.0, Mix: 100, Level: 0 }, notes: "OFF by default. Engage for solo sections — Hammett's signature vocal phrasing." },
           { position: 4, block_name: "Cali 2C+ Lead", block_category: "Amp", original_gear: "Mesa/Boogie Mark IIC+ (lead channel)", settings: { Drive: 7, Bass: 4, Mid: 5, Treble: 6, Presence: 6, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 4.5, Hum: 5, Ripple: 5 }, notes: "Mark IIC+ lead channel. Use Helix snapshots to swap to a clean amp model for the intro arpeggios." },
@@ -20597,7 +20601,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp tames the percussive C-standard chord attack without crushing the bass-amp wallop." },
           { position: 3, block_name: "Ampeg SVT Nrm", block_category: "Amp", original_gear: "Ampeg VT-40 (guitar through bass amp)", settings: { Drive: 6, Bass: 7, Mid: 5, Treble: 4, Presence: 4, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Bass-amp model for the massive low-end. Dark EQ with Bass pushed high — Treble cut to tame the highs from the C-standard fundamental." },
           { position: 4, block_name: "4x10 Tweed P10R", block_category: "Cab", original_gear: "Ampeg 4x10", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Dual-mic 4x10 — SM57 + ribbon at slightly off-cone Position 0.30. Gives the bass cab some upper-mid bite without losing the woolly low end." },
@@ -20749,7 +20753,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 60, Release: 910, Mix: 74, Level: 0 }, notes: "Transparent parallel comp for the chord melody work — keeps every note in the voicing audible." },
           { position: 3, block_name: "Scream 808", block_category: "Distortion", enabled: true, original_gear: "Tube Screamer TS808", settings: { Drive: 2, Tone: 6, Level: 8 }, notes: "DEFAULT-ON. SRV's TS808 always-on. Slightly more drive than Pride and Joy for extra chord-melody sustain." },
           { position: 4, block_name: "US Deluxe Vib", block_category: "Amp", original_gear: "Fender Vibroverb (1964 Blackface)", settings: { Drive: 6.5, Bass: 5, Mid: 5, Treble: 5.5, Presence: 5, ChVol: 7, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Vibroverb at warm breakup. Drive 0.65 is below Texas Flood's 0.80 — Little Wing wants chord articulation, not solo saturation." },
@@ -20932,7 +20936,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1. Linear taper. Volume swells into the four-note motif make the notes 'breathe' — a Gilmour signature.",
+            notes: "Assigned to EXP 2. Linear taper. Volume swells into the four-note motif make the notes 'breathe' — a Gilmour signature.",
           },
           {
             position: 2,
@@ -21221,7 +21225,7 @@ export const toneRecipes: ToneRecipe[] = [
     platform_translations: {
       helix: {
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 1." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0, VolumeTaper: false }, notes: "Assigned to EXP 2." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Studio compressor", settings: { Threshold: -34, Ratio: 2, Knee: 6, Attack: 38, Release: 200, Mix: 50, Level: 2 }, notes: "Light parallel comp. Even out the rapid hammer-on/pull-off dynamics so every tapped note rings at the same level." },
           { position: 3, block_name: "Brit Plexi Brt", block_category: "Amp", original_gear: "Marshall Super Lead 1959", settings: { Drive: 8, Bass: 4, Mid: 6, Treble: 8, Presence: 8, ChVol: 7.5, Master: 10, Bias: 5.5, BiasX: 5, Sag: 5.5, Hum: 5, Ripple: 5 }, notes: "Cranked Plexi with bright, cutting EQ for tapping clarity. Treble + Presence pushed for note articulation; Bass low to keep the rapid tapping pattern from getting muddy." },
           { position: 4, block_name: "4x12 Greenback 25", block_category: "Cab", original_gear: "Marshall 4x12 Greenback", settings: { Mic: 0, Distance: 1, Position: 0.30, Angle: 0, LowCut: 19.9, HighCut: 20100, Level: 0, Pan: 0.5, Delay: 0 }, cabSibling: { Mic: 5, Position: 0.30, Distance: 1, Angle: 0, Pan: 0.5, LowCut: 19.9, HighCut: 20100, Level: 0, Delay: 0 }, notes: "Dual-mic Greenback — SM57 (Mic 0) for bite + ribbon (Mic 5) for body. Position 0.30 (slightly off-cone) keeps the tapping note attack present without ice-pick." },
@@ -21403,7 +21407,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 — Felder rides volume into the solo's first bend for that signature swell.",
+            notes: "Assigned to EXP 2 — Felder rides volume into the solo's first bend for that signature swell.",
           },
           {
             position: 2,
@@ -21762,7 +21766,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 — Collins rode volume to bring the outro in from nothing.",
+            notes: "Assigned to EXP 2 — Collins rode volume to bring the outro in from nothing.",
           },
           {
             position: 2,
@@ -22092,7 +22096,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 — for the verse-to-chorus dynamics.",
+            notes: "Assigned to EXP 2 — for the verse-to-chorus dynamics.",
           },
           {
             position: 2,
@@ -22436,7 +22440,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -22758,7 +22762,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -23120,7 +23124,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Volume control",
             settings: { Pedal: 1.0 },
             notes:
-              "Assign to EXP 1 so you can ride the lick's dynamics by hand — King's clean tone lives or dies on pick attack, so a swell pedal lets you taper the front of phrases like he did with his fingers.",
+              "Assign to EXP 2 so you can ride the lick's dynamics by hand — King's clean tone lives or dies on pick attack, so a swell pedal lets you taper the front of phrases like he did with his fingers.",
           },
           {
             position: 2,
@@ -24706,7 +24710,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Volume control",
             settings: { Pedal: 1.0 },
             notes:
-              "Assign to EXP 1 so you can clean up the cranked-amp grind by rolling back — Livgren had no pedals, so guitar-and-pedal volume is the only way to vary the dirt mid-part.",
+              "Assign to EXP 2 so you can clean up the cranked-amp grind by rolling back — Livgren had no pedals, so guitar-and-pedal volume is the only way to vary the dirt mid-part.",
           },
           {
             position: 2,
@@ -27210,7 +27214,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 — useful for the clean-intro swells before the riff drops.",
+            notes: "Assigned to EXP 2 — useful for the clean-intro swells before the riff drops.",
           },
           {
             position: 2,
@@ -27487,7 +27491,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -28051,7 +28055,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -29323,7 +29327,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Guitar volume control",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 — stands in for Clapton riding the SG's volume to clean up between phrases, the way a pedal-less rig is controlled from the guitar.",
+            notes: "Assigned to EXP 2 — stands in for Clapton riding the SG's volume to clean up between phrases, the way a pedal-less rig is controlled from the guitar.",
           },
           {
             position: 2,
@@ -29894,7 +29898,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0 },
-            notes: "Assigned to EXP 1 for real-time swells; leave at 100% for the riff.",
+            notes: "Assigned to EXP 2 for real-time swells; leave at 100% for the riff.",
           },
           {
             position: 2,
@@ -30569,7 +30573,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal (feedback control)",
             settings: { Pedal: 1.0 },
-            notes: "Assign to EXP 1. Slash rode a volume pedal into a second amp for feedback — use it for swells and to push the sustained outro notes.",
+            notes: "Assign to EXP 2. Slash rode a volume pedal into a second amp for feedback — use it for swells and to push the sustained outro notes.",
           },
           {
             position: 2,
@@ -30882,7 +30886,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0 },
-            notes: "Assign to EXP 1; leave at 100% for the riff. Handy for fading the ringing arpeggio in and out live.",
+            notes: "Assign to EXP 2; leave at 100% for the riff. Handy for fading the ringing arpeggio in and out live.",
           },
           {
             position: 2,
@@ -31195,7 +31199,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0 },
-            notes: "Assign to EXP 1; leave full for the verse. Useful for swelling into the heavier chorus.",
+            notes: "Assign to EXP 2; leave full for the verse. Useful for swelling into the heavier chorus.",
           },
           {
             position: 2,
@@ -31920,7 +31924,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 for swells into the chord stabs, a Hendrix-clean staple.",
+            notes: "Assigned to EXP 2 for swells into the chord stabs, a Hendrix-clean staple.",
           },
           {
             position: 2,
@@ -36460,7 +36464,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 for swells into the verse.",
+            notes: "Assigned to EXP 2 for swells into the verse.",
           },
           {
             position: 2,
@@ -36777,7 +36781,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -37076,7 +37080,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -37379,7 +37383,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -37683,7 +37687,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1.",
+            notes: "Assigned to EXP 2.",
           },
           {
             position: 2,
@@ -39640,7 +39644,7 @@ export const toneRecipes: ToneRecipe[] = [
         // 136 BPM: www.multitracks.com/songs/Hillsong-Worship/Let-There-Be-Light/What-a-Beautiful-Name/
         tempo_bpm: 136,
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 1 for real-time volume swells into the verses — heel-down to pad in, toe-down for the bridge." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 2 for real-time volume swells into the verses — heel-down to pad in, toe-down for the bridge." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "CMATMODS Deluxe Signa Comp", settings: { Threshold: -30, Ratio: 3, Knee: 6, Attack: 12, Release: 200, Mix: 70, Level: 0 }, notes: "DEFAULT-ON, before the amp. Light parallel comp evens the picked eighths so verse and bridge sit level. Mix 70% keeps the natural pick attack — heavy comp would flatten the verse-to-bridge dynamic." },
           { position: 3, block_name: "Minotaur", block_category: "Distortion", original_gear: "Jackson Audio Prism (always-on boost)", settings: { Gain: 2.5, Tone: 6, Level: 6.5 }, notes: "DEFAULT-ON transparent boost standing in for the Prism. Low gain, level up — it pushes the A30 into edge-of-breakup rather than adding its own dirt. This is the always-on pedal, not a distortion." },
           { position: 4, block_name: "A30 Fawn Brt", block_category: "Amp", original_gear: "Vox AC30 Top Boost", settings: { Drive: 5.5, Bass: 4.0, Mid: 5.5, Treble: 7.0, Presence: 6.0, ChVol: 6.0, Master: 4.0, Bias: 5.0, BiasX: 5.0, Sag: 5.5, Hum: 4.0, Ripple: 4.0 }, notes: "Helix's AC30 Top Boost. Drive just into bloom, Treble high for chime, Bass low to stay clear under the reverb. Sag up slightly for the springy EL84 feel that makes sustained bridge notes breathe." },
@@ -39849,7 +39853,7 @@ export const toneRecipes: ToneRecipe[] = [
         // 63 BPM: www.multitracks.com/songs/Bethel-Music/Victory/Goodness-of-God/
         tempo_bpm: 63,
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 1 for the volume-swell pads — heel-down, pluck, swell up into the reverb. This is the core Bethel verse move." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 2 for the volume-swell pads — heel-down, pluck, swell up into the reverb. This is the core Bethel verse move." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Walrus Audio Deep Six", settings: { Threshold: -32, Ratio: 4, Knee: 4, Attack: 15, Release: 180, Mix: 65, Level: 0 }, notes: "DEFAULT-ON, before the amp. 1176-style comp smooths the swells so they bloom evenly. Mix 65% keeps the Filter'Tron attack for the driven choruses." },
           { position: 3, block_name: "Kinky Boost", block_category: "Distortion", original_gear: "JHS Superbolt (chorus lift)", settings: { Gain: 4, Tone: 5.5, Level: 6 }, notes: "DEFAULT-OFF alternate. Supro-style breakup for the final choruses — kick it on to push the AC30 into thick mid-drive. Off in the verses." },
           { position: 4, block_name: "Teemah", block_category: "Distortion", original_gear: "JHS The Kilt (mid push)", enabled: false, settings: { Gain: 4.5, Tone: 6, Level: 6 }, notes: "ALTERNATE drive (off by default). Mid-pushing overdrive to stack with the Superbolt for the biggest chorus lead. Pick one or stack — not both on in the verses." },
@@ -40055,7 +40059,7 @@ export const toneRecipes: ToneRecipe[] = [
         // 72 BPM: songbpm.com/@phil-wickham/living-hope
         tempo_bpm: 72,
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 1 for swelling the pads in and out under the vocal." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 2 for swelling the pads in and out under the vocal." },
           { position: 2, block_name: "LA Studio Comp", block_category: "Compressor", original_gear: "Studio compressor (pad-like)", settings: { Threshold: -34, Ratio: 4, Knee: 3, Attack: 20, Release: 220, Mix: 100, Level: 0 }, notes: "DEFAULT-ON, before the amp. Heavy, full-wet compression turns picked notes into a smooth pad — this is worship-pop, so the squash is the point, not a problem." },
           { position: 3, block_name: "Pitch Wham / POG", block_category: "Pitch", original_gear: "EHX Micro POG", settings: { Dry: 8, "Octave Up": 4, Mix: 30 }, notes: "Subtle octave-up blended under the dry for synth-like shimmer on the swells. Use the Helix Poly Capo or pitch block set an octave up at low mix." },
           { position: 4, block_name: "Minotaur", block_category: "Distortion", original_gear: "Light chorus-lift boost", enabled: false, settings: { Gain: 1.5, Tone: 6, Level: 6 }, notes: "ALTERNATE (off by default). A clean boost to lift the choruses into the amp — barely any gain, just level and sparkle. Off for the clean verse pads." },
@@ -40263,7 +40267,7 @@ export const toneRecipes: ToneRecipe[] = [
         // 68 BPM: songbpm.com/@leeland/way-maker---live
         tempo_bpm: 68,
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Ernie Ball VP JR", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 1 — THE block for this tone. Heel back, pluck, swell the toe forward so notes fade in with no attack. Place it early so the swell shapes the delay and reverb bloom." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Ernie Ball VP JR", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 2 — THE block for this tone. Heel back, pluck, swell the toe forward so notes fade in with no attack. Place it early so the swell shapes the delay and reverb bloom." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Light evening comp", settings: { Threshold: -32, Ratio: 3, Knee: 5, Attack: 15, Release: 200, Mix: 70, Level: 0 }, notes: "DEFAULT-ON, before the amp. Light comp evens the swell volumes so each pad blooms to the same level. Mix 70% keeps the natural dynamic between verse swells and chorus lead." },
           { position: 3, block_name: "Minotaur", block_category: "Distortion", original_gear: "Klon-style overdrive (chorus lift)", enabled: false, settings: { Gain: 3, Tone: 6, Level: 6.5 }, notes: "ALTERNATE / chorus boost (off by default). Transparent Klon-style lift — low gain, level up — to push the AC30 to a singing edge for the chorus lead. Off for the clean verse swells." },
           { position: 4, block_name: "Essex A30", block_category: "Amp", original_gear: "Vox AC30", settings: { Drive: 4.0, Bass: 5.0, Mid: 5.5, Treble: 6.0, Presence: 5.0, ChVol: 6.0, Master: 4.0, Bias: 5.0, BiasX: 5.0, Sag: 5.5, Hum: 4.0, Ripple: 4.0 }, notes: "AC30 just shy of breakup — clean for swells, blooms when the boost pushes it. Sag up a touch for a springy bloom on the swelled notes." },
@@ -40480,7 +40484,7 @@ export const toneRecipes: ToneRecipe[] = [
         // 72 BPM: www.multitracks.com/songs/All-Sons-And-Daughters/All-Sons-And-Daughters-Live/Great-Are-You-Lord/overview/
         tempo_bpm: 72,
         chain_blocks: [
-          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 1 for gentle swells into the sparse passages — lighter use than a Bethel tone, mostly for dynamic shaping." },
+          { position: 1, block_name: "Volume Pedal", block_category: "Volume/Pan", original_gear: "Volume pedal", settings: { Pedal: 1.0 }, notes: "Assigned to EXP 2 for gentle swells into the sparse passages — lighter use than a Bethel tone, mostly for dynamic shaping." },
           { position: 2, block_name: "Deluxe Comp", block_category: "Compressor", original_gear: "Light compressor", settings: { Threshold: -30, Ratio: 3, Knee: 6, Attack: 14, Release: 200, Mix: 60, Level: 0 }, notes: "DEFAULT-ON, before the amp. Light comp evens the Tele dynamics; Mix 60% keeps the 6/8 strum's natural rise and fall — the folk feel needs that breathing." },
           { position: 3, block_name: "Minotaur", block_category: "Distortion", original_gear: "Jackson Audio Prism (always-on boost)", settings: { Gain: 2.5, Tone: 6, Level: 6.5 }, notes: "DEFAULT-ON transparent boost standing in for the Prism. Low gain, level up — pushes the AC30 to edge of breakup so single Tele notes bloom. Always on, not a dirt pedal." },
           { position: 4, block_name: "Essex A30", block_category: "Amp", original_gear: "Vox AC30 (+ Park combo)", settings: { Drive: 4.5, Bass: 5.0, Mid: 5.5, Treble: 6.0, Presence: 5.0, ChVol: 6.0, Master: 4.0, Bias: 5.0, BiasX: 5.0, Sag: 5.5, Hum: 4.0, Ripple: 4.0 }, notes: "AC30 on the edge of breakup for the Tele spank-and-bloom. Drive just into grit; this is a chimey folk tone, not high gain." },
@@ -61423,7 +61427,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 — roll back for the clean verse voicing, full up for the riff.",
+            notes: "Assigned to EXP 2 — roll back for the clean verse voicing, full up for the riff.",
           },
           {
             position: 2,
@@ -62101,7 +62105,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Guitar volume / dynamics",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 — roll back to clean up the amp for the intro, full up (plus the boosts) for the lead. This is the clean-to-lead move.",
+            notes: "Assigned to EXP 2 — roll back to clean up the amp for the intro, full up (plus the boosts) for the lead. This is the clean-to-lead move.",
           },
           {
             position: 2,
@@ -62440,7 +62444,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1 for swells into the twin-lead sections.",
+            notes: "Assigned to EXP 2 for swells into the twin-lead sections.",
           },
           {
             position: 2,
@@ -71847,7 +71851,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Volume control for the clean verse sections",
             settings: { Pedal: 100 },
             notes:
-              "Assigned to EXP 1 and placed first so rolling back cleans up rather than simply quietens. This track moves between arpeggiated clean verses and a saturated lead, and doing that with the pedal ahead of the boost is far more musical than switching snapshots mid-phrase.",
+              "Assigned to EXP 2 and placed first so rolling back cleans up rather than simply quietens. This track moves between arpeggiated clean verses and a saturated lead, and doing that with the pedal ahead of the boost is far more musical than switching snapshots mid-phrase.",
           },
           {
             position: 2,
@@ -72368,7 +72372,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Fender / DeArmond volume pedal",
             settings: { Pedal: 100 },
             notes:
-              "Assigned to EXP 1. On a patch with no distortion anywhere in it the volume pedal behaves as a pure level control regardless of where you put it, which is a genuine simplification compared with most recipes here -- so place it first and use it for swells and section dynamics rather than worrying about gain interaction.",
+              "Assigned to EXP 2. On a patch with no distortion anywhere in it the volume pedal behaves as a pure level control regardless of where you put it, which is a genuine simplification compared with most recipes here -- so place it first and use it for swells and section dynamics rather than worrying about gain interaction.",
           },
           {
             position: 2,
@@ -72629,7 +72633,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Fender / DeArmond volume pedal",
             settings: { Pedal: 100 },
             notes:
-              "Assigned to EXP 1, feeding both amp paths so the two sides stay balanced as you move it. Splitting the volume control per-path is possible but wrong here -- the pickup balance was set at the guitar, not at the pedal.",
+              "Assigned to EXP 2, feeding both amp paths so the two sides stay balanced as you move it. Splitting the volume control per-path is possible but wrong here -- the pickup balance was set at the guitar, not at the pedal.",
           },
           {
             position: 2,
@@ -73150,7 +73154,7 @@ export const toneRecipes: ToneRecipe[] = [
             original_gear: "Volume pedal",
             settings: { Pedal: 100 },
             notes:
-              "Assigned to EXP 1 and parked open. It is here for swells into the quieter sections rather than for shaping the riff, because on this tone the cleanup happens at the guitar's volume knob -- a pedal before the amp drops level without changing how hard the preamp is driven.",
+              "Assigned to EXP 2 and parked open. It is here for swells into the quieter sections rather than for shaping the riff, because on this tone the cleanup happens at the guitar's volume knob -- a pedal before the amp drops level without changing how hard the preamp is driven.",
           },
           {
             position: 2,
@@ -80755,7 +80759,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Guitar volume knob",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1. The verse guitar sits back behind the vocal, so a slightly lower pedal position gives you the verse level without changing the amp.",
+            notes: "Assigned to EXP 2. The verse guitar sits back behind the vocal, so a slightly lower pedal position gives you the verse level without changing the amp.",
           },
           {
             position: 2,
@@ -80959,7 +80963,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Reversed-guitar intro",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assigned to EXP 1. The intro is backwards guitar, where each note swells in and cuts off. Live, a fast volume-pedal swell on each harmony note is the usual way to imitate it.",
+            notes: "Assigned to EXP 2. The intro is backwards guitar, where each note swells in and cuts off. Live, a fast volume-pedal swell on each harmony note is the usual way to imitate it.",
           },
           {
             position: 2,
@@ -81745,7 +81749,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Guitar volume knob",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assign it to EXP 1. Page plays the break with lots of dynamics: the fast flurries are full-on, and the slower phrases come down in volume. With a non-master Marshall you roll the guitar's volume back for that, and the pedal stands in for it.",
+            notes: "Assign it to EXP 2. Page plays the break with lots of dynamics: the fast flurries are full-on, and the slower phrases come down in volume. With a non-master Marshall you roll the guitar's volume back for that, and the pedal stands in for it.",
           },
           {
             position: 2,
@@ -82192,7 +82196,7 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Output level",
             settings: { Pedal: 1.0, VolumeTaper: false },
-            notes: "Assign it to EXP 1, at the end of the chain. The intro's clean-ish swells and the main riff can then share one patch, and you set the level with your foot.",
+            notes: "Assign it to EXP 2, at the end of the chain. The intro's clean-ish swells and the main riff can then share one patch, and you set the level with your foot.",
           },
         ],
         notes:

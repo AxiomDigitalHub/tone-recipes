@@ -111,4 +111,26 @@ describe("the volume pedal", () => {
     }
     expect(count).toBeGreaterThan(50);
   });
+
+  it("leaves EXP 2 to itself: no recipe with a volume pedal tells players to put anything else there", () => {
+    for (const r of toneRecipes) {
+      const blocks = r.platform_translations.helix?.chain_blocks ?? [];
+      if (!blocks.some((b) => b.block_name === "Volume Pedal")) continue;
+      for (const b of blocks) {
+        expect(b.notes ?? "", `${r.slug}: ${b.block_name}`).not.toMatch(b.block_name === "Volume Pedal" ? /EXP 1/ : /EXP 2/);
+      }
+    }
+  });
+
+  it.each([
+    ["dimebag-walk-groove-metal", ["HD2_WahChrome", "HD2_PitchPitchWham"]],
+    ["slash-welcome-to-jungle-aggressive-riff", ["HD2_Wah"]],
+    ["bellamy-plug-in-baby-fuzz-whammy", ["HD2_PitchPitchWham"]],
+  ])("%s has its wah or Whammy on EXP 1", (slug, models) => {
+    const tone = toneOf(toneRecipes.find((r) => r.slug === slug)!.platform_translations.helix!);
+    for (const model of models) {
+      const [key] = Object.entries<any>(tone.dsp0).find(([, b]) => b?.["@model"]?.startsWith(model))!;
+      expect(tone.controller.dsp0[key].Pedal["@controller"]).toBe(1);
+    }
+  });
 });
