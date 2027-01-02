@@ -91,6 +91,16 @@ describe("Worship Set Pack file", () => {
     }
   });
 
+  it("runs both delays on the tap tempo, a quarter note and a dotted eighth", () => {
+    // Helix's note codes: 6 is 1/4 and 8 is 1/8 Dotted.
+    for (const [model, code, beats] of [[TAPE, 6, 1], [DIGITAL, 8, 0.75]] as const) {
+      const delay = blocks[model].entry;
+      expect(delay.TempoSync1).toBe(true);
+      expect(delay.SyncSelect1).toBe(code);
+      expect(delay.Time).toBeCloseTo((beats * 60) / tone.global["@tempo"]);
+    }
+  });
+
   it("fits a Helix and runs path 1 into path 2", () => {
     for (const dsp of DSPS) {
       const slots = Object.values(blocks).filter((b) => b.dsp === dsp).map((b) => b.entry["@position"]);

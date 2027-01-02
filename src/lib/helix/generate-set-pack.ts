@@ -118,8 +118,9 @@ const BLOCKS: BlockDef[] = [
     dsp: "dsp1",
     position: 1,
     defaultParams: {
-      Time: 0.5, Feedback: 0.35, Mix: 0.25, Level: 0,
-      Headroom: 0, WowFlutter: 0.15, TempoSync1: false,
+      // Follows the tap tempo on a 1/4. Time is only used with sync off.
+      TempoSync1: true, SyncSelect1: 6, Time: 0.5,
+      Feedback: 0.35, Mix: 0.25, Level: 0, Headroom: 0, WowFlutter: 0.15,
     },
   },
   {
@@ -129,8 +130,9 @@ const BLOCKS: BlockDef[] = [
     dsp: "dsp1",
     position: 2,
     defaultParams: {
-      Time: 0.375, Feedback: 0.4, Mix: 0.3, Level: 0,
-      Depth: 0, TempoSync1: false,
+      // Follows the tap tempo on a dotted 1/8.
+      TempoSync1: true, SyncSelect1: 8, Time: 0.375,
+      Feedback: 0.4, Mix: 0.3, Level: 0, Depth: 0,
     },
   },
   {
