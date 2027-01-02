@@ -1,141 +1,94 @@
-# Slash — "Sweet Child O' Mine" Lead Pedalboard Research
+# Slash, "Sweet Child O' Mine": how the guitars were recorded, part by part
 
 **Recipe slug:** `slash-sweet-child-o-mine-lead`
-**Last researched:** 2026-04-30
-**Source confidence:** Mostly Verified (Mike Clink + Slash interviews extensively cover the *Appetite* sessions)
+**Last researched:** 2026-12-31 (replaces the 2026-04-30 version)
+**Source confidence:** Good on the amps, pickups, and wah. Weaker on echo, speakers, and knob settings.
+
+The April version said stock JCM800 2203, a clean intro with the volume rolled
+back, and no wah or delay worth modeling. Slash's own words contradict the
+first two, and published sources put a wah on the solo. Don't copy from it.
+
+"Says" below means a source says it. "Our pick" means we chose it.
 
 ---
 
-## Recording context
+## Part by part
 
-- **Album:** *Appetite for Destruction* (1987)
-- **Studio:** Rumbo Recorders, Canoga Park, CA (mostly) + Rumbo / Take One / Capitol overdubs
-- **Producer:** Mike Clink
-- **Engineer:** Mike Clink + Steve Thompson + Michael Barbiero (mixers)
-- Recording sessions: January–April 1987
+Times are from the published score (Cherry Lane, transcribed by Andy Aledort and Matt Scharfglass) [1].
 
-Sweet Child opens with the iconic clean intro arpeggio (allegedly written as a guitar exercise), then builds to the cranked-Marshall solo. Two distinct tones in one song.
-
----
-
-## Guitar
-
-- **Model:** **Kris Derrig replica '59 Les Paul** — the famous one. NOT a real '59 Burst.
-  - Slash's actual gear story: in 1986 his manager Alan Niven bought him a Les Paul replica from luthier Kris Derrig. It was painted in a tobacco burst, AAA flame maple top. Slash thought he was getting a real '59 — he didn't realize it was a replica until later.
-  - This guitar is THE Sweet Child / Sweet Child / Welcome to the Jungle / Patience guitar. It's on every Appetite track.
-- **Pickup:** Seymour Duncan **Alnico II Pro** humbuckers (bridge for the solo, neck for the intro)
-  - The Alnico II Pro was a NEW pickup in 1987. Slash was an early adopter.
-- **Tuning:** Eb standard (tuned down 1/2 step)
-- **Strings:** Ernie Ball Slinky .010–.046 (or Power Slinky .011–.048 — both have been documented)
-- **Notable mods:** None — the Derrig was stock as built. Slash had a tech (Adam Day) who maintained but didn't modify the guitar.
-- **Era caveat:** Slash's signature Gibson Les Pauls (the Inspired By, the Slash signatures) all came LATER. The Derrig replica is the actual Appetite guitar.
-
----
-
-## Pedalboard (chronological)
-
-| # | Pedal | Role | Settings (if known) | Confidence |
-|---|---|---|---|---|
-| 1 | **Cry Baby Wah** (stock Dunlop GCB-95) | Solo expression — used on November Rain, less on Sweet Child | — | Likely |
-| 2 | **Boss DD-2 Digital Delay** | Subtle slapback on the solo | Time ~120 ms, Feedback low, Mix 15% | Likely |
-| 3 | **MXR Six Band Graphic EQ** | Pre-amp tonal shaping (used on stage; less certain in studio) | Mid bump for solo cut | Speculative |
-
-**Notes:**
-- Slash's *Appetite*-era pedalboard was MINIMAL. The signature tone is Les Paul → Marshall, period. Most pedals were live-only additions.
-- The **clean intro** to Sweet Child uses the Marshall's clean channel + neck pickup with the volume rolled to ~7 — no chorus, no delay on the studio recording (despite many internet myths).
-- The **solo** uses the bridge pickup, full volume, and the Marshall's lead channel cranked.
-- No fuzz, no overdrive pedals, no boost into the Marshall. The amp is the entire gain stage.
-
----
-
-## Amp + Cab
-
-- **Amp:** Marshall **JCM 800 2203** — 100W single-channel head, 1987 (or possibly the Mike Soldano-modded #34 Slash later used, but for *Appetite* it's the stock 2203)
-  - Channel: Lead (Master Volume model — the 2203 is single-channel)
-  - Settings (per Mike Clink): Pre-amp 7, Master 6, Bass 5, Mid 7, Treble 6, Presence 5
-  - **Slash actually rented this amp from S.I.R. Studios for the Appetite sessions** — he didn't even own one yet.
-- **Cab:** Marshall **1960B** 4x12 (straight bottom cab)
-  - **Speakers:** Celestion G12-65 (1980s-spec 65W "Heritage" Celestions, NOT the modern Greenback 25)
-  - The G12-65 is brighter and tighter than the older Greenback 25. This is part of why Slash's tone has more cut than a Plexi-era Marshall.
-- **Power tubes:** EL34 quads (stock)
-- **Modifications:** **None on the studio amp.** Stock 2203 from S.I.R. Slash later got Mike Soldano to mod a 2203 (the famous "Slash Sound" head, ~1989), but Appetite is on the stock rental.
-- **Multi-cab setup:** Single 4x12 in the studio.
-
-The stock 2203 + 1960B combo is the entire Slash recipe. The amp is cranked into power-amp saturation — the master volume is high enough that the 6L6 power section is doing a lot of the saturation, not just the preamp.
-
----
-
-## Microphones
-
-- **Close mic:** Shure SM57 — slightly off-axis, ~1" off the speaker grille, on one of the four 12" speakers
-- **Off-axis / second mic:** Sennheiser MD421 close + ~3 feet back
-- **Room mic:** Mike Clink occasionally added a room mic (Neumann U67 about 8 feet back) for ambience on solo tracks; Sweet Child solo is documented to have minimal room blend.
-
-Mike Clink's mic technique on Appetite is famously close-and-tight. The album doesn't have a lot of room sound — it's an in-your-face Marshall recording.
-
----
-
-## Technique notes
-
-- **Right-hand attack:** Heavy pick (Dunlop Tortex 1.14mm), aggressive downstrokes for the solo, fingerpicking-pick hybrid for the intro arpeggio.
-- **Intro arpeggio:** Played with the pick + middle/ring fingers (hybrid picking). The picking pattern is part of the iconic sound — different players who try to play it strictly with a pick get a different attack.
-- **Solo bend technique:** Slash uses very expressive bends, often pre-bending and releasing for a vocal effect. The whammy bar isn't used much (the Derrig has a stop tailpiece).
-- **Volume knob use:** Rolled back to ~6-7 for the clean intro, full open for the solo.
-- **Pinch harmonics:** Not on Sweet Child specifically (he saves those for harder tracks like Welcome to the Jungle).
-
----
-
-## Helix translation hints
-
-| Real-world gear | Helix model | Verified? | Notes |
+| Part | When | What the sources say | In our preset |
 |---|---|---|---|
-| Cry Baby Wah | Chrome Wah (`HD2_WahChrome`) | Verified | Stock Vox V847 voicing |
-| Boss DD-2 | Simple Delay or Vintage Digital | Verified | Set Time=0.12, Feedback=0.10, Mix=0.15 for slapback |
-| MXR Six Band EQ | Parametric (`HD2_EQParametric`) or 10 Band Graphic | Verified | Modest mid bump (+3 dB at 1 kHz) for solo cut |
-| Marshall JCM 800 2203 | Brit 2203 (`HD2_AmpBrit2203`) | Verified | Direct emulation. Drive 0.70-0.80, ChVol 0.80, Master 1.0 |
-| Marshall 1960B + G12-65 | 4x12 Greenback 25 (closest in WithPan) — but G12-65 isn't directly modeled | Verified for Greenback | The G12-65 is brighter than Greenback 25; an actual G12-65 IR is the most accurate route. Stock Greenback 25 with HighCut at 16k+ approximates it. |
-| Seymour Duncan Alnico II Pro | n/a — guitar pickup, not a Helix block | n/a | Worth noting in recipe metadata for accuracy |
-| Stock Marshall (no boost) | NO drive pedal in front of the amp | Verified | The recipe should reflect this — drives are off by default |
+| Intro | 0:00 | Slash: Les Paul, rhythm pickup at full, "through a 100 watt Marshall, and that's it." He says the distortion is always there. [2] So the intro is not a clean sound. | Marshall, boost off. Echo off: Daniel's pick. |
+| Verse | 0:46, 1:47 | Slash: the clean bits are the only time he didn't use a Marshall on the song. They went through a Roland JC-120. [3] The score marks that guitar with a chorus effect. [1] | Jazz Rivet 120, its own cab, 70s Chorus. Marshall off. |
+| Chorus | 1:16, 2:17, 3:04 | Distorted rhythm guitars, layered. [1] One player's tab moves to the bridge pickup for the last chorus. [4] | Marshall, boost on. Echo off: Daniel's pick. |
+| Leads after choruses 1 and 2 | before 1:47 and before 3:04 | The same tab stays on the neck pickup. [4] No source describes a different sound. | Use SOLO 1. |
+| Solo, first half | 3:35 | Slash: neck pickup. [5] He also says he turns the tone down for certain intros and solos, and names this song. [2] | Marshall with more Drive, boost off, echo on. The tone knob is the player's job. |
+| Solo, second half | 4:07, with a lead-in fill at 4:02 | Slash: clicked to the bridge pickup; this half was an overdub, and you can hear the transition; live, he plays it without the wah. [5] The score marks a new guitar with distortion and wah here. [1] Guitar World: "a stock Cry Baby wah." [6] | Wah and boost on, bridge pickup. The snapshot switches the pedal to the wah. |
+| Breakdown ("Where do we go now") | 4:38 | Played softly, with palm muting. [7] | Compressor on. Boost, wah, and echo off: Daniel's pick. |
+| Ending | 5:08, free time at 5:38 | The wah guitar keeps playing the leads. [1] One tab marks wah here too. [4] | Use SOLO 2. |
 
----
+**Who plays what:** Izzy Stradlin is on the left. Slash is on the right, and in
+stereo for the overdubs. [5] [8] Slash says he tracked the clean parts himself. [3]
+Izzy played a Mesa/Boogie head into a Carvin cab on the album. [9]
+
+## The album's rig
+
+- **Guitar:** a 1959 Les Paul copy by Kris Derrig, with Seymour Duncan Alnico II
+  Pro pickups. Strings .010 to .046, tuned down a half step. [3] [10]
+- **Amp:** a Marshall 1959 Super Lead rented from S.I.R. and modified by Frank
+  Levi for more gain. [10] [11] Guitar.com calls it Stock #36, and says the
+  Stock #39, Stock #34, and Silver Jubilee stories are wrong for this album. [11]
+  Slash Paradise agrees on #36 but says the exact amp isn't certain. [12]
+- **Knobs:** Presence 8, Bass 5, Middle 8.5, Treble 7, Volume 10, top input of
+  channel 1. Guitar World lists these for "Welcome to the Jungle," not for this song. [10]
+- **Speakers:** not settled. Guitar World lists Vintage 30s for Jungle. [10]
+  Our Greenback is a pick. The old file's G12-65 claim had no source we could find.
+- **Mics:** Mike Clink used two Shure SM57s up close, a Pultec EQ, and dbx 160
+  compressors. [9]
+- **Space:** Clink got "the distance and spaciousness" from Roland SRV-2000
+  reverbs, and used them on the guitars. [9]
+
+## Echo on this song: likely, not proven
+
+- Clink says they used "Lexicon delay on some songs." He doesn't name them. [9]
+- Slash said in 1988 that he's "in stereo with the echo and slide stuff," about the album. [8]
+- A player who owns an SRV-2000 matched Jungle's intro riff and most of Sweet
+  Child at 320 ms, by ear. [13] At 125 BPM, a quarter-note triplet is 320 ms.
+- Against it: Slash's "and that's it" about the intro. [2]
+
+Daniel edited the preset on January 1, 2027, and kept the echo on the two solo parts
+only, as a quarter note on tap tempo. His preset is
+`tests/fixtures/sweet-child-daniel.hlx`, and the recipe follows it.
+
+## "Welcome to the Jungle" only
+
+Guitar World puts an SRV-2000 in its delay mode at 318 ms on the intro, and
+425 ms on the stabs and slides. [10] That isn't evidence for this song.
+
+## Tempo
+
+125 BPM: [AcousticBrainz](https://acousticbrainz.org/1a8b5f7c-58ed-4757-a8d3-47bf7f77a32f),
+and 124.8 by [another measurement](https://cs.uwaterloo.ca/~dtompkin/music/track/GUNSROSE_A4D/GUNSROSE_A4D-09.html).
+The published score rounds to 120.
 
 ## Sources
 
-- Wikipedia — *Appetite for Destruction* article (recording dates, studios, producer)
-- Mike Clink interviews — *Tape Op* magazine, *Sound on Sound* (production methodology)
-- Slash autobiography — *Slash* (Anthony Bozza, 2007) — the source for the Kris Derrig replica story
-- Equipboard pros/slash (1987-era pedalboard photos)
-- Premier Guitar — multiple Slash gear features
-- *Guitar World* — interview with Slash on Sweet Child specifically (October 1995 issue)
+1. Published score, full band (Cherry Lane, 1987): https://luckybastards.no/ForBandet/GunsNRoses_SweetChildOMine_FullBand.pdf
+2. Slash answers fan questions, undated: https://www.snakepit.org/answers.html
+3. Slash in Total Guitar, January 2012, via MusicRadar: https://www.musicradar.com/news/guns-n-roses-sweet-child-o-mine-song-story-slash-interview
+4. One player's tab, not official: https://davidstanleyguitar.com.au/wp-content/uploads/2022/08/sweet-child-tarris.pdf.pdf
+5. Slash and Izzy in Guitar World, March 1989: https://www.guitarworld.com/features/slash-izzy-stradlin-guns-n-roses-appetite-destruction
+6. Guitar World, greatest wah solos (this one is No. 3): https://www.guitarworld.com/features/25-greatest-wah-solos-all-time
+7. Gearnews lesson: https://www.gearnews.com/how-to-play-sweet-child-o-mine-on-guitar/
+8. Slash in Guitar for the Practicing Musician, September 1988, in this archive: https://www.a-4-d.com/t4947-07-1987-appetite-for-destruction
+9. Mike Clink in Guitar One, June 2002: https://www.a-4-d.com/t1793-2002-06-dd-guitar-one-rock-of-ages-slash-mike-clink
+10. Guitar World on the Jungle tone: https://www.guitarworld.com/artists/tone-secrets-behind-welcome-jungle-guns-roses-slash-gnr-appetite-destruction
+11. Guitar.com on Slash gear myths: https://guitar.com/features/opinion-analysis/slash-guitar-gear-myths/
+12. Slash Paradise, amps: https://www.slashparadise.com/equipment/amps-slash.php
+13. Fractal Audio forum, 2024: https://forum.fractalaudio.com/threads/slash-appetite-for-destruction.201030/
 
----
+## Looked for, not found
 
-## Confidence summary
-
-- **Verified:** 18 items (recording context, Kris Derrig replica + Alnico II Pro, JCM 800 2203 from S.I.R., 1960B cab + G12-65, Mike Clink mic placement, technique notes)
-- **Likely:** 4 items (exact Boss DD-2 settings, Cry Baby use on Sweet Child specifically, exact Marshall settings, MXR EQ in studio)
-- **Speculative:** 1 item (MXR Six Band EQ in the studio chain — definitely on stage, less certain on Appetite)
-
----
-
-## Open questions
-
-- **Was the MXR EQ used in the studio?** Slash had it on his board live, but Mike Clink's recording approach was minimalist — possibly bypassed for Appetite.
-- **Stock 2203 or modded #34?** Some sources suggest the modded Soldano-tweaked #34 was on Appetite, but timeline-wise it's more likely stock S.I.R. rental. The modded head came around 1989.
-- **Boss DD-2 in the studio?** Slash's stage rig had it; album credits don't confirm. Could be a studio outboard delay (an Ibanez DM-2000 or AMS RMX) instead.
-
----
-
-## Recipe alignment
-
-The current `slash-sweet-child-o-mine-lead` recipe captures the cranked Marshall + Les Paul story well. Helix translation uses:
-- Volume Pedal + light comp ✓
-- All drives off by default ✓ (matches "no boost in front of Marshall" reality)
-- Brit 2203 amp at Drive 0.75 ✓ matches the cranked rental head
-- Dual-mic 4x12 Greenback 25 — historically the cab had G12-65s, not Greenback 25s, but it's the closest WithPan-capable 4x12 in our verified inventory. A third-party G12-65 IR would be more accurate.
-- Subtle delay + plate (default-on) — the slapback delay is recipe-creative-license; on the studio recording it's drier than this. Acceptable for live/headphone monitoring.
-- Tilt EQ for FRFR adjustment ✓
-
-Could improve:
-- Note in recipe metadata that the actual guitar is a Kris Derrig replica (NOT a real Burst) with Alnico II Pro pickups — this is a fact worth surfacing.
-- Add a snapshot or footswitch hint for the clean intro vs. lead solo — currently the recipe is solo-tuned. A two-snapshot version (clean neck pickup intro / cranked bridge solo) would match the song's actual structure.
+- Any interview with Mike Clink about the guitars on this song by itself.
+- Any source for Slash's guitar volume being rolled back on the intro.
+- Any source for a compressor or a boost pedal in front of the amp.
