@@ -17710,12 +17710,24 @@ export const toneRecipes: ToneRecipe[] = [
             block_category: "Volume/Pan",
             original_gear: "Volume pedal",
             settings: { Pedal: 1.0 },
-            hlx: { params: { VolumeTaper: false } },
+            hlx: { params: { VolumeTaper: false }, expression: { Pedal: "EXP2" } },
             notes:
-              "Full up for the whole song except CLEAN. There it does what Slash did with the volume knob on his guitar.",
+              "On EXP 2, and all the way up when the preset loads. It sits ahead of the amp, so easing it back cleans up your sound as well as turning it down.",
           },
           {
             position: 2,
+            block_name: "Gain",
+            block_category: "Volume/Pan",
+            original_gear: "Our stand-in for the guitar's volume knob",
+            enabled: false,
+            // About what a volume pedal at 30% takes off: 20 * log10(0.3).
+            settings: { Gain: -10.5 },
+            hlx: { model: "HD2_VolPanGain" },
+            notes:
+              "On for CLEAN only. It turns down the signal going into the amp, the way Slash did with the volume knob on his guitar. Lower it for a cleaner sound, or raise it for more bite.",
+          },
+          {
+            position: 3,
             block_name: "Fassel",
             block_category: "Wah",
             original_gear: "Cry Baby Wah",
@@ -17726,7 +17738,7 @@ export const toneRecipes: ToneRecipe[] = [
               "First in line, ahead of the boost and the amp, the way Slash ran it live. It comes on with the V3 WAH snapshot. Turn it on anywhere else you hear it.",
           },
           {
-            position: 3,
+            position: 4,
             block_name: "Cali Q Graphic",
             block_category: "EQ",
             original_gear: "Our addition: pickup EQ",
@@ -17737,7 +17749,7 @@ export const toneRecipes: ToneRecipe[] = [
               "This one is for your pickups. It's flat and off when the preset loads, so turn it on only if your guitar needs it. Too dark: raise 2200Hz. Too bright: lower 6600Hz, then 2200Hz. Too thick: lower 240Hz. Move one slider at a time, 1 or 2 dB at first. It sits before the boost and the amp, so a big lift here also adds breakup.",
           },
           {
-            position: 4,
+            position: 5,
             block_name: "Deluxe Comp",
             block_category: "Compressor",
             original_gear: "Our addition: compressor",
@@ -17747,7 +17759,7 @@ export const toneRecipes: ToneRecipe[] = [
               "Off for the whole song. A loud Marshall already compresses, and a compressor in front of it makes it harder to clean up with your volume knob.",
           },
           {
-            position: 5,
+            position: 6,
             block_name: "Top Secret OD",
             block_category: "Distortion",
             original_gear: "Our pick: stands in for the amp's extra gain",
@@ -17757,7 +17769,7 @@ export const toneRecipes: ToneRecipe[] = [
               "Slash's Marshall had been modified for more gain, and Helix's Super Lead is a stock one. This pedal makes up the difference, so it stays on for everything but CLEAN. It isn't a pedal he used here. He told Guitar World in 1989 that he didn't even like to use a boost.",
           },
           {
-            position: 6,
+            position: 7,
             block_name: "Brit Plexi Brt",
             block_category: "Amp",
             original_gear: "Marshall 1959 Super Lead",
@@ -17779,7 +17791,7 @@ export const toneRecipes: ToneRecipe[] = [
               "Helix's Super Lead 100, bright channel. Bass, Mid, Treble, and Presence match the settings Guitar World lists for this song. Guitar World has the volume all the way up. Drive is our pick, a little short of that, because the boost is already pushing the amp.",
           },
           {
-            position: 7,
+            position: 8,
             block_name: "4x12 Brit V30",
             block_category: "Cab",
             original_gear: "Marshall 1960 4x12 with Vintage 30s",
@@ -17789,7 +17801,7 @@ export const toneRecipes: ToneRecipe[] = [
               "The newer Marshall 1960 cab with Vintage 30s, close-miked with a 57, the mic Mike Clink used. The mic's position is our pick.",
           },
           {
-            position: 8,
+            position: 9,
             block_name: "Vintage Digital",
             block_category: "Delay",
             original_gear: "Roland SRV-2000, intro riff",
@@ -17803,7 +17815,7 @@ export const toneRecipes: ToneRecipe[] = [
               "The delay under the intro riff. Guitar World lists 318 ms on the record, and at the intro's tempo an eighth note is the closest match. It follows your tap tempo, so tap along with the slow opening riff.",
           },
           {
-            position: 9,
+            position: 10,
             block_name: "Simple Delay",
             block_category: "Delay",
             original_gear: "Roland SRV-2000, stabs and slide",
@@ -17813,7 +17825,7 @@ export const toneRecipes: ToneRecipe[] = [
               "The longer delay, for the opening notes and the breakdown. Guitar World lists 425 ms for the stabs and the slide part, which is a dotted eighth at the intro's tempo. It follows your tap tempo too, and only one of the two delays is ever on.",
           },
           {
-            position: 10,
+            position: 11,
             block_name: "Dynamic Plate",
             block_category: "Reverb",
             original_gear: "Second Roland SRV-2000, plate",
@@ -17827,7 +17839,7 @@ export const toneRecipes: ToneRecipe[] = [
               "A plate reverb behind the longer delay, for the opening notes and the breakdown. It's off everywhere else, because the rest of the guitar is dry. The settings are our picks.",
           },
           {
-            position: 11,
+            position: 12,
             block_name: "Cali Q Graphic",
             block_category: "EQ",
             original_gear: "Our addition: final EQ",
@@ -17845,7 +17857,7 @@ export const toneRecipes: ToneRecipe[] = [
             name: "OPENING",
             notes: "The echoing notes before the riff starts. The longer delay and the plate are on. Hit the note, then let the repeats answer you.",
             changes: [
-              { block: "Volume Pedal", settings: { Pedal: 1 } },
+              { block: "Gain", enabled: false },
               { block: "Fassel", enabled: false },
               { block: "Top Secret OD", enabled: true },
               { block: "Brit Plexi Brt", settings: { "Ch Vol": 7 } },
@@ -17858,7 +17870,7 @@ export const toneRecipes: ToneRecipe[] = [
             name: "INTRO",
             notes: "The slow opening riff, with the shorter delay on. Palm mute it and keep it even, so each repeat stays clear.",
             changes: [
-              { block: "Volume Pedal", settings: { Pedal: 1 } },
+              { block: "Gain", enabled: false },
               { block: "Fassel", enabled: false },
               { block: "Top Secret OD", enabled: true },
               { block: "Brit Plexi Brt", settings: { "Ch Vol": 7 } },
@@ -17871,7 +17883,7 @@ export const toneRecipes: ToneRecipe[] = [
             name: "VERSE",
             notes: "The fast main riff and the verses. Both delays are off, so it's just the guitar and the amp. Keep your guitar's volume all the way up.",
             changes: [
-              { block: "Volume Pedal", settings: { Pedal: 1 } },
+              { block: "Gain", enabled: false },
               { block: "Fassel", enabled: false },
               { block: "Top Secret OD", enabled: true },
               { block: "Brit Plexi Brt", settings: { "Ch Vol": 7 } },
@@ -17884,7 +17896,7 @@ export const toneRecipes: ToneRecipe[] = [
             name: "CHORUS",
             notes: "The same sound as the verse, because nothing changes on the record. Open up and let the chords ring. Use it for the ending too.",
             changes: [
-              { block: "Volume Pedal", settings: { Pedal: 1 } },
+              { block: "Gain", enabled: false },
               { block: "Fassel", enabled: false },
               { block: "Top Secret OD", enabled: true },
               { block: "Brit Plexi Brt", settings: { "Ch Vol": 7 } },
@@ -17897,7 +17909,7 @@ export const toneRecipes: ToneRecipe[] = [
             name: "SOLO",
             notes: "For both solos. The same dry sound, a little louder so you sit on top of the band. The extra volume is our addition.",
             changes: [
-              { block: "Volume Pedal", settings: { Pedal: 1 } },
+              { block: "Gain", enabled: false },
               { block: "Fassel", enabled: false },
               { block: "Top Secret OD", enabled: true },
               { block: "Brit Plexi Brt", settings: { "Ch Vol": 8 } },
@@ -17910,7 +17922,7 @@ export const toneRecipes: ToneRecipe[] = [
             name: "V3 WAH",
             notes: "For the two short fills that start the third verse. Go back to VERSE when the riff comes in.",
             changes: [
-              { block: "Volume Pedal", settings: { Pedal: 1 } },
+              { block: "Gain", enabled: false },
               { block: "Fassel", enabled: true },
               { block: "Top Secret OD", enabled: true },
               { block: "Brit Plexi Brt", settings: { "Ch Vol": 7 } },
@@ -17923,7 +17935,7 @@ export const toneRecipes: ToneRecipe[] = [
             name: "CLEAN",
             notes: "The quiet middle section. Slash did this by rolling down the volume on his guitar. This snapshot turns down the signal going into the amp for you, so leave your guitar all the way up. To do it his way, stay on VERSE and roll your guitar down.",
             changes: [
-              { block: "Volume Pedal", settings: { Pedal: 0.3 } },
+              { block: "Gain", enabled: true },
               { block: "Fassel", enabled: false },
               { block: "Top Secret OD", enabled: false },
               { block: "Brit Plexi Brt", settings: { "Ch Vol": 7 } },
@@ -17936,7 +17948,7 @@ export const toneRecipes: ToneRecipe[] = [
             name: "BREAKDOWN",
             notes: "The slide guitar and the noises under the vocal. The longer delay and the plate are back on.",
             changes: [
-              { block: "Volume Pedal", settings: { Pedal: 1 } },
+              { block: "Gain", enabled: false },
               { block: "Fassel", enabled: false },
               { block: "Top Secret OD", enabled: true },
               { block: "Brit Plexi Brt", settings: { "Ch Vol": 7 } },

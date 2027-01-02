@@ -15,6 +15,7 @@ const chain = ["dsp0", "dsp1"].flatMap((dsp) =>
     .map(([key, block]) => ({ dsp, key, block, model: block["@model"] as string }))
     .sort((a, b) => a.block["@position"] - b.block["@position"]));
 
+const CUT = "HD2_VolPanGain";
 const WAH = "HD2_WahFassel";
 const BOOST = "HD2_DistTopSecretOD";
 const AMP = "HD2_AmpBritPlexiBrt";
@@ -30,13 +31,13 @@ const knob = (i: number, model: string, name: string) => {
 describe("Welcome to the Jungle download", () => {
   it("has every block on the right path, in order", () => {
     expect(chain.map((b) => `${b.dsp} ${b.model}`)).toEqual([
-      "dsp0 HD2_VolPanVol", `dsp0 ${WAH}`, "dsp0 HD2_CaliQ", "dsp0 HD2_CompressorDeluxeComp", `dsp0 ${BOOST}`, `dsp0 ${AMP}`,
+      "dsp0 HD2_VolPanVol", `dsp0 ${CUT}`, `dsp0 ${WAH}`, "dsp0 HD2_CaliQ", "dsp0 HD2_CompressorDeluxeComp", `dsp0 ${BOOST}`, `dsp0 ${AMP}`,
       "dsp1 HD2_CabMicIr_4x12BritV30", `dsp1 ${SHORT}`, `dsp1 ${LONG}`, `dsp1 ${PLATE}`, "dsp1 HD2_CaliQ",
     ]);
   });
 
   it("turns on what each part needs, and nothing else", () => {
-    const switched = [WAH, BOOST, SHORT, LONG, PLATE, "HD2_CompressorDeluxeComp", "HD2_CaliQ"];
+    const switched = [CUT, WAH, BOOST, SHORT, LONG, PLATE, "HD2_CompressorDeluxeComp", "HD2_CaliQ"];
     const parts = Object.fromEntries([...Array(8).keys()].map((i) => [
       tone[`snapshot${i}`]["@name"],
       {
@@ -52,14 +53,14 @@ describe("Welcome to the Jungle download", () => {
       CHORUS: { on: [BOOST], volume: 1, level: 0.7 },
       SOLO: { on: [BOOST], volume: 1, level: 0.8 },
       "V3 WAH": { on: [WAH, BOOST], volume: 1, level: 0.7 },
-      CLEAN: { on: [], volume: 0.3, level: 0.7 },
+      CLEAN: { on: [CUT], volume: 1, level: 0.7 },
       BREAKDOWN: { on: [BOOST, LONG, PLATE], volume: 1, level: 0.7 },
     });
   });
 
-  it("puts the wah on the expression pedal", () => {
-    const wah = find(WAH);
-    expect(tone.controller[wah.dsp][wah.key].Pedal["@controller"]).toBe(1);
+  it("puts the wah on EXP 1 and the volume on EXP 2", () => {
+    const pedal = (model: string) => tone.controller[find(model).dsp][find(model).key].Pedal["@controller"];
+    expect([pedal(WAH), pedal("HD2_VolPanVol")]).toEqual([1, 2]);
   });
 
   it("keeps both EQs flat and off in every part", () => {

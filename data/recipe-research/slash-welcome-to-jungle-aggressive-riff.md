@@ -25,7 +25,7 @@ The order is from a fan tab [1]. It fits an older one [2], which doesn't mark th
 | Choruses | No source gives a different sound. | CHORUS: the same as VERSE. |
 | Solo 1, after chorus 2 | Dry. [5] | SOLO: dry. A bit louder is our pick. |
 | Start of verse 3 | The fan tab marks the lead guitar "wah on" for two short passages, then "wah off." [1] | V3 WAH: wah on. |
-| Clean middle section | "Slash simply rolled down the guitar's volume control." [5] The tab has both guitars clean. [1] | CLEAN: the volume block at 30%, boost off. |
+| Clean middle section | "Slash simply rolled down the guitar's volume control." [5] The tab has both guitars clean. [1] | CLEAN: a Gain block takes 10.5 dB off ahead of the amp, boost off. The amount is our pick. |
 | Build into solo 2 | "Light distortion." [1] | Use VERSE with the guitar's volume part way down. |
 | Solo 2 | Dry. [5] | SOLO. |
 | Breakdown | Slide guitar with distortion and delay. [1] Guitar World: 425 ms plus a second SRV-2000 on "plate A" for the stabs and slide part, without saying where in the song they are. [5] Another writer hears delay, pick slides, and harmonics here. [7] | BREAKDOWN: dotted eighth, plate on. |
@@ -92,6 +92,8 @@ The delays follow tap tempo, so the milliseconds are only evidence.
 - **Boost:** Slash told Guitar World in 1989 that he doesn't like to use effects, "not
   even a boost." [18] Here it stands in for the amp's modification.
 - **Both EQs:** ours, flat and off.
+- **Volume pedal and the Gain block:** ours. The volume pedal is always on EXP 2 (Daniel, January 1, 2027), so
+  CLEAN can't also move it. The Gain block stands in for the guitar's volume knob there.
 
 ## Helix models
 
