@@ -17860,6 +17860,7 @@ export const toneRecipes: ToneRecipe[] = [
         snapshots: [
           {
             name: "OPENING",
+            color: "yellow",
             notes: "The echoing notes before the riff starts. The longer delay and the plate are on. Hit the note, then let the repeats answer you.",
             changes: [
               { block: "Gain", enabled: false },
@@ -17873,6 +17874,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             name: "INTRO",
+            color: "yellow",
             notes: "The slow opening riff, with the shorter delay on. Palm mute it and keep it even, so each repeat stays clear.",
             changes: [
               { block: "Gain", enabled: false },
@@ -17886,6 +17888,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             name: "VERSE",
+            color: "light orange",
             notes: "The fast main riff and the verses. Both delays are off, so it's just the guitar and the amp. Keep your guitar's volume all the way up.",
             changes: [
               { block: "Gain", enabled: false },
@@ -17899,6 +17902,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             name: "CHORUS",
+            color: "light orange",
             notes: "The same sound as the verse, because nothing changes on the record. Open up and let the chords ring. Use it for the ending too.",
             changes: [
               { block: "Gain", enabled: false },
@@ -17912,6 +17916,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             name: "SOLO",
+            color: "red",
             notes: "For both solos. The same dry sound, a little louder so you sit on top of the band. The extra volume is our addition.",
             changes: [
               { block: "Gain", enabled: false },
@@ -17925,6 +17930,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             name: "V3 WAH",
+            color: "dark orange",
             notes: "For the two short fills that start the third verse. Your expression pedal is the wah here, so start rocking it right away. Go back to VERSE when the riff comes in, and the pedal is your volume again.",
             changes: [
               { block: "Volume Pedal", enabled: false },
@@ -17939,6 +17945,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             name: "CLEAN",
+            color: "green",
             notes: "The quiet middle section. Slash did this by rolling down the volume on his guitar. This snapshot turns down the signal going into the amp for you, so leave your guitar all the way up. To do it his way, stay on VERSE and roll your guitar down.",
             changes: [
               { block: "Gain", enabled: true },
@@ -17952,6 +17959,7 @@ export const toneRecipes: ToneRecipe[] = [
           },
           {
             name: "BREAKDOWN",
+            color: "yellow",
             notes: "The slide guitar and the noises under the vocal. The longer delay and the plate are back on.",
             changes: [
               { block: "Gain", enabled: false },

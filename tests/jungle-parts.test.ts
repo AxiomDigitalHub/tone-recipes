@@ -69,6 +69,20 @@ describe("Welcome to the Jungle download", () => {
     expect(on).toEqual([true, true, true, true, true, false, true, true]);
   });
 
+  it("switches the pedal to the wah for the wah part, and the toe switch swaps the two", () => {
+    expect([...Array(8).keys()].map((i) => tone[`snapshot${i}`]["@pedalstate"])).toEqual([2, 2, 2, 2, 2, 1, 2, 2]);
+    for (const model of [WAH, "HD2_VolPanVol"]) {
+      expect(tone.footswitch[find(model).dsp][find(model).key]["@fs_index"]).toBe(13);
+    }
+  });
+
+  // Color numbers are in src/lib/helix/snapshots.ts: 2 red, 3 dark orange,
+  // 4 light orange, 5 yellow, 6 green.
+  it("colors each part by how hot it is", () => {
+    const colors = Object.fromEntries([...Array(8).keys()].map((i) => [tone[`snapshot${i}`]["@name"], tone[`snapshot${i}`]["@ledcolor"]]));
+    expect(colors).toEqual({ OPENING: 5, INTRO: 5, VERSE: 4, CHORUS: 4, SOLO: 2, "V3 WAH": 3, CLEAN: 6, BREAKDOWN: 5 });
+  });
+
   it("keeps both EQs flat and off in every part", () => {
     const eqs = chain.filter((b) => b.model === "HD2_CaliQ");
     expect(eqs).toHaveLength(2);
