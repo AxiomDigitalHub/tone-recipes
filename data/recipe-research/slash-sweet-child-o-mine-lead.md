@@ -56,7 +56,7 @@ Izzy played a Mesa/Boogie head into a Carvin cab on the album. [9]
   Child at 320 ms, by ear. [13] At 125 BPM, a quarter-note triplet is 320 ms.
 - Against it: Slash's "and that's it" about the intro. [2]
 
-Daniel played it on January 1, 2027, and kept the echo on the two solo parts
+Daniel edited the preset on January 1, 2027, and kept the echo on the two solo parts
 only, as a quarter note on tap tempo. His preset is
 `tests/fixtures/sweet-child-daniel.hlx`, and the recipe follows it.
 
